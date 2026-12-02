@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="K09 · Đối soát đơn hàng, cổng thanh toán và ngân hàng · Kế toán thực hành · Thư viện sách tiếng Việt">
+  <title>K09 · Đối soát đơn hàng, cổng thanh toán và ngân hàng · Kế toán thực hành</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Kế toán thực hành</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#k09.01">K09.01 · Mở ba nguồn cùng lúc</a></li><li class="h2"><a href="#k09.02">K09.02 · Đi từ gross đến net</a></li><li class="h2"><a href="#k09.03">K09.03 · Dùng khóa khác nhau cho đơn và lô trả</a></li><li class="h3"><a href="#k09-e1">Bài K09-E1 · Lấy tiền về làm doanh thu</a></li><li class="h3"><a href="#k09-e2">Bài K09-E2 · Khoản trả về tháng sau</a></li><li class="h3"><a href="#k09-e3">Bài K09-E3 · Webhook hoàn gửi lại</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IV · Tra cứu chuyên sâu</p><h1>K09 · Đối soát đơn hàng, cổng thanh toán và ngân hàng</h1></header>
+        <p><strong>Đầu ra.</strong> Dựng bảng cầu nối từ ba đơn đến một khoản tiền về ngân hàng, nhận ra số đang nằm ở cổng và sửa một giao dịch bị ghi trùng. Số liệu minh họa tính bằng triệu đồng. Sổ quản trị áp dụng giả định bỏ qua thuế của Kho giấy Mây.</p>
+<h2 id="muc-k09-01-mo-ba-nguon-cung-luc"><span id="k09.01" class="heading-code" aria-hidden="true"></span>K09.01 · Mở ba nguồn cùng lúc</h2>
+<p>Sổ đơn cho biết hàng nào đã giao và bên mua còn phải trả gì. Báo cáo cổng cho biết tiền đã thu, phí, khoản hoàn, số giữ lại và lịch trả. Sao kê ngân hàng cho biết khoản nào thực sự vào tài khoản. Mỗi nguồn trả lời một câu khác nhau. Một khoản tiền về ngân hàng có thể gộp nhiều đơn và chênh ngày so với doanh thu.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Đơn</th>
+<th style="text-align:right">Đã thu qua cổng</th>
+<th>Tình trạng tại mốc chốt</th>
+<th>Cách phân loại trong bài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O126</td>
+<td style="text-align:right">1,8</td>
+<td>Đã giao, đủ điều kiện ghi nhận</td>
+<td>Doanh thu</td>
+</tr>
+<tr>
+<td>O127</td>
+<td style="text-align:right">2,4</td>
+<td>Đã giao, đủ điều kiện ghi nhận</td>
+<td>Doanh thu</td>
+</tr>
+<tr>
+<td>O128</td>
+<td style="text-align:right">1,2</td>
+<td>Chưa giao, đã hoàn đủ</td>
+<td>Nhận trước rồi tất toán khi hoàn</td>
+</tr>
+</tbody>
+</table></div>
+<p>Giả sử các khoản thu đã được xác nhận ở cổng. Số tiền khách đã nộp tăng tài khoản thanh toán trung gian. Với đơn chưa giao, khoản đối ứng ban đầu là nhận trước của khách. Nếu thứ tự là giao trước rồi thu qua cổng, sổ có thể ghi giảm phải thu khi cổng xác nhận thu. Giữ lớp ngày từ hệ thống gốc để giải thích thời điểm.</p>
+<h2 id="muc-k09-02-di-tu-gross-den-net"><span id="k09.02" class="heading-code" aria-hidden="true"></span>K09.02 · Đi từ gross đến net</h2>
+<p>Bảng cổng cho batch P72 ghi thu xác nhận 5,4, hoàn được thực hiện 1,2, phí 0,15 và giữ lại 0,4. Khoản trả là 5,4 − 1,2 − 0,15 − 0,4 = 3,65. Đơn O128 không còn nghĩa vụ nhận trước sau hoàn. Doanh thu từ hai đơn đã giao là 4,2 và phí 0,15 được theo dõi riêng theo giả định của bài. Số 0,4 giữ lại vẫn là khoản phải thu phù hợp với điều khoản đủ căn cứ. Kiểm kỳ hạn, điều kiện giải phóng và khả năng thu hồi. Giấy báo cổng chốt 31/10, ngân hàng thực nhận 02/11.</p>
+<p>Ở 31/10, trong sổ quản trị có thể tách 3,65 tiền đang chuyển khỏi 0,4 cổng giữ lại, nếu bằng chứng lệnh chuyển đủ và chính sách nói rõ cách phân loại. Cả hai nằm ngoài dòng tiền đã vào ngân hàng. Khi tiền về, đối chiếu mã P72 và ghi chuyển đúng tài khoản. Cách thể hiện trong báo cáo dòng tiền cần theo định nghĩa tiền, tương đương tiền và chế độ áp dụng cho chủ thể, đồng thời nhất quán với bảng tình hình tài chính.</p>
+<h2 id="muc-k09-03-dung-khoa-khac-nhau-cho-don-va-lo-tra"><span id="k09.03" class="heading-code" aria-hidden="true"></span>K09.03 · Dùng khóa khác nhau cho đơn và lô trả</h2>
+<p>Giữ mã đơn, mã giao dịch cổng, mã sự kiện hoàn, mã lô trả và mã sao kê. Một đơn có thể nhiều lần thu hoặc hoàn. Một lô trả có nhiều đơn. Nhập sự kiện theo mã duy nhất trong phạm vi của nguồn và kênh. Sau đó lập bảng đối chiếu để phân bổ theo mã đơn. Nếu số chênh, tìm lượt hoàn sát giờ chốt, phí khác kỳ, khoản giữ lại hoặc lệnh chuyển trả về. Đừng phân bổ vào đơn đầu danh sách chỉ vì số tiền khớp.</p>
+<h3 id="muc-bai-k09-e1-lay-tien-ve-lam-doanh-thu"><span id="k09-e1" class="heading-code" aria-hidden="true"></span>Bài K09-E1 · Lấy tiền về làm doanh thu</h3>
+<p>Người nhập dùng 3,65 tiền ngân hàng làm doanh thu. Chỉ ra số đúng trong bài và hai phần cần truy từ báo cáo cổng.</p>
+<details>
+<summary>Lời giải K09-E1</summary>
+<p>Doanh thu 4,2 từ O126 và O127. Số net 3,65 bằng doanh thu đã thu 4,2 trừ phí 0,15 và khoản giữ 0,4. Trong cầu nối đầy đủ, O128 đi qua thu 1,2 rồi hoàn 1,2, nên hai đầu bù nhau. Phí và số giữ lại có ảnh hưởng khác nhau tới báo cáo.</p>
+</details>
+<h3 id="muc-bai-k09-e2-khoan-tra-ve-thang-sau"><span id="k09-e2" class="heading-code" aria-hidden="true"></span>Bài K09-E2 · Khoản trả về tháng sau</h3>
+<p>Ngày 31/10 sổ ngân hàng chưa có 3,65. Ngày 02/11 sao kê có đúng số đó. Chọn ba bằng chứng để chốt đối chiếu.</p>
+<details>
+<summary>Lời giải K09-E2</summary>
+<p>Lấy bảng P72 có mã và điều chỉnh, bằng chứng cổng đã khởi tạo khoản trả, sau đó sao kê ngày 02/11 có tham chiếu hoặc chứng cứ liên hệ đủ rõ. Giữ số 0,4 ở dòng riêng theo kỳ hạn. Xác lập trạng thái tại 31/10 dựa theo điều khoản và dữ liệu đã biết, rồi gỡ trạng thái tiền đang chuyển đúng ngày nhận.</p>
+</details>
+<h3 id="muc-bai-k09-e3-webhook-hoan-gui-lai"><span id="k09-e3" class="heading-code" aria-hidden="true"></span>Bài K09-E3 · Webhook hoàn gửi lại</h3>
+<p>Sự kiện hoàn O128 đến hai lần cùng mã, báo cáo P72 chỉ có một lần hoàn. Tính sai lệch nếu ghi cả hai cùng cách.</p>
+<details>
+<summary>Lời giải K09-E3</summary>
+<p>Sổ thanh toán trung gian bị giảm dư thêm 1,2 và nghĩa vụ nhận trước bị giảm 1,2 lần nữa ngoài số dư cần tất toán. Mở đối chiếu theo mã sự kiện, đảo lần nhập lặp qua bút toán có liên kết và kiểm ràng buộc chống lặp theo nguồn. Mã đơn vẫn được giữ vì một đơn có thể có hai lượt hoàn hợp lệ mang hai mã sự kiện khác nhau.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="08-lab-doi-chieu.html">Đọc trước · K08 · Bài tổng hợp: từ số nháp đến hồ sơ khóa kỳ</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Kế toán thực hành</footer>
+</body>
+</html>
