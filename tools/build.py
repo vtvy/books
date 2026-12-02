@@ -240,8 +240,11 @@ def build():
         f'{link(book["slug"] + "/index.html", "Mở " + book["title"])}</article>'
         for book in catalog
     )
-    home = f'<section class="landing"><h1>Thư viện sách</h1><div class="catalog-grid">{cards}</div></section>'
+    home = f'<section class="landing"><h1>Thư viện sách</h1><p>{link("lo-trinh.html", "Lộ trình tự học")}</p><div class="catalog-grid">{cards}</div></section>'
     write_page(PUBLIC / "index.html", layout("Thư viện sách", 0, home, series="Thư viện sách"))
+    guide = (ROOT / "manuscripts" / "LO-TRINH-BIEN-SOAN.md").read_text(encoding="utf-8")
+    body, _ = render(guide, {}, "lo-trinh")
+    write_page(PUBLIC / "lo-trinh.html", layout("Lộ trình tự học", 0, f'<article class="intro">{body}</article>', series="Thư viện sách"))
 
 
 if __name__ == "__main__":

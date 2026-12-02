@@ -5,12 +5,13 @@
 - [Bách khoa lập trình](https://www.20012019.xyz/books/bach-khoa-lap-trinh/)
 - [Xưởng media với AI agents và MCP](https://www.20012019.xyz/books/xuong-media-ai/)
 - [Tủ Truyện Quê Em](https://www.20012019.xyz/books/tu-truyen-que-em/)
+- [Lộ trình tự học và sáu cuốn theo môn](https://www.20012019.xyz/books/lo-trinh.html)
 
-Ấn bản ngày 02/12/2026 gồm sáu phần, 62 chương và hai phụ lục. Mỗi chương có địa chỉ riêng. Ví dụ, có thể dẫn trực tiếp tới [D05.02.03](https://vtvy.github.io/books/bach-khoa-lap-trinh/d05.html#d05.02.03).
+Bách khoa lập trình bản ngày 02/12/2026 gồm sáu phần, 62 chương và hai phụ lục. Mỗi chương có địa chỉ riêng. Ví dụ, có thể dẫn trực tiếp tới [D05.02.03](https://vtvy.github.io/books/bach-khoa-lap-trinh/d05.html#d05.02.03).
 
 ## Biên tập và đọc thử
 
-[Lộ trình biên soạn và tự học qua sáu đợt](manuscripts/LO-TRINH-BIEN-SOAN.md)
+[Bản thảo lộ trình tự học](manuscripts/LO-TRINH-BIEN-SOAN.md)
 
 Sửa chương trong `manuscripts/bach-khoa-lap-trinh/manuscript/`. Manifest giữ thứ tự và mã tham chiếu. Nguồn cấp mục và chương đến từ `outline/`. Các tệp HTML trong `docs/` được tạo lại từ bản ghép Markdown.
 
