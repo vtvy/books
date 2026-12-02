@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W05 · Dữ liệu cục bộ và đồng bộ khi mất mạng · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W05 · Dữ liệu cục bộ và đồng bộ khi mất mạng · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-w05-01-tach-ban-dang-doc-ban-dang-sua-va-yeu-cau-gui">W05.01 · Tách bản đang đọc, bản đang sửa và yêu cầu gửi</a></li><li class="h2"><a href="#muc-w05-02-chuyen-trang-thai-qua-mot-giao-dich-cuc-bo">W05.02 · Chuyển trạng thái qua một giao dịch cục bộ</a></li><li class="h2"><a href="#muc-w05-03-lan-theo-hai-lan-sua-cung-mot-ghi-chu">W05.03 · Lần theo hai lần sửa cùng một ghi chú</a></li><li class="h3"><a href="#muc-bai-w05-e1-tat-may-dung-luc">Bài W05-E1 · Tắt máy đúng lúc</a></li><li class="h3"><a href="#muc-bai-w05-e2-phan-hoi-den-khi-con-ban-sua">Bài W05-E2 · Phản hồi đến khi còn bản sửa</a></li><li class="h3"><a href="#muc-bai-w05-e3-het-phien-dang-nhap-sau-khi-di-tau">Bài W05-E3 · Hết phiên đăng nhập sau khi đi tàu</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần III · Bản 2 · Hệ thống có trạng thái</p><h1>W05 · Dữ liệu cục bộ và đồng bộ khi mất mạng</h1></header>
+        <p>Sau chương này, bạn có thể lần theo một lần sửa từ lúc người dùng bấm Lưu đến lúc máy chủ xác nhận, kể cả khi trình duyệt đóng giữa chừng. Hồ sơ thực hành gồm một ghi chú, hàng đợi gửi và nhật ký trạng thái.</p>
+<h2 id="muc-w05-01-tach-ban-dang-doc-ban-dang-sua-va-yeu-cau-gui">W05.01 · Tách bản đang đọc, bản đang sửa và yêu cầu gửi</h2>
+<p>Trong <a href="02-trang-thai.html">bản một thiết bị</a>, mảng ghi chú và <code>localStorage</code> đủ để hiển thị lại dữ liệu sau khi tải trang. Khi có máy chủ, phải nhớ thêm việc nào đã gửi, máy chủ xác nhận tới phiên bản nào và giao diện đang hiển thị bản sửa nào. Chỉ lưu cờ “chưa đồng bộ” trên ghi chú dễ làm mất ranh giới giữa hai lần sửa liên tiếp.</p>
+<p>Sổ Tay dùng ba bản ghi:</p>
+<ul>
+<li><strong>Bản máy chủ gần nhất đã biết</strong>, chứa ID, nội dung và phiên bản. Nó làm mốc khi so ba chiều.</li>
+<li><strong>Bản sửa đang hiển thị</strong>, phục vụ phản hồi tức thời. Hai lần bấm Lưu có thể đưa bản trên màn hình đi xa hơn bản đã được máy chủ xác nhận.</li>
+<li><strong>Yêu cầu lưu bền</strong>, chứa mã thao tác, ID ghi chú, nội dung gửi, phiên bản gốc và trạng thái. Giữ yêu cầu đang gửi bất biến để một lần thử lại có đúng dữ liệu trước đó.</li>
+</ul>
+<p>Một mức triển khai đầu tiên để giản lược là mỗi ghi chú có tối đa một yêu cầu đang gửi, cùng một bản sửa mới hơn nếu người dùng tiếp tục nhập. Các ghi chú khác nhau có thể gửi độc lập. Sau khi nhận phản hồi, ghi phiên bản máy chủ mới và tạo yêu cầu tiếp theo từ bản sửa còn chờ.</p>
+<h2 id="muc-w05-02-chuyen-trang-thai-qua-mot-giao-dich-cuc-bo">W05.02 · Chuyển trạng thái qua một giao dịch cục bộ</h2>
+<p>IndexedDB cung cấp giao dịch trên nhiều object store cùng cơ sở dữ liệu. Dùng một giao dịch <code>readwrite</code> cho store <code>notes</code> và <code>outbox</code>. Ghi bản sửa lẫn yêu cầu. Khi sự kiện hoàn tất của giao dịch tới, giao diện có thể báo “Đã lưu trên thiết bị”. Một yêu cầu ghi riêng lẻ thành công vẫn có thể đi cùng một giao dịch bị hủy sau đó. Mở giao dịch khác khi nhận phản hồi mạng. Giữ kết nối HTTP bên ngoài giao dịch IndexedDB. <a href="https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction">MDN về IDBTransaction</a></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Sự kiện</th>
+<th>Thay đổi bền trên thiết bị</th>
+<th>Thông báo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Người dùng lưu khi mất mạng</td>
+<td>Ghi bản sửa và yêu cầu trong một giao dịch</td>
+<td>Đã lưu trên thiết bị</td>
+</tr>
+<tr>
+<td>Gửi và đứt kết nối trước phản hồi</td>
+<td>Giữ nguyên mã thao tác và nội dung</td>
+<td>Đang chờ đồng bộ</td>
+</tr>
+<tr>
+<td>Nhận 200 kèm phiên bản mới</td>
+<td>Cập nhật bản máy chủ, xác nhận đúng yêu cầu</td>
+<td>Đã đồng bộ nếu hết thao tác chờ</td>
+</tr>
+<tr>
+<td>Nhận 412</td>
+<td>Giữ bản sửa, lưu bản máy chủ mới theo quy trình tải lại</td>
+<td>Cần kiểm xung đột</td>
+</tr>
+<tr>
+<td>Hết phiên đăng nhập</td>
+<td>Giữ dữ liệu theo tài khoản và tạm dừng gửi</td>
+<td>Đăng nhập lại để đồng bộ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Khi ứng dụng mở lại, tải hàng đợi trước khi quyết định thông báo. Thông báo “đã đồng bộ” dựa vào trạng thái bền. Dữ liệu trong trình duyệt vẫn phụ thuộc vào thiết bị và chính sách lưu trữ. Với công việc quan trọng, cung cấp xuất dữ liệu và nêu rõ thời điểm vẫn cần sao lưu.</p>
+<h2 id="muc-w05-03-lan-theo-hai-lan-sua-cung-mot-ghi-chu">W05.03 · Lần theo hai lần sửa cùng một ghi chú</h2>
+<p>Bản đã biết là phiên bản 7, tiêu đề “Hạt giống”. Mai đổi tiêu đề thành “Hạt giống tháng tư”, tạo O1 dựa trên bản 7. Khi O1 đang gửi, Mai ghi thêm “Mua hai túi”. Giao diện giữ nội dung mới. Máy chủ trả O1 thành công và ghi phiên bản 8. Thiết bị ghi bản xác nhận 8, xây O2 từ bản sửa mới với mốc 8. O1 rời hàng đợi. O2 đi sau, nên nội dung và tiêu đề cuối vẫn khớp với màn hình.</p>
+<p>Nếu máy chủ trả phản hồi O1 lần thứ hai, ứng dụng đối chiếu mã O1 với yêu cầu đang chờ. Chỉ cập nhật khi phản hồi gắn với thao tác còn hiệu lực và phiên bản nhận được phù hợp; xử lý lặp nên để trạng thái giữ nguyên. Để hiểu vì sao máy chủ trả được kết quả cũ sau mất mạng, đọc <a href="06-thao-tac-lap.html">W06</a>.</p>
+<h3 id="muc-bai-w05-e1-tat-may-dung-luc">Bài W05-E1 · Tắt máy đúng lúc</h3>
+<p>Đặt giả thuyết máy bị tắt sau khi ghi thành công một dòng vào <code>notes</code> nhưng trước khi tạo <code>outbox</code>. So sánh hai giao dịch tuần tự và một giao dịch chung. Khi mở lại, kết quả nào được phép?</p>
+<details>
+<summary>Lời giải W05-E1</summary>
+<p>Với hai giao dịch tuần tự, có cửa sổ trong đó ghi chú được lưu mà hàng đợi vắng mặt. Dùng một giao dịch chung để hai thay đổi cùng hoàn tất hoặc cùng bị hủy. Sau khi mở lại, kiểm trường hợp còn bản cũ với hàng đợi cũ, hoặc có đủ bản mới và yêu cầu gửi. Thử bằng cách chủ động hủy giao dịch sau khi đặt lệnh ghi đầu tiên, rồi tải lại cả hai store.</p>
+</details>
+<h3 id="muc-bai-w05-e2-phan-hoi-den-khi-con-ban-sua">Bài W05-E2 · Phản hồi đến khi còn bản sửa</h3>
+<p>Máy chủ xác nhận O1 là phiên bản 8. Giao diện đang hiện bản sửa mới tạo sau O1. Hãy mô tả ba cập nhật và một điều người đọc cần thấy trên màn hình.</p>
+<details>
+<summary>Lời giải W05-E2</summary>
+<p>Giữ màn hình ở bản sửa mới, ghi snapshot xác nhận 8, rồi tạo O2 từ bản hiện hành dựa trên 8 và kết thúc O1 trong cùng giao dịch cục bộ. Màn hình giữ thông báo còn chờ. Một ca kiểm thử hữu ích trì hoãn phản hồi O1, nhập thay đổi tiếp theo rồi cho O1 về. Kết quả cần giữ được cả hai lần thay đổi.</p>
+</details>
+<h3 id="muc-bai-w05-e3-het-phien-dang-nhap-sau-khi-di-tau">Bài W05-E3 · Hết phiên đăng nhập sau khi đi tàu</h3>
+<p>A sửa riêng ba ghi chú khi mất mạng. Sau đó B đăng nhập vào cùng trình duyệt. Thiết kế một khóa lưu và chính sách gửi cho tình huống này.</p>
+<details>
+<summary>Lời giải W05-E3</summary>
+<p>Đặt phạm vi dữ liệu cục bộ theo ID tài khoản và không gian làm việc, ví dụ khóa kép gồm ID phạm vi và ID ghi chú. Worker gửi đối chiếu phạm vi của phiên hiện tại trước khi lấy mục khỏi hàng đợi. B nhận kho riêng. A đăng nhập lại thì hàng đợi của A mới được khôi phục theo chính sách đã chọn. Thử đổi tài khoản giữa lúc mạng chập chờn, quan sát các yêu cầu đi ra và bảo đảm nội dung A vắng mặt trong phiên B.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="04-phat-hanh.html">Đọc trước · Kiểm thử và phát hành</a><a href="06-thao-tac-lap.html">Đọc tiếp · W06 · Thao tác gửi lại, phiên bản và xung đột</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>

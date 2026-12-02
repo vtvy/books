@@ -19,6 +19,24 @@
       "id": "04-phat-hanh",
       "title": "Kiểm thử và phát hành",
       "group": "Phần II · Máy chủ"
+    },
+    {
+      "id": "05-ghi-khi-mat-mang",
+      "title": "W05 · Dữ liệu cục bộ và đồng bộ khi mất mạng",
+      "group": "Phần III · Bản 2 · Hệ thống có trạng thái",
+      "answers": 3
+    },
+    {
+      "id": "06-thao-tac-lap",
+      "title": "W06 · Thao tác gửi lại, phiên bản và xung đột",
+      "group": "Phần III · Bản 2 · Hệ thống có trạng thái",
+      "answers": 3
+    },
+    {
+      "id": "07-phuc-hoi-phat-hanh",
+      "title": "W07 · Phát hành, di trú dữ liệu và khôi phục",
+      "group": "Phần III · Bản 2 · Hệ thống có trạng thái",
+      "answers": 2
     }
   ]
 }
