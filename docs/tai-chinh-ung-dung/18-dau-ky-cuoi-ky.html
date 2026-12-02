@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F18 · Đưa chuỗi khoản góp về cùng một ngày · Tài chính ứng dụng · Thư viện sách tiếng Việt">
+  <title>F18 · Đưa chuỗi khoản góp về cùng một ngày · Tài chính ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Tài chính ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-ve-truc-truoc-khi-dung-cong-thuc">Vẽ trục trước khi dùng công thức</a></li><li class="h2"><a href="#muc-di-nguoc-tu-dich">Đi ngược từ đích</a></li><li class="h3"><a href="#f18-e1">Bài F18-E1 · Trễ một quý</a></li><li class="h3"><a href="#f18-e2">Bài F18-E2 · Thay lãi suất</a></li><li class="h3"><a href="#f18-e3">Bài F18-E3 · Đổi ngày đo</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XII · Thứ tự và thời điểm</p><h1>F18 · Đưa chuỗi khoản góp về cùng một ngày</h1></header>
+        <p>Một nhóm muốn có tiền thay thiết bị ở cuối quý thứ ba. Mỗi quý nhóm dành 10 triệu đồng. Hai lịch cùng góp 30 triệu nhưng số tiền có mặt lúc mua thiết bị phụ thuộc vào từng ngày góp. Dùng mô hình lãi kép 2% mỗi quý, giữ nguyên suốt bài, tiền lãi nhập gốc, bỏ qua phí và thuế. Đây là giả định để tập dựng lịch dòng tiền.</p>
+<h2 id="muc-ve-truc-truoc-khi-dung-cong-thuc">Vẽ trục trước khi dùng công thức</h2>
+<p>Đặt hôm nay ở mốc 0, cuối ba quý ở mốc 1, 2 và 3. Nếu góp cuối quý, khoản góp đầu sinh lãi hai quý, khoản kế sinh lãi một quý, khoản cuối vừa được góp khi đo. Giá trị tại mốc 3 bằng 10 × 1,02² + 10 × 1,02 + 10 = <strong>30,604 triệu</strong>. Để tự phát hiện lỗi lệch một kỳ, hãy viết số mũ dưới mỗi mũi tên. Số mũ là số khoảng thời gian từ lúc góp đến ngày đo.</p>
+<p>Nếu góp đầu quý, tiền vào ở mốc 0, 1 và 2. Từng khoản hưởng thêm đúng một quý. Tổng cuối kỳ là 30,604 × 1,02 = <strong>31,21608 triệu</strong>. Phần tăng 0,61208 triệu là tiền lãi của việc đưa cả ba khoản vào sớm hơn. Điều kiện thực tế là ngay hôm nay phải có sẵn khoản góp đầu tiên.</p>
+<h2 id="muc-di-nguoc-tu-dich">Đi ngược từ đích</h2>
+<p>Nếu cần 31 triệu ở mốc 3 và chọn góp cuối quý, gọi mỗi khoản góp là A. Hệ số tích lũy chung là 1,02² + 1,02 + 1 = 3,0604. Giải A = 31 / 3,0604 được khoảng 10,1294 triệu. Nếu chỉ góp theo bội số 10.000 đồng, làm tròn lên thành 10,13 triệu rồi thế lại được 31,001852 triệu. Khi lãi thay đổi giữa các quý, hãy nhân từng khoản với các hệ số của đúng những kỳ còn lại.</p>
+<h3 id="muc-bai-f18-e1-tre-mot-quy"><span id="f18-e1" class="heading-code" aria-hidden="true"></span>Bài F18-E1 · Trễ một quý</h3>
+<p>Theo lịch góp cuối quý, khoản 10 triệu tại mốc 1 bị dời sang mốc 2. Số dư ở mốc 3 giảm bao nhiêu?</p>
+<details>
+<summary>Lời giải F18-E1</summary>
+<p>Hai khoản cùng đến ở mốc 2. Cuối kỳ có 20 × 1,02 + 10 = 30,4 triệu. Phần thiếu 0,204 triệu bằng 10 × (1,02² − 1,02).</p>
+</details>
+<h3 id="muc-bai-f18-e2-thay-lai-suat"><span id="f18-e2" class="heading-code" aria-hidden="true"></span>Bài F18-E2 · Thay lãi suất</h3>
+<p>Góp cuối quý như ban đầu. Quý thứ hai hưởng 1%, quý thứ ba hưởng 3%. Tổng cuối kỳ là bao nhiêu?</p>
+<details>
+<summary>Lời giải F18-E2</summary>
+<p>Khoản đầu thành 10 × 1,01 × 1,03 = 10,403 triệu. Khoản thứ hai thành 10,3 triệu. Cộng khoản cuối được 30,703 triệu. Lãi quý đầu không đi vào phép tính vì tiền chỉ đến cuối quý đầu.</p>
+</details>
+<h3 id="muc-bai-f18-e3-doi-ngay-do"><span id="f18-e3" class="heading-code" aria-hidden="true"></span>Bài F18-E3 · Đổi ngày đo</h3>
+<p>Vẫn góp cuối quý, nhưng phải chuyển tiền mua thiết bị ngay trước khi góp lần thứ ba. Có sẵn bao nhiêu?</p>
+<details>
+<summary>Lời giải F18-E3</summary>
+<p>Hai khoản đầu lúc ấy đã thành 10,404 và 10,2 triệu nếu lãi đã được ghi. Chỉ có 20,604 triệu sẵn sàng. Cần ghi thứ tự ghi lãi, chuyển tiền và nhận khoản góp nếu cả ba diễn ra cùng ngày.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="17-du-phong-tien-theo-kich-ban.html">Đọc trước · F17 · Dự phòng thanh khoản theo kịch bản và phân vị</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Tài chính ứng dụng</footer>
+</body>
+</html>

@@ -97,6 +97,12 @@
       "title": "W17 · Mục tiêu độ tin cậy và ngân sách lỗi",
       "group": "Phần XI · Chất lượng dịch vụ và giới hạn đo lường",
       "answers": 3
+    },
+    {
+      "id": "18-phan-trang-bang-con-tro",
+      "title": "W18 · Phân trang khi danh sách đang thay đổi",
+      "group": "Phần XII · Thứ tự và thời điểm",
+      "answers": 3
     }
   ],
   "assets": [

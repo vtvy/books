@@ -161,3 +161,16 @@ Dùng định nghĩa đầu bài để tính thử. Sau đó nêu một trườn
 - [L17 · Rà điều khoản theo mẫu với người tiêu dùng](doc-phap-luat-viet-nam/17-dieu-khoan-theo-mau.html)
 - [M17 · Thiết kế thử nghiệm theo chi nhánh](marketing-thuc-hanh/17-thu-nghiem-theo-chi-nhanh.html)
 - [E19 · Nghe bài nói và điền ghi chú IELTS Listening](tieng-anh-va-ielts/19-listening-ghi-chu-bai-noi.html)
+
+<a id="thu-tu-va-thoi-diem"></a>
+
+## Thứ tự và thời điểm
+
+Vẽ lại lịch hoặc đường đi trước khi mở lời giải. Thử đổi vị trí của một sự kiện rồi kiểm xem kết luận nào cần sửa.
+
+- [W18 · Phân trang khi danh sách đang thay đổi](web-va-ung-dung/18-phan-trang-bang-con-tro.html)
+- [K18 · Lần theo từng lớp giá trên thẻ kho FIFO](ke-toan-thuc-hanh/18-the-kho-fifo.html)
+- [F18 · Đưa chuỗi khoản góp về cùng một ngày](tai-chinh-ung-dung/18-dau-ky-cuoi-ky.html)
+- [L18 · Tính thời hạn từ sự kiện có chứng cứ](doc-phap-luat-viet-nam/18-tinh-thoi-han-dan-su.html)
+- [M18 · Quy kết đăng ký theo thời điểm tiếp xúc](marketing-thuc-hanh/18-cua-so-quy-ket.html)
+- [E20 · Viết Task 1 cho quy trình có vòng lặp](tieng-anh-va-ielts/20-writing-so-do-quy-trinh.html)

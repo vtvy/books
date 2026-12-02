@@ -97,6 +97,12 @@
       "title": "M17 · Thử nghiệm theo chi nhánh và ảnh hưởng lan",
       "group": "Phần XI · Chất lượng dịch vụ và giới hạn đo lường",
       "answers": 3
+    },
+    {
+      "id": "18-cua-so-quy-ket",
+      "title": "M18 · Quy kết đăng ký theo thời điểm tiếp xúc",
+      "group": "Phần XII · Thứ tự và thời điểm",
+      "answers": 3
     }
   ]
 }

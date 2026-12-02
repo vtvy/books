@@ -97,6 +97,12 @@
       "title": "K17 · Phân bổ doanh thu gói dịch vụ theo nghĩa vụ",
       "group": "Phần XI · Chất lượng dịch vụ và giới hạn đo lường",
       "answers": 3
+    },
+    {
+      "id": "18-the-kho-fifo",
+      "title": "K18 · Lần theo từng lớp giá trên thẻ kho FIFO",
+      "group": "Phần XII · Thứ tự và thời điểm",
+      "answers": 3
     }
   ]
 }
