@@ -19,6 +19,24 @@
       "id": "04-thu-nghiem",
       "title": "Chỉ số, thử nghiệm và giữ chân",
       "group": "Phần II · Thực hành"
+    },
+    {
+      "id": "05-mau-va-bang-hoi",
+      "title": "M05 · Lấy mẫu, đặt câu hỏi và đọc thiên lệch",
+      "group": "Phần III · Bản 2 · Đo lường và chẩn đoán",
+      "answers": 3
+    },
+    {
+      "id": "06-tac-dong-tang-them",
+      "title": "M06 · Thử nghiệm, tác động tăng thêm và kiểm mẫu",
+      "group": "Phần III · Bản 2 · Đo lường và chẩn đoán",
+      "answers": 3
+    },
+    {
+      "id": "07-nhom-quay-lai",
+      "title": "M07 · Nhóm người dùng, giữ chân và tác động của cơ cấu",
+      "group": "Phần III · Bản 2 · Đo lường và chẩn đoán",
+      "answers": 3
     }
   ]
 }
