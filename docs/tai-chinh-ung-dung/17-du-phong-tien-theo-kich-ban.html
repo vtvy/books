@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F17 · Dự phòng thanh khoản theo kịch bản và phân vị · Tài chính ứng dụng · Thư viện sách tiếng Việt">
+  <title>F17 · Dự phòng thanh khoản theo kịch bản và phân vị · Tài chính ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Tài chính ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f17.01">F17.01 · Hai câu hỏi khác nhau</a></li><li class="h2"><a href="#f17.02">F17.02 · So một phương án giảm chi lớn</a></li><li class="h2"><a href="#f17.03">F17.03 · Dùng nhật ký để sửa giả định</a></li><li class="h3"><a href="#f17-e1">Bài F17-E1 · Mức dự trữ bằng kỳ vọng</a></li><li class="h3"><a href="#f17-e2">Bài F17-E2 · Xác suất đuôi xấu tăng</a></li><li class="h3"><a href="#f17-e3">Bài F17-E3 · Phí phải trả trước</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XI · Chất lượng dịch vụ và giới hạn đo lường</p><h1>F17 · Dự phòng thanh khoản theo kịch bản và phân vị</h1></header>
+        <p><strong>Đầu ra.</strong> Tính tổn thất kỳ vọng, tìm mức tiền bao phủ theo một ngưỡng và so phí bảo trì với đuôi rủi ro. Đây là bài tiền vận hành giả định, không phải thuật ngữ dự phòng ghi sổ kế toán. Đơn vị là triệu đồng. Xem <a href="10-gia-tri-ky-vong-va-rui-ro.html">F10</a> để phân biệt kỳ vọng với ràng buộc ngày chi.</p>
+<h2 id="muc-f17-01-hai-cau-hoi-khac-nhau"><span id="f17.01" class="heading-code" aria-hidden="true"></span>F17.01 · Hai câu hỏi khác nhau</h2>
+<p>Tổn thất kỳ vọng dùng trọng số xác suất. Mức tiền bao phủ là số tiền mà mô hình cho thấy đủ chi trong một tỷ lệ kịch bản. Giả sử bốn kịch bản bao phủ kỳ, thời gian chi giống nhau, và lớp vận hành thường ngày đã được cấp riêng.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th style="text-align:right">Chi thêm</th>
+<th style="text-align:right">Xác suất giả định</th>
+<th style="text-align:right">Xác suất chi không vượt mức</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">55%</td>
+<td style="text-align:right">55%</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">85%</td>
+</tr>
+<tr>
+<td style="text-align:right">25</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">95%</td>
+</tr>
+<tr>
+<td style="text-align:right">80</td>
+<td style="text-align:right">5%</td>
+<td style="text-align:right">100%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kỳ vọng là <code>0×0,55 + 10×0,30 + 25×0,10 + 80×0,05 = 9,5</code>. Mức chi trung bình chưa cho biết ngày hoặc số tiền cần có trong ca xấu. Phân vị trong bài là <strong>mức thấp nhất có xác suất lũy kế đạt ngưỡng</strong>. Với ngưỡng 95%, mức đó là 25. Ở ca 80, nếu dự trữ 25 thì thiếu 55. Với ngưỡng 99%, mức nhảy lên 80 vì dữ liệu rời rạc. <a href="https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation">OpenStax, giá trị kỳ vọng của biến rời rạc</a></p>
+<h2 id="muc-f17-02-so-mot-phuong-an-giam-chi-lon"><span id="f17.02" class="heading-code" aria-hidden="true"></span>F17.02 · So một phương án giảm chi lớn</h2>
+<p>Một đề xuất bảo trì tốn chắc chắn 3 và trong giả định giảm ca lớn từ 80 xuống 50; các ca khác giữ nguyên. Nếu tính cả phí trong tổng chi, bốn mức trở thành 3, 13, 28 và 53. Kỳ vọng là 3 + 3 + 2,5 + 2,5 = 11. Ngưỡng 95% là 28, ngưỡng 99% là 53. Phương án này tốn kỳ vọng thêm 1,5 nhưng giảm tổng tiền ca lớn từ 80 xuống 53. Kiểm phí trả lúc nào, điều kiện được hỗ trợ, việc có phải ứng tiền trước và điều khoản loại trừ.</p>
+<h2 id="muc-f17-03-dung-nhat-ky-de-sua-gia-dinh"><span id="f17.03" class="heading-code" aria-hidden="true"></span>F17.03 · Dùng nhật ký để sửa giả định</h2>
+<p>Mỗi sự cố cần ngày, loại chi, đã thanh toán hay đang chờ, trách nhiệm và phần trùng. Với ca lớn hiếm, kết hợp số quan sát và kịch bản có căn cứ. Đừng chọn xác suất chính xác tới nhiều chữ số nếu không có bằng chứng. Chạy lại khi lịch thay đổi, nhất là lúc hai khoản có thể cùng cần tiền trước khi hoàn. <a href="11-dong-tien-khi-ra-mat.html">F11 về mức đệm theo lịch</a></p>
+<h3 id="muc-bai-f17-e1-muc-du-tru-bang-ky-vong"><span id="f17-e1" class="heading-code" aria-hidden="true"></span>Bài F17-E1 · Mức dự trữ bằng kỳ vọng</h3>
+<p>Để riêng 9,5 theo kỳ vọng. Có bao nhiêu xác suất mô hình nói số đó đủ?</p>
+<details>
+<summary>Lời giải F17-E1</summary>
+<p>9,5 thấp hơn 10, nên chỉ đủ cho ca 0, tức 55% trong bảng. Không có ca nào đúng 9,5. Kiểm mục tiêu trước: nếu yêu cầu đủ 95%, dùng mức 25 trong giả định bài và lập đường dự phòng cho ca 80.</p>
+</details>
+<h3 id="muc-bai-f17-e2-xac-suat-duoi-xau-tang"><span id="f17-e2" class="heading-code" aria-hidden="true"></span>Bài F17-E2 · Xác suất đuôi xấu tăng</h3>
+<p>Chuyển 5 điểm xác suất từ ca 0 sang ca 80. Tính kỳ vọng và mức thấp nhất đạt 95%.</p>
+<details>
+<summary>Lời giải F17-E2</summary>
+<p>Xác suất mới là 50%, 30%, 10%, 10%. Kỳ vọng tăng 5% × 80 = 4, thành 13,5. Lũy kế ở 25 chỉ còn 90%, nên để đạt 95% phải lên 80. Vì kết quả nhạy ở đuôi, ghi giả định này cạnh kế hoạch.</p>
+</details>
+<h3 id="muc-bai-f17-e3-phi-phai-tra-truoc"><span id="f17-e3" class="heading-code" aria-hidden="true"></span>Bài F17-E3 · Phí phải trả trước</h3>
+<p>Nếu dùng phương án bảo trì và trả phí 3 sớm từ quỹ khác, quỹ dự trữ chi sự cố còn phải bao phủ mức nào tại ngưỡng 99%?</p>
+<details>
+<summary>Lời giải F17-E3</summary>
+<p>Nếu quỹ khác đã trả và không cần bù lại trong giai đoạn, phần chi sự cố cần 50 ở ngưỡng 99% trong giả định. Kế hoạch tổng vẫn có 3 lúc sớm và tối đa 50 sau. Ghi cả mốc và người giữ quỹ, để một bên không lấy lại phí khỏi tiền dự trữ đã tính.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="16-chiet-khau-thanh-toan-som.html">Đọc trước · F16 · Chiết khấu thanh toán sớm và giá của việc trả chậm</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Tài chính ứng dụng</footer>
+</body>
+</html>

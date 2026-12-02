@@ -91,6 +91,12 @@
       "title": "K16 · Phân bổ chi phí chung theo hoạt động",
       "group": "Phần X · Đọc dữ liệu và kiểm phương án",
       "answers": 3
+    },
+    {
+      "id": "17-phan-bo-doanh-thu-goi-dich-vu",
+      "title": "K17 · Phân bổ doanh thu gói dịch vụ theo nghĩa vụ",
+      "group": "Phần XI · Chất lượng dịch vụ và giới hạn đo lường",
+      "answers": 3
     }
   ]
 }

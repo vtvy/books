@@ -91,6 +91,12 @@
       "title": "M16 · Mã hóa phản hồi mở và kiểm mức nhất trí",
       "group": "Phần X · Đọc dữ liệu và kiểm phương án",
       "answers": 3
+    },
+    {
+      "id": "17-thu-nghiem-theo-chi-nhanh",
+      "title": "M17 · Thử nghiệm theo chi nhánh và ảnh hưởng lan",
+      "group": "Phần XI · Chất lượng dịch vụ và giới hạn đo lường",
+      "answers": 3
     }
   ]
 }

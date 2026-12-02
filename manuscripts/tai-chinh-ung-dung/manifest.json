@@ -91,6 +91,12 @@
       "title": "F16 · Chiết khấu thanh toán sớm và giá của việc trả chậm",
       "group": "Phần X · Đọc dữ liệu và kiểm phương án",
       "answers": 3
+    },
+    {
+      "id": "17-du-phong-tien-theo-kich-ban",
+      "title": "F17 · Dự phòng thanh khoản theo kịch bản và phân vị",
+      "group": "Phần XI · Chất lượng dịch vụ và giới hạn đo lường",
+      "answers": 3
     }
   ]
 }
