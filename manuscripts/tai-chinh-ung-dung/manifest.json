@@ -67,6 +67,12 @@
       "title": "F12 · Lạm phát, sức mua và tính nhất quán của NPV",
       "group": "Phần VI · Kiểm chứng và ra quyết định",
       "answers": 3
+    },
+    {
+      "id": "13-co-cau-va-nut-that",
+      "title": "F13 · Cơ cấu sản phẩm và giá trị của thời gian nút thắt",
+      "group": "Phần VII · Sai lệch và cách xử lý",
+      "answers": 3
     }
   ]
 }

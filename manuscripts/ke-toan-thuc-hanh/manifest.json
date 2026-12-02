@@ -67,6 +67,12 @@
       "title": "K12 · Bút toán điều chỉnh và dấu vết sau khóa sổ",
       "group": "Phần VI · Kiểm chứng và ra quyết định",
       "answers": 3
+    },
+    {
+      "id": "13-ngan-sach-linh-hoat",
+      "title": "K13 · Ngân sách linh hoạt và cầu nối sai lệch",
+      "group": "Phần VII · Sai lệch và cách xử lý",
+      "answers": 3
     }
   ]
 }
