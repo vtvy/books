@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W09 · Phân trang, con trỏ và danh sách đang thay đổi · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W09 · Phân trang, con trỏ và danh sách đang thay đổi · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#w09.01">W09.01 · Đặt thứ tự trước khi chia trang</a></li><li class="h2"><a href="#w09.02">W09.02 · Cài đặt con trỏ theo khóa</a></li><li class="h2"><a href="#w09.03">W09.03 · Chọn ý nghĩa của việc xem tiếp</a></li><li class="h3"><a href="#w09-e1">Bài W09-E1 · Chèn giữa hai lần tải</a></li><li class="h3"><a href="#w09-e2">Bài W09-E2 · Trùng đúng giá trị tạo</a></li><li class="h3"><a href="#w09-e3">Bài W09-E3 · Đổi bộ lọc khi tải</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IV · Tra cứu chuyên sâu</p><h1>W09 · Phân trang, con trỏ và danh sách đang thay đổi</h1></header>
+        <p><strong>Đầu ra.</strong> Tự viết hai truy vấn để mở trang đầu và trang kế tiếp. Dùng dữ liệu thay đổi giữa hai lượt để kiểm xem người dùng có đọc trùng, bỏ lỡ hoặc nhìn thấy ghi chú ngoài phạm vi hay không.</p>
+<h2 id="muc-w09-01-dat-thu-tu-truoc-khi-chia-trang"><span id="w09.01" class="heading-code" aria-hidden="true"></span>W09.01 · Đặt thứ tự trước khi chia trang</h2>
+<p>Mở danh sách Sổ Tay có 50.000 ghi chú. Nếu chỉ viết <code>LIMIT 20</code>, chương trình chưa nói 20 hàng nào đứng trước. Nếu dùng <code>ORDER BY created_key DESC</code> mà nhiều ghi chú có cùng giá trị, thứ tự bên trong nhóm trùng mốc vẫn thiếu quy tắc. Chọn một khóa ổn định và duy nhất: <code>(created_key, id)</code>. Trong bài, <code>created_key</code> là số nguyên được gán bởi máy chủ khi tạo và không đổi khi sửa. ID là khóa duy nhất trong phạm vi một người. Cả hai cột đều bắt buộc có giá trị.</p>
+<p>Giả sử dữ liệu đã sắp giảm dần <code>(107,&quot;d&quot;), (107,&quot;c&quot;), (106,&quot;z&quot;), (105,&quot;a&quot;)</code>. Trang đầu hai hàng kết thúc ở <code>(107,&quot;c&quot;)</code>. Trang sau phải chọn hàng <strong>nhỏ hơn cả cặp theo thứ tự từ điển</strong>, nghĩa là các mốc nhỏ hơn 107, hoặc cùng mốc 107 mà ID thấp hơn c. Giữ toán tử, chiều sắp xếp và quy tắc so sánh chữ nhất quán. <a href="https://www.sqlite.org/rowvalue.html">SQLite về so sánh hàng và truy vấn cửa sổ cuộn</a></p>
+<h2 id="muc-w09-02-cai-dat-con-tro-theo-khoa"><span id="w09.02" class="heading-code" aria-hidden="true"></span>W09.02 · Cài đặt con trỏ theo khóa</h2>
+<p>Trong SQLite, tạo chỉ mục với cột giới hạn chủ sở hữu trước, rồi hai cột dùng sắp thứ tự. Trang đầu bỏ điều kiện cặp; trang sau thêm điều kiện và tiếp tục giới hạn 21 để xác định còn một hàng sau 20. Chỉ dùng 20 hàng trả cho trình duyệt. Tạo con trỏ từ <strong>hàng thứ 20 đã trả</strong>, còn hàng 21 sẽ được xét ở lượt kế tiếp.</p>
+<pre><code class="language-sql">CREATE INDEX note_by_owner_and_created ON note(owner_id, created_key DESC, id DESC);
+
+SELECT id, created_key, title
+FROM note
+WHERE owner_id = :owner_id
+  AND (created_key, id) &lt; (:last_key, :last_id)
+ORDER BY created_key DESC, id DESC
+LIMIT :limit_plus_one;
+</code></pre>
+<p>Nếu có ít hơn hoặc đúng 20 hàng ở truy vấn 21, gửi dấu hiệu hết trang. Với dịch vụ lọc qua nhiều lớp hoặc quét phân vùng, có thể trả ít hơn yêu cầu và vẫn còn con trỏ. Viết rõ hợp đồng: máy khách đi tiếp dựa vào con trỏ. Ràng buộc con trỏ với bộ lọc và thứ tự, đặt thời hạn và kiểm chữ ký hoặc lưu trạng thái phía máy chủ theo thiết kế. Một chuỗi ký chỉ chống sửa nội dung; nếu dữ liệu nhạy cảm, chọn định danh tham chiếu hoặc cơ chế thích hợp để giữ kín. Dù con trỏ hợp lệ, xác thực và phân quyền lại theo phiên hiện tại ở mỗi lượt. <a href="https://google.aip.dev/158">Google AIP-158, nguyên tắc về page token</a></p>
+<h2 id="muc-w09-03-chon-y-nghia-cua-viec-xem-tiep"><span id="w09.03" class="heading-code" aria-hidden="true"></span>W09.03 · Chọn ý nghĩa của việc xem tiếp</h2>
+<p>Nếu có hàng mới chèn ở phía trên con trỏ, hàng đó không nằm ở trang tiếp. Với danh sách trực tiếp, giao diện có thể báo “Có ghi chú mới” rồi tải lại từ đầu. Nếu một hàng cũ bị xóa, trang sau đơn giản không còn hàng đó. Nếu dùng thuộc tính có thể đổi như <code>updated_at</code> để sắp, một hàng có thể di chuyển qua ranh giới và tạo bỏ sót hoặc lặp. Quyết định xem sản phẩm bám thứ tự tạo, cho phép làm mới hoặc cần một ảnh chụp nhất quán.</p>
+<p>Giới hạn theo mốc tạo lớn nhất trang đầu có thể loại các hàng tạo sau mốc. Nó vẫn chưa giữ được trạng thái cũ của hàng đã sửa hoặc xóa. Với một lần xuất dữ liệu yêu cầu ảnh chụp thật sự, cần cơ chế snapshot phù hợp với kho dữ liệu, chẳng hạn đọc dữ liệu có phiên bản theo mốc nhất quán. Chọn thời hạn snapshot để cân bằng trải nghiệm và dung lượng.</p>
+<h3 id="muc-bai-w09-e1-chen-giua-hai-lan-tai"><span id="w09-e1" class="heading-code" aria-hidden="true"></span>Bài W09-E1 · Chèn giữa hai lần tải</h3>
+<p>Lúc đầu thứ tự là D, C, B, A. Trang đầu lấy D/C. Trước khi tải trang hai có X mới đứng trước D. So <code>OFFSET 2</code> và con trỏ sau C.</p>
+<details>
+<summary>Lời giải W09-E1</summary>
+<p>Danh sách trở thành X/D/C/B/A. Bỏ hai hàng đầu sẽ đọc lại C, sau đó B. Con trỏ sau C trả B/A và X chỉ xuất hiện khi làm mới. Đây là một tính chất của thứ tự đang thay đổi, ngay cả khi dữ liệu luôn được sắp đúng.</p>
+</details>
+<h3 id="muc-bai-w09-e2-trung-dung-gia-tri-tao"><span id="w09-e2" class="heading-code" aria-hidden="true"></span>Bài W09-E2 · Trùng đúng giá trị tạo</h3>
+<p>Với dữ liệu <code>(107,&quot;d&quot;), (107,&quot;c&quot;), (107,&quot;b&quot;), (106,&quot;a&quot;)</code>, trang đầu lấy d/c. Hãy chỉ ra lỗi nếu trang sau chỉ lấy <code>created_key &lt; 107</code>.</p>
+<details>
+<summary>Lời giải W09-E2</summary>
+<p>Hàng b cùng 107 bị bỏ sót. Điều kiện cặp <code>(created_key, id) &lt; (107,&quot;c&quot;)</code> giữ b rồi a. Viết ca kiểm có ít nhất ba hàng trùng mốc và số hàng trùng cắt ngang ranh giới trang.</p>
+</details>
+<h3 id="muc-bai-w09-e3-doi-bo-loc-khi-tai"><span id="w09-e3" class="heading-code" aria-hidden="true"></span>Bài W09-E3 · Đổi bộ lọc khi tải</h3>
+<p>Trang đầu dùng bộ lọc “tất cả”. Người dùng đổi sang “có thẻ công việc” nhưng giao diện gửi lại con trỏ cũ. Chốt cách xử lý phía trình duyệt và máy chủ.</p>
+<details>
+<summary>Lời giải W09-E3</summary>
+<p>Trình duyệt bỏ danh sách và con trỏ cũ, tải trang đầu theo bộ lọc mới. Máy chủ kiểm đồng nhất bộ lọc đã gắn với con trỏ và trả lỗi hợp đồng nếu khác. Nếu phản hồi bộ lọc cũ về sau, giao diện dùng mã yêu cầu hoặc phiên truy vấn để bỏ phản hồi không còn áp dụng. Trong mọi lượt, máy chủ giới hạn theo quyền tài khoản hiện tại.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="08-lab-dong-bo.html">Đọc trước · W08 · Bài tổng hợp: kiểm một vòng đồng bộ bị ngắt</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>
