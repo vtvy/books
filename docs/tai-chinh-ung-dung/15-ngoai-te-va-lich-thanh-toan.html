@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F15 · Ngoại tệ, khoản thu bù và lịch thanh toán · Tài chính ứng dụng · Thư viện sách tiếng Việt">
+  <title>F15 · Ngoại tệ, khoản thu bù và lịch thanh toán · Tài chính ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Tài chính ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f15.01">F15.01 · Bù dòng ngoại tệ khi đúng cả đồng tiền lẫn thời hạn</a></li><li class="h2"><a href="#f15.02">F15.02 · Chạy ba kịch bản với cùng giả định</a></li><li class="h2"><a href="#f15.03">F15.03 · Khi khoản thu bị trễ hoặc hóa đơn đổi</a></li><li class="h3"><a href="#f15-e1">Bài F15-E1 · Tìm điểm hòa theo tỷ giá</a></li><li class="h3"><a href="#f15-e2">Bài F15-E2 · Nhận chậm một ngày</a></li><li class="h3"><a href="#f15-e3">Bài F15-E3 · Phí tăng</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IX · Xử lý khi điều kiện thay đổi</p><h1>F15 · Ngoại tệ, khoản thu bù và lịch thanh toán</h1></header>
+        <p><strong>Đầu ra.</strong> Lập lịch theo từng đồng tiền, tính ba kịch bản quy đổi và chỉ ra rủi ro còn lại khi cố định tỷ giá một phần. Mọi tỷ giá, phí và lịch dưới đây do bài giả định. Bài so dòng tiền, tách khỏi cách ghi tỷ giá trong kế toán và điều kiện giao dịch thực tế.</p>
+<h2 id="muc-f15-01-bu-dong-ngoai-te-khi-dung-ca-dong-tien-lan-thoi-han"><span id="f15.01" class="heading-code" aria-hidden="true"></span>F15.01 · Bù dòng ngoại tệ khi đúng cả đồng tiền lẫn thời hạn</h2>
+<p>Xưởng cần trả 4.000 USD; cùng ngày dự kiến nhận chắc chắn 1.500 USD trước giờ trả và được dùng khoản này. Phần phải mua thêm là 2.500 USD. Lịch phải giữ hai khoản gộp lẫn phần ròng để thấy điều gì xảy ra nếu khoản thu trễ, bị hạn chế sử dụng hoặc đến sau giờ cắt. Một khoản thu có thể bù rủi ro giá trong nhiều trường hợp nhưng không tự bù nhu cầu thanh khoản đúng ngày. Xem <a href="05-von-luu-dong.html">F05 về lịch vốn lưu động</a>.</p>
+<h2 id="muc-f15-02-chay-ba-kich-ban-voi-cung-gia-dinh"><span id="f15.02" class="heading-code" aria-hidden="true"></span>F15.02 · Chạy ba kịch bản với cùng giả định</h2>
+<p>So mua đủ 2.500 USD tại tỷ giá ngày trả và phương án giả định đã chốt 1.000 USD kỳ hạn với giá 25.300 đồng/USD, còn 1.500 mua theo tỷ giá ngày trả. Phí cố định 0,15 triệu ở ngày thanh toán. Bỏ qua spread khác và giả sử hợp đồng được giao đủ đúng giờ. Hợp đồng kỳ hạn là cam kết theo điều khoản, nên kiểm nghĩa vụ giao nhận, phí, tài sản bảo đảm, khả năng hủy hoặc đổi ngày trước khi đưa vào mô hình thật. <a href="https://data.bis.org/help/glossary?item=Outright+forwards">BIS, định nghĩa hợp đồng ngoại hối kỳ hạn</a></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Tỷ giá giả định ngày trả, đồng/USD</th>
+<th style="text-align:right">Mua đủ ở ngày trả, triệu đồng</th>
+<th style="text-align:right">Cố định một phần và phí, triệu đồng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24.500</td>
+<td style="text-align:right">61,25</td>
+<td style="text-align:right">62,20</td>
+</tr>
+<tr>
+<td>25.000</td>
+<td style="text-align:right">62,50</td>
+<td style="text-align:right">62,95</td>
+</tr>
+<tr>
+<td>26.500</td>
+<td style="text-align:right">66,25</td>
+<td style="text-align:right">65,20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Phương án cố định một phần thu hẹp chênh giữa hai đầu kịch bản từ 5,00 xuống 3,00 triệu. Trong kịch bản tỷ giá thấp nó tốn hơn. Hai phương án bằng nhau khi tỷ giá giao ngay là 25.450 đồng/USD trong giả định này. So mức chịu rủi ro và dòng tiền theo ngày; tỷ giá hòa chỉ là ngưỡng tính từ hai cấu trúc chi phí.</p>
+<h2 id="muc-f15-03-khi-khoan-thu-bi-tre-hoac-hoa-don-doi"><span id="f15.03" class="heading-code" aria-hidden="true"></span>F15.03 · Khi khoản thu bị trễ hoặc hóa đơn đổi</h2>
+<p>Nếu 1.500 USD về ngày hôm sau, ngày trả vẫn cần đủ 4.000 USD. Ngay cả khi đã cố định 1.000, phần chưa có ngay hôm đó là 3.000, thay vì 1.500 trong lịch cơ sở. Dự phòng tiền và ngày có thể mua. Trường hợp hóa đơn bị hủy, xem cam kết đã chốt có còn phải thực hiện và cần xử lý lượng ngoại tệ phát sinh thế nào. Đưa các mốc vào một bảng theo đồng tiền, thời điểm và độ chắc chắn, rồi kiểm kịch bản như <a href="10-gia-tri-ky-vong-va-rui-ro.html">F10</a>.</p>
+<h3 id="muc-bai-f15-e1-tim-diem-hoa-theo-ty-gia"><span id="f15-e1" class="heading-code" aria-hidden="true"></span>Bài F15-E1 · Tìm điểm hòa theo tỷ giá</h3>
+<p>Gọi tỷ giá ngày trả là <code>s</code>. Viết phương trình hòa giữa hai phương án gồm đúng phí giả định.</p>
+<details>
+<summary>Lời giải F15-E1</summary>
+<p>Theo đồng Việt Nam, <code>2.500s = 1.000×25.300 + 1.500s + 150.000</code>. Suy ra <code>1.000s = 25.450.000</code>, tức 25.450 đồng/USD. Nếu phí có ở ngày khác, còn phải xét thời điểm hoặc giá trị hiện tại tùy câu hỏi.</p>
+</details>
+<h3 id="muc-bai-f15-e2-nhan-cham-mot-ngay"><span id="f15-e2" class="heading-code" aria-hidden="true"></span>Bài F15-E2 · Nhận chậm một ngày</h3>
+<p>Tỷ giá ngày trả 26.500. Đã cố định 1.000 và khoản thu 1.500 chưa tới. Tính tiền phải bố trí ngày trả theo giả định phí trong bài.</p>
+<details>
+<summary>Lời giải F15-E2</summary>
+<p>Cần mua 3.000 theo giá ngày trả: 79,50 triệu. Thêm 25,30 cho phần cố định và 0,15 phí, tổng 104,95 triệu trong ngày. Khoản 1.500 USD đến ngày hôm sau là dòng riêng. Nếu sẽ bán lại ngoại tệ đó, phải lập một giao dịch và tỷ giá của ngày nhận, không tự trừ theo giá ngày trước.</p>
+</details>
+<h3 id="muc-bai-f15-e3-phi-tang"><span id="f15-e3" class="heading-code" aria-hidden="true"></span>Bài F15-E3 · Phí tăng</h3>
+<p>Nếu phí đổi thành 0,30 triệu, giữ giá 25.300 cho 1.000 USD, ngưỡng hòa mới là bao nhiêu?</p>
+<details>
+<summary>Lời giải F15-E3</summary>
+<p>Thêm 300.000 vào 25.300.000, chia 1.000, được 25.600 đồng/USD. Kịch bản tỷ giá cao vẫn giảm độ nhạy trên phần cố định, nhưng phải thủ tiêu phần phí cũ khi cập nhật mô hình và ghi mốc trả phí đúng hợp đồng.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="14-thue-hay-mua.html">Đọc trước · F14 · Thuê hay mua: giá trị hiện tại và lịch chi</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Tài chính ứng dụng</footer>
+</body>
+</html>

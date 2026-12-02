@@ -122,3 +122,16 @@ Từ mỗi bài, thử tạo một sản phẩm có thể bàn giao: ma trận q
 - [L14 · Nhận diện quan hệ lao động và kiểm hình thức](doc-phap-luat-viet-nam/14-nhan-dien-quan-he-lao-dong.html)
 - [M14 · Đo chi phí thu hút và thời gian thu hồi](marketing-thuc-hanh/14-chi-phi-thu-hut-va-thu-hoi.html)
 - [E16 · Nói IELTS Part 2 từ một sự kiện có diễn tiến](tieng-anh-va-ielts/16-speaking-part-2-ke-mot-su-kien.html)
+
+<a id="thay-doi-dieu-kien"></a>
+
+## Xử lý khi điều kiện thay đổi
+
+Hãy tính hoặc đọc tình huống ban đầu, rồi thay đúng một điều kiện. Ghi phần kết quả thay đổi và phần cần chứng cứ mới.
+
+- [W15 · Thử gửi lại mà vẫn giữ đúng trạng thái](web-va-ung-dung/15-gui-thong-bao-tu-outbox.html)
+- [K15 · Phân bổ trả trước và đối chiếu chi phí dồn tích](ke-toan-thuc-hanh/15-tra-truoc-don-tich-va-dao.html)
+- [F15 · So tỷ giá và nhu cầu tiền khi khoản thu trễ](tai-chinh-ung-dung/15-ngoai-te-va-lich-thanh-toan.html)
+- [L15 · Đọc phụ lục và hồ sơ thay đổi phạm vi](doc-phap-luat-viet-nam/15-phu-luc-va-thay-doi-pham-vi.html)
+- [M15 · Đo độ co giãn và phần đóng góp khi thay giá](marketing-thuc-hanh/15-gia-va-do-co-gian.html)
+- [E17 · Nói IELTS Part 3 bằng lý do, so sánh và ngoại lệ](tieng-anh-va-ielts/17-speaking-part-3-giai-thich.html)
