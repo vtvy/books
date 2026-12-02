@@ -43,6 +43,12 @@
       "title": "W08 · Bài tổng hợp: kiểm một vòng đồng bộ bị ngắt",
       "group": "Phần III · Bản 2 · Hệ thống có trạng thái",
       "answers": 3
+    },
+    {
+      "id": "09-phan-trang-va-con-tro",
+      "title": "W09 · Phân trang, con trỏ và danh sách đang thay đổi",
+      "group": "Phần IV · Tra cứu chuyên sâu",
+      "answers": 3
     }
   ],
   "assets": [
