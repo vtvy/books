@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W14 · Phân quyền theo hành động và hồ sơ · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W14 · Phân quyền theo hành động và hồ sơ · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#w14.01">W14.01 · Tách danh tính, hành động và phạm vi</a></li><li class="h2"><a href="#w14.02">W14.02 · Kiểm trên đường dữ liệu thật</a></li><li class="h2"><a href="#w14.03">W14.03 · Lập bộ ca từ ma trận quyền</a></li><li class="h3"><a href="#w14-e1">Bài W14-E1 · Đúng vai trò, sai chi nhánh</a></li><li class="h3"><a href="#w14-e2">Bài W14-E2 · Một tài khoản có hai vai trò</a></li><li class="h3"><a href="#w14-e3">Bài W14-E3 · Tải báo cáo và phiên cũ</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần VIII · Quy trình và thực hành</p><h1>W14 · Phân quyền theo hành động và hồ sơ</h1></header>
+        <p><strong>Đầu ra.</strong> Lập bảng ai được thực hiện hành động nào trên hồ sơ của thư viện Mộc, rồi dùng dữ liệu giả để kiểm từng quyết định ở máy chủ. Bài nối với hồ sơ <a href="11-dat-cho-dung-cho.html">W11</a> và bảng lưu giữ dữ liệu ở <a href="../doc-phap-luat-viet-nam/13-luu-giu-va-xoa-du-lieu.html">L13</a>.</p>
+<h2 id="muc-w14-01-tach-danh-tinh-hanh-dong-va-pham-vi"><span id="w14.01" class="heading-code" aria-hidden="true"></span>W14.01 · Tách danh tính, hành động và phạm vi</h2>
+<p>Đăng nhập giúp máy chủ biết danh tính. Phân quyền kiểm người đó có được làm việc cụ thể trên hồ sơ đã chọn hay không. Một khách có thể xem lượt của mình. Điều phối viên có thể sửa giờ của một lượt còn hiệu lực tại chi nhánh được phân công. Nhân viên tài chính xem thông tin đủ để hoàn tiền theo phạm vi công việc. Quyền sửa giờ không tự mở quyền duyệt hoàn. Dùng vai trò để diễn tả chức trách, rồi thêm thuộc tính của chủ thể, tài nguyên và ngữ cảnh để giới hạn đúng phạm vi. <a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final">NIST SP 800-162, kiểm soát truy cập theo thuộc tính</a> · <a href="https://csrc.nist.gov/projects/cybersecurity-framework/filters">NIST CSF, quyền tối thiểu và tách nhiệm vụ</a></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Hành động</th>
+<th>Người được thực hiện trong mô hình lớp học</th>
+<th>Điều kiện thêm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xem lượt cá nhân</td>
+<td>Khách sở hữu lượt</td>
+<td>Chỉ trả trường cần cho khách</td>
+</tr>
+<tr>
+<td>Đổi giờ một lượt</td>
+<td>Điều phối viên của cùng chi nhánh</td>
+<td>Lượt chưa đóng và giờ mới còn chỗ</td>
+</tr>
+<tr>
+<td>Đề nghị hoàn</td>
+<td>Điều phối viên của cùng chi nhánh</td>
+<td>Có giao dịch liên kết và lý do</td>
+</tr>
+<tr>
+<td>Duyệt hoàn</td>
+<td>Nhân viên tài chính phụ trách chi nhánh</td>
+<td>Người duyệt khác người đề nghị</td>
+</tr>
+<tr>
+<td>Xem báo cáo tổng</td>
+<td>Người có nhiệm vụ báo cáo</td>
+<td>Chỉ mức tổng hợp được cấp</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="muc-w14-02-kiem-tren-duong-du-lieu-that"><span id="w14.02" class="heading-code" aria-hidden="true"></span>W14.02 · Kiểm trên đường dữ liệu thật</h2>
+<p>Quyền phải được quyết định ở máy chủ. Từ phiên, lấy danh tính và phạm vi đang có hiệu lực. Tìm hồ sơ trong phạm vi được phép, kiểm trạng thái nghiệp vụ, rồi áp đúng hành động. Khi quy tắc cần tách đề nghị và duyệt, đọc người đề nghị từ tác vụ thực sự được lưu. Các mã vai trò hoặc chi nhánh đến từ biểu mẫu chỉ giúp chọn giao diện. Dùng trạng thái trong cùng giao dịch khi cạnh tranh có thể làm đổi kết quả, chẳng hạn hai người cùng xử lý một yêu cầu hoàn.</p>
+<p>Đường tải PDF, xuất báo cáo, thao tác hàng loạt và tác vụ nền cần giữ cùng nguyên tắc. Kiểm mỗi đối tượng trong lô, mô tả rõ giao dịch phải làm toàn bộ hay có kết quả từng dòng. Ghi ai thực hiện, hành động, mã hồ sơ, quyết định và lý do đủ dùng; giữ dữ liệu nhạy cảm khỏi log thông thường. Một số trường chỉ cần ở bước thanh toán, nên giới hạn cả trường trả về chứ không chỉ kiểm quyền thấy trang.</p>
+<p>Ví dụ dưới đây chỉ xét quyết định duyệt. <code>session</code> lấy từ thông tin quyền đang có hiệu lực; <code>request</code> do máy chủ đọc từ sổ hoàn. Sau khi được phép, thao tác cập nhật vẫn phải giữ điều kiện trạng thái và ghi hiệu ứng một lần.</p>
+<pre><code class="language-python">def can_approve_refund(session, request):
+    if not session or not request:
+        return False
+    branch = request[&quot;branch_id&quot;]
+    return (
+        branch in session[&quot;finance_branch_ids&quot;]
+        and session[&quot;account_id&quot;] != request[&quot;proposed_by&quot;]
+        and request[&quot;status&quot;] == &quot;pending_approval&quot;
+    )
+</code></pre>
+<p>Quy tắc duyệt có thể cần thêm ngưỡng tiền và phê duyệt cấp hai theo chính sách. Viết từng yêu cầu thành điều kiện có dữ kiện nguồn và thử ca thất bại trước khi tích hợp.</p>
+<h2 id="muc-w14-03-lap-bo-ca-tu-ma-tran-quyen"><span id="w14.03" class="heading-code" aria-hidden="true"></span>W14.03 · Lập bộ ca từ ma trận quyền</h2>
+<p>Dùng chi nhánh A và B, hai khách, một điều phối viên mỗi nơi và một tài khoản có hai vai trò. Mỗi hành động có ít nhất một ca được phép, một ca khác phạm vi và một ca sai trạng thái. Nếu quyền thay đổi giữa yêu cầu đầu và lần gửi lại, thực thi chính sách hiện tại trước khi trả dữ liệu. Xem <a href="06-thao-tac-lap.html">W06 về kết quả gửi lại</a>. Kiểm riêng quyền tải tài liệu và kết quả khi phiên hết hạn.</p>
+<h3 id="muc-bai-w14-e1-dung-vai-tro-sai-chi-nhanh"><span id="w14-e1" class="heading-code" aria-hidden="true"></span>Bài W14-E1 · Đúng vai trò, sai chi nhánh</h3>
+<p>Điều phối viên A đổi giờ cho lượt thuộc chi nhánh B. Giao diện có nút đổi giờ. Kết quả nghiệp vụ cần là gì?</p>
+<details>
+<summary>Lời giải W14-E1</summary>
+<p>Máy chủ từ chối cập nhật vì phạm vi không khớp. Không ghi thay đổi lịch hoặc giữ chỗ mới. Ghi quyết định theo quy tắc log. Sau đó thử người đúng chi nhánh với lượt cùng trạng thái để có ca đối chiếu được phép.</p>
+</details>
+<h3 id="muc-bai-w14-e2-mot-tai-khoan-co-hai-vai-tro"><span id="w14-e2" class="heading-code" aria-hidden="true"></span>Bài W14-E2 · Một tài khoản có hai vai trò</h3>
+<p>Một người vừa có vai trò điều phối vừa phụ trách tài chính và đã lập yêu cầu hoàn. Người đó bấm duyệt. Kiểm điều gì?</p>
+<details>
+<summary>Lời giải W14-E2</summary>
+<p>So danh tính người duyệt với người đề nghị đã ghi trong hồ sơ. Từ chối dù tài khoản thuộc hai vai trò. Một nhân viên tài chính khác đúng phạm vi mới có thể thực hiện nếu các điều kiện khác đạt. Kiểm sổ hoàn vẫn chưa có hiệu lực sau lần từ chối.</p>
+</details>
+<h3 id="muc-bai-w14-e3-tai-bao-cao-va-phien-cu"><span id="w14-e3" class="heading-code" aria-hidden="true"></span>Bài W14-E3 · Tải báo cáo và phiên cũ</h3>
+<p>Một người đã chuyển khỏi nhóm báo cáo, còn tab và đường tải cũ. Viết hai ca cần chạy.</p>
+<details>
+<summary>Lời giải W14-E3</summary>
+<p>Thử tải với quyền đã thu hồi và xác nhận máy chủ không gửi báo cáo. Thử một tài khoản còn quyền và kiểm chỉ nhận mức tổng hợp đã cấp. Xem cả dữ liệu đã được lưu cục bộ hoặc phản hồi có bộ nhớ đệm theo <a href="10-bo-nho-dem-http.html">W10</a>. Tab mở sẵn không cấp quyền mới.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="13-mui-gio-va-ranh-gioi.html">Đọc trước · W13 · Ngày địa phương, múi giờ và ranh giới đặt chỗ</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>
