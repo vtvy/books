@@ -61,6 +61,8 @@ def check():
             if "answers" in chapter:
                 page = pages[directory / (chapter["id"] + ".html")]
                 assert page.closed_answers == chapter["answers"] > 0, (slug, chapter["id"])
+                exercise_links = [a for a in page.ids if re.fullmatch(r"[wekflm]\d{2}-e\d+", a)]
+                assert len(exercise_links) == chapter["answers"], (slug, chapter["id"])
 
     for path, page in pages.items():
         assert page.h1s == 1, path

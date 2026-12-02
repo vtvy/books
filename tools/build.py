@@ -8,6 +8,7 @@ from pathlib import Path
 from shutil import copyfile
 
 from markdown_it import MarkdownIt
+from markdown_it.token import Token
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,7 +64,8 @@ def render(text, routes, page, heading_links=False):
     seen = set()
     for index, token in enumerate(tokens):
         if token.type == "heading_open":
-            label = tokens[index + 1].content
+            inline = tokens[index + 1]
+            label = inline.content
             code = re.match(r"(?:[A-F]\d{2}(?:\.\d{2}){1,2}|T\d{2})(?= — )", label)
             if code or (heading_links and token.tag in {"h2", "h3"}):
                 if code:
@@ -79,7 +81,17 @@ def render(text, routes, page, heading_links=False):
                         sequence += 1
                 seen.add(anchor)
                 token.attrSet("id", anchor)
-                contents.append((anchor, label, token.tag))
+                reference = re.match(r"(?:Bài )?([WEKFLM]\d{2}(?:\.\d{2}|-E\d+))(?= · )", label) if heading_links else None
+                if reference:
+                    reference_id = reference[1].lower()
+                    assert reference_id not in seen, (page, reference_id)
+                    seen.add(reference_id)
+                    marker = Token("html_inline", "", 0)
+                    marker.content = f'<span id="{reference_id}" class="heading-code" aria-hidden="true"></span>'
+                    inline.children.insert(0, marker)
+                    contents.append((reference_id, label, token.tag))
+                else:
+                    contents.append((anchor, label, token.tag))
         if token.type == "inline":
             for child in token.children or []:
                 href = child.attrGet("href")

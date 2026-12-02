@@ -30,7 +30,7 @@ Mỗi cuốn giữ nguyên địa chỉ các chương nền và thêm các chư�
 
 ### Sáu bài tổng hợp
 
-Sau các chương chuyên sâu, dùng bài tổng hợp để tự làm một hồ sơ đầu cuối rồi đối chiếu lời giải. Mỗi bài có dữ liệu và kết quả để người khác kiểm lại.
+Sau các chương chuyên sâu, dùng bài tổng hợp để tự làm một hồ sơ đầu cuối rồi đối chiếu lời giải. Mỗi bài có dữ liệu và kết quả để người khác kiểm lại. Có thể chia sẻ thẳng một bài bằng mã, chẳng hạn [W08-E1](web-va-ung-dung/08-lab-dong-bo.html#w08-e1).
 
 - [Web và ứng dụng · Lần theo một lượt đồng bộ bị ngắt](web-va-ung-dung/08-lab-dong-bo.html)
 - [Kế toán · Đối chiếu và sửa bộ số nháp](ke-toan-thuc-hanh/08-lab-doi-chieu.html)
