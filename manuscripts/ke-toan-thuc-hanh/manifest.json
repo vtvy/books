@@ -61,6 +61,12 @@
       "title": "K11 · Đặt chỗ, nhận trước và đối chiếu cuối đợt",
       "group": "Phần V · Tình huống liên môn",
       "answers": 3
+    },
+    {
+      "id": "12-dieu-chinh-co-dau-vet",
+      "title": "K12 · Bút toán điều chỉnh và dấu vết sau khóa sổ",
+      "group": "Phần VI · Kiểm chứng và ra quyết định",
+      "answers": 3
     }
   ]
 }

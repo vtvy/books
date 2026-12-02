@@ -61,6 +61,12 @@
       "title": "M11 · Đọc lại một thử nghiệm đặt chỗ sau lỗi ghi nhận",
       "group": "Phần V · Tình huống liên môn",
       "answers": 3
+    },
+    {
+      "id": "12-tac-dong-theo-phan-khuc",
+      "title": "M12 · Hiệu quả theo phân khúc và phép kiểm tương tác",
+      "group": "Phần VI · Kiểm chứng và ra quyết định",
+      "answers": 3
     }
   ]
 }

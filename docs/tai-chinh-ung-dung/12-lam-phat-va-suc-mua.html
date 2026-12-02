@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F12 · Lạm phát, sức mua và tính nhất quán của NPV · Tài chính ứng dụng · Thư viện sách tiếng Việt">
+  <title>F12 · Lạm phát, sức mua và tính nhất quán của NPV · Tài chính ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Tài chính ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f12.01">F12.01 · Chọn đồng tiền của ngày nào</a></li><li class="h2"><a href="#f12.02">F12.02 · Chạy hai cột và so kết quả</a></li><li class="h2"><a href="#f12.03">F12.03 · Bóc dòng chi theo mức tăng riêng</a></li><li class="h3"><a href="#f12-e1">Bài F12-E1 · Tính đúng đơn vị</a></li><li class="h3"><a href="#f12-e2">Bài F12-E2 · Suất cần ghi rõ</a></li><li class="h3"><a href="#f12-e3">Bài F12-E3 · Giữ ngân sách tiền thật</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần VI · Kiểm chứng và ra quyết định</p><h1>F12 · Lạm phát, sức mua và tính nhất quán của NPV</h1></header>
+        <p><strong>Đầu ra.</strong> Tính cùng một NPV theo dòng tiền danh nghĩa và dòng tiền thực, nhận diện sai đơn vị và kiểm một biến động giá riêng. Mọi số tính theo triệu đồng, mỗi dòng đến cuối năm, trừ vốn đầu tư ở ngày 0.</p>
+<h2 id="muc-f12-01-chon-dong-tien-cua-ngay-nao"><span id="f12.01" class="heading-code" aria-hidden="true"></span>F12.01 · Chọn đồng tiền của ngày nào</h2>
+<p>Số danh nghĩa là lượng tiền ghi tại thời điểm thu hoặc chi. Số thực trong bài là sức mua quy về giá ngày 0. Nếu lạm phát đều 4% mỗi năm, món 100 theo giá ngày 0 tương ứng 104 sau một năm và 108,16 sau hai năm theo giả định chỉ số giá. Riêng giá giấy hoặc lương thuê có thể đổi theo tỷ lệ khác. Tách lạm phát chung khỏi thay đổi giá tương đối. <a href="https://openstax.org/books/principles-finance/pages/7-4-applications-of-tvm-in-finance">OpenStax về suất thực và danh nghĩa</a></p>
+<p>Nếu suất thực là 6% và lạm phát giả định 4%, suất danh nghĩa nhất quán thỏa <code>(1 + r_danh_nghia) = (1 + r_thuc)(1 + lạm_phát)</code>. Bài cho 1,06 × 1,04 − 1 = 10,24%. Phép cộng 6% + 4% là xấp xỉ, bỏ phần tích 0,24 điểm. Chọn suất với cùng kỳ và cùng cách thể hiện tiền, rồi giữ đó làm hợp đồng của mô hình.</p>
+<h2 id="muc-f12-02-chay-hai-cot-va-so-ket-qua"><span id="f12.02" class="heading-code" aria-hidden="true"></span>F12.02 · Chạy hai cột và so kết quả</h2>
+<p>Quỹ tài liệu có thể chi 180 ngay để thu ròng 100 mỗi năm trong hai năm, đo theo sức mua ngày 0. Dùng lạm phát 4% cố định vào cả hai dòng thu ròng của ví dụ.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Cách tính</th>
+<th style="text-align:right">Ngày 0</th>
+<th style="text-align:right">Năm 1</th>
+<th style="text-align:right">Năm 2</th>
+<th style="text-align:right">Suất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theo tiền thực</td>
+<td style="text-align:right">−180</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">6%</td>
+</tr>
+<tr>
+<td>Theo tiền danh nghĩa</td>
+<td style="text-align:right">−180</td>
+<td style="text-align:right">104</td>
+<td style="text-align:right">108,16</td>
+<td style="text-align:right">10,24%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hai cách cho NPV khoảng 3,34. Hệ số lạm phát ở tử số bù đúng phần chuyển đổi suất ở mẫu số. Nếu lấy 104 và 108,16 rồi dùng 6%, NPV tăng sai lên khoảng 14,38. Nếu lấy 100 và 100 chiết theo 10,24%, NPV giảm sai xuống khoảng −7,00. Ghi đơn vị giá, ngày gốc và nguồn giả định cho mỗi dòng.</p>
+<h2 id="muc-f12-03-boc-dong-chi-theo-muc-tang-rieng"><span id="f12.03" class="heading-code" aria-hidden="true"></span>F12.03 · Bóc dòng chi theo mức tăng riêng</h2>
+<p>Trong năm 1, một phương án có thu danh nghĩa 150 đã cố định theo hợp đồng. Chi phí vật tư theo giá ngày 0 là 50 và tăng riêng 8% trong năm 1. Dòng danh nghĩa là 150 − 54 = 96. Nếu suất danh nghĩa theo mô hình vẫn 10,24%, giá trị hiện tại là 96/1,1024 ≈ 87,08. Đổi 96 thành lượng tiền thực bằng cách chia cho 1,04 rồi chiết 6% vẫn cho cùng kết quả. Đưa điều khoản giá đã cố định vào đúng dòng, tránh tăng trùng theo chỉ số chung. Lịch tiền vẫn dùng số danh nghĩa cần trả ở ngày đến hạn.</p>
+<h3 id="muc-bai-f12-e1-tinh-dung-don-vi"><span id="f12-e1" class="heading-code" aria-hidden="true"></span>Bài F12-E1 · Tính đúng đơn vị</h3>
+<p>Một dịch vụ trả 121 cuối năm 2 theo hợp đồng danh nghĩa. Lạm phát 10% mỗi năm. Tính sức mua ngày 0 và giá trị hiện tại nếu suất thực là 5%.</p>
+<details>
+<summary>Lời giải F12-E1</summary>
+<p>Sức mua ngày 0 của khoản ngày nhận là 121/1,1² = 100. Giá trị hiện tại đã tính suất thực là 100/1,05² ≈ 90,70. Dùng suất danh nghĩa 1,1 × 1,05 − 1 = 15,5% để chiết 121 cũng cho cùng kết quả.</p>
+</details>
+<h3 id="muc-bai-f12-e2-suat-can-ghi-ro"><span id="f12-e2" class="heading-code" aria-hidden="true"></span>Bài F12-E2 · Suất cần ghi rõ</h3>
+<p>Một bảng ghi “12%/năm”, dòng tiền ghi theo giá ngày 0, nhưng không nói loại suất. Viết câu cần hỏi và đối chiếu nhanh.</p>
+<details>
+<summary>Lời giải F12-E2</summary>
+<p>Hỏi 12% là suất thực hay danh nghĩa, chọn từ tiêu chí nào, so với lạm phát bao nhiêu và dùng kỳ nào. Sau đó tạo cột quy đổi và kiểm một dòng theo hai cách. Nếu đầu vào đang dùng suất danh nghĩa với tiền thực, chuyển dòng hoặc suất theo mô hình nhất quán rồi mới đọc NPV.</p>
+</details>
+<h3 id="muc-bai-f12-e3-giu-ngan-sach-tien-that"><span id="f12-e3" class="heading-code" aria-hidden="true"></span>Bài F12-E3 · Giữ ngân sách tiền thật</h3>
+<p>Tiền thuê là 50 theo giá hiện nay và tăng 8% tại kỳ trả tiếp theo. Ngân sách tại kỳ đó chỉ còn 53 triệu đồng danh nghĩa. Tính thiếu.</p>
+<details>
+<summary>Lời giải F12-E3</summary>
+<p>Chi danh nghĩa cần 50 × 1,08 = 54, thiếu 1. Dự báo dòng tiền theo ngày dùng số 54. Giá trị thực và trị hiện tại hữu ích khi so phương án, còn mốc thanh toán cần đủ số danh nghĩa theo hợp đồng.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="11-dong-tien-khi-ra-mat.html">Đọc trước · F11 · Dòng tiền ba ngày và chi phí giữ mức đệm</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Tài chính ứng dụng</footer>
+</body>
+</html>

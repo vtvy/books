@@ -61,6 +61,12 @@
       "title": "L11 · Hồ sơ sự cố đặt chỗ và dữ liệu người dùng",
       "group": "Phần V · Tình huống liên môn",
       "answers": 3
+    },
+    {
+      "id": "12-tiep-nhan-va-thuong-luong",
+      "title": "L12 · Yêu cầu thương lượng và hồ sơ phản hồi",
+      "group": "Phần VI · Kiểm chứng và ra quyết định",
+      "answers": 3
     }
   ]
 }
