@@ -148,3 +148,16 @@ Với mỗi bài, chọn đơn vị đếm hoặc điều kiện trước khi t�
 - [L16 · Kiểm hồ sơ chuyển dữ liệu cho nhà cung cấp](doc-phap-luat-viet-nam/16-chuyen-du-lieu-cho-nha-cung-cap.html)
 - [M16 · Mã hóa phản hồi mở và kiểm mức nhất trí](marketing-thuc-hanh/16-ma-hoa-phan-hoi-khach-hang.html)
 - [E18 · Điền tóm tắt IELTS Reading và kiểm giới hạn từ](tieng-anh-va-ielts/18-reading-dien-tom-tat.html)
+
+<a id="chat-luong-dich-vu"></a>
+
+## Chất lượng dịch vụ và giới hạn đo lường
+
+Dùng định nghĩa đầu bài để tính thử. Sau đó nêu một trường hợp mà số đo hoặc hồ sơ chưa đủ để chốt kết luận.
+
+- [W17 · Định nghĩa yêu cầu tốt và tính ngân sách lỗi](web-va-ung-dung/17-slo-va-ngan-sach-loi.html)
+- [K17 · Phân bổ doanh thu gói dịch vụ](ke-toan-thuc-hanh/17-phan-bo-doanh-thu-goi-dich-vu.html)
+- [F17 · Tính tiền dự trữ theo kịch bản và phân vị](tai-chinh-ung-dung/17-du-phong-tien-theo-kich-ban.html)
+- [L17 · Rà điều khoản theo mẫu với người tiêu dùng](doc-phap-luat-viet-nam/17-dieu-khoan-theo-mau.html)
+- [M17 · Thiết kế thử nghiệm theo chi nhánh](marketing-thuc-hanh/17-thu-nghiem-theo-chi-nhanh.html)
+- [E19 · Nghe bài nói và điền ghi chú IELTS Listening](tieng-anh-va-ielts/19-listening-ghi-chu-bai-noi.html)

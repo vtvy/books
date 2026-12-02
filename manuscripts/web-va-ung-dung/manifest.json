@@ -91,6 +91,12 @@
       "title": "W16 · Đọc kế hoạch truy vấn và chọn chỉ mục",
       "group": "Phần X · Đọc dữ liệu và kiểm phương án",
       "answers": 3
+    },
+    {
+      "id": "17-slo-va-ngan-sach-loi",
+      "title": "W17 · Mục tiêu độ tin cậy và ngân sách lỗi",
+      "group": "Phần XI · Chất lượng dịch vụ và giới hạn đo lường",
+      "answers": 3
     }
   ],
   "assets": [

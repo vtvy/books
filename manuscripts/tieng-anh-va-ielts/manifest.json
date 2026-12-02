@@ -101,12 +101,19 @@
       "title": "E18 · Reading: điền tóm tắt và kiểm giới hạn từ",
       "group": "Phần X · Đọc dữ liệu và kiểm phương án",
       "answers": 3
+    },
+    {
+      "id": "19-listening-ghi-chu-bai-noi",
+      "title": "E19 · Listening: ghi chú bài nói và theo dõi điều kiện",
+      "group": "Phần XI · Chất lượng dịch vụ và giới hạn đo lường",
+      "answers": 3
     }
   ],
   "assets": [
     "audio/thu-vien-01.wav",
     "audio/cap-nhat-lich.wav",
     "audio/dat-lich-in-ap-phich.wav",
-    "audio/speaking-giai-quyet-su-co.wav"
+    "audio/speaking-giai-quyet-su-co.wav",
+    "audio/thu-nghiem-sua-do.wav"
   ]
 }
