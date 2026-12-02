@@ -29,9 +29,28 @@
       "id": "06-ke-hoach-luyen",
       "title": "Chẩn đoán và luyện theo lỗi",
       "group": "Phần III · Tự học"
+    },
+    {
+      "id": "07-cum-tu-va-mach-y",
+      "title": "E07 · Cụm từ, thông tin trọng tâm và mạch ý",
+      "group": "Phần IV · Bản 2 · Kỹ năng tích hợp",
+      "answers": 3
+    },
+    {
+      "id": "08-nghe-doc-chuyen-tiep",
+      "title": "E08 · Nghe, đọc và chuyển tiếp thông tin",
+      "group": "Phần IV · Bản 2 · Kỹ năng tích hợp",
+      "answers": 3
+    },
+    {
+      "id": "09-phan-tich-ban-sua",
+      "title": "E09 · Chẩn đoán và sửa Writing, Speaking theo tiêu chí",
+      "group": "Phần IV · Bản 2 · Kỹ năng tích hợp",
+      "answers": 3
     }
   ],
   "assets": [
-    "audio/thu-vien-01.wav"
+    "audio/thu-vien-01.wav",
+    "audio/cap-nhat-lich.wav"
   ]
 }
