@@ -19,6 +19,24 @@
       "id": "04-bao-cao",
       "title": "Đọc ba báo cáo từ cùng bộ số",
       "group": "Phần II · Báo cáo"
+    },
+    {
+      "id": "05-cat-ky-va-tra-hang",
+      "title": "K05 · Cắt kỳ, giao hàng và trả hàng",
+      "group": "Phần III · Bản 2 · Kiểm soát và khóa sổ",
+      "answers": 3
+    },
+    {
+      "id": "06-gia-von-ton-kho",
+      "title": "K06 · Giá vốn, lô hàng và chênh lệch kiểm kê",
+      "group": "Phần III · Bản 2 · Kiểm soát và khóa sổ",
+      "answers": 3
+    },
+    {
+      "id": "07-ho-so-khoa-so",
+      "title": "K07 · Hồ sơ khóa sổ, công nợ và đối chiếu ba báo cáo",
+      "group": "Phần III · Bản 2 · Kiểm soát và khóa sổ",
+      "answers": 3
     }
   ]
 }
