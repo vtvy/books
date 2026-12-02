@@ -97,6 +97,12 @@
       "title": "F17 · Dự phòng thanh khoản theo kịch bản và phân vị",
       "group": "Phần XI · Chất lượng dịch vụ và giới hạn đo lường",
       "answers": 3
+    },
+    {
+      "id": "18-dau-ky-cuoi-ky",
+      "title": "F18 · Đưa chuỗi khoản góp về cùng một ngày",
+      "group": "Phần XII · Thứ tự và thời điểm",
+      "answers": 3
     }
   ]
 }
