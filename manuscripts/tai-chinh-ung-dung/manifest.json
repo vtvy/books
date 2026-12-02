@@ -1,0 +1,24 @@
+{
+  "chapters": [
+    {
+      "id": "01-thoi-gian",
+      "title": "Tiền hôm nay và tiền tương lai",
+      "group": "Phần I · Đo lường"
+    },
+    {
+      "id": "02-bien-dong-gop",
+      "title": "Chi phí, biên đóng góp và hòa vốn",
+      "group": "Phần I · Đo lường"
+    },
+    {
+      "id": "03-du-bao-tien",
+      "title": "Dự báo tiền theo tuần",
+      "group": "Phần II · Quyết định"
+    },
+    {
+      "id": "04-kich-ban",
+      "title": "Giá trị hiện tại ròng và phân tích kịch bản",
+      "group": "Phần II · Quyết định"
+    }
+  ]
+}

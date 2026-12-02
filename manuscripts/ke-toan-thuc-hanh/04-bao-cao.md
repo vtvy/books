@@ -17,4 +17,4 @@ Tiền cuối kỳ tăng lên 25, phải thu về 0, tổng tài sản vẫn 39,
 
 </details>
 
-Bài tiếp theo là lập dự báo dòng tiền theo từng tuần và đưa ra hành động khi số dư có nguy cơ xuống dưới mức cần giữ.
+Bài tiếp theo là lập dự báo dòng tiền theo từng tuần và đưa ra hành động khi số dư có nguy cơ xuống dưới mức cần giữ. [Tài chính ứng dụng](../tai-chinh-ung-dung/03-du-bao-tien.html)
