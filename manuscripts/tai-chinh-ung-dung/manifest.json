@@ -43,6 +43,12 @@
       "title": "F08 · Bài tổng hợp: quyết định theo giá trị và lịch tiền",
       "group": "Phần III · Bản 2 · Mô hình tài chính",
       "answers": 3
+    },
+    {
+      "id": "09-irr-va-gia-tri-hang-nam",
+      "title": "F09 · NPV, IRR và giá trị tương đương hằng năm",
+      "group": "Phần IV · Tra cứu chuyên sâu",
+      "answers": 3
     }
   ]
 }

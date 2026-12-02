@@ -43,6 +43,12 @@
       "title": "M08 · Bài tổng hợp: đọc một thử nghiệm từ đầu đến cuối",
       "group": "Phần III · Bản 2 · Đo lường và chẩn đoán",
       "answers": 3
+    },
+    {
+      "id": "09-co-mau-va-quy-tac-dung",
+      "title": "M09 · Cỡ mẫu, ngưỡng hữu ích và quy tắc dừng",
+      "group": "Phần IV · Tra cứu chuyên sâu",
+      "answers": 3
     }
   ]
 }
