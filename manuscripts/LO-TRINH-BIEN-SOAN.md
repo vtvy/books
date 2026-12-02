@@ -17,6 +17,8 @@ Mỗi chương có một đầu ra, một tình huống dùng số hoặc dữ l
 
 Khi học, ghi ngày đọc, bài nộp, lỗi và thời điểm làm lại. Sau một tuần, thực hiện lại bằng tình huống mới. Kết quả làm được là bằng chứng tiến bộ.
 
+<a id="ban-2"></a>
+
 ## Biên soạn bản 2
 
 Mỗi cuốn giữ nguyên địa chỉ các chương nền và thêm các chương chuyên sâu theo thứ tự trong mục lục. Chương mới bắt đầu bằng đầu ra cụ thể, lần theo dữ liệu hoặc chứng cứ, kiểm một tình huống khó và có lời giải mở riêng sau đề.
@@ -38,3 +40,16 @@ Sau các chương chuyên sâu, dùng bài tổng hợp để tự làm một h�
 - [Pháp luật · Dựng một hồ sơ giao dịch điện tử](doc-phap-luat-viet-nam/08-lab-ho-so.html)
 - [Marketing · Đọc một thử nghiệm từ đầu đến cuối](marketing-thuc-hanh/08-lab-bao-cao-thu-nghiem.html)
 - [Tiếng Anh và IELTS · Tóm tắt, phản hồi và tự chữa](tieng-anh-va-ielts/10-lab-tom-tat-va-phan-hoi.html)
+
+<a id="tra-cuu"></a>
+
+### Tra cứu chuyên sâu theo tình huống
+
+Mỗi chương dưới đây có thể đọc độc lập sau phần nền của cuốn tương ứng.
+
+- [Web · Phân trang khi dữ liệu thay đổi](web-va-ung-dung/09-phan-trang-va-con-tro.html)
+- [Kế toán · Đối soát cổng thanh toán](ke-toan-thuc-hanh/09-doi-soat-kenh-thanh-toan.html)
+- [Tài chính · NPV, IRR và giá trị hằng năm](tai-chinh-ung-dung/09-irr-va-gia-tri-hang-nam.html)
+- [Pháp luật · Hồ sơ giao dịch từ xa](doc-phap-luat-viet-nam/09-giao-dich-tu-xa.html)
+- [Marketing · Cỡ mẫu và quy tắc dừng](marketing-thuc-hanh/09-co-mau-va-quy-tac-dung.html)
+- [Tiếng Anh và IELTS · Reading theo ý chính và quan điểm](tieng-anh-va-ielts/11-reading-matching-headings.html)
