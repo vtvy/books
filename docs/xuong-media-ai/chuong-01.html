@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="1. Từ ý tưởng đến tiêu chí bàn giao · Xưởng media với AI agents và MCP · Thư viện sách tiếng Việt">
+  <title>1. Từ ý tưởng đến tiêu chí bàn giao · Xưởng media với AI agents và MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
+  <div>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần I · Thiết kế quy trình</p><h1>1. Từ ý tưởng đến tiêu chí bàn giao</h1></header>
+        <h3>Brief đủ rõ để giao việc</h3>
+<p>Hãy bắt đầu bằng một người xem và một hành động hoặc cảm xúc. Với teaser <em>Một buổi chiều bên ao</em>, người xem lướt trên điện thoại và có 15 giây. Họ cần thấy một chú mèo bên ao và cảm nhận nhịp chiều chậm. Tạo tác chuyển giao gồm video dọc, ảnh đại diện, phụ đề tách rời và hồ sơ nguồn. Khi brief viết “phim đẹp, cảm xúc”, agent có thể sinh nhiều tài sản nhưng thiếu căn cứ chọn bản nào.</p>
+<p>Bản brief dưới đây là mẫu nội bộ. <code>max_motion_variants</code> là giới hạn do người làm bài chọn. Số lượt tạo thử ảnh và số lượt video có thể khác nhau vì chi phí thời gian khác nhau.</p>
+<pre><code class="language-json">{
+  &quot;project_id&quot;: &quot;buoi-chieu-ben-ao&quot;,
+  &quot;audience&quot;: &quot;Người xem tiếng Việt trên điện thoại&quot;,
+  &quot;message&quot;: &quot;Một khoảnh khắc bình yên bên ao làng&quot;,
+  &quot;delivery&quot;: {
+    &quot;duration_seconds&quot;: 15,
+    &quot;width&quot;: 1080,
+    &quot;height&quot;: 1920,
+    &quot;fps&quot;: 24,
+    &quot;files&quot;: [&quot;teaser-v1.mp4&quot;, &quot;cover-v1.png&quot;, &quot;teaser-vi.srt&quot;]
+  },
+  &quot;must_keep&quot;: [&quot;Một mèo cam&quot;, &quot;Màu chiều ấm&quot;, &quot;Giọng đọc nghe rõ&quot;],
+  &quot;max_image_variants&quot;: 3,
+  &quot;max_motion_variants&quot;: 2
+}
+</code></pre>
+<p>Chuyển mỗi mục thành tiêu chí nhìn hoặc nghe được. “Một mèo cam” nghĩa là xem các shot để đếm chủ thể, so màu lông giữa đầu và cuối. “Giọng đọc nghe rõ” nghĩa là bật bản xuất trên loa điện thoại, để người chưa đọc kịch bản chép lại câu. “15 giây” kiểm bằng FFprobe và timeline. Một bản nháp có thể đạt phần kỹ thuật và vẫn phải sửa vì câu thoại vào quá muộn hoặc ảnh bìa khó đọc.</p>
+<h3>Giao quyết định theo loại công việc</h3>
+<p>Một workflow cố định làm tốt việc lặp lại. Ví dụ, dùng cùng preset để tạo bản xem 540×960 của từng clip. Agent hữu ích khi có lựa chọn phụ thuộc ngữ cảnh. Ví dụ, xem hai đoạn transcript và giải thích đoạn nào tự đứng được khi tách khỏi phỏng vấn. Phần mềm dựng và bộ mã hóa đảm nhiệm các phép biến đổi xác định.</p>
+<pre><code class="language-text">Brief → shot list / đề xuất dựng → người dựng duyệt
+                                     ↓
+Nguồn thu hoặc sinh cục bộ → kiểm tra tài sản → ghép timeline
+                                                       ↓
+                                      bản nháp → duyệt → bàn giao
+</code></pre>
+<p>Một model có thể viết brief, so ảnh và đọc lại timeline trong ba lượt riêng. Mỗi lượt cần đầu vào và vai trò rõ. Lượt biên tập chỉ đề xuất, lượt kiểm tra chỉ chỉ ra lỗi và mốc bằng chứng. Nếu một lần gọi LLM đã tạo được đề xuất tốt và người dựng sửa nhanh, quy trình một lượt đã đủ.</p>
+<p><strong>Bài tập.</strong> Viết brief cho một video bạn thực sự muốn làm. Đặt trước ba lỗi khiến bạn loại một bản nháp. Nếu câu trả lời phụ thuộc thị hiếu, hãy thêm ví dụ đạt và chưa đạt.</p>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="chuong-02.html">Đọc tiếp · 2. Chuẩn bị xưởng local</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Xưởng media với AI agents và MCP</footer>
+</body>
+</html>

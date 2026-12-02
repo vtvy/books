@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nguồn và ghi chú kiểm chứng · Xưởng media với AI agents và MCP · Thư viện sách tiếng Việt">
+  <title>Nguồn và ghi chú kiểm chứng · Xưởng media với AI agents và MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
+  <div>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phụ lục</p><h1>Nguồn và ghi chú kiểm chứng</h1></header>
+        <h2>A. Dấu vết nguồn theo lớp</h2>
+<ul>
+<li><strong>Lệnh và cấu hình local.</strong> Đối chiếu README workspace <em>(trong workspace gốc)</em>, AIVE README <em>(trong workspace gốc)</em>, media-services README <em>(trong workspace gốc)</em>, ghi chú khóa học <em>(trong workspace gốc)</em>, launcher Run.cmd <em>(trong workspace gốc)</em>, CLI <em>(trong workspace gốc)</em>, logic pipeline <em>(trong workspace gốc)</em> và workspace.toml <em>(trong workspace gốc)</em>. Khi ví dụ README cũ và mã chạy khác nhau, sách dùng tham số từ CLI hiện hành và đường dẫn tuyệt đối qua launcher.</li>
+<li><strong>MCP.</strong> Đặc tả mới để định hướng, đặc tả phiên lab để hiểu kết quả thử, SDK v1 cho code. <a href="https://modelcontextprotocol.io/specification/2026-07-28">Đặc tả 2026-07-28</a> · <a href="https://modelcontextprotocol.io/specification/2025-11-25">Đặc tả 2025-11-25</a> · <a href="https://py.sdk.modelcontextprotocol.io/v1/">SDK v1</a> · <a href="https://github.com/modelcontextprotocol/python-sdk/releases">Lịch sử phát hành</a>.</li>
+<li><strong>Media generation.</strong> Dùng API routes để hiểu hàng đợi và model project để xác định phạm vi hỗ trợ. Các kích thước, FPS và preset trên máy lấy từ AIVE. <a href="https://docs.comfy.org/development/comfyui-server/comms_routes">ComfyUI Server API</a> · <a href="https://docs.comfy.org/tutorials/flux/flux-2-klein">FLUX.2 Klein</a> · <a href="https://github.com/Wan-Video/Wan2.1">Wan2.1</a> · <a href="https://github.com/ACE-Music/ACE-Step-1.5">ACE-Step 1.5</a> · <a href="https://github.com/k2-fsa/OmniVoice">OmniVoice</a>.</li>
+<li><strong>ASR, xử lý và bàn giao.</strong> Kho chính thức hoặc tài liệu công cụ về ASR, filter, probing và subtitle. <a href="https://github.com/openai/whisper">Whisper</a> · <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> · <a href="https://ffmpeg.org/ffmpeg-filters.html">FFmpeg Filters</a> · <a href="https://ffmpeg.org/ffprobe.html">FFprobe</a> · <a href="https://docs.kdenlive.org/en/effects_and_filters/subtitles.html">Kdenlive Subtitles</a> · <a href="https://www.w3.org/TR/webvtt1/">WebVTT</a>.</li>
+</ul>
+<h2>B. Kiểm chứng trên P:\videos</h2>
+<ul>
+<li>Chạy <code>Run.cmd --help</code>, <code>doctor</code>, <code>projects</code> và đối chiếu tham số trong mã nguồn. Lệnh cũ trong các README được đổi sang launcher gốc.</li>
+<li>Chạy smoke với ID <code>smoke-book-20261202</code>. Clip nguồn 6 giây, bản nháp 3 giây có audio và video. Tệp <code>timeline.mlt</code> và <code>timeline-fcp7.xml</code> được tạo.</li>
+<li>Client MCP chạy với SDK 1.30.0. Đã kiểm handshake 2025-11-25, hai tool, resource, prompt, overview, phân trang scene và từ chối ID ngoài định dạng.</li>
+<li>Tình trạng các bài sinh media và bản teaser được ghi trong <a href="kiem-chung.html">nhật ký chạy mẫu</a>. Việc nhập FCP7 XML vào Resolve chưa được kiểm.</li>
+</ul>
+<h2>C. Thuật ngữ nhanh</h2>
+<ul>
+<li><strong>ASR</strong> nhận dạng lời nói và tạo transcript có thời gian.</li>
+<li><strong>TTS</strong> tổng hợp giọng đọc từ chữ.</li>
+<li><strong>LLM</strong> xử lý văn bản để lập kế hoạch và giải thích. <strong>VLM</strong> nhận thêm ảnh hoặc dữ liệu thị giác tùy model.</li>
+<li><strong>I2V và T2V</strong> tạo chuyển động từ ảnh tham chiếu hoặc văn bản.</li>
+<li><strong>FPS</strong> là số frame mỗi giây. Clip 33 frame ở 16 FPS chiếm xấp xỉ 2,06 giây.</li>
+<li><strong>Timebase</strong> mô tả hệ đơn vị thời gian. Các trường <code>start</code> và <code>end</code> của AIVE trong sách dùng giây nguồn, còn time base của stream FFprobe có thể là một phân số theo tick.</li>
+<li><strong>Codec và container</strong> lần lượt là cách mã hóa track và định dạng đóng gói. Một tệp MP4 có thể chứa H.264 và AAC.</li>
+<li><strong>Provenance</strong> là hồ sơ nguồn gốc và cách tạo tài sản, từ phiên bản model hoặc video gốc tới thông số và lần chỉnh sửa.</li>
+</ul>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="chuong-12.html">Đọc trước · 12. Mở rộng lên quy trình lặp</a><a href="kiem-chung.html">Đọc tiếp · Nhật ký chạy mẫu</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Xưởng media với AI agents và MCP</footer>
+</body>
+</html>

@@ -27,19 +27,22 @@ def link(url, label):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
 
-def layout(title, depth, body, sidebar="", book_link=None):
+def layout(title, depth, body, sidebar="", book_link=None, series=TITLE, script=None):
     root = "../" * depth
-    page_title = title if depth == 0 or title == TITLE else f"{title} · {TITLE}"
-    book_breadcrumb = f'<span aria-hidden="true">/</span>{link(book_link, TITLE)}' if book_link else ""
+    page_title = title if depth == 0 or title == series else f"{title} · {series}"
+    description = "Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ." if series == TITLE else f"{page_title} · Thư viện sách tiếng Việt"
+    footer = f"{TITLE} · Bản đọc {EDITION}" if series == TITLE else series
+    book_breadcrumb = f'<span aria-hidden="true">/</span>{link(book_link, series)}' if book_link else ""
     has_sidebar = ' class="reader"' if sidebar else ''
+    script_tag = f'\n  <script src="{root}assets/{script}" defer></script>' if script else ""
     return f'''<!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <meta name="description" content="{escape(description, quote=True)}">
   <title>{escape(page_title)}</title>
-  <link rel="stylesheet" href="{root}assets/book.css">
+  <link rel="stylesheet" href="{root}assets/book.css">{script_tag}
 </head>
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
@@ -47,7 +50,7 @@ def layout(title, depth, body, sidebar="", book_link=None):
   <div{has_sidebar}>{sidebar}
     <main id="noi-dung" tabindex="-1">{body}</main>
   </div>
-  <footer class="site-footer">{TITLE} · Bản đọc {EDITION}</footer>
+  <footer class="site-footer">{escape(footer)}</footer>
 </body>
 </html>
 '''
@@ -98,7 +101,7 @@ def page_outline(contents):
     return f'<aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul>{items}</ul></nav></details></aside>'
 
 
-def build():
+def build_programming():
     manifest = json.loads((SOURCE / "manifest.json").read_text(encoding="utf-8"))
     draft = (SOURCE / f"{SLUG}.md").read_text(encoding="utf-8")
     sections = re.split(r'^<a id="([^\"]+)"></a>\n\n', draft, flags=re.M)
@@ -115,13 +118,10 @@ def build():
     BOOK.mkdir(parents=True, exist_ok=True)
     assets = PUBLIC / "assets"
     assets.mkdir(exist_ok=True)
-    for filename in ("book.css", "b06.png", "d07.png", "noto-serif.woff2", "NOTO-SERIF-OFL.txt"):
+    for filename in ("book.css", "b06.png", "d07.png", "noto-serif.woff2", "NOTO-SERIF-OFL.txt", "toc-filter.js"):
         copyfile(ROOT / "web" / filename, assets / filename)
     copyfile(SOURCE / "manifest.json", BOOK / "manifest.json")
     (PUBLIC / ".nojekyll").touch()
-
-    catalog = f'<section class="landing"><h1>Thư viện sách</h1><article class="book-card"><h2>{TITLE}</h2><p>Từ nền tảng tính toán đến xây dựng phần mềm và giải quyết bài toán nghiệp vụ.</p>{link(SLUG + "/index.html", "Mở sách")}</article></section>'
-    (PUBLIC / "index.html").write_text(layout("Thư viện sách", 0, catalog), encoding="utf-8", newline="\n")
 
     intro, _ = render(front, routes, "index")
     groups = []
@@ -160,6 +160,75 @@ def build():
         </article>'''
         page = layout(titles[code], 1, article, page_outline(contents), book_link="index.html")
         (BOOK / f"{code}.html").write_text(page, encoding="utf-8", newline="\n")
+
+
+def write_page(path, html):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(html, encoding="utf-8", newline="\n")
+
+
+def build_reading_collection(collection):
+    slug = collection["slug"]
+    name = collection["title"]
+    source = ROOT / "manuscripts" / slug
+    destination = PUBLIC / slug
+    manifest = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
+    chapters = manifest["chapters"]
+    codes = [chapter["id"] for chapter in chapters]
+    titles = {chapter["id"]: chapter["title"] for chapter in chapters}
+    assert len(titles) == len(codes) and all(re.fullmatch(r"[a-z0-9-]+", code) for code in codes)
+    routes = {f"{code}.md": f"{code}.html" for code in codes}
+    routes["README.md"] = "index.html"
+
+    for asset in manifest.get("assets", []):
+        target = destination / asset
+        target.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(source / asset, target)
+    intro, _ = render((source / "README.md").read_text(encoding="utf-8"), routes, "index")
+    grouped = {}
+    for chapter in chapters:
+        code = chapter["id"]
+        grouped.setdefault(chapter["group"], []).append(f'<li>{link(code + ".html", titles[code])}</li>')
+    sections = []
+    for group, entries in grouped.items():
+        items = "".join(entries)
+        sections.append(f'<section class="toc-group"><h3>{escape(group)}</h3><ul>{items}</ul></section>')
+    search = """<div class="toc-filter" hidden><label for="tim-ten">Tìm theo tên</label>
+    <input id="tim-ten" type="search" aria-controls="cac-muc">
+    <span role="status"></span></div>""" if len(chapters) > 50 else ""
+    home = f"""<header class="cover"><h1>{escape(name)}</h1>
+    <p class="subtitle">{escape(collection['description'])}</p>
+    <div class="cover-links">{link('#muc-luc', 'Xem mục lục')}</div></header>
+    <section class="intro">{intro}</section>
+    <nav class="toc" aria-labelledby="muc-luc"><h2 id="muc-luc">Mục lục</h2>
+    {search}<div class="toc-grid" id="cac-muc">{''.join(sections)}</div></nav>"""
+    write_page(destination / "index.html", layout(name, 1, home, series=name, script="toc-filter.js" if search else None))
+
+    for index, chapter in enumerate(chapters):
+        code = chapter["id"]
+        text = (source / f"{code}.md").read_text(encoding="utf-8")
+        html, contents = render(text, routes, code)
+        cover = chapter.get("cover")
+        art = f'<figure><img src="{escape(cover)}" alt="Bìa truyện {escape(titles[code])}" width="800" height="500"></figure>' if cover else ""
+        article = f"""<article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">{escape(chapter['group'])}</p><h1>{escape(titles[code])}</h1></header>
+        {art}{html}{chapter_nav(codes, index, titles)}</article>"""
+        write_page(destination / f"{code}.html", layout(titles[code], 1, article, page_outline(contents), "index.html", name))
+
+
+def build():
+    build_programming()
+    catalog = json.loads((ROOT / "manuscripts" / "catalog.json").read_text(encoding="utf-8"))
+    for collection in catalog:
+        if collection["slug"] != SLUG:
+            build_reading_collection(collection)
+    cards = "".join(
+        f'<article class="book-card"><h2>{escape(book["title"])}</h2><p>{escape(book["description"])}</p>'
+        f'{link(book["slug"] + "/index.html", "Mở " + book["title"])}</article>'
+        for book in catalog
+    )
+    home = f'<section class="landing"><h1>Thư viện sách</h1><div class="catalog-grid">{cards}</div></section>'
+    write_page(PUBLIC / "index.html", layout("Thư viện sách", 0, home, series="Thư viện sách"))
 
 
 if __name__ == "__main__":

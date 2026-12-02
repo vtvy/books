@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="6. Từ video nguồn đến bản cắt có thể duyệt · Xưởng media với AI agents và MCP · Thư viện sách tiếng Việt">
+  <title>6. Từ video nguồn đến bản cắt có thể duyệt · Xưởng media với AI agents và MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
+  <div>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần III · Dựng từ video đã quay</p><h1>6. Từ video nguồn đến bản cắt có thể duyệt</h1></header>
+        <h3>Chọn nguyên liệu và đi một vòng ngắn</h3>
+<p>Dùng một clip 30–90 giây do bạn sở hữu, có tiếng nói tiếng Việt. Nếu bạn quay mới, hãy nói ba câu: mở đề, một chi tiết và một câu kết. Để khoảng lặng ngắn giữa các câu để dễ quan sát các điểm cắt. Chép clip thành <code>source\quay-thu.mp4</code> của project. Chọn job ID mới rồi dựng theo từng bước.</p>
+<pre><code class="language-powershell">$source = Join-Path $PWD 'projects\buoi-chieu-ben-ao\source\quay-thu.mp4'
+$job = Join-Path $PWD 'ai-media-agents-book\lab\jobs\phong-van-01'
+.\Run.cmd analyze $source --output $job
+.\Run.cmd transcribe $job --language vi
+</code></pre>
+<p>Dừng ở bước nào lỗi và xem log, rồi mới chạy bước sau. <code>metadata.json</code> có thông số và SHA-256, <code>scenes.json</code> lưu biên cảnh, <code>frames.json</code> chỉ đường tới ảnh đại diện, <code>audio.wav</code> là âm mono 16 kHz khi nguồn có tiếng. Bộ phát hiện cảnh có thể xem chớp sáng hoặc lia nhanh là chuyển cảnh. Đối chiếu những vị trí quan trọng bằng cách mở video và hai frame quanh mốc. Chỉ có tối đa 24 frame đại diện trong luồng phân tích hiện tại. Một hành động giữa các frame vẫn có thể biến mất khỏi tóm tắt thị giác.</p>
+<p><code>transcribe</code> tạo <code>transcript.json</code>, thường kèm tệp hoặc log ASR tùy backend. Chọn ba cụm phải đúng như địa danh, tên người và số liệu. Nghe lại quanh từng mốc. Nếu âm nền lấn lời, dùng bản thu rõ hơn hoặc chỉnh transcript trong bản biên tập. Với clip có lời nhỏ, nghe kỹ vùng yên lặng để phát hiện đoạn ASR tự điền. Whisper là hệ nhận dạng tiếng nói đa ngôn ngữ. Khả năng có model tiếng Việt cần được kiểm trên giọng, nhạc nền và microphone cụ thể. <a href="https://github.com/openai/whisper">Whisper upstream</a></p>
+<h3>Thêm ngữ cảnh thị giác và lập plan</h3>
+<p>ROCm ASR chuyển dịch vụ GPU, vì vậy khởi động LLM sau bước transcript. Với bài này dùng <code>moe</code> vì đã có projector trong cấu hình của workspace. <code>describe</code> cần server đang chạy. Nếu mục tiêu là phỏng vấn ít thay đổi hình, có thể bỏ <code>describe</code> và dùng transcript. <code>plan</code> dùng cả hai khi có sẵn.</p>
+<pre><code class="language-powershell">.\Run.cmd start --model moe
+.\Run.cmd describe $job
+.\Run.cmd plan $job --brief 'Chọn một đoạn kể chuyện trọn ý bằng tiếng Việt, giữ câu hoàn chỉnh, mở sớm bằng chi tiết đáng nhớ, tối đa 20 giây' --max-seconds 20
+Get-Content -Raw (Join-Path $job 'plan.json')
+</code></pre>
+<p>LLM nhận văn bản có timestamp và mô tả frame được chia thành các nhóm nhỏ. Với đoạn dài, AIVE gom đề xuất theo nhóm rồi kiểm lại trên tập khoảng hợp lệ. <code>plan-requests</code> giữ các phản hồi, <code>plan-provenance.json</code> ghi model, brief và những nguồn đã dùng. Nếu <code>plan</code> không tìm đoạn dài hợp lý khi chỉ có mốc frame thưa, đặt in/out thủ công dựa trên video hoặc bổ sung nguồn có transcript. Nguồn chỉ có hình cần người dựng xác nhận cả hành động và nhịp cắt.</p>
+<p>Ví dụ schema thực của AIVE, tính bằng giây nguồn. Chỉ chép các số dưới đây khi chúng nằm trong video của bạn.</p>
+<pre><code class="language-json">{
+  &quot;title&quot;: &quot;Đường xuống bờ ao&quot;,
+  &quot;clips&quot;: [
+    {&quot;start&quot;: 2.4, &quot;end&quot;: 6.9, &quot;reason&quot;: &quot;Mở đề trọn câu&quot;},
+    {&quot;start&quot;: 12.1, &quot;end&quot;: 19.3, &quot;reason&quot;: &quot;Chi tiết và câu kết&quot;}
+  ]
+}
+</code></pre>
+<p>Hai đoạn có tổng 11,7 giây. Đoạn thứ hai bắt đầu ở giây 4,5 của bản dựng và lấy hình nguồn từ giây 12,1. Cắt sát tiếng phụ âm làm câu khó hiểu dù schema hợp lệ. Dùng khoảng đệm ngắn nếu cả câu và tổng thời lượng cho phép. Sau khi sửa tay, cộng lại thời lượng. Giới hạn <code>--max-seconds</code> được kiểm khi lập plan, còn render kiểm schema và biên nguồn. Lưu lại <code>plan.json</code> đã duyệt cùng người duyệt và ngày khi làm việc theo nhóm.</p>
+<p>Khi thử pipeline trên teaser trong sách, model chọn 0,00–4,98 giây theo segment ASR. Mốc căn từ của take cho thấy tiếng cuối kéo tới khoảng 5,08 giây sau khi ghép. Điểm out được sửa lên 5,35 giây trước khi render. Tệp xuất đo 5,375 giây khi hình được lượng tử theo frame ở 24 FPS. Kiểm lại cả audio và phụ đề sau khi đổi điểm cắt. <a href="lab/jobs/teaser-book-20261202/plan-model.json">Plan do model tạo</a> · <a href="lab/jobs/teaser-book-20261202/plan.json">Plan đã sửa</a> · Bản cắt <em>(trong workspace gốc)</em></p>
+<h3>Render và bàn giao cho trình dựng</h3>
+<pre><code class="language-powershell">.\Run.cmd render $job
+.\Run.cmd export $job
+$draft = Join-Path $job 'draft.mp4'
+ffprobe -v error -show_entries 'format=duration:stream=codec_type,codec_name,width,height,avg_frame_rate' -of json $draft
+</code></pre>
+<p>Render mặc định dùng x264 CPU. Nếu cần thử AMF, cho ra tên mới với <code>--encoder amd --output (Join-Path $job 'draft-amd-v1.mp4')</code>. So chất lượng chữ nhỏ và chi tiết tóc, không chỉ nhìn tốc độ. AMF tăng tốc mã hóa H.264, còn tốc độ cả pipeline phụ thuộc decode, filter và ổ đĩa. Khi render lại cùng job với tên MP4 mới, <code>draft.srt</code> và timeline trong job có thể được tạo lại. Sao chép gói từng phiên bản trước khi sửa plan để giữ đúng cặp video và phụ đề.</p>
+<p>Dùng <code>draft.mp4</code> để phát lại ngay. <code>timeline.mlt</code> có thể dùng như library clip trong Kdenlive theo tài liệu workspace. Với mục tiêu chỉnh từng điểm cắt, mở nguồn và dựng lại theo <code>plan.json</code> hoặc thử đường trao đổi timeline trên một bài ngắn. <code>timeline-fcp7.xml</code> được tạo trong bài thử CPU. Việc nhập file đó vào Resolve vẫn cần xác minh trên máy này, đặc biệt về relink, frame rate và điểm cắt.</p>
+<p><strong>Bài tập.</strong> So hai phiên bản giữ cùng tổng thời lượng. Một bản theo bản chọn của model. Một bản do bạn sắp lại. Cho người xem tóm tắt thông điệp bằng một câu, rồi ghi đoạn nào làm họ hiểu rõ hơn.</p>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="chuong-05.html">Đọc trước · 5. Giọng đọc, nhạc và âm lượng</a><a href="chuong-07.html">Đọc tiếp · 7. Phụ đề tiếng Việt và bản xuất</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Xưởng media với AI agents và MCP</footer>
+</body>
+</html>

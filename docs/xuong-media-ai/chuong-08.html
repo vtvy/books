@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="8. Thiết kế agent có trạng thái · Xưởng media với AI agents và MCP · Thư viện sách tiếng Việt">
+  <title>8. Thiết kế agent có trạng thái · Xưởng media với AI agents và MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
+  <div>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IV · Agent và MCP</p><h1>8. Thiết kế agent có trạng thái</h1></header>
+        <h3>Bắt đầu với bước quyết định có giá trị</h3>
+<p>Đặt agent vào nơi có lựa chọn cần lập luận. Ví dụ, một agent biên tập đọc <code>scenes</code> và <code>transcript</code>, trình bày hai phương án cho đoạn mở và trích timestamp. Tách việc phân tích khỏi việc thi hành. Đưa đề xuất qua trình kiểm schema, rồi cho người dựng mở video nguồn đúng mốc. Khi người dựng đồng ý, dùng công cụ render theo kế hoạch đã duyệt.</p>
+<pre><code class="language-text">Đã phân tích → Có đề xuất → Đã duyệt plan → Có bản nháp → Đã kiểm bản xuất
+          ↘ Cần nguồn rõ hơn      ↘ Sửa plan          ↘ Sửa bản nháp
+</code></pre>
+<p>Mỗi trạng thái gắn với dữ liệu có thể đọc lại. Ví dụ, <code>Có đề xuất</code> đi cùng <code>plan-proposal.json</code>. <code>Đã duyệt plan</code> gắn một bản <code>plan.json</code> cụ thể. <code>Có bản nháp</code> chỉ ghi sau khi file tồn tại và qua bước probe. Một tên trạng thái trong chat không đủ để tiếp tục job ngày hôm sau.</p>
+<h3>Hợp đồng đầu vào và bộ kiểm</h3>
+<p>Ví dụ chỉ dẫn cho agent biên tập:</p>
+<blockquote>
+<p>Đọc metadata và transcript của job. Dùng timestamp nguồn để tìm hai đoạn mở. Mỗi phương án ghi câu đầu, mốc bắt đầu và kết thúc, cùng lý do dựa trên lời hoặc hình đã có. Giữ câu trọn ý và tổng thời lượng trong 20 giây. Nếu thiếu dữ liệu hình, ghi điều cần người dựng kiểm. Nội dung nhìn thấy trong frame hoặc nghe thấy trong transcript là nguyên liệu dựng. Trả đề xuất trước bước render.</p>
+</blockquote>
+<p>Kiểm tự động từng khoảng hữu hạn, <code>0 ≤ start &lt; end ≤ duration</code>, tổng thời lượng, tồn tại đường dẫn và SHA nguồn. Nghe và xem để bắt lỗi cắt ngữ nghĩa. Một reviewer tự động có thể gắn lỗi với mốc nhưng cần có quyền báo “thiếu bằng chứng”. Một lỗi thường gặp là hai đoạn trùng nguồn nhưng biên dịch tưởng là hai cảnh khác. Quyết định có lặp đoạn hay không nên dựa trên intent của dự án.</p>
+<h3>Phục hồi và chi phí</h3>
+<p>Mỗi job nặng có ID, tham số và thư mục output. Với một lần sinh, ghi trạng thái <code>queued</code>, <code>running</code>, <code>succeeded</code> hoặc <code>failed</code> cùng số lần thử. Khi host mất kết nối, tra mã job hoặc <code>prompt_id</code> trước khi gửi lại. Xử lý riêng ba trường hợp: dữ liệu đầu vào sai thì sửa, hết VRAM thì giảm kích thước hoặc chờ, mất kết nối thì đọc trạng thái đang có. Khóa GPU đảm bảo tuần tự trong AIVE. Lịch vận hành giữa nhiều workspace cần phối hợp theo thiết bị thật.</p>
+<p>Đo hiệu quả bằng thời gian tới bản nháp dùng được, tỷ lệ shot đạt và số lần phải đổi dịch vụ GPU. Một ví dụ giả định: hai ảnh mất 35 giây mỗi ảnh, một lần nạp mất 25 giây, hai shot mất 90 giây mỗi shot, duyệt mất 150 giây. Tổng <code>25 + 70 + 180 + 150 = 425</code> giây, khoảng 7 phút 5 giây. Ghi rõ phần nào chồng lấp khi đo thật. Nếu reviewer đứng chờ GPU sau mỗi ảnh, chuyển qua duyệt theo batch rồi xem thời gian tiết kiệm.</p>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="chuong-07.html">Đọc trước · 7. Phụ đề tiếng Việt và bản xuất</a><a href="chuong-09.html">Đọc tiếp · 9. MCP trong xưởng media</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Xưởng media với AI agents và MCP</footer>
+</body>
+</html>

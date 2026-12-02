@@ -1,12 +1,20 @@
 # Thư viện sách
 
-[Đọc Bách khoa lập trình](https://vtvy.github.io/books/bach-khoa-lap-trinh/)
+[Mở thư viện trên GitHub Pages](https://www.20012019.xyz/books/)
+
+- [Bách khoa lập trình](https://www.20012019.xyz/books/bach-khoa-lap-trinh/)
+- [Xưởng media với AI agents và MCP](https://www.20012019.xyz/books/xuong-media-ai/)
+- [Tủ Truyện Quê Em](https://www.20012019.xyz/books/tu-truyen-que-em/)
 
 Ấn bản ngày 02/12/2026 gồm sáu phần, 62 chương và hai phụ lục. Mỗi chương có địa chỉ riêng. Ví dụ, có thể dẫn trực tiếp tới [D05.02.03](https://vtvy.github.io/books/bach-khoa-lap-trinh/d05.html#d05.02.03).
 
 ## Biên tập và đọc thử
 
 Sửa chương trong `manuscripts/bach-khoa-lap-trinh/manuscript/`. Manifest giữ thứ tự và mã tham chiếu. Nguồn cấp mục và chương đến từ `outline/`. Các tệp HTML trong `docs/` được tạo lại từ bản ghép Markdown.
+
+Các bộ còn lại lấy thứ tự từ `manuscripts/<tên-bộ>/manifest.json`. Tạo tệp `<id>.md` cho chương, thêm mã, tên chương và nhóm vào manifest rồi chạy build. Muốn thêm một bộ, tạo thêm `README.md` làm lời mở đầu và đăng ký bộ trong `manuscripts/catalog.json`. Chỉ liệt kê tài sản dành cho bản đọc công khai trong trường `assets`.
+
+Bách khoa lập trình chuyển từ `hr-core/docs/book`. Sổ tay AI media và bản chữ có bìa của Tủ Truyện Quê Em lấy từ workspace `videos`. Các bản dựng nghe nhìn có quy trình phát hành riêng trong dự án nguồn.
 
 Chạy từ gốc repo với Python 3.10 trở lên. Trên macOS, thay `python` bằng `python3` nếu cần.
 

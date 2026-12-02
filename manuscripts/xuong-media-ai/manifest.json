@@ -1,0 +1,86 @@
+{
+  "chapters": [
+    {
+      "id": "chuong-01",
+      "title": "1. Từ ý tưởng đến tiêu chí bàn giao",
+      "group": "Phần I · Thiết kế quy trình"
+    },
+    {
+      "id": "chuong-02",
+      "title": "2. Chuẩn bị xưởng local",
+      "group": "Phần I · Thiết kế quy trình"
+    },
+    {
+      "id": "chuong-03",
+      "title": "3. Ảnh chủ đạo, biến thể và thumbnail",
+      "group": "Phần II · Tạo ảnh, chuyển động và âm thanh"
+    },
+    {
+      "id": "chuong-04",
+      "title": "4. Video sinh từ ảnh và từ văn bản",
+      "group": "Phần II · Tạo ảnh, chuyển động và âm thanh"
+    },
+    {
+      "id": "chuong-05",
+      "title": "5. Giọng đọc, nhạc và âm lượng",
+      "group": "Phần II · Tạo ảnh, chuyển động và âm thanh"
+    },
+    {
+      "id": "chuong-06",
+      "title": "6. Từ video nguồn đến bản cắt có thể duyệt",
+      "group": "Phần III · Dựng từ video đã quay"
+    },
+    {
+      "id": "chuong-07",
+      "title": "7. Phụ đề tiếng Việt và bản xuất",
+      "group": "Phần III · Dựng từ video đã quay"
+    },
+    {
+      "id": "chuong-08",
+      "title": "8. Thiết kế agent có trạng thái",
+      "group": "Phần IV · Agent và MCP"
+    },
+    {
+      "id": "chuong-09",
+      "title": "9. MCP trong xưởng media",
+      "group": "Phần IV · Agent và MCP"
+    },
+    {
+      "id": "chuong-10",
+      "title": "10. Lab MCP cục bộ chạy được",
+      "group": "Phần IV · Agent và MCP"
+    },
+    {
+      "id": "chuong-11",
+      "title": "11. Dựng teaser 15 giây từ đầu đến cuối",
+      "group": "Phần V · Hoàn thành dự án"
+    },
+    {
+      "id": "chuong-12",
+      "title": "12. Mở rộng lên quy trình lặp",
+      "group": "Phần V · Hoàn thành dự án"
+    },
+    {
+      "id": "phu-luc",
+      "title": "Nguồn và ghi chú kiểm chứng",
+      "group": "Phụ lục"
+    },
+    {
+      "id": "kiem-chung",
+      "title": "Nhật ký chạy mẫu",
+      "group": "Phụ lục"
+    }
+  ],
+  "assets": [
+    "lab/mcp_check.py",
+    "lab/mcp_server.py",
+    "lab/edit_agent.py",
+    "lab/assemble_teaser.py",
+    "lab/smoke.ps1",
+    "lab/requirements.txt",
+    "lab/jobs/smoke-book-20261202/plan.json",
+    "lab/jobs/teaser-book-20261202/plan.json",
+    "lab/jobs/teaser-book-20261202/plan-model.json",
+    "lab/jobs/teaser-book-20261202/agent-proposal.json"
+  ]
+}

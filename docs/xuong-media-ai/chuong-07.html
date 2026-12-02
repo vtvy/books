@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="7. Phụ đề tiếng Việt và bản xuất · Xưởng media với AI agents và MCP · Thư viện sách tiếng Việt">
+  <title>7. Phụ đề tiếng Việt và bản xuất · Xưởng media với AI agents và MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
+  <div>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần III · Dựng từ video đã quay</p><h1>7. Phụ đề tiếng Việt và bản xuất</h1></header>
+        <h3>Ba đồng hồ cần phân biệt</h3>
+<p>Đồng hồ nguồn chạy trên video trước cắt. Đồng hồ timeline chạy trên bản dựng. Đồng hồ của phụ đề phải bám đúng thứ mà người xem đang xem. Với một câu ở giây 13–14 của ví dụ chương trước, đoạn chứa nó bắt đầu ở giây nguồn 12,1 và nằm tại giây 4,5 trên timeline. Câu xuất hiện từ 5,4 đến 6,4 giây. Công thức là thời điểm timeline bắt đầu đoạn cộng chênh lệch giữa timestamp nguồn và điểm in.</p>
+<p>AIVE remap phụ đề theo các đoạn cắt. Khi một cue giao hai điểm cắt, hãy đối chiếu nội dung sau remap vì cue cấp câu có thể còn toàn câu dù audio chỉ giữ một phần. Dùng <code>draft.srt</code> với <code>draft.mp4</code> cùng lượt render. Phụ đề từng từ cần mốc từng từ hoặc căn chỉnh bổ sung. Faster-whisper có tùy chọn <code>word_timestamps=True</code>. Tài liệu upstream mô tả môi trường GPU của nó, vì vậy cần thử backend riêng trước khi đưa vào quy trình ROCm hiện tại. <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a></p>
+<h3>SRT để trao đổi, WebVTT cho web</h3>
+<pre><code class="language-srt">1
+00:00:01,000 --&gt; 00:00:03,200
+Chiều xuống bên ao.
+
+2
+00:00:03,400 --&gt; 00:00:07,200
+Chú mèo đứng yên
+nghe gió qua bờ cỏ.
+</code></pre>
+<p>Đây là mốc minh họa cho bài teaser. Nghe take cuối và cập nhật mốc theo tiếng thật. Tệp SRT ở ví dụ dùng dấu phẩy trước mili giây. WebVTT có header <code>WEBVTT</code> và timestamp dùng dấu chấm phân tách mili giây theo cú pháp chuẩn. Luồng web có thể dùng WebVTT làm track chọn bật/tắt. Với clip dọc, canh dòng theo cụm ngữ nghĩa và xem bằng màn điện thoại vì giao diện nơi đăng có thể che chữ sát mép. <a href="https://www.w3.org/TR/webvtt1/">W3C WebVTT</a></p>
+<p>Trong Kdenlive, nhập qua <strong>Sequence → Subtitles → Import Subtitle File</strong> ở phiên bản tài liệu đã đối chiếu. Chọn đúng encoding, kiểm chữ ă, ơ, ư, đ và dấu thanh. Tạo bản review với phụ đề cháy hình nếu cần gửi nhanh. Giữ một bản MP4 sạch và một bản SRT riêng cho nơi hỗ trợ track phụ đề. Kiểm phụ đề ở câu đầu, câu cuối và ở chỗ cắt giữa hai đoạn. <a href="https://docs.kdenlive.org/en/effects_and_filters/subtitles.html">Kdenlive · Subtitles</a></p>
+<h3>Gói kiểm tra trước khi bàn giao</h3>
+<ul>
+<li>Hình đúng tỷ lệ, không ép méo chủ thể. Chuyển cảnh không đột ngột đổi màu hoặc hướng chuyển động.</li>
+<li>Track giọng nghe rõ trên điện thoại. Âm nhạc kết thúc có chủ ý. Master phát đầu đến cuối.</li>
+<li>Phụ đề khớp lời, dấu tiếng Việt đúng, mốc trong thời lượng clip và không che thông tin chính.</li>
+<li>Gói giao có MP4, ảnh bìa và SRT. File nào là bản review, file nào là bản bàn giao ghi rõ bằng tên phiên bản.</li>
+<li>Manifest gắn tài sản đã dùng với nguồn, prompt hoặc take gốc.</li>
+</ul>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="chuong-06.html">Đọc trước · 6. Từ video nguồn đến bản cắt có thể duyệt</a><a href="chuong-08.html">Đọc tiếp · 8. Thiết kế agent có trạng thái</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Xưởng media với AI agents và MCP</footer>
+</body>
+</html>

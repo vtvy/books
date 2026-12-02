@@ -5,7 +5,7 @@ import re
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
-from build import BOOK, PUBLIC, SOURCE
+from build import BOOK, PUBLIC, ROOT, SOURCE, SLUG
 
 
 class Page(HTMLParser):
@@ -44,6 +44,19 @@ def check():
     assert actual == expected | {"index", "tra-cuu", "tinh-huong"}
     landing = pages[(BOOK / "index.html").resolve()]
     assert {code + ".html" for code in expected} <= set(landing.urls)
+    catalog = json.loads((ROOT / "manuscripts" / "catalog.json").read_text(encoding="utf-8"))
+    assert set(pages[(PUBLIC / "index.html").resolve()].urls) >= {
+        f'{entry["slug"]}/index.html' for entry in catalog
+    }
+    for entry in catalog:
+        slug = entry["slug"]
+        if slug == SLUG:
+            continue
+        collection = json.loads((ROOT / "manuscripts" / slug / "manifest.json").read_text(encoding="utf-8"))
+        directory = (PUBLIC / slug).resolve()
+        chapters = {chapter["id"] + ".html" for chapter in collection["chapters"]}
+        assert chapters <= set(pages[directory / "index.html"].urls), slug
+        assert {path.name for path in pages if path.parent == directory} == chapters | {"index.html"}, slug
 
     for path, page in pages.items():
         assert page.h1s == 1, path
@@ -68,7 +81,7 @@ def check():
 
     appendix = pages[(BOOK / "tinh-huong.html").resolve()]
     assert appendix.closed_answers == 5 and {f"t{i:02}" for i in range(1, 6)} <= appendix.ids
-    assert sum(page.images for page in pages.values()) == 2
+    assert sum(page.images for path, page in pages.items() if path.parent == BOOK.resolve()) == 2
     print(f"OK: {len(pages)} trang HTML, {len(expected)} chương, liên kết nội bộ, hai hình và năm lời giải")
 
 

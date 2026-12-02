@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "bach-khoa-lap-trinh",
+    "title": "Bách khoa lập trình",
+    "description": "62 chương từ nền tảng tính toán đến xây dựng phần mềm và nghiệp vụ."
+  },
+  {
+    "slug": "xuong-media-ai",
+    "title": "Xưởng media với AI agents và MCP",
+    "description": "Sổ tay thực hành trên Windows từ brief đến bản dựng, kèm bài lab và nguồn tham khảo."
+  },
+  {
+    "slug": "tu-truyen-que-em",
+    "title": "Tủ Truyện Quê Em",
+    "description": "Đọc truyện ngắn về gia đình, làng xóm và tuổi thơ, kèm bìa minh họa."
+  }
+]

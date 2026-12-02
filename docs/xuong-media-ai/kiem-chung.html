@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nhật ký chạy mẫu · Xưởng media với AI agents và MCP · Thư viện sách tiếng Việt">
+  <title>Nhật ký chạy mẫu · Xưởng media với AI agents và MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
+  <div>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phụ lục</p><h1>Nhật ký chạy mẫu</h1></header>
+        <p>Ngày 02/12/2026 tại <code>P:\videos</code>, trên AMD Radeon RX 9060 XT 16 GB. Các thời gian dưới đây là một lượt trên máy này, ghi từ hồ sơ từng job.</p>
+<h2>Xưởng và pipeline CPU</h2>
+<ul>
+<li><code>Run.cmd --help</code>, <code>doctor</code> và <code>projects</code> chạy thành công. <code>doctor</code> tìm được FFmpeg/FFprobe, Kdenlive và các tệp runtime/model được nêu trong sách.</li>
+<li><a href="lab/smoke.ps1">Bài thử CPU</a> sinh nguồn 6 giây, 640×360, 24 FPS. AIVE cắt hai đoạn theo plan tay. Bản dựng 3 giây có cả video và audio. Hai tệp timeline được xuất ra. Bản dựng 3 giây <em>(trong workspace gốc)</em> · <a href="lab/jobs/smoke-book-20261202/plan.json">Plan tay</a></li>
+</ul>
+<h2>Tài sản tổng hợp và teaser</h2>
+<ul>
+<li>FLUX.2 Klein 4B, 576×1024, seed 7, 4 steps. Khoảng 34 giây tính theo hồ sơ job. Kết quả có một mèo cam, cảnh màu nước và viền giấy sáng. Giữ viền cho bài mẫu. Hồ sơ ảnh <em>(trong workspace gốc)</em></li>
+<li>Wan Fun Inpaint 1.3B, 432×768, seed 7, 33 frame, 20 steps. Khoảng 5 phút 26 giây tính theo hồ sơ job. FFprobe xác nhận MP4 H.264, 16 FPS, 2,0625 giây. Quan sát ba frame cho thấy đầu mèo hạ và nghiêng. Bản dựng giữ frame cuối của đoạn đã dùng để tránh nhảy tư thế. Hồ sơ motion <em>(trong workspace gốc)</em></li>
+<li>ACE-Step 1.5 Turbo AIO sinh FLAC 20 giây với seed 7 và 8 steps. Khoảng 20 giây tính theo hồ sơ job. Bước enhance xuất WAV 48 kHz stereo, 20 giây. Hồ sơ nhạc <em>(trong workspace gốc)</em></li>
+<li>OmniVoice tạo WAV tiếng Việt khoảng 4,24 giây. Worker ghi 13 mốc từ bằng Whisper turbo ROCm. <code>Run.cmd transcribe --language vi</code> trên bản teaser nhận được đúng lời với dấu câu khác và gộp trong một segment. Mốc từng từ <em>(trong workspace gốc)</em> · Transcript teaser <em>(trong workspace gốc)</em></li>
+<li><a href="lab/assemble_teaser.py">Script dựng</a> đã chạy nhánh ảnh tĩnh, nhánh có motion và bản teaser với media thật của bài. Bản giao dài đúng 15 giây, H.264 1080×1920 ở 24 FPS, AAC 48 kHz stereo. FFmpeg giải mã hết tệp thành công. Loudness đo trên bản AAC là −20,28 LUFS và −4,10 dBTP. Đây là số đo của mix mẫu. Teaser <em>(trong workspace gốc)</em> · SRT <em>(trong workspace gốc)</em> · Manifest <em>(trong workspace gốc)</em></li>
+</ul>
+<h2>MCP và agent</h2>
+<ul>
+<li><a href="lab/mcp_check.py">Client kiểm thử</a> kết nối với <a href="lab/mcp_server.py">server</a> qua stdio bằng SDK 1.30.0. Đã kiểm phiên giao thức 2025-11-25, hai tool, resource, prompt, đọc dữ liệu có schema và từ chối ID <code>..</code>.</li>
+<li><a href="lab/edit_agent.py">Agent local</a> đọc transcript teaser qua MCP và dùng <code>Run.cmd chat</code> với <code>moe</code>. Agent đề xuất ứng viên 0–4,98 giây, trạng thái <code>needs_review</code>. Dựa trên mốc từ trong take, tiếng cuối có thể kéo tới khoảng 5,08 giây của bản teaser. Cần nới điểm out và nghe lại nếu dùng đề xuất này. <a href="lab/jobs/teaser-book-20261202/agent-proposal.json">Đề xuất agent</a></li>
+<li>Nhánh thiếu transcript cũng chạy được. Với nguồn smoke, agent lấy cảnh qua MCP và đề xuất 0–3 giây theo giới hạn đầu vào.</li>
+<li>Pipeline AIVE đã đi hết <code>analyze → transcribe → describe → plan → render → export</code> trên teaser. Plan gốc 0–4,98 giây được giữ lại. Plan dùng để render đặt điểm out 5,35 giây để chừa đệm sau lời. FFprobe đọc bản cắt 5,375 giây có H.264 và AAC. <code>draft.srt</code> tự sinh giữ mốc ASR của cue, còn SRT của teaser bàn giao dùng mốc căn từ. Vision <em>(trong workspace gốc)</em> · <a href="lab/jobs/teaser-book-20261202/plan-model.json">Plan gốc</a> · <a href="lab/jobs/teaser-book-20261202/plan.json">Plan đã sửa</a> · Bản cắt <em>(trong workspace gốc)</em></li>
+</ul>
+<h2>Phạm vi kiểm chứng</h2>
+<ul>
+<li>Đã kiểm tệp bàn giao bằng probing, giải mã và mốc từ. Mức nhạc theo loa thiết bị, chất lượng giọng theo tai người nghe và quyền dùng giọng tham chiếu cần được duyệt khi phát hành.</li>
+<li>File FCP7 XML đã được tạo. Việc nhập vào DaVinci Resolve và relink trên máy này còn chờ kiểm tra.</li>
+<li>Các nhánh bổ sung như SDXL, RealVisXL, bàn giao trên từng nền tảng và host MCP khác là hướng dẫn dựa trên mã và tài liệu nêu trong sách. Lượt kiểm này tập trung vào các nhánh cần cho teaser và bài cắt từ transcript.</li>
+</ul>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="phu-luc.html">Đọc trước · Nguồn và ghi chú kiểm chứng</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Xưởng media với AI agents và MCP</footer>
+</body>
+</html>

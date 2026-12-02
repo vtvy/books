@@ -1,0 +1,10 @@
+{
+  "job_id": "teaser-book-20261202",
+  "artifact": "transcript",
+  "time_base": "source_seconds",
+  "candidate_id": 1,
+  "start": 0.0,
+  "end": 4.98,
+  "reason": "Đoạn văn bản mô tả bối cảnh mở đầu tự nhiên, phù hợp với độ dài tối đa 6 giây.",
+  "status": "needs_review"
+}

@@ -54,6 +54,11 @@ h1 { margin: 0; font-size: clamp(2.35rem, 6vw, 4.75rem); letter-spacing: -.035em
 .toc-group li { margin: .45rem 0; }
 .toc > .toc-group, .book-card { max-width: 34rem; margin-top: 1.25rem; }
 .landing { min-height: 60vh; }
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.catalog-grid .book-card { max-width: none; margin: 0; }
+.toc-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1.25rem; }
+.toc-filter[hidden] { display: none; }
+.toc-filter input { min-width: 0; padding: .5rem .65rem; max-width: 100%; font: inherit; border: 1px solid var(--muted); color: inherit; background: var(--paper); }
 
 .reader { max-width: 74rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; display: grid; grid-template-columns: minmax(0, 49rem) minmax(14rem, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .reader > main { min-width: 0; grid-column: 1; grid-row: 1; }

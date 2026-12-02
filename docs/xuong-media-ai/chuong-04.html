@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4. Video sinh từ ảnh và từ văn bản · Xưởng media với AI agents và MCP · Thư viện sách tiếng Việt">
+  <title>4. Video sinh từ ảnh và từ văn bản · Xưởng media với AI agents và MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
+  <div>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần II · Tạo ảnh, chuyển động và âm thanh</p><h1>4. Video sinh từ ảnh và từ văn bản</h1></header>
+        <p>Mô hình video hiệu quả nhất trong bài này khi mỗi shot chỉ có một hành động. Ảnh tĩnh đã khóa màu, mèo và bố cục. Prompt chuyển động mô tả phần cần thay đổi, biên độ và máy quay. “Lau sậy lay nhẹ, mèo quay đầu chậm, camera cố định” cho phép xem từng chi tiết. Khi yêu cầu cùng lúc chạy, xoay máy, đổi ánh sáng và cắt cảnh, khó truy ngược nguyên nhân khi ảnh bị trôi.</p>
+<pre><code class="language-powershell">$project = 'buoi-chieu-ben-ao'
+$base = Join-Path $PWD 'projects\buoi-chieu-ben-ao\source\cover-base.png'
+.\Run.cmd video --project $project --input $base --prompt 'Locked camera. Reeds sway gently and the cat turns its head slowly. Keep the cat markings and framing.' --width 432 --height 768 --frames 33 --steps 20 --seed 7
+</code></pre>
+<p>Có <code>--input</code> sẽ chọn preset Wan Fun Inpaint 1.3B của workspace. Bỏ ảnh để dùng preset Wan2.1 T2V 1.3B. Tài liệu Wan gốc mô tả họ model, còn CLI và triển khai local xác định kích thước, checkpoint và tham số khả dụng. Preset chạy 16 FPS với frame <code>4n+1</code> trong khoảng 5–81. Theo quy ước đếm frame của video ở 16 FPS, 33 frame khoảng 2,0625 giây và 81 frame khoảng 5,0625 giây. Dùng FFprobe kiểm độ dài container khi đặt lên timeline. <a href="https://github.com/Wan-Video/Wan2.1">Wan2.1 upstream</a> · <a href="https://ffmpeg.org/ffprobe.html">FFprobe</a></p>
+<p>Nếu thử ở 432×768 gặp vấn đề, tạo một mẫu nhẹ hơn ở 288×512 và giữ 33 frame. Theo dõi thời gian nạp model, sampling và xử lý sau sampling. Trong lần chạy mẫu, job 432×768 mất khoảng 5 phút 26 giây, dù thanh 20 bước sampling hoàn tất sau khoảng 63 giây. Chờ tới khi hàng đợi xác nhận hoàn tất và có file. Mức độ chi tiết giảm khi giảm kích thước và phóng lên, vì vậy có thể dùng 288×512 để duyệt chuyển động trước. Kiểm frame đầu, giữa, cuối và xem ở tốc độ thường. Nếu mảng lông trôi giữa shot, giảm biên độ và dùng lại ảnh đầu. Nếu chuyển động vẫn lỗi sau hai lần, thay shot bằng ảnh tĩnh có chuyển động pan/zoom từ trình dựng.</p>
+<h3>ComfyUI trong hệ thống lớn hơn</h3>
+<p>Khi tự tích hợp ComfyUI, chuẩn bị workflow dạng API và chọn trước những node được phép chỉnh, chẳng hạn text prompt, seed và tên tệp. <code>POST /prompt</code> nhận graph, kiểm tra và trả <code>prompt_id</code> khi vào hàng đợi. Có thể theo dõi qua WebSocket hoặc truy vấn <code>/history/{prompt_id}</code>. Tệp output chỉ được coi là hoàn tất sau khi history có kết quả phù hợp và tệp tồn tại. Khi timeout, hãy xem <code>/queue</code> và <code>/history</code> trước khi nộp lại. Trong workspace này, gọi <code>Run.cmd video</code> để đi qua preset, khóa GPU và định tuyến output hiện có. Dùng kiến thức API để hiểu trạng thái, đọc log và thiết kế adapter về sau. <a href="https://docs.comfy.org/development/comfyui-server/comms_routes">ComfyUI Server API</a></p>
+<h3>Chọn cách làm theo shot</h3>
+<p>Dùng video quay thật khi phải thể hiện địa điểm, sản phẩm, con người hoặc hành động chính xác. Dùng T2V khi hình minh họa mới và không cần khớp ảnh gốc. Dùng I2V khi cần giữ cấu trúc từ ảnh đã duyệt. Dùng animatic ảnh tĩnh cho storyboard hoặc khi chuyển động AI làm mất nhất quán. Với 15 giây, một shot sinh khoảng 2 giây cạnh hai đoạn tĩnh đủ để học quy trình và giảm số lượt sinh.</p>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="chuong-03.html">Đọc trước · 3. Ảnh chủ đạo, biến thể và thumbnail</a><a href="chuong-05.html">Đọc tiếp · 5. Giọng đọc, nhạc và âm lượng</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Xưởng media với AI agents và MCP</footer>
+</body>
+</html>

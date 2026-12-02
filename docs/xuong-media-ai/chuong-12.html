@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="12. Mở rộng lên quy trình lặp · Xưởng media với AI agents và MCP · Thư viện sách tiếng Việt">
+  <title>12. Mở rộng lên quy trình lặp · Xưởng media với AI agents và MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
+  <div>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần V · Hoàn thành dự án</p><h1>12. Mở rộng lên quy trình lặp</h1></header>
+        <h3>Từ một video tới một series</h3>
+<p>Giữ một thư mục preset theo format. Ví dụ, dọc 15 giây cần khung 9:16, giọng bắt đầu ở giây 1 và nhạc fade cuối. Reply video phỏng vấn có dự trù hai cách mở và yêu cầu xác minh tên/số. Cập nhật preset khi có ba job thực chứng minh một quy tắc giúp tiết kiệm thời gian. Giữ vài job đại diện làm bài kiểm hồi quy khi đổi model hoặc workflow.</p>
+<p>Một thư mục bàn giao ví dụ có thể gồm:</p>
+<pre><code class="language-text">prompt/
+  brief.md
+  image-brief.txt
+review/
+  review-v1.md
+output/
+  teaser-v1.mp4
+  teaser-vi.srt
+  cover-v1.png
+  manifest.json
+</code></pre>
+<p>Với nhiều video, workflow có thể chạy kiểm file đầu vào trước, gom ASR thành một lượt, sau đó gom LLM lập plan hoặc chia nhóm sinh ComfyUI. Xếp mode GPU theo lượt. Ghi thời gian nạp, thời gian chạy và số bản được chọn. Khi một vùng công việc chậm, phân biệt chi phí chuyển model, chi phí suy luận và lượt người dựng chờ để đo đúng.</p>
+<h3>Xử lý lỗi theo triệu chứng</h3>
+<ul>
+<li><strong>Relative path báo thiếu dù file có thật.</strong> In ra đường dẫn tuyệt đối rồi gọi <code>Run.cmd</code> từ gốc. Launcher đổi thư mục bên trong.</li>
+<li><strong>Model có mặt nhưng nạp lỗi.</strong> Xác minh dung lượng, SHA-256 và yêu cầu workflow. Chạy một tác vụ nhỏ để cô lập vấn đề. Đường dẫn D: có thể trỏ qua junction sang P:.</li>
+<li><strong>ComfyUI không nhả job hoặc GPU đầy.</strong> Mở queue và chờ job hiện có. Nếu sinh video, thử giảm kích thước trước khi tăng FPS hay số frame. Tách vision review ra khỏi batch sinh.</li>
+<li><strong>LLM chọn đoạn ngoài biên hoặc trích sai lời.</strong> Kiểm transcript và <code>plan-requests</code>. Dựa trên timestamp đã xác minh và sửa tay trước khi render.</li>
+<li><strong>SRT lệch sau cắt.</strong> Kiểm file phụ đề tương ứng đúng revision của draft. Tính lại theo mapping nguồn sang timeline, rồi nghe các cue sát điểm cắt.</li>
+<li><strong>MCP tool xuất hiện nhưng gọi lỗi.</strong> Xem <code>available</code>, kiểm job nằm trong <code>lab/jobs</code> và tệp đúng tên. Chạy <code>mcp_check.py</code> để cô lập kết nối transport.</li>
+<li><strong>Đọc artifact quá lớn.</strong> Chia nguồn thành video ngắn ở bước chuẩn bị, hoặc thay server đọc JSON toàn bộ bằng cơ sở dữ liệu có chỉ mục khi triển khai dài hạn.</li>
+<li><strong>Kdenlive/Resolve không nhận timeline như mong đợi.</strong> Dùng MP4 sạch, SRT riêng và <code>plan.json</code> để dựng lại. Kiểm việc trao đổi timeline bằng một mẫu nhỏ trước khi phụ thuộc vào nó trong giao hàng.</li>
+</ul>
+<h3>Lộ trình bốn buổi</h3>
+<ol>
+<li><strong>Buổi 1 · Dựng CPU.</strong> Chạy smoke, đọc SHA và plan, đổi khoảng cắt trên job bài tập của bạn. Đầu ra là một bản nháp 3 giây bạn giải thích được bằng mốc nguồn.</li>
+<li><strong>Buổi 2 · Tạo tài sản.</strong> Chọn hai ảnh, một chuyển động và hai bản mix. Đầu ra là shot list và bộ asset duyệt có thông tin nguồn.</li>
+<li><strong>Buổi 3 · Từ transcript tới phụ đề.</strong> Dựng một đoạn từ clip tự quay. Đầu ra là draft, SRT đã nghe lại và plan giữ câu trọn ý.</li>
+<li><strong>Buổi 4 · Kết nối và bàn giao.</strong> Chạy MCP, cho agent đọc bối cảnh job, thực hiện một thay đổi được duyệt và giao teaser đủ file.</li>
+</ol>
+<p>Khi kết thúc, thử giao toàn bộ thư mục cho một người khác. Nếu họ tìm thấy nguồn, chạy lại smoke, đọc được thứ tự shot và sửa một mốc mà không hỏi bạn, quy trình đã có đủ tài liệu để dùng lại.</p>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="chuong-11.html">Đọc trước · 11. Dựng teaser 15 giây từ đầu đến cuối</a><a href="phu-luc.html">Đọc tiếp · Nguồn và ghi chú kiểm chứng</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Xưởng media với AI agents và MCP</footer>
+</body>
+</html>
