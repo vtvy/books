@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kiểm thử và phát hành · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>Kiểm thử và phát hành · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
+  <div>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần II · Máy chủ</p><h1>Kiểm thử và phát hành</h1></header>
+        <h2>Từ chạy trên máy đến một địa chỉ đọc được</h2>
+<p>Bản một thiết bị dùng HTML, CSS và JavaScript tĩnh nên có thể đưa lên GitHub Pages. Bản nhiều thiết bị cần máy chủ ứng dụng, cơ sở dữ liệu, chứng chỉ HTTPS, quản lý cấu hình và khôi phục dữ liệu. Chốt bản cần phát hành trước khi tạo môi trường. Giữ bộ ví dụ chứa dữ liệu giả để mọi người có thể tái hiện ca lỗi.</p>
+<h3>Danh sách quy trình</h3>
+<ol>
+<li>Chạy thử bằng HTTP cục bộ. Truy cập trang trực tiếp, tải lại và xem bảng Network. Với đường dẫn dưới tên repo, dùng liên kết tương đối cho các tệp cùng dự án.</li>
+<li>Dạy một người khác triển khai từ kho sạch. Với GitHub Pages chọn nhánh và thư mục nguồn trong Settings → Pages. Đưa bản tĩnh vào đúng thư mục và kiểm tra URL mà GitHub báo sau khi dựng.</li>
+<li>Trên trang trực tuyến, tạo ghi chú có dấu, tải lại, thu nhỏ màn hình, dùng bàn phím và thử dữ liệu lỗi. Kiểm tra lỗi JavaScript và yêu cầu HTTP thất bại.</li>
+<li>Lưu mã commit của bản đang chạy. Khi phát hiện lỗi, ghi môi trường, thao tác, kết quả mong đợi, kết quả thực tế rồi liên kết ca kiểm thử. Nếu bản có máy chủ, thử khôi phục một bản sao dữ liệu vào môi trường thử trước khi cần dùng thật.</li>
+</ol>
+<h3>Dự án cuối khóa</h3>
+<p>Bổ sung nút xóa có xác nhận và khả năng xuất JSON. Chạy ba ca sau: thêm rồi tải lại, tìm không ra rồi xóa bộ lọc, xóa một mục khi danh sách đang lọc. Ở ca thứ ba, giữ ID của mục cần xóa. Dùng vị trí trong kết quả lọc có thể làm mất một mục khác khi thứ tự dữ liệu gốc khác với thứ tự hiển thị.</p>
+<p>Giao bản thử cho một người chỉ với URL và hai nhiệm vụ “ghi việc ngày mai” và “tìm lại việc vừa ghi”. Họ phải hoàn thành được cả hai và chỉ ra cách biết rằng ghi chú đã lưu. Nếu họ hỏi “Việc của mình ở đâu?”, kiểm cách giao diện phản hồi và theo dõi tới bản sửa.</p>
+<p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Docs về cấu hình nguồn xuất bản</a></p>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="03-du-lieu.html">Đọc trước · SQL, API và đồng bộ dữ liệu</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>

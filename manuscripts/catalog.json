@@ -13,5 +13,10 @@
     "slug": "tu-truyen-que-em",
     "title": "Tủ Truyện Quê Em",
     "description": "Đọc truyện ngắn về gia đình, làng xóm và tuổi thơ, kèm bìa minh họa."
+  },
+  {
+    "slug": "web-va-ung-dung",
+    "title": "Thực hành web và ứng dụng",
+    "description": "Xây một ứng dụng ghi chép từ giao diện HTML đến dữ liệu, API, kiểm thử và triển khai."
   }
 ]

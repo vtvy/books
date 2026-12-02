@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JavaScript, trạng thái và dữ liệu cục bộ · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>JavaScript, trạng thái và dữ liệu cục bộ · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
+  <div>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần I · Trình duyệt</p><h1>JavaScript, trạng thái và dữ liệu cục bộ</h1></header>
+        <h2>Từ một lần bấm đến trạng thái có thể đọc lại</h2>
+<p>Trạng thái là mảng ghi chú. Khi người dùng lưu, ứng dụng tạo mảng kế tiếp, ghi nó xuống bộ nhớ cục bộ rồi vẽ lại danh sách. ID sinh một lần khi tạo. Sau này, dù đổi tiêu đề hay sắp xếp, ID vẫn được dùng để tìm đúng bản ghi.</p>
+<p>Tạo <code>app.js</code> bên cạnh tệp HTML của chương trước. Chạy <code>python -m http.server 8000 --bind 127.0.0.1</code> từ thư mục đó.</p>
+<pre><code class="language-js">const key = &quot;so-tay.v1&quot;;
+const form = document.querySelector(&quot;#ghi-chu&quot;);
+const list = document.querySelector(&quot;#ket-qua&quot;);
+const status = document.querySelector(&quot;#trang-thai&quot;);
+let notes = [];
+
+try {
+  const stored = JSON.parse(localStorage.getItem(key) ?? &quot;[]&quot;);
+  if (!Array.isArray(stored) || !stored.every(
+    (note) =&gt; note &amp;&amp; typeof note.id === &quot;string&quot; &amp;&amp;
+      typeof note.title === &quot;string&quot; &amp;&amp; typeof note.body === &quot;string&quot;
+  )) throw new Error(&quot;Dữ liệu sai cấu trúc&quot;);
+  notes = stored;
+} catch {
+  status.textContent = &quot;Không đọc được dữ liệu cũ. Cần sao lưu và kiểm tra.&quot;;
+  form.querySelector(&quot;button&quot;).disabled = true;
+}
+
+function render() {
+  const items = notes.map(({ title, body }) =&gt; {
+    const item = document.createElement(&quot;li&quot;);
+    const heading = document.createElement(&quot;h3&quot;);
+    const paragraph = document.createElement(&quot;p&quot;);
+    heading.textContent = title;
+    paragraph.textContent = body;
+    item.append(heading, paragraph);
+    return item;
+  });
+  list.replaceChildren(...items);
+}
+
+form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  event.preventDefault();
+  const data = new FormData(form);
+  const title = data.get(&quot;title&quot;).trim();
+  if (!title) {
+    status.textContent = &quot;Hãy nhập tiêu đề.&quot;;
+    form.elements.title.focus();
+    return;
+  }
+  const next = [{ id: crypto.randomUUID(), title, body: data.get(&quot;body&quot;) }, ...notes];
+  try {
+    localStorage.setItem(key, JSON.stringify(next));
+  } catch {
+    status.textContent = &quot;Chưa lưu được. Bạn có thể sao chép nội dung đang nhập.&quot;;
+    return;
+  }
+  notes = next;
+  form.reset();
+  render();
+  status.textContent = &quot;Đã lưu ghi chú.&quot;;
+  form.elements.title.focus();
+});
+render();
+</code></pre>
+<p>Chữ nhập vào được gán bằng <code>textContent</code> để trình duyệt hiển thị như văn bản. Bộ nhớ cục bộ được tách theo origin của trình duyệt. Mở cùng trang ở một địa chỉ hoặc hồ sơ trình duyệt khác sẽ thấy kho khác. Nội dung quan trọng cần cơ chế xuất và khôi phục.</p>
+<h3>Bài tập</h3>
+<p>Thêm một ô lọc. Dùng <code>trim()</code> và <code>toLocaleLowerCase(&quot;vi&quot;)</code> trên cả truy vấn và tiêu đề. Trả danh sách đầy đủ nếu truy vấn rỗng. Thử lưu tiêu đề “Tưới cây”, rồi tìm “CÂY”. Để thử lỗi dữ liệu, sao lưu giá trị thật của khóa trước, gán chuỗi <code>{</code> trong DevTools rồi tải lại. Bạn cần thấy lời nhắc và dữ liệu lỗi vẫn được giữ nguyên cho việc khôi phục.</p>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">MDN về localStorage</a></p>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="01-giao-dien.html">Đọc trước · Giao diện, accessibility và biểu mẫu</a><a href="03-du-lieu.html">Đọc tiếp · SQL, API và đồng bộ dữ liệu</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>

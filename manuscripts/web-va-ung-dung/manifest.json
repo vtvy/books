@@ -1,0 +1,24 @@
+{
+  "chapters": [
+    {
+      "id": "01-giao-dien",
+      "title": "Giao diện, accessibility và biểu mẫu",
+      "group": "Phần I · Trình duyệt"
+    },
+    {
+      "id": "02-trang-thai",
+      "title": "JavaScript, trạng thái và dữ liệu cục bộ",
+      "group": "Phần I · Trình duyệt"
+    },
+    {
+      "id": "03-du-lieu",
+      "title": "SQL, API và đồng bộ dữ liệu",
+      "group": "Phần II · Máy chủ"
+    },
+    {
+      "id": "04-phat-hanh",
+      "title": "Kiểm thử và phát hành",
+      "group": "Phần II · Máy chủ"
+    }
+  ]
+}

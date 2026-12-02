@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Giao diện, accessibility và biểu mẫu · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>Giao diện, accessibility và biểu mẫu · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
+  <div>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần I · Trình duyệt</p><h1>Giao diện, accessibility và biểu mẫu</h1></header>
+        <h2>Bắt đầu từ hai thao tác của người đọc</h2>
+<p>Người dùng mở ứng dụng để nhớ một việc và để tìm lại việc đã ghi. Vì vậy trang đầu có biểu mẫu ở trên và danh sách ở dưới. Nút lưu hoạt động bằng chuột, cảm ứng và bàn phím. Tiêu đề của ghi chú vẫn có nghĩa khi danh sách được đọc bằng công nghệ hỗ trợ. Viết hai kịch bản trước khi chọn thư viện giao diện: “Mở trang, ghi Tưới cây và lưu” và “Tìm từ cây, đọc lại ghi chú”.</p>
+<h3>Tạo khung HTML</h3>
+<p>Đặt đoạn sau vào <code>index.html</code>, điền khung HTML đầy đủ với <code>lang=&quot;vi&quot;</code>, UTF-8 và viewport. Tiêu đề trang xuất hiện ở tab, còn <code>h1</code> đặt tên cho màn hình.</p>
+<pre><code class="language-html">&lt;main&gt;
+  &lt;h1&gt;Sổ Tay&lt;/h1&gt;
+  &lt;form id=&quot;ghi-chu&quot;&gt;
+    &lt;label for=&quot;tieu-de&quot;&gt;Tiêu đề&lt;/label&gt;
+    &lt;input id=&quot;tieu-de&quot; name=&quot;title&quot; required maxlength=&quot;80&quot;&gt;
+    &lt;label for=&quot;noi-dung&quot;&gt;Nội dung&lt;/label&gt;
+    &lt;textarea id=&quot;noi-dung&quot; name=&quot;body&quot; maxlength=&quot;1000&quot;&gt;&lt;/textarea&gt;
+    &lt;button type=&quot;submit&quot;&gt;Lưu ghi chú&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p id=&quot;trang-thai&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;section aria-labelledby=&quot;danh-sach&quot;&gt;
+    &lt;h2 id=&quot;danh-sach&quot;&gt;Ghi chú của bạn&lt;/h2&gt;
+    &lt;ul id=&quot;ket-qua&quot;&gt;&lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;
+</code></pre>
+<p>Tên trường dùng trong dữ liệu, còn nhãn dùng cho người đọc. Bấm vào chữ “Tiêu đề” sẽ đưa con trỏ vào trường tương ứng. Trình duyệt chặn tiêu đề rỗng và báo lỗi ở trường. Khi lưu thành công, thông báo ngắn trong vùng trạng thái giúp cả người dùng trình đọc màn hình biết thao tác đã hoàn tất.</p>
+<p>CSS có thể bắt đầu bằng <code>main { max-width: 42rem; margin-inline: auto; padding: 1rem; }</code> và <code>form { display: grid; gap: .6rem; }</code>. Mở ở chiều rộng 320 px, phóng chữ 200%, thử Tab từ thanh địa chỉ vào biểu mẫu. Nếu dấu focus khó thấy, đặt <code>:focus-visible { outline: 3px solid currentColor; outline-offset: .2rem; }</code>.</p>
+<h3>Tự kiểm tra</h3>
+<p>Thử bấm Lưu khi bỏ trống tiêu đề, dùng Tab tới nút, rồi quay lại bằng Shift + Tab. Thử kích hoạt nhãn bằng chuột để kiểm tra mối nối. Ghi thứ tự focus và lỗi đã gặp. Một kết quả đạt là thứ tự trường tiêu đề, trường nội dung, nút lưu tương ứng với thứ tự đọc. Web có sẵn kiểm tra đầu vào phía trình duyệt. Chương dữ liệu sẽ lặp lại các ràng buộc ở máy chủ để bảo đảm tính nhất quán.</p>
+<p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms">MDN về biểu mẫu HTML</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility">MDN về khả năng tiếp cận</a></p>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="02-trang-thai.html">Đọc tiếp · JavaScript, trạng thái và dữ liệu cục bộ</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>

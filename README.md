@@ -10,6 +10,8 @@
 
 ## Biên tập và đọc thử
 
+[Lộ trình biên soạn và tự học qua sáu đợt](manuscripts/LO-TRINH-BIEN-SOAN.md)
+
 Sửa chương trong `manuscripts/bach-khoa-lap-trinh/manuscript/`. Manifest giữ thứ tự và mã tham chiếu. Nguồn cấp mục và chương đến từ `outline/`. Các tệp HTML trong `docs/` được tạo lại từ bản ghép Markdown.
 
 Các bộ còn lại lấy thứ tự từ `manuscripts/<tên-bộ>/manifest.json`. Tạo tệp `<id>.md` cho chương, thêm mã, tên chương và nhóm vào manifest rồi chạy build. Muốn thêm một bộ, tạo thêm `README.md` làm lời mở đầu và đăng ký bộ trong `manuscripts/catalog.json`. Chỉ liệt kê tài sản dành cho bản đọc công khai trong trường `assets`.
