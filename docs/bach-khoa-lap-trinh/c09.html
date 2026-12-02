@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>C09 — LLM, hệ sinh văn bản và ứng dụng AI có công cụ · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#c09.01">C09.01 — Mô hình sinh, retrieval và serving</a></li><li class="h3"><a href="#c09.01.01">C09.01.01 — Tokenizer, embeddings, attention và context window</a></li><li class="h3"><a href="#c09.01.02">C09.01.02 — Pretraining, instruction tuning, adapters và quantization</a></li><li class="h3"><a href="#c09.01.03">C09.01.03 — RAG, chunking, reranking và citations</a></li><li class="h2"><a href="#c09.02">C09.02 — Workflow, agent và đánh giá hệ thống</a></li><li class="h3"><a href="#c09.02.01">C09.02.01 — Tool calling, structured output và orchestration</a></li><li class="h3"><a href="#c09.02.02">C09.02.02 — Evaluations, hallucination, latency và chi phí</a></li><li class="h3"><a href="#c09.02.03">C09.02.03 — Prompt injection dưới góc phòng thủ, human approval và audit</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương C09</p><h1 id="tieu-de">LLM, hệ sinh văn bản và ứng dụng AI có công cụ</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST GenAI Profile</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Trợ lý hỗ trợ có hai bản của một hướng dẫn và một tài liệu admin. Người dùng hỏi mơ hồ rồi yêu cầu tạo ticket. Hệ thống cần tìm nguồn được phép, trả lời theo chứng cứ và kiểm tra quyền trước khi tác động.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Keyword search trả tài liệu, retrieval ngữ nghĩa mở thêm khả năng tìm theo ý và mô hình sinh tổng hợp. Công cụ làm được hành động, đồng thời tăng nhu cầu đặt quyền và kiểm soát chi phí ngoài mô hình.</p>
+<h2 id="c09.01">C09.01 — Mô hình sinh, retrieval và serving</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · <a href="https://arxiv.org/abs/2005.11401">RAG paper</a></p>
+<p>Theo dấu tài liệu qua retrieval, ngữ cảnh và đầu ra. Chọn phép đo tách được lỗi tìm khỏi lỗi diễn giải.</p>
+<h3 id="c09.01.01">C09.01.01 — Tokenizer, embeddings, attention và context window</h3>
+<p>Tokenizer tách chuỗi thành token theo mô hình. Embedding ánh xạ nội dung thành vector. Attention kết hợp thông tin theo cơ chế và phạm vi cho phép. Context window giới hạn input và output theo đặc tả. Ghi chi phí instruction, lịch sử và snippets. Thử đưa evidence ở các vị trí khác nhau để đo hành vi thực.</p>
+<p><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · <a href="https://arxiv.org/abs/2005.11401">RAG paper</a></p>
+<h3 id="c09.01.02">C09.01.02 — Pretraining, instruction tuning, adapters và quantization</h3>
+<p>Pretraining học mẫu trên dữ liệu lớn. Instruction tuning điều chỉnh tác vụ theo dạng hướng dẫn. Adapter cập nhật tập tham số phụ trợ. Quantization giảm độ chính xác biểu diễn để tiết kiệm bộ nhớ hoặc tính toán, ảnh hưởng tùy phần cứng và mô hình. Với thông tin đổi thường xuyên, thử đổi nguồn retrieval trước khi cập nhật tham số.</p>
+<p><a href="https://arxiv.org/abs/2106.09685">LoRA paper</a> · <a href="https://arxiv.org/abs/2210.17323">GPTQ paper</a></p>
+<h3 id="c09.01.03">C09.01.03 — RAG, chunking, reranking và citations</h3>
+<p>RAG lấy ứng viên theo từ khóa, vector hoặc hybrid. Chunking đặt ranh giới và metadata. Reranking sắp lại top ứng viên. Citation cần trỏ tới đoạn hỗ trợ kết luận, còn hiệu lực và người đọc có quyền. Với một câu có hai nguồn, đo retrieval recall, evidence trong prompt và groundedness riêng. Đừng để model trích link tồn tại nhưng không hỗ trợ kết luận.</p>
+<p><a href="https://arxiv.org/abs/2005.11401">RAG paper</a> · <a href="https://arxiv.org/abs/2104.08663">BEIR paper</a></p>
+<h2 id="c09.02">C09.02 — Workflow, agent và đánh giá hệ thống</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST GenAI Profile</a> · <a href="https://genai.owasp.org/">OWASP GenAI Security Project</a></p>
+<p>Khi kết nối công cụ, hợp đồng, quyền và kiểm tra phải do các thành phần thực thi giữ.</p>
+<h3 id="c09.02.01">C09.02.01 — Tool calling, structured output và orchestration</h3>
+<p>Tool calling cho mô hình đề xuất yêu cầu có schema. Vòng thực thi xác thực đầu vào, quyền, ngân sách và thời hạn. Tạo ticket có tác động, khác truy vấn tài liệu. Giữ correlation ID và kiểm khả năng lặp. Một structured output hợp schema vẫn có thể sai mã nghiệp vụ, nên lớp ứng dụng kiểm tiếp.</p>
+<p><a href="https://json-schema.org/specification">JSON Schema Specification</a> · <a href="https://modelcontextprotocol.io/specification/">MCP Specification</a></p>
+<h3 id="c09.02.02">C09.02.02 — Evaluations, hallucination, latency và chi phí</h3>
+<p>Golden dataset gồm ca đúng, mơ hồ, hết hạn, thiếu thông tin và phân quyền. Phân lỗi retrieval, suy diễn, dẫn nguồn và từ chối. Đo latency, chi phí và số lần gọi cùng chất lượng. Khi đổi phiên bản, chạy baseline và biến thể trên cùng fixture rồi đọc chênh theo nhóm. Xử lý trường hợp không đủ bằng chứng.</p>
+<p><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST GenAI Profile</a> · <a href="https://genai.owasp.org/">OWASP GenAI Security Project</a></p>
+<h3 id="c09.02.03">C09.02.03 — Prompt injection dưới góc phòng thủ, human approval và audit</h3>
+<p>Văn bản truy xuất là dữ liệu, có thể đến từ nguồn không đủ tin cậy. Thiết kế phòng thủ với kiểm quyền ngoài model và theo chủ thể. Hành động có tác động có thể cần người xác nhận. Audit ghi lý do và kết quả, tránh lưu bí mật bừa bãi. Kiểm tra rằng tài liệu ngoài quyền không vào prompt và dữ liệu nguồn không thực hiện được thao tác được kiểm soát.</p>
+<p><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST GenAI Profile</a> · <a href="https://genai.owasp.org/">OWASP GenAI Security Project</a></p>
+<h2>Một câu trả lời sai có thể hỏng ở ba nơi</h2>
+<p>Câu hỏi yêu cầu thời hạn trả hàng hiện hành. Bộ tìm kiếm trả hai đoạn: bản v1 ghi 14 ngày, bản v2 ghi 30 ngày. Nếu v2 chưa được lập chỉ mục, sửa nguồn và quá trình ingest. Nếu v2 có trong ứng viên nhưng bị loại khỏi prompt, xem lại bộ lọc phiên bản và xếp hạng. Nếu prompt chỉ có v2 mà câu trả lời vẫn ghi 14 ngày, đánh dấu lỗi diễn giải. Ba kết quả thử dẫn tới ba thay đổi khác nhau.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Dựng luồng hỏi đáp hai phiên bản tài liệu và quyền quản trị, đo retrieval và câu trả lời riêng. Mô phỏng tạo ticket với xác nhận và log hợp lệ.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="b09.html">B09</a> · <a href="c05.html">C05</a> · <a href="c08.html">C08</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="c08.html">Đọc trước · C08 — AI, khoa học dữ liệu và machine learning engineering</a><a href="d01.html">Đọc tiếp · D01 — ERP, dữ liệu chủ và quy trình doanh nghiệp</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

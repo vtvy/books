@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>C05 — Bảo mật ứng dụng và quản lý danh tính · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#c05.01">C05.01 — Mô hình đe dọa và phát triển an toàn</a></li><li class="h3"><a href="#c05.01.01">C05.01.01 — Asset, trust boundary, abuse case và risk</a></li><li class="h3"><a href="#c05.01.02">C05.01.02 — Input validation, output encoding và quản lý session</a></li><li class="h3"><a href="#c05.01.03">C05.01.03 — Vulnerability class, triage và khắc phục</a></li><li class="h2"><a href="#c05.02">C05.02 — Identity, authorization và cryptography ứng dụng</a></li><li class="h3"><a href="#c05.02.01">C05.02.01 — Mật khẩu, MFA, passkey và khôi phục tài khoản</a></li><li class="h3"><a href="#c05.02.02">C05.02.02 — Session, OAuth, OpenID Connect và federation</a></li><li class="h3"><a href="#c05.02.03">C05.02.03 — RBAC, ABAC, ReBAC và quyền tối thiểu</a></li><li class="h3"><a href="#c05.02.04">C05.02.04 — Hash, MAC, chữ ký, mã hóa và quản lý khóa</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương C05</p><h1 id="tieu-de">Bảo mật ứng dụng và quản lý danh tính</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://asvs.owasp.org/">OWASP ASVS</a> · <a href="https://pages.nist.gov/800-63-4/">NIST Digital Identity Guidelines</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Ứng dụng đơn hàng mở trang quản trị hoàn tiền cho nhiều cửa hàng. Nhân viên cần xử lý trong phạm vi được giao. Khi người dùng đổi vai trò hoặc xin khôi phục tài khoản, quyền có thể thay đổi. Mục tiêu của chương là ghi lại tài sản, đường đi dữ liệu và bằng chứng mỗi lớp thực hiện kiểm soát, rồi kiểm thử những trường hợp hệ thống phải từ chối.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Khi ứng dụng nhỏ và chỉ có một nhóm, mạng nội bộ hoặc quyền chung có thể được xem như đường biên. Khi hệ thống mở API, kết nối nhà cung cấp và có nhiều tenant, danh tính, quyền theo đối tượng và cách chứng minh yêu cầu hợp lệ phải được xác nhận ở từng lớp phù hợp. Điểm tiến bộ là biến yêu cầu bảo vệ thành hợp đồng và test có thể chạy theo thay đổi.</p>
+<h2 id="c05.01">C05.01 — Mô hình đe dọa và phát triển an toàn</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://owasp.org/www-community/Threat_Modeling">OWASP Threat Modeling</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></p>
+<p>Threat model bắt đầu từ thứ cần giữ và luồng dữ liệu, sau đó dùng kiểm thử phòng thủ để xác nhận các điều kiện từ chối.</p>
+<h3 id="c05.01.01">C05.01.01 — Asset, trust boundary, abuse case và risk</h3>
+<p>Tài sản gồm tiền, thông tin cá nhân và khả năng thay đổi quyền. Vẽ các thành phần: browser, API, kho phiên, hệ thống thanh toán và người duyệt. Đánh dấu điểm dữ liệu đổi phạm vi kiểm soát. Mô tả abuse case dưới dạng tác động cần ngăn, ví dụ hoàn tiền cho đơn ngoài cửa hàng của nhân viên, rồi ghi kiểm soát và bằng chứng. Chọn thứ tự xử lý theo độ nghiêm trọng, khả năng xảy ra, phạm vi ảnh hưởng và hiệu quả phát hiện. Làm mới mô hình khi thay đổi boundary hoặc cơ chế cấp quyền.</p>
+<p><a href="https://owasp.org/www-community/Threat_Modeling">OWASP Threat Modeling</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></p>
+<h3 id="c05.01.02">C05.01.02 — Input validation, output encoding và quản lý session</h3>
+<p>Validation xác nhận kiểu, kích thước, cấu trúc và các điều kiện nghiệp vụ trước khi dùng. Output encoding phụ thuộc vị trí dữ liệu đi vào, chẳng hạn văn bản HTML có cách xử lý khác URL. Dùng các API khi render và middleware của framework theo hợp đồng, giữ kiểm soát phía server cho hành động thực tế. Quản lý session gồm tạo, gia hạn, thu hồi và bảo vệ cookie dựa trên cấu hình hợp lý. Ca kiểm thử phòng thủ hữu ích có dữ liệu sai kiểu, session đã thu hồi và cookie được xử lý theo đúng phạm vi.</p>
+<p><a href="https://owasp.org/www-community/Threat_Modeling">OWASP Threat Modeling</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></p>
+<h3 id="c05.01.03">C05.01.03 — Vulnerability class, triage và khắc phục</h3>
+<p>Phân loại lỗ hổng theo nguyên nhân giúp tránh chỉ sửa đường thấy được. Lỗi kiểm quyền thường cần kiểm soát đối tượng ở nhiều entry point. Thư viện cũ cần biết thành phần có thực sự được dùng và mức phơi nhiễm. Lỗi cấu hình cần kiểm tra cách cấu hình được triển khai, theo dõi lệch và kiểm tra sau thay đổi. Một ticket triage ghi tài sản, điều kiện, ảnh hưởng, người phụ trách, bản sửa và bằng chứng hồi quy. Bảo vệ log và thông tin sự cố theo vai trò khi phối hợp.</p>
+<p><a href="https://owasp.org/www-community/Threat_Modeling">OWASP Threat Modeling</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></p>
+<h2 id="c05.02">C05.02 — Identity, authorization và cryptography ứng dụng</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://pages.nist.gov/800-63-4/">NIST Digital Identity Guidelines</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></p>
+<p>Tách ba câu hỏi: người dùng chứng minh danh tính bằng gì, phần mềm có quyền làm việc gì, và dữ liệu được bảo vệ ở biên nào.</p>
+<h3 id="c05.02.01">C05.02.01 — Mật khẩu, MFA, passkey và khôi phục tài khoản</h3>
+<p>Mật khẩu cần lưu bằng cơ chế chuyên cho password hashing với cấu hình đã xác minh. MFA thêm yếu tố bảo vệ, còn passkey sử dụng khóa công khai trong phạm vi thiết bị hoặc hệ sinh thái hỗ trợ và gắn với relying party. Quy trình khôi phục phải có mức kiểm chứng theo yêu cầu bảo đảm của hệ thống. Hãy trace đổi email, mất passkey và thu hồi phiên. Xác định yếu tố nào còn hiệu lực, cảnh báo đến đâu và hành động nhạy cảm nào yêu cầu xác thực lại.</p>
+<p><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST Authentication</a> · <a href="https://www.w3.org/TR/webauthn-3/">W3C WebAuthn</a></p>
+<h3 id="c05.02.02">C05.02.02 — Session, OAuth, OpenID Connect và federation</h3>
+<p>Session ứng dụng ghi quan hệ giữa một lần đăng nhập và yêu cầu sau đó. OAuth cung cấp cách ủy quyền quyền truy cập theo cấu hình. OpenID Connect bổ sung lớp thông tin xác thực danh tính qua provider. Khi API nhận token, kiểm tra signature, issuer, audience, thời hạn và các điều kiện theo profile hỗ trợ. Một token dùng cho client hoặc dịch vụ khác không trở thành bằng chứng truy cập hợp lệ cho API này. Federation chuyển một phần trách nhiệm xác thực sang IdP, vẫn cần mô hình quyền trong ứng dụng và xử lý khi người dùng rời tổ chức.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9700">RFC 9700</a> · <a href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect Core</a></p>
+<h3 id="c05.02.03">C05.02.03 — RBAC, ABAC, ReBAC và quyền tối thiểu</h3>
+<p>RBAC gắn quyền với vai trò. ABAC xét thuộc tính như chi nhánh, mức giao dịch và giờ làm việc. ReBAC diễn tả quan hệ như thành viên của nhóm sở hữu tài nguyên. Chọn mô hình thao tác hoàn tiền bằng chủ thể, hành động, tài nguyên và điều kiện. Tách quyền xem khỏi quyền duyệt, kiểm quyền tại API cho mọi tài nguyên, đặt thời điểm hiệu lực và đọc thay đổi quyền trong giới hạn độ trễ chấp nhận. Test ca một người có hai vai trò hoặc vừa chuyển sang đơn vị khác.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final">NIST ABAC</a> · <a href="https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/">Google Zanzibar paper</a></p>
+<h3 id="c05.02.04">C05.02.04 — Hash, MAC, chữ ký, mã hóa và quản lý khóa</h3>
+<p>Hash không khóa hỗ trợ nhận diện nội dung theo mô hình dùng phù hợp, nhưng một hash gửi cùng dữ liệu không chứng minh người gửi khi cả hai có thể bị thay. MAC xác minh tính toàn vẹn với khóa chung. Chữ ký dùng khóa bí mật và xác minh bằng khóa công khai. Mã hóa giữ bí mật, và cần thiết kế thêm tính toàn vẹn tùy primitive và giao thức. Dùng thư viện đã được thẩm định và theo dõi key ID, rotation, phạm vi giữ khóa, khả năng thu hồi và dữ liệu cần giải mã lại. Giả định kiểm thử là khóa cũ còn xác minh đúng trong giai đoạn chuyển nếu chính sách cho phép.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final">NIST Key Management</a> · <a href="https://developers.google.com/tink">Google Tink</a></p>
+<h2>Quyền duyệt gắn với từng cửa hàng</h2>
+<p>Lan có quyền duyệt hoàn tiền ở cửa hàng A. Đơn O8 thuộc cửa hàng B. Hệ thống xác thực phiên của Lan thành công, rồi tra chủ sở hữu O8 và đối chiếu quyền theo cửa hàng. Kết quả mong đợi là từ chối, số dư giữ nguyên và nhật ký lưu mã lý do. Lặp ca kiểm thử sau khi cấp quyền ở B và sau khi thu hồi để đo độ trễ áp dụng quyền.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Vẽ data flow và ma trận cho xem đơn, yêu cầu hoàn, duyệt và xác nhận. Kiểm tra quyền chéo tenant, sau thu hồi phiên và khi một người vừa có quyền đề xuất vừa có quyền duyệt. Xác nhận audit giữ đủ mốc, danh tính và mã quyết định.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a05.html">A05</a> · <a href="b02.html">B02</a> · <a href="b04.html">B04</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="c04.html">Đọc trước · C04 — SRE, observability và phục hồi sự cố</a><a href="c06.html">Đọc tiếp · C06 — Phòng thủ hạ tầng, an ninh chuỗi cung ứng và quyền riêng tư</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

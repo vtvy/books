@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>F01 — Chọn ngôn ngữ, framework và hệ công cụ theo bài toán · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f01.01">F01.01 — Hệ sinh thái web và dịch vụ</a></li><li class="h3"><a href="#f01.01.01">F01.01.01 — Java/Spring, .NET/ASP.NET Core và runtime được quản lý</a></li><li class="h3"><a href="#f01.01.02">F01.01.02 — Node.js, Deno, Bun, Express và NestJS</a></li><li class="h3"><a href="#f01.01.03">F01.01.03 — Python, Django/FastAPI, Ruby on Rails và Laravel</a></li><li class="h3"><a href="#f01.01.04">F01.01.04 — React, Vue, Angular, Svelte và meta-framework</a></li><li class="h2"><a href="#f01.02">F01.02 — Hệ sinh thái chuyên dụng</a></li><li class="h3"><a href="#f01.02.01">F01.02.01 — C/C++, Rust và Zig cho mã sát phần cứng</a></li><li class="h3"><a href="#f01.02.02">F01.02.02 — Go, Erlang/Elixir và hệ concurrent</a></li><li class="h3"><a href="#f01.02.03">F01.02.03 — Haskell, OCaml, Scala, Clojure và Prolog</a></li><li class="h3"><a href="#f01.02.04">F01.02.04 — R, Julia, MATLAB, Fortran và công cụ khoa học</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương F01</p><h1 id="tieu-de">Chọn ngôn ngữ, framework và hệ công cụ theo bài toán</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Đội chọn stack cho ba việc: API đặt lịch I/O nhiều, CLI import và UI quản trị. Ba nhóm đề xuất công nghệ mình quen. Chương này tạo một bộ so sánh dùng cùng dữ liệu, tiêu chí vận hành và thời gian học.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Chọn theo cú pháp thuận tay giúp khởi đầu. Khi sản phẩm cần nhiều môi trường và nhiều đội, runtime, công cụ, triển khai, khả năng tích hợp và hỗ trợ dài hạn quyết định chi phí thực.</p>
+<h2 id="f01.01">F01.01 — Hệ sinh thái web và dịch vụ</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://developer.mozilla.org/en-US/curriculum/">MDN Curriculum</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<p>Tách runtime, framework, build và môi trường chạy. Đánh giá cùng một use case.</p>
+<h3 id="f01.01.01">F01.01.01 — Java/Spring, .NET/ASP.NET Core và runtime được quản lý</h3>
+<p>Spring Boot và ASP.NET Core cung cấp cấu hình, DI, HTTP và quan sát trong hệ sinh thái riêng. So cách định phạm vi dependency, mô hình concurrency, cấu hình đóng gói và startup. Cùng chạy một API có một lần truy DB, đo CPU, RAM, latency và cách trace lỗi. Runtime được quản lý giúp quản lý bộ nhớ nhưng GC, warm-up và cấu hình vẫn có ảnh hưởng.</p>
+<p><a href="https://docs.spring.io/spring-boot/index.html">Spring Boot Reference</a> · <a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/">ASP.NET Core Fundamentals</a></p>
+<h3 id="f01.01.02">F01.01.02 — Node.js, Deno, Bun, Express và NestJS</h3>
+<p>Node.js, Deno và Bun là runtime có hệ công cụ khác nhau. Express hay NestJS cung cấp lớp tổ chức ứng dụng. Tách thao tác event loop, worker, build và package resolution. Với I/O nhiều, dùng workload có delay backend cố định, kiểm latency khi một task CPU nặng nằm chung. Chọn framework theo cấu trúc nhóm, tập plugin, type integration và hỗ trợ deploy.</p>
+<p><a href="https://nodejs.org/docs/latest/api/">Node.js Documentation</a> · <a href="https://docs.nestjs.com/">NestJS Documentation</a></p>
+<h3 id="f01.01.03">F01.01.03 — Python, Django/FastAPI, Ruby on Rails và Laravel</h3>
+<p>Django và Rails ưu tiên convention cho ứng dụng nghiệp vụ, FastAPI cung cấp cách tổ chức API Python theo mô hình của nó, Laravel thuộc hệ PHP. So migrations, admin, validation, web worker và async job. Với hệ ca làm, kiểm một màn CRUD, một báo cáo nặng và một công việc nền. Đánh giá thư viện và kỹ năng trực sự cố cùng tốc độ làm bản đầu.</p>
+<p><a href="https://docs.djangoproject.com/en/stable/">Django Documentation</a> · <a href="https://guides.rubyonrails.org/">Rails Guides</a></p>
+<h3 id="f01.01.04">F01.01.04 — React, Vue, Angular, Svelte và meta-framework</h3>
+<p>React tổ chức UI theo component và state, Vue theo mô hình reactivity và template, Angular cung cấp hệ tích hợp, Svelte chuyển nhiều công việc qua compile theo phiên bản. Meta-framework thêm routing và lựa chọn render. Thử cùng UX có URL filter, dialog và trang công khai. So server rendering, chi phí JavaScript, khả năng kiểm trợ năng và đường tiếp nhận người mới.</p>
+<p><a href="https://react.dev/learn">React Learn</a> · <a href="https://vuejs.org/guide/introduction.html">Vue Guide</a></p>
+<h2 id="f01.02">F01.02 — Hệ sinh thái chuyên dụng</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a></p>
+<p>Stack chuyên dụng có ưu điểm khi nhu cầu phù hợp và đội đủ năng lực giữ hợp đồng với phần còn lại.</p>
+<h3 id="f01.02.01">F01.02.01 — C/C++, Rust và Zig cho mã sát phần cứng</h3>
+<p>C/C++ cung cấp quyền kiểm trực tiếp layout và runtime theo toolchain. Rust đặt ràng buộc ownership. Zig có mô hình quản lý allocator và target. Chạy cùng CLI parse file và thư viện hệ, xem binary, memory, interop và tích hợp SDK. Kết luận cho từng OS và target build, vì lựa chọn có thể đổi khi thiết bị không hỗ trợ đủ công cụ.</p>
+<p><a href="https://docs.rust-embedded.org/book/">Rust Embedded Book</a> · <a href="https://ziglang.org/documentation/master/">Zig Language Reference</a></p>
+<h3 id="f01.02.02">F01.02.02 — Go, Erlang/Elixir và hệ concurrent</h3>
+<p>Go lấy goroutine và channel để tổ chức concurrency theo mô hình của runtime. Erlang/Elixir dùng process và supervision, giữ ranh giới lỗi và phục hồi. Dựng worker pool có lỗi tạm, đặt giới hạn mailbox hoặc queue và hành vi restart. So log, correlation và quyền sở hữu state, rồi chọn theo cách đội cần vận hành.</p>
+<p><a href="https://go.dev/blog/pipelines">Go Pipelines</a> · <a href="https://www.erlang.org/doc/system/design_principles.html">Erlang Design Principles</a></p>
+<h3 id="f01.02.03">F01.02.03 — Haskell, OCaml, Scala, Clojure và Prolog</h3>
+<p>Haskell, OCaml và Scala cung cấp các hướng kiểu và functional khác nhau. Clojure dùng cấu trúc dữ liệu và kiểu động theo hệ sinh thái. Prolog biểu đạt sự kiện và luật. Chọn một quy tắc phân lịch, thử biểu diễn trạng thái hợp lệ, kết quả lỗi và truy vấn. Đánh giá khả năng đọc của đội và công cụ thay đổi khi dữ liệu sản xuất đổi.</p>
+<p><a href="https://www.haskell.org/onlinereport/haskell2010/">Haskell Language Report</a> · <a href="https://www.swi-prolog.org/pldoc/man?section=quickstart">SWI-Prolog Manual</a></p>
+<h3 id="f01.02.04">F01.02.04 — R, Julia, MATLAB, Fortran và công cụ khoa học</h3>
+<p>R và Julia có hệ sinh thái phân tích hoặc tính số, MATLAB có môi trường và toolboxes, Fortran xuất hiện trong mã tính toán khoa học cần duy trì. So thư viện số, môi trường chạy, khả năng FFI và tái lập notebook. Chạy cùng một phép biến đổi ma trận với dữ liệu và tolerance cố định. Tách kết quả số học với chi phí cấu hình trước khi chọn.</p>
+<p><a href="https://docs.julialang.org/en/v1/manual/getting-started/">Julia Manual</a> · <a href="https://cran.r-project.org/manuals.html">R Manuals</a></p>
+<h2>Chọn runtime cho một lệnh nhập dữ liệu</h2>
+<p>Một lệnh chạy mỗi phút mất 800 ms khởi động và 200 ms xử lý. Nếu giữ tiến trình sống qua 60 lượt, tổng thời gian hai bước giảm từ 60 giây xuống 12,8 giây, với giả định dữ liệu và chi phí xử lý mỗi lượt giữ nguyên. Quyết định còn phụ thuộc bộ nhớ giữa các lượt và cách phục hồi khi tiến trình chết giữa tệp. Đưa cả hai chi phí vào bảng thử nghiệm trước khi chọn runtime.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Lập ma trận ứng viên cho API, CLI và UI. Mỗi ứng viên giữ cùng fixture, lưu version, build, đường observability và ràng buộc bàn giao. Báo một điều kiện đổi quyết định.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a09.html">A09</a> · <a href="b04.html">B04</a> · <a href="b05.html">B05</a> · <a href="b06.html">B06</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="e08.html">Đọc trước · E08 — Product engineering, đạo đức và vai trò Tech Lead</a><a href="f02.html">Đọc tiếp · F02 — Debugging, profiling và tối ưu đầu cuối</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

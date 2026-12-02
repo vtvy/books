@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>A09 — Ngôn ngữ, compiler, runtime và hệ sinh thái · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#a09.01">A09.01 — Compiler, runtime và kiểu</a></li><li class="h3"><a href="#a09.01.01">A09.01.01 — Token, parser, AST, semantic analysis và IR</a></li><li class="h3"><a href="#a09.01.02">A09.01.02 — Interpreter, AOT, JIT, linker, ABI và FFI</a></li><li class="h3"><a href="#a09.01.03">A09.01.03 — Static/dynamic typing, generics và variance</a></li><li class="h3"><a href="#a09.01.04">A09.01.04 — Stack, heap, GC, reference counting và ownership</a></li><li class="h2"><a href="#a09.02">A09.02 — Họ ngôn ngữ và tình huống chọn</a></li><li class="h3"><a href="#a09.02.01">A09.02.01 — C/C++, Rust và Zig cho systems</a></li><li class="h3"><a href="#a09.02.02">A09.02.02 — Java/Kotlin và C#/F# cho VM</a></li><li class="h3"><a href="#a09.02.03">A09.02.03 — JavaScript/TypeScript, Python, Ruby và PHP</a></li><li class="h3"><a href="#a09.02.04">A09.02.04 — Go, Elixir/Erlang, Scala, Haskell, OCaml và DSL</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương A09</p><h1 id="tieu-de">Ngôn ngữ, compiler, runtime và hệ sinh thái</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://craftinginterpreters.com/contents.html">Crafting Interpreters — tác giả</a> · <a href="https://llvm.org/docs/LangRef.html">LLVM Language Reference</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một plugin gửi số sang thư viện C, mã nguồn chỉ có lời gọi đơn giản nhưng chương trình trả lỗi. Trước khi sửa, theo dấu parse, kiểm kiểu, biểu diễn trung gian, liên kết và ABI. Sau đó chọn đã đến lúc đổi ngôn ngữ hay chỉ đổi biên tích hợp.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Assembly gần máy và đòi hỏi chăm sóc nhiều chi tiết. Ngôn ngữ cấp cao biểu diễn cấu trúc, kiểu và thông báo lỗi. IR, VM và runtime cho phép dùng chung tối ưu hoặc chọn khi biên dịch, đồng thời thêm các ranh giới vòng đời và công cụ.</p>
+<h2 id="a09.01">A09.01 — Compiler, runtime và kiểu</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://craftinginterpreters.com/contents.html">Crafting Interpreters</a> · <a href="https://llvm.org/docs/LangRef.html">LLVM IR</a></p>
+<p>Theo dấu chương trình từ văn bản đến runtime và đối chiếu bảo đảm của bộ kiểu.</p>
+<h3 id="a09.01.01">A09.01.01 — Token, parser, AST, semantic analysis và IR</h3>
+<p>Tokenizer tạo token, parser tạo AST theo grammar. Semantic analysis phân giải tên và kiểm quy tắc như kiểu. IR cho phép biểu diễn và tối ưu với dạng thuận cho compiler. Với <code>price + false</code>, lỗi ở lexer nếu kí hiệu sai, ở parser nếu không khớp grammar, hoặc ở kiểm kiểu nếu cú pháp hợp lệ mà phép cộng không nhận Boolean. Diagnostic giữ vị trí và vài ngữ cảnh hữu ích.</p>
+<p><a href="https://craftinginterpreters.com/contents.html">Crafting Interpreters</a> · <a href="https://llvm.org/docs/LangRef.html">LLVM IR</a></p>
+<h3 id="a09.01.02">A09.01.02 — Interpreter, AOT, JIT, linker, ABI và FFI</h3>
+<p>Interpreter thực hiện biểu diễn trực tiếp hoặc qua bytecode. AOT biên dịch trước khi chạy. JIT biên dịch trong lúc chạy, có thể dùng profile và cần warm-up. Linker nối ký hiệu và phần mã. ABI quy định cách truyền tham số, trả kết quả, layout và quy ước khác. FFI phải thống nhất kiểu, quyền sở hữu buffer và cách báo lỗi. Khi lời gọi qua ngôn ngữ bị lỗi, xác minh cả version binary và cả cách giữ vùng nhớ.</p>
+<p><a href="https://llvm.org/docs/ORCv2.html">LLVM ORC v2</a> · <a href="https://itanium-cxx-abi.github.io/cxx-abi/abi.html">Itanium C++ ABI</a></p>
+<h3 id="a09.01.03">A09.01.03 — Static/dynamic typing, generics và variance</h3>
+<p>Static typing kiểm nhiều điều trước lúc chạy. Dynamic typing áp kiểm theo runtime. Generic biểu diễn một cấu trúc làm việc với nhiều kiểu. Variance hỏi quan hệ kiểu của container khi kiểu phần tử thay đổi. Nếu cho xem container ghi được của Mèo như container ghi được của Động vật, caller có thể chèn Chó và làm hỏng cam kết. API chỉ đọc có nhiều khả năng cho covariance theo hệ kiểu, tùy đặc tả.</p>
+<p><a href="https://docs.oracle.com/javase/specs/">Java Language Specification</a> · <a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a></p>
+<h3 id="a09.01.04">A09.01.04 — Stack, heap, GC, reference counting và ownership</h3>
+<p>Stack thường giữ frame lời gọi. Heap cung cấp vùng cấp phát với vòng đời linh hoạt. GC có thể theo khả năng truy cập từ roots, còn reference counting thu khi số tham chiếu về 0 và cần cơ chế bổ sung cho chu trình. Ownership đặt quy tắc quyền sở hữu và mượn. Khi thiết kế FFI, chỉ rõ bên nào giải phóng bộ nhớ và dữ liệu còn tồn tại tới callback nào.</p>
+<p><a href="https://go.dev/doc/gc-guide">Go GC Guide</a> · <a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html">Rust Ownership</a></p>
+<p>Các bước dịch, liên kết và quản lý vòng đời trở thành tiêu chí lựa chọn ngôn ngữ khi một chương trình phải gọi thư viện do đội khác cung cấp.</p>
+<h2 id="a09.02">A09.02 — Họ ngôn ngữ và tình huống chọn</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a></p>
+<p>Đánh giá ngôn ngữ theo cách triển khai, thư viện, vận hành và năng lực nhóm.</p>
+<h3 id="a09.02.01">A09.02.01 — C/C++, Rust và Zig cho systems</h3>
+<p>C và C++ có khả năng kiểm layout và liên thông rộng, đi kèm trách nhiệm quản lý an toàn nhiều hơn ở các phần mã liên quan. Rust áp ownership và borrowing với giới hạn công cụ. Zig có cách quản lý cấp phát và build hướng systems. Để chọn, đánh giá platform mục tiêu, khả năng tích hợp C ABI, công cụ chẩn đoán và ranh giới với mã không an toàn. Đừng suy kết quả hiệu năng từ tên ngôn ngữ.</p>
+<p><a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html">Rust Ownership</a> · <a href="https://ziglang.org/documentation/master/">Zig Language Reference</a></p>
+<h3 id="a09.02.02">A09.02.02 — Java/Kotlin và C#/F# cho VM</h3>
+<p>Java/Kotlin có thể đi vào JVM; C#/F# vào hệ .NET trong các cấu hình thông dụng. Bytecode hoặc IL đi qua runtime, cùng với thư viện, GC và công cụ triển khai của nền. Một số hệ có AOT hoặc mục tiêu ngoài VM. Chạy cùng ví dụ I/O với các điều kiện khởi động, footprint và observability. Tính tương thích runtime và packaging quan trọng như cú pháp.</p>
+<p><a href="https://docs.oracle.com/javase/specs/">JVM Specification</a> · <a href="https://ecma-international.org/publications-and-standards/standards/ecma-335/">ECMA-335 CLI</a></p>
+<h3 id="a09.02.03">A09.02.03 — JavaScript/TypeScript, Python, Ruby và PHP</h3>
+<p>JavaScript có mô hình task và event loop theo runtime. TypeScript bổ sung kiểm kiểu trước khi chạy. Python, Ruby và PHP dùng các cơ chế đóng gói, môi trường thực thi và mô hình server khác nhau. Chọn dựa trên concurrency theo framework, thư viện miền, dependency, khả năng kiểm thử và quản trị phiên bản. Đề bài I/O và tính toán có thể cho hai kết luận riêng.</p>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">MDN JavaScript Guide</a> · <a href="https://packaging.python.org/en/latest/">Python Packaging</a></p>
+<h3 id="a09.02.04">A09.02.04 — Go, Elixir/Erlang, Scala, Haskell, OCaml và DSL</h3>
+<p>Go dùng goroutine và channel trong thiết kế concurrent. Erlang/Elixir sử dụng process và supervision theo nền. Scala, Haskell và OCaml có các định hướng functional và thực thi khác nhau. DSL giới hạn ngôn ngữ theo miền, có thể dễ kiểm hơn nếu phạm vi gọn. Lập prototype cùng một luật rồi so biểu diễn kiểu, cơ chế lỗi, khả năng kiểm đúng và chi phí vận hành.</p>
+<p><a href="https://go.dev/ref/spec">Go Language Specification</a> · <a href="https://www.erlang.org/doc/system/ref_man_processes.html">Erlang Processes</a></p>
+<h2>Ví dụ có lời giải</h2>
+<p>Một hàm native trả con trỏ tới buffer dùng lại ở mỗi lần gọi. Plugin giữ con trỏ để hiển thị sau đó. Lần gọi thứ hai ghi nội dung mới vào cùng vùng nhớ, khiến kết quả lần đầu đổi dù plugin không sửa. Chữ ký hàm có thể hoàn toàn khớp ABI. Hợp đồng còn phải quy định hiệu lực của con trỏ và lúc caller cần sao chép.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Viết interpreter cho biểu thức số và một lỗi kiểu có vị trí. Trace một lời gọi qua C ABI ở mức thành phần. Lập quyết định công nghệ cho plugin theo vòng đời, chi phí khởi động và tích hợp.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a04.html">A04</a> · <a href="a06.html">A06</a> · <a href="a08.html">A08</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="a08.html">Đọc trước · A08 — Lý thuyết tính toán, tối ưu và tính toán số</a><a href="a10.html">Đọc tiếp · A10 — Concurrency, parallelism và hiệu năng tính toán</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

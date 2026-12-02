@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>E01 — Đồ họa máy tính, game, mô phỏng và XR · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#e01.01">E01.01 — Geometry, rendering và GPU</a></li><li class="h3"><a href="#e01.01.01">E01.01.01 — Vector 2D/3D, transform, camera và projection</a></li><li class="h3"><a href="#e01.01.02">E01.01.02 — Rasterization, shader, texture, lighting và ray tracing</a></li><li class="h3"><a href="#e01.01.03">E01.01.03 — Asset pipeline, animation, audio và profiling frame</a></li><li class="h2"><a href="#e01.02">E01.02 — Game engine, multiplayer và XR</a></li><li class="h3"><a href="#e01.02.01">E01.02.01 — Game loop, fixed timestep, collision và ECS</a></li><li class="h3"><a href="#e01.02.02">E01.02.02 — Replication, prediction, reconciliation và matchmaking</a></li><li class="h3"><a href="#e01.02.03">E01.02.03 — AR/VR, spatial tracking, input và comfort</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương E01</p><h1 id="tieu-de">Đồ họa máy tính, game, mô phỏng và XR</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://docs.vulkan.org/guide/latest/">Khronos Vulkan Guide</a> · <a href="https://docs.godotengine.org/en/stable/">Godot Documentation</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một cảnh 3D có vật đi qua sàn, camera quay và âm thanh bị giật khi tải texture. Khi chơi qua mạng, hai máy thấy nhân vật cách nhau một chút. Chương này tách frame hiển thị, trạng thái mô phỏng, truyền mạng và input.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Điểm ảnh tính bằng CPU và cách vẽ cố định phù hợp cảnh đơn giản. GPU và shader mở nhiều giai đoạn có thể lập trình. Engine nối rendering với asset, vật lý, audio và mạng. Mỗi lớp có tốc độ và chi phí riêng.</p>
+<h2 id="e01.01">E01.01 — Geometry, rendering và GPU</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://docs.vulkan.org/guide/latest/">Khronos Vulkan Guide</a></p>
+<p>Theo dấu hình học đến pixel và xác định dữ liệu đi qua các tầng.</p>
+<h3 id="e01.01.01">E01.01.01 — Vector 2D/3D, transform, camera và projection</h3>
+<p>Vector biểu diễn vị trí hoặc hướng. Model transform đặt vật từ hệ địa phương sang thế giới. View transform đưa điểm về hệ camera. Projection đổi sang clip space; sau chia phối cảnh và viewport, ta có tọa độ màn hình theo quy ước nền. Giữ thứ tự nhân, handedness và đơn vị. Một camera quay có thể làm object di chuyển trên màn dù tọa độ world không đổi.</p>
+<p><a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">Khronos glTF Specification</a></p>
+<h3 id="e01.01.02">E01.01.02 — Rasterization, shader, texture, lighting và ray tracing</h3>
+<p>Rasterization chuyển primitive thành ứng viên fragment; shader tính phần dữ liệu theo pipeline. Texture lấy mẫu vật liệu hoặc dữ liệu khác, lighting dùng tham số môi trường và bề mặt theo mô hình. Ray tracing lần tương tác qua tia và cấu trúc tăng tốc. So độ trung thực cùng chi phí dựng cảnh, số mẫu, noise và frame time. Nhiều hệ kết hợp các phương pháp.</p>
+<p><a href="https://docs.vulkan.org/guide/latest/">Khronos Vulkan Guide</a></p>
+<h3 id="e01.01.03">E01.01.03 — Asset pipeline, animation, audio và profiling frame</h3>
+<p>Asset pipeline nhập, chuyển đổi, nén và phân phối dữ liệu. Animation nội suy pose hoặc điều khiển trạng thái; audio có cadence và buffer riêng. Khi load texture bắt đầu frame chậm, tách thời gian đọc, giải nén, upload và đợi GPU. Profile CPU/GPU có thể chỉ những vùng khác nhau; đo lúc warm cache và lúc asset mới.</p>
+<p><a href="https://docs.godotengine.org/en/stable/">Godot Documentation</a> · <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">Khronos glTF Specification</a></p>
+<h2 id="e01.02">E01.02 — Game engine, multiplayer và XR</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://docs.godotengine.org/en/stable/">Godot Documentation</a> · <a href="https://www.khronos.org/openxr/">Khronos OpenXR</a></p>
+<p>Nhịp mô phỏng, nhịp hình và nhịp cập nhật mạng có thể khác. Chọn mô hình để sai lệch có thể kiểm soát.</p>
+<h3 id="e01.02.01">E01.02.01 — Game loop, fixed timestep, collision và ECS</h3>
+<p>Game loop đọc input, cập nhật mô phỏng và dựng hình. Fixed timestep giúp vật lý nhận bước thời gian ổn định; render có thể nội suy giữa trạng thái mô phỏng. Collision làm việc với hình đại diện và broad/narrow phase tùy engine. ECS tổ chức state và logic theo component/system để tách cách lưu và xử lý. Kiểm hành vi khi frame mất lâu và số bước catch-up bị giới hạn.</p>
+<p><a href="https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html">Godot Idle and Physics Processing</a> · <a href="https://docs.unity3d.com/Packages/com.unity.entities@1.0/manual/index.html">Unity Entities</a></p>
+<h3 id="e01.02.02">E01.02.02 — Replication, prediction, reconciliation và matchmaking</h3>
+<p>Server authoritative quyết định state chung theo mô hình. Client prediction có thể phản hồi trước khi nhận server. Reconciliation áp kết quả xác nhận rồi tái thực hiện input còn chờ theo thiết kế. Replication chọn state, rate và phạm vi quan tâm. Matchmaking chọn điều kiện phiên như độ trễ, kỹ năng và chờ. Dựng ví dụ server trả state cũ để thấy vì sao phải giữ thứ tự input.</p>
+<p><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine">Unreal Engine Networking Overview</a></p>
+<h3 id="e01.02.03">E01.02.03 — AR/VR, spatial tracking, input và comfort</h3>
+<p>AR/VR dùng tracking đầu, tay hoặc môi trường ở nhiều hệ tọa độ. Giữ ngân sách frame phù hợp với thiết bị và giảm hành vi có thể gây khó chịu. Khi mất tracking, dừng hoặc hạ trải nghiệm ở mức an toàn theo ứng dụng, cho trạng thái rõ. Input cần xem thiết bị, thao tác thay thế và quyền truy cập cảm biến.</p>
+<p><a href="https://www.khronos.org/openxr/">Khronos OpenXR</a></p>
+<h2>Tách nhịp mô phỏng khỏi nhịp vẽ</h2>
+<p>Một vật di chuyển đều 6 m/s. Mô phỏng chạy 60 bước/giây, mỗi bước tăng 0,1 m. Nếu ứng dụng chỉ vẽ được 30 khung/giây nhưng vẫn thực hiện đủ hai bước mô phỏng giữa hai khung, sau một giây vật đi 6 m. Nếu vô tình cập nhật đúng một bước trên mỗi lần vẽ, vật chỉ đi 3 m. Lỗi nhìn giống vấn đề tốc độ đồ họa, nhưng bắt nguồn từ nơi đặt phép cập nhật trạng thái.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Theo dấu một điểm từ model space đến màn hình. Thu frame profile có tải asset, bật fixed timestep và mô phỏng mạng trễ. Ghi bước bị vượt budget và kịch bản mất tracking.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a02.html">A02</a> · <a href="a03.html">A03</a> · <a href="a10.html">A10</a> · <a href="b07.html">B07</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="d17.html">Đọc trước · D17 — Dịch vụ khách hàng, quản trị nội dung và tự động hóa marketing</a><a href="e02.html">Đọc tiếp · E02 — Embedded, real-time, IoT và robotics</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

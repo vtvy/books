@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>B09 — NoSQL, tìm kiếm và kho dữ liệu chuyên dụng · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#b09.01">B09.01 — Key-value, document và wide-column</a></li><li class="h3"><a href="#b09.01.01">B09.01.01 — Key-value cache, TTL, eviction và invalidation</a></li><li class="h3"><a href="#b09.01.02">B09.01.02 — Document, aggregate embedding và truy vấn</a></li><li class="h3"><a href="#b09.01.03">B09.01.03 — Wide-column, partition key, LSM và compaction</a></li><li class="h2"><a href="#b09.02">B09.02 — Graph, search, time series và vector</a></li><li class="h3"><a href="#b09.02.01">B09.02.01 — Graph model và traversal</a></li><li class="h3"><a href="#b09.02.02">B09.02.02 — Inverted index, BM25, analyzer và relevance</a></li><li class="h3"><a href="#b09.02.03">B09.02.03 — Time series, retention, downsampling và cardinality</a></li><li class="h3"><a href="#b09.02.04">B09.02.04 — ANN vector search, hybrid và recall@k</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương B09</p><h1 id="tieu-de">NoSQL, tìm kiếm và kho dữ liệu chuyên dụng</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html">AWS Database Decision Guide</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một trang sản phẩm cần đọc nhanh, tìm từ đồng nghĩa và hiển thị lịch sử cảm biến. Cơ sở dữ liệu quan hệ giữ bản ghi giao dịch có thẩm quyền. Chương này xét tải nào đáng dùng kho chuyên dụng và làm sao quản lý bản sao, độ mới và lỗi.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Tệp hoặc một DB chung giản lược vận hành, nhưng tải tìm kiếm, bộ nhớ đệm và chuỗi thời gian có đặc tính khác. Kho chuyên dụng chọn data model và index theo workload, cùng trách nhiệm đồng bộ, backup và quản trị quyền mới.</p>
+<h2 id="b09.01">B09.01 — Key-value, document và wide-column</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://redis.io/docs/latest/develop/data-types/">Redis Data Types</a> · <a href="https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/">Apache Cassandra Data Modeling</a></p>
+<p>Bắt đầu từ access pattern, kích thước, tỷ lệ ghi và mô hình consistency.</p>
+<h3 id="b09.01.01">B09.01.01 — Key-value cache, TTL, eviction và invalidation</h3>
+<p>Key-value truy theo khóa, phù hợp cache khi có nguồn gốc rõ. TTL giới hạn tuổi, eviction giải phóng bộ nhớ, invalidation đồng bộ với thay đổi theo mức. Nhiều request đồng thời sau hết hạn có thể stampede. Thử cache miss với hot key và áp cơ chế gộp làm mới hoặc jitter TTL theo thiết kế. Định nghĩa phục vụ dữ liệu cũ khi nguồn lỗi.</p>
+<p><a href="https://redis.io/docs/latest/develop/reference/eviction/">Redis Eviction</a></p>
+<h3 id="b09.01.02">B09.01.02 — Document, aggregate embedding và truy vấn</h3>
+<p>Document embed tiện khi dữ liệu thường đọc và sửa như một aggregate vừa giới hạn kích thước. Reference phù hợp khi có vòng đời độc lập hoặc quan hệ nhiều-nhiều. So lượng đọc và write amplification khi đổi dữ liệu chung. Index truy vấn theo field cần chọn từ workload. Một document phân mảnh sau khi tăng kích thước có thể làm read chậm theo hệ đã chọn.</p>
+<p><a href="https://www.mongodb.com/docs/manual/data-modeling/">MongoDB Data Modeling</a></p>
+<h3 id="b09.01.03">B09.01.03 — Wide-column, partition key, LSM và compaction</h3>
+<p>Wide-column chọn partition key theo cách đọc. Nếu một tenant tạo phần lớn dữ liệu, một partition có thể nóng. LSM gom ghi rồi compact các cấu trúc làm tăng số byte ghi hoặc ảnh hưởng read. Theo dõi partition size, skew và compaction. Hệ phù hợp cho append theo khóa còn cần chiến lược sang ngày mới và cleanup.</p>
+<p><a href="https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html">Apache Cassandra Storage Engine</a></p>
+<h2 id="b09.02">B09.02 — Graph, search, time series và vector</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://neo4j.com/docs/cypher-manual/current/">Neo4j Cypher Manual</a> · <a href="https://www.elastic.co/docs/reference/elasticsearch">Elasticsearch Reference</a></p>
+<p>Mỗi index phục vụ truy vấn và cách chấm điểm riêng. So với baseline đúng trước khi tối ưu.</p>
+<h3 id="b09.02.01">B09.02.01 — Graph model và traversal</h3>
+<p>Graph model lưu node, cạnh và thuộc tính. Truy đường đi nhiều bước nhanh hay chậm phụ thuộc fan-out và filter. Nếu một node có hàng triệu cạnh, truy không giới hạn có thể không phù hợp. Chọn hướng traversal, độ sâu, loại cạnh và quyền theo nhu cầu. So với truy vấn quan hệ của một đồ thị nhỏ để hiểu giá trị thực.</p>
+<p><a href="https://neo4j.com/docs/cypher-manual/current/">Neo4j Cypher Manual</a></p>
+<h3 id="b09.02.02">B09.02.02 — Inverted index, BM25, analyzer và relevance</h3>
+<p>Inverted index nối token tới tài liệu. Analyzer quyết định tách từ, chuẩn hóa và biến thể. BM25 xếp theo khớp từ trong điều kiện cụ thể, khác filter facet hoặc business ranking. Dùng truy vấn có tên tiếng Việt, lỗi gõ và từ đồng nghĩa để so. Chấm relevance trên bộ nhãn thay vì chỉ nhìn điểm do engine sinh.</p>
+<p><a href="https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-queries">Elasticsearch Full Text Queries</a></p>
+<h3 id="b09.02.03">B09.02.03 — Time series, retention, downsampling và cardinality</h3>
+<p>Chuỗi thời gian được lập theo thời điểm và nhãn. Retention giới hạn dữ liệu, downsampling giữ kết quả tóm tắt dùng cho kỳ dài. Label ID thiết bị hoặc request có thể tạo số series cao. Tính số tổ hợp và chọn dimension cần thật. Khi tổng hợp, đừng trung bình các phân vị; giữ thống kê hoặc cấu trúc đủ theo mục tiêu.</p>
+<p><a href="https://prometheus.io/docs/prometheus/latest/storage/">Prometheus Storage</a></p>
+<h3 id="b09.02.04">B09.02.04 — ANN vector search, hybrid và recall@k</h3>
+<p>ANN tìm hàng xóm gần đúng theo vector, đánh đổi recall với latency và tài nguyên. Đo recall@k theo kết quả gần nhất chính xác hoặc theo chuẩn đã chọn. Hybrid ghép từ khóa và vector theo cơ chế điểm. Filter quyền và nhóm phải được áp đúng lúc với top K. Đánh giá theo nhóm query và đo riêng khi dữ liệu tăng hoặc embedding đổi.</p>
+<p><a href="https://github.com/pgvector/pgvector">pgvector</a> · <a href="https://www.elastic.co/docs/solutions/search/vector/knn">Elasticsearch kNN</a></p>
+<h2>Đo chất lượng tìm kiếm trên một truy vấn</h2>
+<p>Giả sử phép tìm chính xác trả ba mã gần nhất là A, B, C. Chỉ mục gần đúng trả B, D, A. Có hai mã chung nên recall@3 so với tập chuẩn là 2/3. Đo lại sau khi tăng mức tìm kiếm của chỉ mục, giữ nguyên vector, bộ lọc và tập dữ liệu. Nếu truy vấn theo tenant, tập chuẩn cũng phải được lọc theo cùng tenant. Dùng tập chuẩn toàn hệ thống sẽ trộn sai quyền truy cập với sai số của thuật toán.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Chọn ba workload và mô tả index, nguồn có thẩm quyền, độ mới, chi phí và giao thức phục hồi. Dựng ca cache stampede và đánh giá search theo một bộ nhãn.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a07.html">A07</a> · <a href="b08.html">B08</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="b08.html">Đọc trước · B08 — Cơ sở dữ liệu quan hệ và SQL</a><a href="c01.html">Đọc tiếp · C01 — Hệ phân tán và thiết kế hệ thống</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

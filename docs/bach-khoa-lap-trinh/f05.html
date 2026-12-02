@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>F05 — Tin học nghiên cứu, dữ liệu học thuật và khoa học sự sống · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f05.01">F05.01 — Dữ liệu nghiên cứu và phép tính tái lập</a></li><li class="h3"><a href="#f05.01.01">F05.01.01 — Workflow, container, provenance và dataset versioning</a></li><li class="h3"><a href="#f05.01.02">F05.01.02 — Metadata, DOI, repository và điều khoản chia sẻ</a></li><li class="h3"><a href="#f05.01.03">F05.01.03 — Dữ liệu tham chiếu, định dạng và phân tích thống kê</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương F05</p><h1 id="tieu-de">Tin học nghiên cứu, dữ liệu học thuật và khoa học sự sống</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://www.grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/dms">NIH Data Sharing</a> · <a href="https://www.commonwl.org/v1.2/">Common Workflow Language</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một nhóm khác muốn chạy lại phân tích từ bộ dữ liệu công bố nhưng file đã đổi và notebook không ghi phiên bản thư viện. Chương này bảo toàn đầu vào, phương pháp, metadata và khả năng diễn giải bằng dữ liệu tổng hợp.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Tệp cá nhân và notebook hỗ trợ khám phá. Workflow và repository cho phép tái chạy với phiên bản cố định và biết kết quả nào dựa trên dữ liệu nào. Tái lập cũng cần hiểu giả định đo.</p>
+<h2 id="f05.01">F05.01 — Dữ liệu nghiên cứu và phép tính tái lập</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.commonwl.org/v1.2/">Common Workflow Language</a> · <a href="https://schema.datacite.org/">DataCite Metadata Schema</a></p>
+<p>Ghi vừa đủ để chạy lại, đối chiếu dữ liệu và tuân thủ điều khoản chia sẻ.</p>
+<h3 id="f05.01.01">F05.01.01 — Workflow, container, provenance và dataset versioning</h3>
+<p>Workflow mô tả job, đầu vào, đầu ra và dependency. Container có thể đóng gói môi trường, nhưng dữ liệu và tham số vẫn cần định danh. Dataset versioning giữ snapshot hoặc digest. Provenance lưu nguồn, biến đổi, công cụ và thời điểm. Chạy lại trên máy khác kiểm hash khi deterministic, hoặc tolerance với số học khác platform.</p>
+<p><a href="https://www.commonwl.org/v1.2/">Common Workflow Language</a> · <a href="https://schema.datacite.org/">DataCite Metadata Schema</a></p>
+<h3 id="f05.01.02">F05.01.02 — Metadata, DOI, repository và điều khoản chia sẻ</h3>
+<p>Metadata mô tả tác giả, thời điểm, phương pháp, định dạng, phiên bản và license. DOI giúp trỏ đối tượng theo cơ chế, vẫn cần xem DOI dẫn phiên bản cụ thể hay landing page tổng. Repository áp quyền, embargo và thông tin cách trích. Kiểm một người đọc độc lập có tìm được đơn vị đo và điều kiện sử dụng.</p>
+<p><a href="https://www.commonwl.org/v1.2/">Common Workflow Language</a> · <a href="https://schema.datacite.org/">DataCite Metadata Schema</a></p>
+<h3 id="f05.01.03">F05.01.03 — Dữ liệu tham chiếu, định dạng và phân tích thống kê</h3>
+<p>Dữ liệu tham chiếu có phiên bản và điều kiện ứng dụng. Kiểm field, đơn vị, mã thiếu, nguồn và phương pháp thu trước khi chọn phân tích. Ví dụ dùng dữ liệu tổng hợp để thử thống kê với nhóm khác nhau và missingness, ghi giả định độc lập hoặc phân phối. Chính sách chia sẻ tách thông tin công khai khỏi những gì chỉ dùng nội bộ.</p>
+<p><a href="https://www.ncbi.nlm.nih.gov/geo/">NCBI GEO</a> · <a href="https://www.grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/dms">NIH Data Sharing</a></p>
+<h2>Tái lập trung bình sau một lần thay dữ liệu</h2>
+<p>Ba lần đo cho kết quả 4, 5 và 9 mg. Trung bình là 6 mg. Khi phòng thí nghiệm sửa lần cuối thành 6 mg, trung bình mới là 5 mg. Lưu phiên bản bảng đầu vào, đơn vị, quy tắc làm tròn và mã tính cho từng lần công bố. Người đọc có thể tái tạo cả hai kết quả và truy nguyên chênh lệch về đúng phép đo.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Tạo workflow hai bước với dữ liệu giả lập, manifest phiên bản và metadata. Chạy lại và ghi tiêu chí kết quả. Đưa cho một người khác thử tìm đơn vị và phép biến đổi.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="c07.html">C07</a> · <a href="e03.html">E03</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="f04.html">Đọc trước · F04 — SaaS, enterprise onboarding và quá trình chuyển hệ thống</a><a href="f06.html">Đọc tiếp · F06 — Nền tảng tính toán chuyên dụng và mô hình triển khai mới</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

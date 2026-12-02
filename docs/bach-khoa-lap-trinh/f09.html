@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>F09 — Phân phối phần mềm, dependency governance và đa nền tảng · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f09.01">F09.01 — Package, compatibility và phân phối</a></li><li class="h3"><a href="#f09.01.01">F09.01.01 — Dependency graph, lockfile, registry và cache</a></li><li class="h3"><a href="#f09.01.02">F09.01.02 — SemVer, deprecation, API/ABI compatibility và LTS</a></li><li class="h3"><a href="#f09.01.03">F09.01.03 — Cross-compilation, artifact signing và auto-update</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương F09</p><h1 id="tieu-de">Phân phối phần mềm, dependency governance và đa nền tảng</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://semver.org/">Semantic Versioning</a> · <a href="https://reproducible-builds.org/docs/">Reproducible Builds</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Hai ứng dụng cùng dùng một thư viện. Bản mới bỏ field và làm client cũ lỗi; một thiết bị kiến trúc khác lại tải binary sai. Chương này đi từ đồ thị phụ thuộc đến tương thích và đường cập nhật.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Trao binary trực tiếp phù hợp số ít máy, nhưng khó truy provenance và hợp đồng. Registry, versioning và công cụ cập nhật giúp giữ đường phân phối có thể kiểm.</p>
+<h2 id="f09.01">F09.01 — Package, compatibility và phân phối</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://semver.org/">Semantic Versioning</a> · <a href="https://reproducible-builds.org/docs/">Reproducible Builds</a></p>
+<p>Phân phối sản phẩm là hợp đồng theo version, target, nguồn và khả năng trở về trạng thái dùng được.</p>
+<h3 id="f09.01.01">F09.01.01 — Dependency graph, lockfile, registry và cache</h3>
+<p>Dependency graph phân trực tiếp và bắc cầu, có runtime, build hoặc test. Lockfile ghi cách giải theo hệ sinh thái. Registry phân phối và giữ metadata. Cache tăng tốc nhưng cần key từ cấu hình và source có nghĩa. Lập inventory phần thực sự đi vào artifact, kiểm sự khác nhau giữa tệp được lock, package cài và binary phát hành.</p>
+<p><a href="https://semver.org/">Semantic Versioning</a> · <a href="https://reproducible-builds.org/docs/">Reproducible Builds</a></p>
+<h3 id="f09.01.02">F09.01.02 — SemVer, deprecation, API/ABI compatibility và LTS</h3>
+<p>SemVer dùng version phụ thuộc khái niệm public API và quy ước. ABI compatibility xét binary đã build, khác source API. Deprecation công bố đường chuyển, mốc và metric sử dụng. Một bản LTS có hỗ trợ theo chính sách riêng. Đặt contract test cho client cũ, gửi cảnh báo thích hợp và có điều kiện ngừng hỗ trợ theo dữ kiện.</p>
+<p><a href="https://semver.org/">Semantic Versioning</a> · <a href="https://reproducible-builds.org/docs/">Reproducible Builds</a></p>
+<h3 id="f09.01.03">F09.01.03 — Cross-compilation, artifact signing và auto-update</h3>
+<p>Cross-compilation chọn target OS/arch, toolchain và dependency native. Artifact signing xác minh nguồn theo chính sách. Auto-update kiểm version, kênh, target, toàn vẹn, quyền và dữ liệu cũ. Đặt cơ chế thử có thể dừng, lưu trạng thái cập nhật và đường recovery nếu tải hỏng. Phân biệt cập nhật lại bản cũ với hạ version trái chính sách.</p>
+<p><a href="https://theupdateframework.github.io/specification/latest/">The Update Framework Specification</a> · <a href="https://pkg.go.dev/cmd/go">Go Build Documentation</a></p>
+<h2>Giữ cho phiên bản cũ đọc được sự kiện mới</h2>
+<p>Bản 1 nhận sự kiện gồm mã đơn và số tiền. Bản 2 thêm đơn vị tiền tệ. Nếu dữ liệu cũ từng dùng nhiều loại tiền, tự điền VND sẽ làm sai lịch sử. Thử bốn cặp giữa hai phiên bản bên ghi và hai phiên bản bên đọc. Với bản ghi thiếu đơn vị, dùng thông tin có thể truy nguyên từ đơn gốc hoặc đưa vào hàng chờ xử lý. Ghi điều kiện nâng cấp và hạ phiên bản vào quyết định phát hành.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Tạo ma trận target và phiên bản. Thử client cũ với cả hai API và kiểm cho thiết bị mẫu chỉ nhận được bản phù hợp. Mô phỏng cập nhật hỏng.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a09.html">A09</a> · <a href="b01.html">B01</a> · <a href="c02.html">C02</a> · <a href="c06.html">C06</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="f08.html">Đọc trước · F08 — Thuật toán nâng cao và cấu trúc dữ liệu theo workload</a><a href="tra-cuu.html">Đọc tiếp · Phụ lục phạm vi, ranh giới và thuật ngữ</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

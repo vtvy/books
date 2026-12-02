@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>B06 — Mobile native, đa nền tảng và phát hành · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#b06.01">B06.01 — Native Android và iOS</a></li><li class="h3"><a href="#b06.01.01">B06.01.01 — Android Activity, Fragment, ViewModel và Compose</a></li><li class="h3"><a href="#b06.01.02">B06.01.02 — UIKit, SwiftUI, data flow và Swift Concurrency</a></li><li class="h3"><a href="#b06.01.03">B06.01.03 — Permission, deep link, push và background work</a></li><li class="h2"><a href="#b06.02">B06.02 — Đa nền tảng, dữ liệu và release</a></li><li class="h3"><a href="#b06.02.01">B06.02.01 — React Native Bridge, JSI, Fabric, TurboModules và Expo</a></li><li class="h3"><a href="#b06.02.02">B06.02.02 — Flutter, platform channels và Kotlin Multiplatform</a></li><li class="h3"><a href="#b06.02.03">B06.02.03 — Offline sync, secure storage, signing và staged rollout</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương B06</p><h1 id="tieu-de">Mobile native, đa nền tảng và phát hành</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://developer.android.com/topic/architecture">Android App Architecture</a> · <a href="https://developer.apple.com/documentation/swiftui">Apple SwiftUI</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Người dùng sửa hồ sơ trong thang máy và xoay máy khi request còn chạy. Android cũng có thể dừng process khi app ở nền. Phiên bản iOS cần hiển thị cùng hợp đồng nghiệp vụ. Bài học bắt đầu từ một câu hỏi cụ thể: bản nhập dở được lưu ở đâu, ai giữ yêu cầu đang chạy và màn hình nào nhận kết quả sau khi xoay máy?</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Ứng dụng native truyền thống thường trộn view, callback và trạng thái. Khi màn hình được tạo lại, instance giữ callback cũ có thể dẫn đến lỗi. UI declarative mô tả view từ state, thuận lợi nếu phân biệt state ngắn hạn với dữ liệu lưu lâu. Công cụ đa nền tảng chia sẻ UI hoặc logic để giảm lặp, vẫn phải tích hợp vòng đời, tài nguyên và quy trình phân phối của từng hệ điều hành.</p>
+<h2 id="b06.01">B06.01 — Native Android và iOS</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://developer.android.com/topic/architecture">Android App Architecture</a> · <a href="https://developer.apple.com/documentation/uikit">Apple UIKit</a></p>
+<p>Trace riêng vòng đời object UI, tác vụ và dữ liệu. Chọn nơi đặt state theo thời gian nó cần tồn tại.</p>
+<h3 id="b06.01.01">B06.01.01 — Android Activity, Fragment, ViewModel và Compose</h3>
+<p>Activity có thể bị hủy và tạo lại khi thay đổi cấu hình. Với Fragment, đời sống view và đời sống Fragment là hai phạm vi khác nhau. ViewModel phù hợp cho state gắn màn qua recreation và công việc theo scope của nó, nhưng không tự tồn tại qua process death. Dữ liệu quan trọng cần được phục hồi qua lưu trữ, còn SavedStateHandle phù hợp cho state cần khôi phục có kích thước hợp lý. Trong Compose, <code>remember</code> phụ thuộc composition, <code>rememberSaveable</code> dựa trên cơ chế khôi phục state hỗ trợ. Hãy ghi điểm tạo request, cancellation và nơi kết quả được quan sát. UI mới đọc state phù hợp thay vì tác vụ cập nhật một View instance cũ.</p>
+<p><a href="https://developer.android.com/guide/components/activities/activity-lifecycle">Android Activity Lifecycle</a> · <a href="https://developer.android.com/develop/ui/compose/state">Android Compose State</a></p>
+<h3 id="b06.01.02">B06.01.02 — UIKit, SwiftUI, data flow và Swift Concurrency</h3>
+<p>UIKit quản lý các đối tượng view và view controller theo lifecycle. SwiftUI xây giao diện từ state và định danh, rồi đối chiếu để cập nhật. Giá trị mô tả View có thể được tạo lại, còn state liên quan tới identity của phần cây. Khi danh sách dùng định danh không ổn định, state có thể chuyển vị trí hoặc reset. Swift Concurrency có task và cancellation hợp tác. Task gắn với view có thể nhận tín hiệu hủy khi view bỏ, nhưng tác vụ chạy bên dưới cũng cần quan sát hủy và giữ quy tắc cập nhật UI trên phạm vi thích hợp.</p>
+<p><a href="https://developer.apple.com/documentation/swiftui">Apple SwiftUI</a> · <a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/">Swift Concurrency</a></p>
+<h3 id="b06.01.03">B06.01.03 — Permission, deep link, push và background work</h3>
+<p>Xin quyền khi tác vụ cần, cho phép người dùng từ chối và hiển thị đường thay thế. Deep link cần route hợp lệ, kiểm tra tham số và xác thực quyền trước khi hiển thị dữ liệu. Push mang tín hiệu hoặc dữ liệu đã được cho phép, không nên mặc định là bản ghi cuối hay luôn được giao. Background work có giới hạn năng lượng và lịch của hệ điều hành. Thiết kế nhận đề nghị tác vụ, xem trạng thái có thể trễ, chạy lại được và có đường làm mới khi app quay về foreground.</p>
+<p><a href="https://developer.android.com/develop/background-work/background-tasks">Android Background Tasks</a> · <a href="https://developer.apple.com/documentation/backgroundtasks">Apple Background Tasks</a></p>
+<h2 id="b06.02">B06.02 — Đa nền tảng, dữ liệu và release</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://reactnative.dev/architecture/landing-page">React Native Architecture</a> · <a href="https://docs.flutter.dev/resources/architectural-overview">Flutter Architectural Overview</a></p>
+<p>Từ một luồng dữ liệu, đánh giá phần có thể chia sẻ và những contract thuộc riêng Android, iOS hoặc hệ điều phối build.</p>
+<h3 id="b06.02.01">B06.02.01 — React Native Bridge, JSI, Fabric, TurboModules và Expo</h3>
+<p>React Native đời cũ giao tiếp JS–native qua bridge với mô hình lời gọi và dữ liệu truyền qua ranh giới. JSI cung cấp giao diện tích hợp runtime JS với native. Fabric là kiến trúc rendering, TurboModules chuyển cách cung cấp native modules. Khi trace gọi chức năng camera, phân biệt lời gọi module với vòng render mới. Expo bổ sung công cụ, SDK và lựa chọn build. Một development build có thể chứa native code riêng, khác tập module cố định có sẵn trong Expo Go. Kiểm tra nền tảng, native dependencies và quy tắc rebuild trước khi quy lỗi cho JS.</p>
+<p><a href="https://reactnative.dev/architecture/landing-page">React Native Architecture</a> · <a href="https://docs.expo.dev/develop/development-builds/introduction/">Expo Development Builds</a></p>
+<h3 id="b06.02.02">B06.02.02 — Flutter, platform channels và Kotlin Multiplatform</h3>
+<p>Flutter đưa lớp UI dùng chung qua bộ framework và engine, trao đổi API nền qua cơ chế như platform channel. Kotlin Multiplatform cho chia sẻ logic, network và data layer, đồng thời giữ hoặc chia sẻ UI theo lựa chọn. Đánh giá dựa trên module cụ thể. Nếu cần tích hợp scanner native tại kho, đo thời gian truyền dữ liệu, cách hủy tác vụ và công cụ debug ở hai platform. Mức dùng chung nhiều làm giảm một nhóm công việc, nhưng yêu cầu đội hiểu bridge hoặc interface và tự đảm bảo trải nghiệm hai nền.</p>
+<p><a href="https://docs.flutter.dev/resources/architectural-overview">Flutter Architectural Overview</a> · <a href="https://kotlinlang.org/docs/multiplatform.html">Kotlin Multiplatform</a></p>
+<h3 id="b06.02.03">B06.02.03 — Offline sync, secure storage, signing và staged rollout</h3>
+<p>Offline-first thường có cache hoặc kho cục bộ và nhật ký thao tác chờ đồng bộ. Mỗi thay đổi có ID và version phù hợp để xử lý gửi lại, server có chính sách xung đột. Dùng secure storage phù hợp cho token, cùng chính sách đăng xuất và khôi phục. Ký build và staged rollout bảo vệ đường phân phối và giới hạn đối tượng nhận bản mới theo platform. Khôi phục hoặc dừng rollout cần xem client cũ vẫn gọi được API hay không. Không giả định có thể hạ cấp mọi máy ngay khi có sự cố.</p>
+<p><a href="https://developer.android.com/topic/architecture/data-layer/offline-first">Android Offline-first</a> · <a href="https://developer.android.com/studio/publish/app-signing">Android App Signing</a></p>
+<h2>Ai nhận kết quả sau khi xoay máy?</h2>
+<p>Activity A mở màn hình hồ sơ và đăng ký quan sát trạng thái. Trong ví dụ này, ViewModel sở hữu request. Khi xoay máy, A bị hủy, B được tạo và đăng ký quan sát cùng ViewModel. Kết quả đi vào state, rồi B hiển thị khi lifecycle cho phép. Nếu viết callback giữ thẳng View của A thì callback vẫn nhắm tới A. Nếu hệ điều hành kết thúc cả process, ViewModel mất theo. Trường hợp đó cần nguồn dữ liệu bền hoặc thông tin đủ tải lại hồ sơ.</p>
+<p><strong>Hình B06-1. Đường đi của kết quả khi xoay màn hình.</strong> ViewModel giữ yêu cầu trong lần tạo lại Activity do thay đổi cấu hình. Activity B quan sát trạng thái do ViewModel công bố.</p>
+<figure><img src="../assets/b06.png" alt="Activity A yêu cầu tải hồ sơ qua ViewModel. Khi xoay máy, Activity A bị hủy và Activity B quan sát ViewModel. Repository trả hồ sơ về ViewModel, rồi Activity B nhận trạng thái có dữ liệu." loading="lazy"><figcaption><a href="../assets/b06.png">Mở sơ đồ ở kích thước đầy đủ</a></figcaption></figure>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Dựng luồng sửa hồ sơ local-first. Thu lifecycle log khi xoay màn và khi process bị tạo lại. Gửi một thay đổi offline, đăng nhập lại rồi kết nối. Trạng thái kỳ vọng là draft được khôi phục theo chính sách, một update được áp và conflict có thông báo. Ghi scheme ký và điều kiện dừng rollout trong bản thiết kế.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a04.html">A04</a> · <a href="a06.html">A06</a> · <a href="b04.html">B04</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="b05.html">Đọc trước · B05 — Frontend web, trình duyệt và trải nghiệm</a><a href="b07.html">Đọc tiếp · B07 — HCI, desktop, CLI và công cụ cho lập trình viên</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

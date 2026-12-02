@@ -1,0 +1,821 @@
+{
+  "formatVersion": 1,
+  "partOrder": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "chapters": [
+    {
+      "id": "A01",
+      "title": "Lịch sử máy tính và tư duy tính toán",
+      "outline": "outline/a01-history-computing.md",
+      "manuscript": "manuscript/a01-history-computing.md",
+      "connections": [],
+      "sections": 2,
+      "topics": 4
+    },
+    {
+      "id": "A02",
+      "title": "Toán rời rạc, logic và xác suất",
+      "outline": "outline/a02-math-logic.md",
+      "manuscript": "manuscript/a02-math-logic.md",
+      "connections": [
+        "A01"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "A03",
+      "title": "Biểu diễn dữ liệu và kiến trúc máy tính",
+      "outline": "outline/a03-representations-hardware.md",
+      "manuscript": "manuscript/a03-representations-hardware.md",
+      "connections": [
+        "A01",
+        "A02"
+      ],
+      "sections": 2,
+      "topics": 7
+    },
+    {
+      "id": "A04",
+      "title": "Hệ điều hành, Unix và lưu trữ",
+      "outline": "outline/a04-os-storage.md",
+      "manuscript": "manuscript/a04-os-storage.md",
+      "connections": [
+        "A03"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "A05",
+      "title": "Mạng máy tính và giao thức Internet",
+      "outline": "outline/a05-networks.md",
+      "manuscript": "manuscript/a05-networks.md",
+      "connections": [
+        "A03",
+        "A04"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "A06",
+      "title": "Lập trình từ chương trình đầu tiên",
+      "outline": "outline/a06-programming-basics.md",
+      "manuscript": "manuscript/a06-programming-basics.md",
+      "connections": [
+        "A01",
+        "A03"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "A07",
+      "title": "Cấu trúc dữ liệu và thuật toán",
+      "outline": "outline/a07-data-structures-algorithms.md",
+      "manuscript": "manuscript/a07-data-structures-algorithms.md",
+      "connections": [
+        "A02",
+        "A06"
+      ],
+      "sections": 2,
+      "topics": 7
+    },
+    {
+      "id": "A08",
+      "title": "Lý thuyết tính toán, tối ưu và tính toán số",
+      "outline": "outline/a08-theory-numerical.md",
+      "manuscript": "manuscript/a08-theory-numerical.md",
+      "connections": [
+        "A02",
+        "A07"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "A09",
+      "title": "Ngôn ngữ, compiler, runtime và hệ sinh thái",
+      "outline": "outline/a09-languages-compilers.md",
+      "manuscript": "manuscript/a09-languages-compilers.md",
+      "connections": [
+        "A04",
+        "A06",
+        "A08"
+      ],
+      "sections": 2,
+      "topics": 8
+    },
+    {
+      "id": "A10",
+      "title": "Concurrency, parallelism và hiệu năng tính toán",
+      "outline": "outline/a10-concurrency-parallel.md",
+      "manuscript": "manuscript/a10-concurrency-parallel.md",
+      "connections": [
+        "A04",
+        "A06",
+        "A07"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "B01",
+      "title": "Quy trình kỹ thuật phần mềm và cộng tác",
+      "outline": "outline/b01-engineering-workflow.md",
+      "manuscript": "manuscript/b01-engineering-workflow.md",
+      "connections": [
+        "A06"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "B02",
+      "title": "Thiết kế mã, mô hình miền và bảo trì",
+      "outline": "outline/b02-design-maintainability.md",
+      "manuscript": "manuscript/b02-design-maintainability.md",
+      "connections": [
+        "A06",
+        "B01"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "B03",
+      "title": "Kiểm thử, phân tích và xác minh",
+      "outline": "outline/b03-testing-verification.md",
+      "manuscript": "manuscript/b03-testing-verification.md",
+      "connections": [
+        "A06",
+        "A08",
+        "B01"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "B04",
+      "title": "Backend, API và tích hợp",
+      "outline": "outline/b04-backend-api.md",
+      "manuscript": "manuscript/b04-backend-api.md",
+      "connections": [
+        "A05",
+        "A06",
+        "B02"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "B05",
+      "title": "Frontend web, trình duyệt và trải nghiệm",
+      "outline": "outline/b05-web-frontend.md",
+      "manuscript": "manuscript/b05-web-frontend.md",
+      "connections": [
+        "A05",
+        "A06",
+        "B04"
+      ],
+      "sections": 2,
+      "topics": 7
+    },
+    {
+      "id": "B06",
+      "title": "Mobile native, đa nền tảng và phát hành",
+      "outline": "outline/b06-mobile.md",
+      "manuscript": "manuscript/b06-mobile.md",
+      "connections": [
+        "A04",
+        "A06",
+        "B04"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "B07",
+      "title": "HCI, desktop, CLI và công cụ cho lập trình viên",
+      "outline": "outline/b07-ux-desktop-tools.md",
+      "manuscript": "manuscript/b07-ux-desktop-tools.md",
+      "connections": [
+        "A06",
+        "B01"
+      ],
+      "sections": 2,
+      "topics": 4
+    },
+    {
+      "id": "B08",
+      "title": "Cơ sở dữ liệu quan hệ và SQL",
+      "outline": "outline/b08-relational-data.md",
+      "manuscript": "manuscript/b08-relational-data.md",
+      "connections": [
+        "A04",
+        "A07",
+        "B02"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "B09",
+      "title": "NoSQL, tìm kiếm và kho dữ liệu chuyên dụng",
+      "outline": "outline/b09-specialized-stores.md",
+      "manuscript": "manuscript/b09-specialized-stores.md",
+      "connections": [
+        "A07",
+        "B08"
+      ],
+      "sections": 2,
+      "topics": 7
+    },
+    {
+      "id": "C01",
+      "title": "Hệ phân tán và thiết kế hệ thống",
+      "outline": "outline/c01-distributed-systems.md",
+      "manuscript": "manuscript/c01-distributed-systems.md",
+      "connections": [
+        "A05",
+        "A10",
+        "B04",
+        "B08"
+      ],
+      "sections": 2,
+      "topics": 8
+    },
+    {
+      "id": "C02",
+      "title": "DevOps, CI/CD, hạ tầng dưới dạng mã và platform engineering",
+      "outline": "outline/c02-delivery-platform.md",
+      "manuscript": "manuscript/c02-delivery-platform.md",
+      "connections": [
+        "B01",
+        "B03"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "C03",
+      "title": "Cloud, container và vận hành đa vùng",
+      "outline": "outline/c03-cloud-containers.md",
+      "manuscript": "manuscript/c03-cloud-containers.md",
+      "connections": [
+        "A04",
+        "A05",
+        "C01",
+        "C02"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "C04",
+      "title": "SRE, observability và phục hồi sự cố",
+      "outline": "outline/c04-reliability-observability.md",
+      "manuscript": "manuscript/c04-reliability-observability.md",
+      "connections": [
+        "C01",
+        "C03"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "C05",
+      "title": "Bảo mật ứng dụng và quản lý danh tính",
+      "outline": "outline/c05-application-security.md",
+      "manuscript": "manuscript/c05-application-security.md",
+      "connections": [
+        "A05",
+        "B02",
+        "B04"
+      ],
+      "sections": 2,
+      "topics": 7
+    },
+    {
+      "id": "C06",
+      "title": "Phòng thủ hạ tầng, an ninh chuỗi cung ứng và quyền riêng tư",
+      "outline": "outline/c06-defense-privacy.md",
+      "manuscript": "manuscript/c06-defense-privacy.md",
+      "connections": [
+        "C02",
+        "C03",
+        "C05"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "C07",
+      "title": "Data engineering, BI và quản trị dữ liệu",
+      "outline": "outline/c07-data-engineering.md",
+      "manuscript": "manuscript/c07-data-engineering.md",
+      "connections": [
+        "B08",
+        "B09",
+        "C01"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "C08",
+      "title": "AI, khoa học dữ liệu và machine learning engineering",
+      "outline": "outline/c08-ml-engineering.md",
+      "manuscript": "manuscript/c08-ml-engineering.md",
+      "connections": [
+        "A02",
+        "B03",
+        "C07"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "C09",
+      "title": "LLM, hệ sinh văn bản và ứng dụng AI có công cụ",
+      "outline": "outline/c09-llm-ai-systems.md",
+      "manuscript": "manuscript/c09-llm-ai-systems.md",
+      "connections": [
+        "B09",
+        "C05",
+        "C08"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "D01",
+      "title": "ERP, dữ liệu chủ và quy trình doanh nghiệp",
+      "outline": "outline/d01-erp-foundations.md",
+      "manuscript": "manuscript/d01-erp-foundations.md",
+      "connections": [
+        "B02",
+        "B04",
+        "B08"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "D02",
+      "title": "Kế toán, treasury và kiểm soát tài chính",
+      "outline": "outline/d02-finance-accounting.md",
+      "manuscript": "manuscript/d02-finance-accounting.md",
+      "connections": [
+        "A03",
+        "B08",
+        "D01"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "D03",
+      "title": "HRM, ca làm và payroll",
+      "outline": "outline/d03-hr-payroll.md",
+      "manuscript": "manuscript/d03-hr-payroll.md",
+      "connections": [
+        "B02",
+        "D01",
+        "D02"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "D04",
+      "title": "E-commerce, marketplace, POS và subscription",
+      "outline": "outline/d04-commerce-retail.md",
+      "manuscript": "manuscript/d04-commerce-retail.md",
+      "connections": [
+        "B04",
+        "B05",
+        "D01",
+        "D02"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "D05",
+      "title": "Warehouse, tồn kho và logistics",
+      "outline": "outline/d05-warehouse-supply-chain.md",
+      "manuscript": "manuscript/d05-warehouse-supply-chain.md",
+      "connections": [
+        "B08",
+        "D01",
+        "D04"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "D06",
+      "title": "Manufacturing, MES, chất lượng và quản lý tài sản",
+      "outline": "outline/d06-manufacturing.md",
+      "manuscript": "manuscript/d06-manufacturing.md",
+      "connections": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "sections": 1,
+      "topics": 3
+    },
+    {
+      "id": "D07",
+      "title": "Fintech, thanh toán, ví và đối soát",
+      "outline": "outline/d07-payments-fintech.md",
+      "manuscript": "manuscript/d07-payments-fintech.md",
+      "connections": [
+        "C01",
+        "C05",
+        "D02",
+        "D04"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "D08",
+      "title": "Core banking, tín dụng và open banking",
+      "outline": "outline/d08-banking-credit.md",
+      "manuscript": "manuscript/d08-banking-credit.md",
+      "connections": [
+        "C05",
+        "D02",
+        "D07"
+      ],
+      "sections": 2,
+      "topics": 5
+    },
+    {
+      "id": "D09",
+      "title": "Bảo hiểm, chứng khoán và hạ tầng thị trường",
+      "outline": "outline/d09-insurance-markets.md",
+      "manuscript": "manuscript/d09-insurance-markets.md",
+      "connections": [
+        "D02",
+        "D07",
+        "D08"
+      ],
+      "sections": 2,
+      "topics": 5
+    },
+    {
+      "id": "D10",
+      "title": "HealthTech, hồ sơ y tế và liên thông",
+      "outline": "outline/d10-healthcare.md",
+      "manuscript": "manuscript/d10-healthcare.md",
+      "connections": [
+        "B04",
+        "B08",
+        "C05",
+        "C06"
+      ],
+      "sections": 2,
+      "topics": 5
+    },
+    {
+      "id": "D11",
+      "title": "GovTech, pháp lý, giáo dục và thư viện",
+      "outline": "outline/d11-public-education.md",
+      "manuscript": "manuscript/d11-public-education.md",
+      "connections": [
+        "B02",
+        "B04",
+        "C05",
+        "C06"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "D12",
+      "title": "Du lịch, khách sạn, sự kiện và bất động sản",
+      "outline": "outline/d12-travel-real-estate.md",
+      "manuscript": "manuscript/d12-travel-real-estate.md",
+      "connections": [
+        "B04",
+        "C01",
+        "D04"
+      ],
+      "sections": 2,
+      "topics": 5
+    },
+    {
+      "id": "D13",
+      "title": "Viễn thông, dịch vụ tiện ích và hạ tầng đô thị",
+      "outline": "outline/d13-telecom-utilities.md",
+      "manuscript": "manuscript/d13-telecom-utilities.md",
+      "connections": [
+        "A05",
+        "C07",
+        "D02"
+      ],
+      "sections": 2,
+      "topics": 4
+    },
+    {
+      "id": "D14",
+      "title": "Nông nghiệp, năng lượng, bảo tồn và các ngành chuyên biệt",
+      "outline": "outline/d14-industry-sector-map.md",
+      "manuscript": "manuscript/d14-industry-sector-map.md",
+      "connections": [
+        "C07",
+        "D05",
+        "D13"
+      ],
+      "sections": 2,
+      "topics": 5
+    },
+    {
+      "id": "D15",
+      "title": "Xây dựng, dịch vụ hiện trường và bảo trì tài sản",
+      "outline": "outline/d15-construction-field-service.md",
+      "manuscript": "manuscript/d15-construction-field-service.md",
+      "connections": [
+        "B06",
+        "D06",
+        "D12"
+      ],
+      "sections": 1,
+      "topics": 3
+    },
+    {
+      "id": "D16",
+      "title": "Mobility, quản lý đội xe và giao thông công cộng",
+      "outline": "outline/d16-mobility-fleet.md",
+      "manuscript": "manuscript/d16-mobility-fleet.md",
+      "connections": [
+        "D05",
+        "D13",
+        "E03"
+      ],
+      "sections": 1,
+      "topics": 3
+    },
+    {
+      "id": "D17",
+      "title": "Dịch vụ khách hàng, quản trị nội dung và tự động hóa marketing",
+      "outline": "outline/d17-support-content-business.md",
+      "manuscript": "manuscript/d17-support-content-business.md",
+      "connections": [
+        "B05",
+        "C07",
+        "D01",
+        "E04"
+      ],
+      "sections": 1,
+      "topics": 3
+    },
+    {
+      "id": "E01",
+      "title": "Đồ họa máy tính, game, mô phỏng và XR",
+      "outline": "outline/e01-graphics-games.md",
+      "manuscript": "manuscript/e01-graphics-games.md",
+      "connections": [
+        "A02",
+        "A03",
+        "A10",
+        "B07"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "E02",
+      "title": "Embedded, real-time, IoT và robotics",
+      "outline": "outline/e02-embedded-iot-robotics.md",
+      "manuscript": "manuscript/e02-embedded-iot-robotics.md",
+      "connections": [
+        "A03",
+        "A04",
+        "A05",
+        "A10",
+        "C06"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "E03",
+      "title": "GIS, tính toán khoa học và high-performance computing",
+      "outline": "outline/e03-geo-science-hpc.md",
+      "manuscript": "manuscript/e03-geo-science-hpc.md",
+      "connections": [
+        "A08",
+        "A10",
+        "C07"
+      ],
+      "sections": 2,
+      "topics": 5
+    },
+    {
+      "id": "E04",
+      "title": "Media, truyền phát, mạng xã hội và AdTech",
+      "outline": "outline/e04-media-social-adtech.md",
+      "manuscript": "manuscript/e04-media-social-adtech.md",
+      "connections": [
+        "A05",
+        "B09",
+        "C07",
+        "C08"
+      ],
+      "sections": 2,
+      "topics": 5
+    },
+    {
+      "id": "E05",
+      "title": "Blockchain và tính toán lượng tử",
+      "outline": "outline/e05-blockchain-quantum.md",
+      "manuscript": "manuscript/e05-blockchain-quantum.md",
+      "connections": [
+        "A08",
+        "C01",
+        "C05"
+      ],
+      "sections": 2,
+      "topics": 5
+    },
+    {
+      "id": "E06",
+      "title": "Tích hợp doanh nghiệp, low-code và tự động hóa nghiệp vụ",
+      "outline": "outline/e06-enterprise-integration.md",
+      "manuscript": "manuscript/e06-enterprise-integration.md",
+      "connections": [
+        "B02",
+        "B04",
+        "C01",
+        "D01"
+      ],
+      "sections": 1,
+      "topics": 3
+    },
+    {
+      "id": "E07",
+      "title": "Accessibility, quốc tế hóa và hệ thống có yêu cầu an toàn",
+      "outline": "outline/e07-accessibility-localization-safety.md",
+      "manuscript": "manuscript/e07-accessibility-localization-safety.md",
+      "connections": [
+        "A03",
+        "B03",
+        "B05",
+        "C06"
+      ],
+      "sections": 2,
+      "topics": 4
+    },
+    {
+      "id": "E08",
+      "title": "Product engineering, đạo đức và vai trò Tech Lead",
+      "outline": "outline/e08-profession-product-ethics.md",
+      "manuscript": "manuscript/e08-profession-product-ethics.md",
+      "connections": [
+        "B01",
+        "B02",
+        "C04",
+        "C06"
+      ],
+      "sections": 2,
+      "topics": 6
+    },
+    {
+      "id": "F01",
+      "title": "Chọn ngôn ngữ, framework và hệ công cụ theo bài toán",
+      "outline": "outline/f01-language-field-guide.md",
+      "manuscript": "manuscript/f01-language-field-guide.md",
+      "connections": [
+        "A09",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "sections": 2,
+      "topics": 8
+    },
+    {
+      "id": "F02",
+      "title": "Debugging, profiling và tối ưu đầu cuối",
+      "outline": "outline/f02-application-performance.md",
+      "manuscript": "manuscript/f02-application-performance.md",
+      "connections": [
+        "A10",
+        "B05",
+        "B06",
+        "B08",
+        "C04"
+      ],
+      "sections": 1,
+      "topics": 4
+    },
+    {
+      "id": "F03",
+      "title": "Định dạng, serialization và khả năng tương tác",
+      "outline": "outline/f03-interoperability-formats.md",
+      "manuscript": "manuscript/f03-interoperability-formats.md",
+      "connections": [
+        "A03",
+        "B04",
+        "B08"
+      ],
+      "sections": 1,
+      "topics": 3
+    },
+    {
+      "id": "F04",
+      "title": "SaaS, enterprise onboarding và quá trình chuyển hệ thống",
+      "outline": "outline/f04-saas-enterprise-adoption.md",
+      "manuscript": "manuscript/f04-saas-enterprise-adoption.md",
+      "connections": [
+        "B02",
+        "C03",
+        "C06",
+        "D01"
+      ],
+      "sections": 1,
+      "topics": 4
+    },
+    {
+      "id": "F05",
+      "title": "Tin học nghiên cứu, dữ liệu học thuật và khoa học sự sống",
+      "outline": "outline/f05-science-research-informatics.md",
+      "manuscript": "manuscript/f05-science-research-informatics.md",
+      "connections": [
+        "C07",
+        "E03"
+      ],
+      "sections": 1,
+      "topics": 3
+    },
+    {
+      "id": "F06",
+      "title": "Nền tảng tính toán chuyên dụng và mô hình triển khai mới",
+      "outline": "outline/f06-systems-frontiers.md",
+      "manuscript": "manuscript/f06-systems-frontiers.md",
+      "connections": [
+        "A03",
+        "A04",
+        "A09",
+        "A10",
+        "C03"
+      ],
+      "sections": 1,
+      "topics": 3
+    },
+    {
+      "id": "F07",
+      "title": "Các ngành ứng dụng mở rộng và phương pháp bổ sung ngành mới",
+      "outline": "outline/f07-industry-long-tail.md",
+      "manuscript": "manuscript/f07-industry-long-tail.md",
+      "connections": [
+        "D01",
+        "D11",
+        "D14",
+        "E04",
+        "E06"
+      ],
+      "sections": 2,
+      "topics": 5
+    },
+    {
+      "id": "F08",
+      "title": "Thuật toán nâng cao và cấu trúc dữ liệu theo workload",
+      "outline": "outline/f08-advanced-algorithms.md",
+      "manuscript": "manuscript/f08-advanced-algorithms.md",
+      "connections": [
+        "A07",
+        "A08",
+        "B09"
+      ],
+      "sections": 2,
+      "topics": 5
+    },
+    {
+      "id": "F09",
+      "title": "Phân phối phần mềm, dependency governance và đa nền tảng",
+      "outline": "outline/f09-advanced-delivery-governance.md",
+      "manuscript": "manuscript/f09-advanced-delivery-governance.md",
+      "connections": [
+        "A09",
+        "B01",
+        "C02",
+        "C06"
+      ],
+      "sections": 1,
+      "topics": 3
+    }
+  ]
+}

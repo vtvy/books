@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>C08 — AI, khoa học dữ liệu và machine learning engineering · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#c08.01">C08.01 — Mô hình cổ điển và thiết kế thực nghiệm</a></li><li class="h3"><a href="#c08.01.01">C08.01.01 — Heuristic, regression, classification, clustering và ranking</a></li><li class="h3"><a href="#c08.01.02">C08.01.02 — Feature, split, leakage, imbalance và calibration</a></li><li class="h3"><a href="#c08.01.03">C08.01.03 — A/B testing, causal inference và experiment design</a></li><li class="h2"><a href="#c08.02">C08.02 — Deep learning và vận hành mô hình</a></li><li class="h3"><a href="#c08.02.01">C08.02.01 — Tensor, backprop, optimizer, CNN và sequence model</a></li><li class="h3"><a href="#c08.02.02">C08.02.02 — Computer vision, NLP, speech và recommender</a></li><li class="h3"><a href="#c08.02.03">C08.02.03 — Feature store, registry, serving, drift và rollback</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương C08</p><h1 id="tieu-de">AI, khoa học dữ liệu và machine learning engineering</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn User Guide</a> · <a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google Rules of ML</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Bảng giao hàng cần chỉ ra 20 đơn có nguy cơ trễ để nhân viên can thiệp. Đánh cờ sai gây mất thời gian; bỏ sót làm khách đợi. Cần chọn mục tiêu, dữ liệu và cơ chế rollback trước khi triển khai.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Luật viết tay dễ giải thích và làm baseline. Mô hình học có thể khai thác thêm dữ liệu nhưng kéo theo nguy cơ leakage và phân bố đổi. Từ thí nghiệm tới vận hành cần snapshot, đánh giá và theo dõi.</p>
+<h2 id="c08.01">C08.01 — Mô hình cổ điển và thiết kế thực nghiệm</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn User Guide</a></p>
+<p>Thiết kế phép đo để trả lời bài toán quyết định. Trước khi so model, kiểm dữ liệu và cách lấy nhãn.</p>
+<h3 id="c08.01.01">C08.01.01 — Heuristic, regression, classification, clustering và ranking</h3>
+<p>Heuristic chọn theo quy tắc như đơn chưa có hàng sau một mốc. Regression dự đoán đại lượng, classification dự đoán nhãn, clustering tìm nhóm và ranking sắp theo độ liên quan. Với năng lực xử lý 20 ca, Precision@20 và mức thu hồi ca trễ có thể hữu ích hơn accuracy toàn tập. So mô hình và baseline trên cùng bộ dữ liệu kiểm thử.</p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn User Guide</a></p>
+<h3 id="c08.01.02">C08.01.02 — Feature, split, leakage, imbalance và calibration</h3>
+<p>Leakage xảy ra khi feature hoặc split làm lộ thông tin không có lúc dự báo. Đừng dùng thời điểm giao thực tế để dự báo trước giao. Chia theo thời gian hoặc nhóm nếu có quan sát lặp. Imbalance khiến chỉ số trung bình dễ đánh lạc hướng. Calibration xem xác suất báo có phù hợp tần suất trong nhóm thích hợp, còn threshold phụ thuộc chi phí sai.</p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn User Guide</a></p>
+<h3 id="c08.01.03">C08.01.03 — A/B testing, causal inference và experiment design</h3>
+<p>A/B test phân assignment có kiểm soát, xác định unit, metric, window và guardrail. Nếu cùng kho xử lý cả nhóm, hiệu ứng có thể lan giữa nhóm do chia tài nguyên. Cân nhắc random theo cụm. Observational correlation còn có confounding. Nêu giả định nhận dạng hiệu ứng, điều kiện loại và cách xử lý sample ratio mismatch trước khi kết luận.</p>
+<p><a href="https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/">Microsoft Experimentation Platform</a> · <a href="https://miguelhernan.org/whatifbook">Hernán–Robins Causal Inference</a></p>
+<h2 id="c08.02">C08.02 — Deep learning và vận hành mô hình</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://docs.pytorch.org/tutorials/">PyTorch Tutorials</a> · <a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google Rules of ML</a></p>
+<p>Mô hình cần được tái tạo, triển khai có kiểm soát và đo lại khi điều kiện đổi.</p>
+<h3 id="c08.02.01">C08.02.01 — Tensor, backprop, optimizer, CNN và sequence model</h3>
+<p>Tensor biểu diễn mảng nhiều chiều. Forward tính dự đoán và loss. Backprop tính gradient theo chain rule. Optimizer dùng gradient để cập nhật. CNN khai thác cấu trúc lân cận; mô hình chuỗi có cách truy quan hệ theo thứ tự. Khi train loss giảm nhưng validation xấu, kiểm overfit, data split và regularization. Báo shape, seed và quy tắc chuẩn hóa.</p>
+<p><a href="https://docs.pytorch.org/tutorials/">PyTorch Tutorials</a></p>
+<h3 id="c08.02.02">C08.02.02 — Computer vision, NLP, speech và recommender</h3>
+<p>Vision có thể dùng vùng ảnh; speech dùng audio và transcript; NLP có văn bản và đơn vị token hoặc đoạn. Recommender cần quan sát feedback thay đổi từ chính việc đề xuất. Cold-start có thể dùng metadata hoặc lựa chọn phổ biến. Đo theo từng nhóm và định nghĩa lại metric offline nếu nó không phản ánh người dùng cần gì.</p>
+<p><a href="https://docs.pytorch.org/tutorials/">PyTorch Tutorials</a> · <a href="https://developers.google.com/machine-learning/recommendation">Google Recommendation Systems</a></p>
+<h3 id="c08.02.03">C08.02.03 — Feature store, registry, serving, drift và rollback</h3>
+<p>Feature store quản lý feature online/offline theo thời gian. Registry giữ version, dữ liệu, tham số và kết quả. Serving đo latency và hành vi. Drift cần định lượng và xem nhãn đến chậm. Một model mới có thể chạy shadow hoặc canary. Xác định điều kiện quay lại baseline, bảo đảm feature và schema vẫn tương thích.</p>
+<p><a href="https://docs.feast.dev/">Feast</a> · <a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google Rules of ML</a></p>
+<h2>Chọn ngưỡng theo năng lực can thiệp</h2>
+<p>Một ca trực xử lý được 20 đơn. Trong 20 đơn được mô hình xếp đầu, có 8 đơn thật sự giao muộn. Tổng số đơn muộn trong tập đánh giá là 10. Precision@20 bằng 8/20 = 40%, recall@20 bằng 8/10 = 80%. Nếu đổi mô hình, giữ nguyên thời điểm chốt feature và danh sách nhãn. Nếu không, mức thay đổi có thể phản ánh thông tin tương lai lọt vào dữ liệu.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Dự báo giao muộn với time split, rule baseline và top 20. Cố ý thử cột biết sau giao trong lab để thấy leakage, bỏ nó rồi báo lại kết quả theo hai nhóm dữ liệu.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a02.html">A02</a> · <a href="b03.html">B03</a> · <a href="c07.html">C07</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="c07.html">Đọc trước · C07 — Data engineering, BI và quản trị dữ liệu</a><a href="c09.html">Đọc tiếp · C09 — LLM, hệ sinh văn bản và ứng dụng AI có công cụ</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

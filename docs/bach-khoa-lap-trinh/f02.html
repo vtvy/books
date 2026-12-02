@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>F02 — Debugging, profiling và tối ưu đầu cuối · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f02.01">F02.01 — Chẩn đoán và thí nghiệm có kiểm soát</a></li><li class="h3"><a href="#f02.01.01">F02.01.01 — Reproduction, bisect và debugger</a></li><li class="h3"><a href="#f02.01.02">F02.01.02 — Benchmark, warm-up, phân vị và coordinated omission</a></li><li class="h3"><a href="#f02.01.03">F02.01.03 — CPU profile, flame graph, GC và memory leak</a></li><li class="h3"><a href="#f02.01.04">F02.01.04 — Web/mobile jank, DB plan và end-to-end trace</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương F02</p><h1 id="tieu-de">Debugging, profiling và tối ưu đầu cuối</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/">MIT Performance Engineering</a> · <a href="https://www.brendangregg.com/usemethod.html">Brendan Gregg — USE Method</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Trang xử lý đơn bị chậm sau một lần deploy. Một nhóm cho rằng DB, nhóm khác cho rằng frontend. Chương này xây baseline, cô lập một giả thuyết và đo lại để biết sửa ở đâu.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Đo tổng thời gian cho một triệu chứng, nhưng tối ưu theo phỏng đoán có thể chỉ dời chi phí. Debugger, benchmark và trace giúp chia theo lớp và lặp phép đo.</p>
+<h2 id="f02.01">F02.01 — Chẩn đoán và thí nghiệm có kiểm soát</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/">MIT Performance Engineering</a> · <a href="https://www.brendangregg.com/usemethod.html">Brendan Gregg — USE Method</a></p>
+<p>Chọn câu hỏi, công cụ và đoạn dữ liệu đại diện. Đo lại với điều kiện nhất quán.</p>
+<h3 id="f02.01.01">F02.01.01 — Reproduction, bisect và debugger</h3>
+<p>Reproduction tối thiểu giữ kích thước, trạng thái và bước gây lỗi. Git bisect tìm commit theo một predicate có thể chạy lại. Debugger kiểm call stack, biến và breakpoint, nhưng có thể đổi timing trong lỗi đồng thời. Ghi ca không ổn định thay vì gán pass/fail tùy lần. Nếu commit không chạy, dùng hành vi skip có phân tích.</p>
+<p><a href="https://git-scm.com/docs/git-bisect">Git Bisect</a> · <a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/">GDB Manual</a></p>
+<h3 id="f02.01.02">F02.01.02 — Benchmark, warm-up, phân vị và coordinated omission</h3>
+<p>Benchmark ghi tải phát, tải nhận, warm-up, thời gian lấy mẫu và phân vị. Coordinated omission có thể xảy ra khi công cụ chờ response trước khi phát việc kế tiếp, nên đo ít request trong đúng lúc dịch vụ chậm. So với mô hình arrival phù hợp. Cần đo cùng trạng thái cache và xem p50, p95, p99 thay vì đọc trung bình.</p>
+<p><a href="https://github.com/HdrHistogram/HdrHistogram">HdrHistogram</a> · <a href="https://openjdk.org/projects/code-tools/jmh/">OpenJDK JMH</a></p>
+<h3 id="f02.01.03">F02.01.03 — CPU profile, flame graph, GC và memory leak</h3>
+<p>CPU profile chỉ ra phần chạy CPU. Off-CPU hoặc lock profile cho phần đợi. Flame graph trực quan hóa stack theo mẫu và chiều rộng phản ánh tỷ trọng, không phải trình tự. GC có thể tạo pause hoặc tốn CPU. Heap profile kiểm giữ tham chiếu và phân bố theo tuổi. So tăng ổn định sau warm-up với rò tăng không giới hạn.</p>
+<p><a href="https://www.brendangregg.com/flamegraphs.html">Brendan Gregg — Flame Graphs</a> · <a href="https://go.dev/doc/diagnostics">Go Diagnostics</a></p>
+<h3 id="f02.01.04">F02.01.04 — Web/mobile jank, DB plan và end-to-end trace</h3>
+<p>Jank có thể do input, main thread, layout, render hoặc ảnh. DB plan mô tả query và tài nguyên. End-to-end trace liên kết các pha qua deadline, latency và các nhánh song song. Tách span chồng nhau khi cộng, chọn budget từ người dùng đến truy vấn. Thử đổi một bottleneck, rồi đo cả tail và mức sử dụng tài nguyên.</p>
+<p><a href="https://developer.chrome.com/docs/devtools/performance/">Chrome DevTools Performance</a> · <a href="https://opentelemetry.io/docs/concepts/">OpenTelemetry Concepts</a></p>
+<h2>Đọc phân vị khi một yêu cầu bị treo</h2>
+<p>Sắp 100 thời gian phản hồi theo thứ tự tăng dần. Với 99 lần ở 10 ms và một lần ở 2.010 ms, trung bình là 30 ms. Theo cách lấy hạng gần nhất, p99 vẫn là 10 ms. Nếu hợp đồng yêu cầu mọi lượt hoàn thành dưới một giây, lượt cuối đã vi phạm. Khi báo cáo hãy kèm số mẫu, cách tính phân vị, số timeout và cửa sổ đo.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Dựng baseline và phép thử cho một trang hoặc API. Thu trace, CPU profile và execution plan phù hợp. Đưa ra kết luận được hỗ trợ bởi hai tín hiệu và chạy lại sau thay đổi.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a10.html">A10</a> · <a href="b05.html">B05</a> · <a href="b06.html">B06</a> · <a href="b08.html">B08</a> · <a href="c04.html">C04</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="f01.html">Đọc trước · F01 — Chọn ngôn ngữ, framework và hệ công cụ theo bài toán</a><a href="f03.html">Đọc tiếp · F03 — Định dạng, serialization và khả năng tương tác</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

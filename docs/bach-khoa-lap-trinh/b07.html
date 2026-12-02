@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>B07 — HCI, desktop, CLI và công cụ cho lập trình viên · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#b07.01">B07.01 — Tương tác người–máy và giao diện desktop</a></li><li class="h3"><a href="#b07.01.01">B07.01.01 — Task analysis, prototype, usability và trợ năng</a></li><li class="h3"><a href="#b07.01.02">B07.01.02 — Native desktop, model/view, Electron và cập nhật ứng dụng</a></li><li class="h2"><a href="#b07.02">B07.02 — Shell, automation và IDE tooling</a></li><li class="h3"><a href="#b07.02.01">B07.02.01 — CLI, pipe, stdin/stdout, mã thoát và cấu hình</a></li><li class="h3"><a href="#b07.02.02">B07.02.02 — IDE extension, LSP, DAP và debugging</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương B07</p><h1 id="tieu-de">HCI, desktop, CLI và công cụ cho lập trình viên</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a> · <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html">POSIX Shell</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một nhóm vận hành duyệt nhiều yêu cầu. Người mới dùng desktop, người trực muốn CLI tự động và người viết plugin cần diagnostic trong IDE. Chương này cho thấy cách chia một quy trình thành các thao tác nghiệp vụ dùng chung cho nhiều giao diện.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Batch tự động được nhưng không cho phản hồi trực tiếp. Desktop tăng tương tác; CLI, plugin và protocol giữ khả năng ghép công cụ. Thiết kế giao diện theo công việc để tránh đưa cơ chế nội bộ vào thao tác.</p>
+<h2 id="b07.01">B07.01 — Tương tác người–máy và giao diện desktop</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a> · <a href="https://doc.qt.io/qt-6/model-view-programming.html">Qt Model/View</a></p>
+<p>Quan sát luồng người dùng trước khi chọn control hay kiến trúc desktop.</p>
+<h3 id="b07.01.01">B07.01.01 — Task analysis, prototype, usability và trợ năng</h3>
+<p>Task analysis ghi người dùng muốn đạt gì và nơi đang dừng. Prototype đưa một cách làm vào thử sớm. Đo thời gian hoàn thành, lỗi người dùng và khả năng giải thích kết quả. Thử bàn phím, focus, phóng to và công cụ hỗ trợ. Đừng lấy thời gian thao tác của người đã biết hệ thống làm tiêu chí duy nhất.</p>
+<p><a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a> · <a href="https://www.w3.org/WAI/">W3C WAI</a></p>
+<h3 id="b07.01.02">B07.01.02 — Native desktop, model/view, Electron và cập nhật ứng dụng</h3>
+<p>Native desktop thường gần control và event loop của nền tảng. Model/view tách dữ liệu khỏi cách hiển thị, cần chọn nơi giữ selection và thông báo thay đổi. Electron tách phạm vi main và renderer, với quyền và IPC phải kiểm soát. So footprint, khả năng trợ năng, ký và update theo nơi phân phối. Khi phát hành, giữ khả năng xử lý cấu hình cũ và recovery nếu tải cập nhật hỏng.</p>
+<p><a href="https://doc.qt.io/qt-6/model-view-programming.html">Qt Model/View</a> · <a href="https://www.electronjs.org/docs/latest/tutorial/process-model">Electron Process Model</a></p>
+<h2 id="b07.02">B07.02 — Shell, automation và IDE tooling</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html">POSIX Shell</a> · <a href="https://microsoft.github.io/language-server-protocol/">Microsoft Language Server Protocol</a></p>
+<p>CLI và extension cần hợp đồng mà công cụ khác hiểu và lỗi có thể chẩn đoán.</p>
+<h3 id="b07.02.01">B07.02.01 — CLI, pipe, stdin/stdout, mã thoát và cấu hình</h3>
+<p>CLI nhận option, arg, stdin và config theo thứ tự ưu tiên đã công bố. Gửi dữ liệu máy đọc ra stdout và chẩn đoán ra stderr. Exit code phân biệt thành công, lỗi sử dụng và lỗi thực thi theo contract. Pipe có thể đóng sớm; xử lý cancellation và không in thêm progress vào output có cấu trúc. Thử lệnh ở terminal lẫn pipeline.</p>
+<p><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html">POSIX Shell</a></p>
+<h3 id="b07.02.02">B07.02.02 — IDE extension, LSP, DAP và debugging</h3>
+<p>IDE extension là lớp tích hợp editor. LSP định nghĩa thông điệp cho khả năng ngôn ngữ như diagnostics và go-to-definition. DAP mô tả giao tiếp debugger. Tách parser hoặc debugger process khỏi editor giúp dùng lại ở nhiều UI, đồng thời cần quy tắc đồng bộ thay đổi, version tài liệu và báo lỗi nếu server khởi động chậm.</p>
+<p><a href="https://microsoft.github.io/language-server-protocol/">Microsoft LSP</a> · <a href="https://microsoft.github.io/debug-adapter-protocol/">Microsoft DAP</a></p>
+<h2>Một thao tác, hai cách báo kết quả</h2>
+<p>Lệnh duyệt đơn R12 thành công trả một dòng JSON trên stdout và mã thoát 0. Với đơn đã đóng, nó trả mã thoát theo hợp đồng và ghi lý do lên stderr. Pipeline downstream nhờ đó có thể đọc JSON mà không lẫn thông báo chẩn đoán. Trên desktop, cùng kết quả nghiệp vụ được thể hiện bằng thông báo có thể đọc qua screen reader, giữ người dùng ở đúng đơn. Hai giao diện dùng chung phép kiểm trạng thái trong tầng nghiệp vụ.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Chọn một workflow và làm desktop mock cùng CLI spec. Đo thao tác trên bàn phím và kiểm stdout/stderr bằng công cụ nhận. Vẽ luồng editor–language server khi hai sửa đổi đến liên tiếp.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a06.html">A06</a> · <a href="b01.html">B01</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="b06.html">Đọc trước · B06 — Mobile native, đa nền tảng và phát hành</a><a href="b08.html">Đọc tiếp · B08 — Cơ sở dữ liệu quan hệ và SQL</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

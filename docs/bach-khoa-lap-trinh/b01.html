@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>B01 — Quy trình kỹ thuật phần mềm và cộng tác · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#b01.01">B01.01 — Từ nhu cầu đến đặc tả</a></li><li class="h3"><a href="#b01.01.01">B01.01.01 — Discovery, stakeholder và yêu cầu chức năng</a></li><li class="h3"><a href="#b01.01.02">B01.01.02 — Quality attributes, acceptance criteria và traceability</a></li><li class="h3"><a href="#b01.01.03">B01.01.03 — Agile, feedback loop và quản trị thay đổi</a></li><li class="h2"><a href="#b01.02">B01.02 — Git, review và hồ sơ dự án</a></li><li class="h3"><a href="#b01.02.01">B01.02.01 — Object, commit graph, branch, merge và rebase</a></li><li class="h3"><a href="#b01.02.02">B01.02.02 — Commit nhỏ, code review và quản lý xung đột</a></li><li class="h3"><a href="#b01.02.03">B01.02.03 — README, ADR, RFC và runbook</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương B01</p><h1 id="tieu-de">Quy trình kỹ thuật phần mềm và cộng tác</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a> · <a href="https://git-scm.com/book/en/v2">Pro Git — tác giả</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Người quản lý yêu cầu hệ thống duyệt nghỉ “nhanh và linh hoạt”. Hai đội hiểu khác nhau, thay đổi được gộp vào một pull request lớn khiến người duyệt khó nhận ra điểm bất đồng. Ta chuyển yêu cầu thành tình huống có tiêu chí, sau đó tổ chức lịch sử để ý định thay đổi có thể truy lại.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Bản sao tệp và bàn giao cuối kỳ giúp làm nhanh một lần nhưng mất nguồn gốc và phản hồi. Version control tách lịch sử, review và tích hợp. Nhu cầu và evidence được nối từ đặc tả tới thao tác và kết quả.</p>
+<h2 id="b01.01">B01.01 — Từ nhu cầu đến đặc tả</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<p>Discovery xác định ai cần hành vi và tình huống nào chứng minh giá trị.</p>
+<h3 id="b01.01.01">B01.01.01 — Discovery, stakeholder và yêu cầu chức năng</h3>
+<p>Nói chuyện với người yêu cầu, người duyệt và hỗ trợ. Tìm trở ngại thật: người duyệt nghỉ thì yêu cầu mắc cứng. Viết chức năng theo input, quyền, trạng thái và nhánh lỗi. Ví dụ người được ủy quyền xử lý yêu cầu tạo sau ngày bắt đầu trong phạm vi phòng ban. Ghi điều còn chưa biết và kiểm prototype thay vì giải bằng phiếu yêu cầu mơ hồ.</p>
+<p><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="b01.01.02">B01.01.02 — Quality attributes, acceptance criteria và traceability</h3>
+<p>Quality attributes cung cấp tiêu chí về latency, độ tin cậy hoặc thay đổi. Đặt tình huống có kích thích, môi trường và response, chẳng hạn 95% thao tác đọc dưới 300 ms ở 100 người dùng với dữ liệu mẫu. Giữ mã yêu cầu nối test, log và phạm vi phát hành. Khi số liệu ngoài mục tiêu, biết ai duyệt và tác động tới quyết định.</p>
+<p><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="b01.01.03">B01.01.03 — Agile, feedback loop và quản trị thay đổi</h3>
+<p>Agile rút ngắn vòng dự đoán, thử, kiểm và chỉnh. Một increment nhỏ cho phép người dùng thử ủy quyền một phòng trước khi thêm cấu hình cả công ty. Ghi giả định, kết quả và thay đổi backlog. Nếu chính sách phê duyệt thay đổi, giữ trace từ yêu cầu được duyệt và xem dữ liệu cũ chịu quy tắc nào.</p>
+<p><a href="https://scrumguides.org/scrum-guide.html">Scrum Guide</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h2 id="b01.02">B01.02 — Git, review và hồ sơ dự án</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://git-scm.com/book/en/v2">Pro Git</a></p>
+<p>Lịch sử tốt giữ được lý do và giúp sửa hoặc khôi phục một thay đổi.</p>
+<h3 id="b01.02.01">B01.02.01 — Object, commit graph, branch, merge và rebase</h3>
+<p>Git giữ các object và commit tham chiếu snapshot cùng parent. Branch là tham chiếu có thể tiến. Merge có thể fast-forward hoặc tạo commit nối nhánh tùy lịch sử và lựa chọn. Rebase thường phát lại thay đổi lên base mới, tạo commit ID mới. Vẽ DAG để dự đoán tác động tới người khác đang dựa trên các commit cũ.</p>
+<p><a href="https://git-scm.com/book/en/v2">Pro Git</a></p>
+<h3 id="b01.02.02">B01.02.02 — Commit nhỏ, code review và quản lý xung đột</h3>
+<p>Commit nhỏ gom thay đổi cùng ý định và có thể review độc lập. Review chú ý hợp đồng, test và tác động triển khai. Conflict chỉ ra Git không ghép tự động; conflict ngữ nghĩa vẫn có thể xảy ra khi Git ghép sạch. Khi một nhánh đổi enum còn nhánh kia thêm chính sách, đọc mục tiêu của cả hai và chạy test hành vi sau khi ghép.</p>
+<p><a href="https://git-scm.com/book/en/v2">Pro Git</a></p>
+<h3 id="b01.02.03">B01.02.03 — README, ADR, RFC và runbook</h3>
+<p>README giúp tái tạo bối cảnh nhanh. RFC ghi một đề xuất cần phản hồi. ADR ghi quyết định đã chọn, lựa chọn, lý do và điều kiện xét lại. Runbook ghi cách trực vận hành nhận diện và xử lý lỗi. Khi sửa quyết định, liên kết bản thay thế và thay đổi hướng dẫn ở nơi sử dụng.</p>
+<p><a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">ADR — Michael Nygard</a> · <a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a></p>
+<h2>Từ yêu cầu ủy quyền đến một ca nghiệm thu</h2>
+<p>Lan ủy quyền cho Minh duyệt đơn của tổ Bắc trong khoảng [09:00, 17:00). Hai người duyệt dùng chung giao diện. Để hai đội hiểu cùng một quy tắc, ghi ba kết quả quan sát được: lúc 09:00 Minh duyệt được đơn của tổ Bắc, cùng lúc đó đơn của tổ Nam bị từ chối, và đúng 17:00 quyền hết hiệu lực. Trong cả ba ca, hệ thống lưu danh tính người thực hiện. Khi chủ sản phẩm muốn đổi giờ kết thúc, ba ví dụ cho biết cần sửa hợp đồng nào và giữ nguyên điều kiện nào.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Viết ba acceptance criteria cho ủy quyền, thêm một tiêu chí latency có tải và vẽ merge/rebase của DAG nhỏ. Làm một conflict giả lập rồi chứng minh hai ý định còn đúng.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a06.html">A06</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="a10.html">Đọc trước · A10 — Concurrency, parallelism và hiệu năng tính toán</a><a href="b02.html">Đọc tiếp · B02 — Thiết kế mã, mô hình miền và bảo trì</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

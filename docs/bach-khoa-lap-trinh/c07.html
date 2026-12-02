@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>C07 — Data engineering, BI và quản trị dữ liệu · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#c07.01">C07.01 — Batch, stream và lưu trữ phân tích</a></li><li class="h3"><a href="#c07.01.01">C07.01.01 — ETL/ELT, orchestration, incremental và backfill</a></li><li class="h3"><a href="#c07.01.02">C07.01.02 — Event time, watermark, window và late data</a></li><li class="h3"><a href="#c07.01.03">C07.01.03 — Columnar format, partition, warehouse, OLAP và lakehouse</a></li><li class="h2"><a href="#c07.02">C07.02 — Mô hình phân tích và data governance</a></li><li class="h3"><a href="#c07.02.01">C07.02.01 — Fact, dimension, grain, SCD và semantic layer</a></li><li class="h3"><a href="#c07.02.02">C07.02.02 — Data catalog, lineage, data quality và data contract</a></li><li class="h3"><a href="#c07.02.03">C07.02.03 — CDC, PII masking và phân quyền dữ liệu phân tích</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương C07</p><h1 id="tieu-de">Data engineering, BI và quản trị dữ liệu</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://beam.apache.org/documentation/programming-guide/">Apache Beam Programming Guide</a> · <a href="https://openlineage.io/docs/">OpenLineage</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Báo cáo sáng thứ hai tăng khi đơn chủ nhật đến muộn. Sau một lần đổi địa chỉ, tổng doanh thu lại gấp đôi. Hãy tìm thông tin nào đến muộn và bảng nào sai grain.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Báo cáo từ tệp tận dụng quy trình sẵn có nhưng khó tái lập. Warehouse quy chuẩn phép biến đổi. Streaming cập nhật sớm và cần xử lý trễ. Metadata, lineage và contract giải thích quá trình tính khi nguồn đổi.</p>
+<h2 id="c07.01">C07.01 — Batch, stream và lưu trữ phân tích</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://beam.apache.org/documentation/programming-guide/">Apache Beam</a> · <a href="https://iceberg.apache.org/spec/">Apache Iceberg Spec</a></p>
+<p>Tách thời điểm xảy ra, thời điểm nhận và lúc công bố. Chọn thiết kế có thể chạy lại mà vẫn giữ lịch sử.</p>
+<h3 id="c07.01.01">C07.01.01 — ETL/ELT, orchestration, incremental và backfill</h3>
+<p>ETL biến đổi trước khi nạp, ELT đưa dữ liệu vào đích rồi biến đổi. Orchestration thực hiện job theo phụ thuộc và chính sách retry. Incremental theo checkpoint, còn backfill tái xử lý quá khứ. Dùng ID để merge hoặc thay partition rõ ràng. Chạy cùng lô hai lần rồi kiểm số count, tổng và side effect ở sink.</p>
+<p><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html">Apache Airflow Core Concepts</a></p>
+<h3 id="c07.01.02">C07.01.02 — Event time, watermark, window và late data</h3>
+<p>Event time là mốc theo sự kiện, processing time là lúc hệ xử lý. Window nhóm theo khoảng. Watermark biểu đạt tiến độ theo cơ chế engine. Sự kiện đến muộn có thể cập nhật số đã công bố hoặc đi luồng ngoại lệ. Định nghĩa báo cáo tạm, cutoff và xử lý correction. Sai đồng hồ ở nguồn cần chính sách riêng.</p>
+<p><a href="https://beam.apache.org/documentation/programming-guide/">Apache Beam</a></p>
+<h3 id="c07.01.03">C07.01.03 — Columnar format, partition, warehouse, OLAP và lakehouse</h3>
+<p>Columnar format giúp đọc cột cần thiết. Partition pruning giảm tệp đọc nếu filter tương thích, nhưng quá nhiều file nhỏ làm tăng overhead. Warehouse hoặc OLAP cung cấp năng lực truy vấn phân tích. Lakehouse quản lý snapshot và schema trên tệp theo định dạng. So số byte scan, số file mở và nhu cầu cập nhật thay vì chỉ chọn theo tên nền tảng.</p>
+<p><a href="https://parquet.apache.org/docs/">Apache Parquet</a> · <a href="https://iceberg.apache.org/spec/">Apache Iceberg Spec</a></p>
+<h2 id="c07.02">C07.02 — Mô hình phân tích và data governance</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">Microsoft Star Schema</a> · <a href="https://openlineage.io/docs/">OpenLineage</a></p>
+<p>Mỗi fact có một grain. Dữ liệu phát hành cần nghĩa, quyền và nguồn gốc.</p>
+<h3 id="c07.02.01">C07.02.01 — Fact, dimension, grain, SCD và semantic layer</h3>
+<p>Fact có grain như một dòng đơn. Dimension mô tả thuộc tính. SCD giữ lịch sử thuộc tính khi thay đổi. Khi nối một order line với hai version dimension, tổng có thể nhân đôi. Áp quy tắc khoảng thời gian không chồng và match theo event time. Semantic layer định nghĩa số đo, thuế, currency, thời điểm và filter để nhiều báo cáo dùng chung.</p>
+<p><a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">Microsoft Star Schema</a></p>
+<h3 id="c07.02.02">C07.02.02 — Data catalog, lineage, data quality và data contract</h3>
+<p>Catalog cho thấy owner và nghĩa. Lineage nối dataset và job, có thể tới cột nếu công cụ hỗ trợ. Data quality kiểm tính hợp lệ, độ mới và phân bố. Data contract mô tả schema, nghĩa và chính sách đổi. Khi nguồn đổi cent sang đồng mà kiểu số không đổi, test kiểu không bắt được. Giữ fixture đơn vị và đường thông báo consumer.</p>
+<p><a href="https://openlineage.io/docs/">OpenLineage</a> · <a href="https://bitol-io.github.io/open-data-contract-standard/">Open Data Contract Standard</a></p>
+<h3 id="c07.02.03">C07.02.03 — CDC, PII masking và phân quyền dữ liệu phân tích</h3>
+<p>CDC nối snapshot và thay đổi sau mốc chỉ định. Consumer dùng checkpoint và xử lý bản trùng hoặc lệch thứ tự tùy nguồn. Mask định danh khi lớp downstream chỉ cần phân tích tổng hợp. Thực hiện hạn quyền ở lớp raw, curated và công bố, và truyền chính sách retention hoặc correction xuyên warehouse. Ghi mốc và nguồn để tái lập snapshot.</p>
+<p><a href="https://debezium.io/documentation/reference/stable/architecture.html">Debezium Architecture</a> · <a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a></p>
+<h2>Doanh thu bị nhân đôi sau khi khách chuyển địa chỉ</h2>
+<p>Khách K có địa chỉ A hiệu lực trước ngày 15 và B từ ngày 15. Một đơn trị giá 100 được lập ngày 14. Nối theo mỗi mã K cho hai dòng và tổng 200. Nối thêm điều kiện thời gian của đơn thuộc khoảng hiệu lực trả đúng một dòng A và tổng 100. Khi đơn đến kho phân tích ngày 16, ngày nạp phục vụ theo dõi độ trễ, còn ngày 14 quyết định phiên bản địa chỉ cần dùng cho báo cáo này.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Dựng ba đơn, hai phiên bản địa chỉ và một sự kiện muộn. Chạy backfill hai lần, so tổng từng kỳ, rồi nối một chỉ số dashboard về field nguồn.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="b08.html">B08</a> · <a href="b09.html">B09</a> · <a href="c01.html">C01</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="c06.html">Đọc trước · C06 — Phòng thủ hạ tầng, an ninh chuỗi cung ứng và quyền riêng tư</a><a href="c08.html">Đọc tiếp · C08 — AI, khoa học dữ liệu và machine learning engineering</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

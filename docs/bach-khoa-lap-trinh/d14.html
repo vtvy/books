@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>D14 — Nông nghiệp, năng lượng, bảo tồn và các ngành chuyên biệt · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#d14.01">D14.01 — AgriTech, FoodTech và năng lượng</a></li><li class="h3"><a href="#d14.01.01">D14.01.01 — Precision agriculture, lab sample và nhật ký canh tác</a></li><li class="h3"><a href="#d14.01.02">D14.01.02 — Food safety, cold chain và truy xuất sản phẩm</a></li><li class="h3"><a href="#d14.01.03">D14.01.03 — Lưới điện, renewables, forecast và dispatch</a></li><li class="h2"><a href="#d14.02">D14.02 — ClimateTech, bảo tồn và humanitarian data</a></li><li class="h3"><a href="#d14.02.01">D14.02.01 — Remote sensing, quan sát môi trường và địa lý rủi ro</a></li><li class="h3"><a href="#d14.02.02">D14.02.02 — Humanitarian registry, tổng hợp và quyền truy cập</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương D14</p><h1 id="tieu-de">Nông nghiệp, năng lượng, bảo tồn và các ngành chuyên biệt</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://www.ogc.org/standard/sensorthings/">OGC SensorThings</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một lô thực phẩm mất dữ liệu nhiệt độ trong lúc vận chuyển. Cùng nhóm phân tích nhận ảnh viễn thám với vùng phủ rộng nhưng ít mốc thời gian. Ta cần định danh nguồn, tọa độ, thời gian và mức bất định trước khi quyết định.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Nhật ký cục bộ giữ dữ kiện theo đơn vị. Cảm biến và ảnh mở rộng phủ nhưng tạo dữ liệu thiếu và khác chuẩn. Mô hình không gian, sự kiện truy xuất và trao đổi có quyền cho phép đối tác phối hợp mà giữ provenance.</p>
+<h2 id="d14.01">D14.01 — AgriTech, FoodTech và năng lượng</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.ogc.org/standard/sensorthings/">OGC SensorThings</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a></p>
+<p>Dùng dữ liệu theo điều kiện môi trường và giới hạn quan sát. Doanh nghiệp cần biết khi nào dữ liệu đủ để quyết định.</p>
+<h3 id="d14.01.01">D14.01.01 — Precision agriculture, lab sample và nhật ký canh tác</h3>
+<p>Nhật ký canh tác giữ thửa, thời gian, hoạt động, phương pháp và người ghi. Mẫu kiểm hoặc đo tại hiện trường có vị trí, thiết bị và chất lượng. Bản đồ quan sát không tự là quyết định. Nếu hai cảm biến báo khác, kiểm hiệu chuẩn, độ sâu, thời gian và vùng đại diện, rồi ghi nguồn và lý do chọn dữ liệu dùng.</p>
+<p><a href="https://www.ogc.org/standard/sensorthings/">OGC SensorThings</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a></p>
+<h3 id="d14.01.02">D14.01.02 — Food safety, cold chain và truy xuất sản phẩm</h3>
+<p>Cold chain theo lot, thiết bị, vị trí, actor và mốc bàn giao. Mất telemetry là chưa biết, không xác nhận vẫn đạt điều kiện. Khoanh phạm vi truy xuất bằng lot và lô vận chuyển rồi chuyển người chịu trách nhiệm đánh giá. Log lưu đoạn thiếu, điều kiện giả định và chứng cứ bổ sung. Thu hồi xét lot nguồn và hàng đã tách hoặc ghép.</p>
+<p><a href="https://www.ogc.org/standard/sensorthings/">OGC SensorThings</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a></p>
+<h3 id="d14.01.03">D14.01.03 — Lưới điện, renewables, forecast và dispatch</h3>
+<p>Dự báo năng lượng tái tạo phụ thuộc thời tiết và trạng thái tài sản. Dispatch chọn lịch theo công suất, nhu cầu và giới hạn đã mô hình. Đối chiếu kế hoạch với số thực tế và ghi cùng thời điểm. Tách sai dự báo khỏi công suất không khả dụng hoặc telemetry lỗi. Ví dụ sách dùng dữ liệu tổng hợp và mô hình quyết định giả lập.</p>
+<p><a href="https://www.eia.gov/opendata/">U.S. EIA Open Data</a> · <a href="https://www.openadr.org/specification">OpenADR Specifications</a></p>
+<h2 id="d14.02">D14.02 — ClimateTech, bảo tồn và humanitarian data</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://ogcapi.ogc.org/features/">OGC API — Features</a> · <a href="https://centre.humdata.org/data-responsibility/">OCHA — hướng dẫn trách nhiệm dữ liệu</a></p>
+<p>Dữ liệu vùng lớn hoặc nhạy cảm cần kiểm độ phủ, quyền và mức tổng hợp trước khi công bố.</p>
+<h3 id="d14.02.01">D14.02.01 — Remote sensing, quan sát môi trường và địa lý rủi ro</h3>
+<p>Ảnh remote sensing có CRS, footprint, độ phân giải, thời điểm và chất lượng. Một lớp phủ rộng nhưng ít ảnh dùng được có thể không đủ quan sát biến động ngắn. So cửa sổ thời gian và phạm vi trước khi ghép. Metadata cho phép người khác đọc đúng, nhất là khi dữ liệu kết hợp nhiều cảm biến và ngày.</p>
+<p><a href="https://stacspec.org/">STAC</a> · <a href="https://ogcapi.ogc.org/features/">OGC API — Features</a></p>
+<h3 id="d14.02.02">D14.02.02 — Humanitarian registry, tổng hợp và quyền truy cập</h3>
+<p>Registry hỗ trợ điều phối nhân đạo có mục tiêu, phạm vi thu thập và quyền. Dữ liệu thiếu có thể do nơi không có khảo sát, không nên suy thành không có nhu cầu. Tổng hợp theo vùng và mốc để chia sẻ trong mức cho phép, xem nguy cơ nhận diện nhóm nhỏ. Giữ nguồn, ngày và giới hạn độ tin cậy trong bản công bố.</p>
+<p><a href="https://centre.humdata.org/data-responsibility/">OCHA — hướng dẫn trách nhiệm dữ liệu</a> · <a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a></p>
+<h2>Khoảng trống giữa hai số đo</h2>
+<p>Thiết bị trong lô L3 báo 4°C lúc 09:00 và 4°C lúc 10:00. Gateway mất kết nối trong khoảng giữa. Hai điểm đầu cuối chưa đủ để kết luận nhiệt độ luôn bằng 4°C trong một giờ. Ghi đoạn thiếu dữ liệu và xác định những kiện đã đi cùng thiết bị trong đoạn đó. Khi thiết bị đồng bộ dữ liệu lưu cục bộ, đối chiếu thời điểm đo và lịch thay cảm biến trước khi cập nhật hồ sơ lô.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Gắn một lô vào hai vị trí và ba phép đo; chỉ ra khoảng không đủ bằng chứng. So hai ảnh theo coverage và thời điểm. Tạo bản công bố vùng đã tổng hợp.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="c07.html">C07</a> · <a href="d05.html">D05</a> · <a href="d13.html">D13</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="d13.html">Đọc trước · D13 — Viễn thông, dịch vụ tiện ích và hạ tầng đô thị</a><a href="d15.html">Đọc tiếp · D15 — Xây dựng, dịch vụ hiện trường và bảo trì tài sản</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

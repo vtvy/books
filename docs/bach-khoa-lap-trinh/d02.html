@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>D02 — Kế toán, treasury và kiểm soát tài chính · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#d02.01">D02.01 — Ledger, GL và vòng kế toán</a></li><li class="h3"><a href="#d02.01.01">D02.01.01 — Chart of accounts, debit/credit và journal posting</a></li><li class="h3"><a href="#d02.01.02">D02.01.02 — AP/AR, accrual, kỳ, reversal và trial balance</a></li><li class="h3"><a href="#d02.01.03">D02.01.03 — Revenue recognition, chi phí, tài sản và khấu hao</a></li><li class="h2"><a href="#d02.02">D02.02 — Tiền, ngân sách và kiểm soát</a></li><li class="h3"><a href="#d02.02.01">D02.02.01 — Bank statement, đối soát, tiền mặt và ngoại tệ</a></li><li class="h3"><a href="#d02.02.02">D02.02.02 — Budget, commitment, cost center và budget-vs-actual</a></li><li class="h3"><a href="#d02.02.03">D02.02.03 — E-invoice, tax code, hiệu lực và audit</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương D02</p><h1 id="tieu-de">Kế toán, treasury và kiểm soát tài chính</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://openstax.org/details/books/principles-financial-accounting">OpenStax Financial Accounting — tác giả</a> · <a href="https://www.ifrs.org/issued-standards/list-of-standards/">IFRS Issued Standards</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Cửa hàng nhận 60 hộp và có hóa đơn của nhà cung cấp. Vài ngày sau, ngân hàng ghi có doanh thu ròng 98.000 đồng sau khi trừ phí. Chủ cửa hàng muốn biết còn nợ bao nhiêu, đã dùng ngân sách phòng ban đến đâu và số nào được phép sửa sau kỳ khóa. Cần ba loại bằng chứng: chứng từ nguồn, bút toán cân bằng và đối soát với hệ thống bên ngoài.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Ghi chép tiền thu và trả thường đủ để theo dõi tiền mặt cá nhân. Doanh nghiệp còn cần biết quyền và nghĩa vụ đã phát sinh, tài sản còn lại và lý do mỗi số dư. Double-entry dùng một mô hình cân bằng để theo nhiều tài khoản. Hệ thống hiện đại kết hợp sổ phụ, quy tắc ghi sổ, kỳ và đối soát để số liệu có thể xác minh khi phát sinh ở nhiều mô-đun.</p>
+<h2 id="d02.01">D02.01 — Ledger, GL và vòng kế toán</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://openstax.org/details/books/principles-financial-accounting">OpenStax Financial Accounting</a></p>
+<p>Journal ghi thay đổi theo nguồn và thời điểm. Báo cáo dựa trên bút toán đã được công nhận và lược đồ tài khoản có nghĩa.</p>
+<h3 id="d02.01.01">D02.01.01 — Chart of accounts, debit/credit và journal posting</h3>
+<p>Chart of accounts định nghĩa loại tài khoản và cấu trúc báo cáo. Bút toán có thể gồm nhiều dòng Nợ hoặc Có. Giả sử tiền từ PSP về ngân hàng 98.000 và phí 2.000, tổng bên Nợ của ngân hàng và chi phí lên 100.000. Có 100.000 trên tài khoản phải thu từ PSP để tất toán khoản chờ. Thuật ngữ Nợ/Có là quy ước vị trí, ảnh hưởng tăng giảm tùy loại tài khoản. Hệ thống ghi mỗi dòng cùng pháp nhân, sổ, tài khoản, số tiền theo đơn vị tiền đã quy ước, chiều nghiệp vụ và nguồn gốc. Xác nhận tổng Nợ bằng tổng Có trong phạm vi ghi sổ đã định nghĩa, rồi lưu cả bút toán nguyên tử.</p>
+<p><a href="https://openstax.org/details/books/principles-financial-accounting">OpenStax Financial Accounting</a></p>
+<h3 id="d02.01.02">D02.01.02 — AP/AR, accrual, kỳ, reversal và trial balance</h3>
+<p>AP quản lý phải trả theo nhà cung cấp và chứng từ. AR quản lý khoản phải thu theo khách và hạn. Sổ phụ giữ chi tiết, còn GL ghi nhận ở mức thích hợp cho báo cáo. Với accrual, nghĩa vụ có thể phát sinh trước khi chi tiền. Hóa đơn đến muộn có thể tất toán khoản đã trích nếu quy trình cho phép. Kỳ khóa ngăn ghi tự do vào giai đoạn đã lập báo cáo. Sửa sai theo chính sách bằng reversal có tham chiếu và bút toán mới. Trial balance giúp phát hiện lệch tổng; một lựa chọn sai tài khoản vẫn có thể cân, nên còn cần đối chiếu sổ phụ và chứng từ.</p>
+<p><a href="https://openstax.org/details/books/principles-financial-accounting">OpenStax Financial Accounting</a></p>
+<h3 id="d02.01.03">D02.01.03 — Revenue recognition, chi phí, tài sản và khấu hao</h3>
+<p>Thời điểm nhận đơn, giao hàng, xuất hóa đơn và thu tiền có thể khác. Quy định ghi nhận doanh thu và chi phí áp dụng theo chuẩn và hợp đồng, nên ví dụ cần tách các sự kiện này. Với tài sản 12.000.000 đồng, giả định giá trị còn lại bằng 0, khấu hao đường thẳng 12 tháng đủ kỳ thì lịch có thể gồm 12 khoản một triệu. Lịch là kế hoạch tính. Journal entry là việc đăng sổ cho kỳ cụ thể và có quy tắc xử lý bỏ dở, chạy lặp và điều chỉnh. Luật thay đổi phương pháp, thời điểm bắt đầu hoặc giá trị còn lại khác theo trường hợp, hãy mô hình hóa phiên bản và quyết định thay đổi.</p>
+<p><a href="https://www.ifrs.org/issued-standards/list-of-standards/">IFRS Issued Standards</a></p>
+<h2 id="d02.02">D02.02 — Tiền, ngân sách và kiểm soát</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://github.com/odoo/documentation/blob/19.0/content/applications/finance/accounting.rst">Odoo Accounting</a> · <a href="https://openstax.org/details/books/principles-managerial-accounting">OpenStax Managerial Accounting</a></p>
+<p>Số dư sổ kế toán, số dư ngân hàng và số đã cam kết dùng ngân sách thường khác về mục đích và thời gian.</p>
+<h3 id="d02.02.01">D02.02.01 — Bank statement, đối soát, tiền mặt và ngoại tệ</h3>
+<p>Bank statement chứa chuyển động theo góc nhìn ngân hàng. Đối soát ghép mã và số tiền với ledger và phân biệt phí, thời điểm hoặc giao dịch còn chờ. Nhà cung cấp muốn nhận 100 nhưng ngân hàng ghi 98 vì phí, hoặc hai chuyển động được gom thành một khoản. Mô hình nên hỗ trợ nhiều-nhiều và yêu cầu giải thích khi match dựa vào số tiền hoặc ngày thay vì định danh chắc chắn. Với ngoại tệ, lưu số tiền nguyên tệ, số theo đồng tiền chức năng, tỷ giá và ngày. Chênh tỷ giá giữa lúc ghi nhận và thanh toán được xử lý theo chính sách báo cáo áp dụng.</p>
+<p><a href="https://github.com/odoo/documentation/blob/19.0/content/applications/finance/accounting.rst">Odoo Accounting</a> · <a href="https://openstax.org/details/books/principles-managerial-accounting">OpenStax Managerial Accounting</a></p>
+<h3 id="d02.02.02">D02.02.02 — Budget, commitment, cost center và budget-vs-actual</h3>
+<p>Budget là hạn mức hoặc kế hoạch theo kỳ và chiều như cost center. Commitment là nghĩa vụ đã đặt hoặc giữ ngân sách, actual là khoản đã ghi theo nguồn dữ liệu báo cáo. Với PO 100, nhận và ghi actual 60, nếu commitment ban đầu là 100 và được giải phóng theo phần đã ghi, phần cam kết mở còn 40. Báo cáo cộng actual và cam kết mở theo chính sách để tránh cộng trùng. Khi đổi cost center hoặc giải phóng PO, giữ dự liệu về thời điểm hiệu lực. Người sử dụng phải biết số nào cập nhật ngay và số nào chỉ chốt khi cuối kỳ.</p>
+<p><a href="https://github.com/odoo/documentation/blob/19.0/content/applications/finance/accounting.rst">Odoo Accounting</a> · <a href="https://openstax.org/details/books/principles-managerial-accounting">OpenStax Managerial Accounting</a></p>
+<h3 id="d02.02.03">D02.02.03 — E-invoice, tax code, hiệu lực và audit</h3>
+<p>Hóa đơn điện tử có định danh, trạng thái phát hành và lịch sử điều chỉnh hoặc hủy riêng. Một tax code nên có phạm vi áp dụng, thời điểm hiệu lực và thông tin làm tròn theo chính sách. Lưu dữ kiện dùng để tính cùng mã phiên bản, để lần tra cứu sau tái hiện đúng kết quả. Quy trình phát hành còn phải biết nơi nhận phản hồi, trạng thái chưa rõ và cách gửi lại tránh tạo chứng từ mới ngoài ý muốn. Chuẩn trao đổi UBL giúp mô tả cấu trúc; yêu cầu pháp lý, nội dung và thủ tục áp dụng cần đọc ở phạm vi luật cụ thể.</p>
+<p><a href="https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html">OASIS UBL</a> · <a href="https://vanban.chinhphu.vn/">Cổng văn bản Chính phủ Việt Nam</a></p>
+<h2>Lần theo 2.000 đồng phí</h2>
+<p>Bên thu hộ còn nợ cửa hàng 100.000 đồng. Sao kê ghi tăng 98.000 đồng và báo cáo PSP xác nhận phí 2.000 đồng. Bút toán trong ví dụ ghi Nợ tiền gửi 98.000, Nợ chi phí 2.000 và Có phải thu PSP 100.000. Số phải thu được tất toán. Nếu sao kê cũng là 98.000 nhưng chưa có bằng chứng về phí, giữ 2.000 là chênh lệch đang điều tra. Hai phép cộng bằng nhau chưa đủ xác nhận ý nghĩa của từng dòng.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Lập bút toán cho tình huống PSP 100.000, phí 2.000 và tiền ròng 98.000. Thử một reversal trong kỳ kế tiếp và kiểm tra tổng Nợ/Có, số dư phải thu PSP, truy vết nguồn. Với PO 100, nhận 60, trình bày commitment mở và actual theo quy ước đã tuyên bố.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a03.html">A03</a> · <a href="b08.html">B08</a> · <a href="d01.html">D01</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="d01.html">Đọc trước · D01 — ERP, dữ liệu chủ và quy trình doanh nghiệp</a><a href="d03.html">Đọc tiếp · D03 — HRM, ca làm và payroll</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

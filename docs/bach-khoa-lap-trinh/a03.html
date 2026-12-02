@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>A03 — Biểu diễn dữ liệu và kiến trúc máy tính · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#a03.01">A03.01 — Số, văn bản và thời gian</a></li><li class="h3"><a href="#a03.01.01">A03.01.01 — Byte, two’s complement, endianness và overflow</a></li><li class="h3"><a href="#a03.01.02">A03.01.02 — IEEE 754, fixed-point và sai số</a></li><li class="h3"><a href="#a03.01.03">A03.01.03 — Unicode, UTF-8, normalization và grapheme</a></li><li class="h3"><a href="#a03.01.04">A03.01.04 — Instant, múi giờ, lịch địa phương và DST</a></li><li class="h2"><a href="#a03.02">A03.02 — CPU, ISA và bộ nhớ</a></li><li class="h3"><a href="#a03.02.01">A03.02.01 — Cổng logic, thanh ghi, ISA và assembly</a></li><li class="h3"><a href="#a03.02.02">A03.02.02 — Pipeline, branch prediction và cache locality</a></li><li class="h3"><a href="#a03.02.03">A03.02.03 — Nhiều lõi, SIMD, GPU và DMA</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương A03</p><h1 id="tieu-de">Biểu diễn dữ liệu và kiến trúc máy tính</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/">MIT Computation Structures</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một file lưu số 256, tên “Hòa” và lịch họp 09:00. Máy đọc sai byte, phép so tên bỏ sót trùng và lịch đổi giờ khi qua DST. Đây là ba lỗi biểu diễn. Phần hai nối cách dữ liệu được biểu diễn với cách CPU truy cập nó.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Cổng logic cho phép xây phép tính và thanh ghi. Lệnh và chương trình che chi tiết phần cứng. Khi CPU nhanh hơn truy cập bộ nhớ và chương trình cần làm nhiều việc, cache, pipeline, vector và nhiều lõi cải thiện công suất với các đánh đổi riêng.</p>
+<h2 id="a03.01">A03.01 — Số, văn bản và thời gian</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html">Goldberg — Floating-point</a> · <a href="https://www.unicode.org/versions/Unicode17.0.0/">Unicode Core Specification</a></p>
+<p>Tách giá trị và cách mã hóa. Khi chuyển hệ thống, đừng dựa vào giả định mặc định về số, văn bản hay thời gian.</p>
+<h3 id="a03.01.01">A03.01.01 — Byte, two’s complement, endianness và overflow</h3>
+<p>Byte là nhóm bit. Với hai byte <code>01 00</code>, thứ tự big-endian biểu diễn 256 và little-endian biểu diễn 1 nếu diễn giải số nguyên không dấu. Two’s complement trên 8 bit mã <code>11111111</code> là −1, cùng dãy là 255 nếu không dấu. Giới hạn bề rộng tạo overflow. Kết quả ngôn ngữ tùy kiểu và chế độ kiểm, nên tránh giả định rằng mọi phép cộng số nguyên đều quay vòng.</p>
+<p><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/">MIT Computation Structures</a></p>
+<h3 id="a03.01.02">A03.01.02 — IEEE 754, fixed-point và sai số</h3>
+<p>Floating-point biểu diễn các giá trị theo số mũ và phần định trị, có độ chính xác hữu hạn. 0,1 không được biểu diễn chính xác dưới dạng nhị phân hữu hạn. Phép cộng nhiều lần có thể tích lũy sai số và không luôn kết hợp. Fixed point hoặc đơn vị nhỏ như cent hữu ích khi scale cố định; cần xử lý làm tròn, overflow và tiền tệ. Decimal cũng có độ chính xác và chính sách rounding riêng.</p>
+<p><a href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html">Goldberg — Floating-point</a></p>
+<h3 id="a03.01.03">A03.01.03 — Unicode, UTF-8, normalization và grapheme</h3>
+<p>Unicode xác định code point. UTF-8 mã hóa code point thành một hay nhiều byte. Cùng một dạng chữ tiếng Việt có thể tạo bằng ký tự đã ghép hoặc ký tự và dấu kết hợp. Chọn normalization theo mục đích tra cứu, duy trì dữ liệu gốc khi cần. Grapheme gần với đơn vị người dùng thấy, nên cắt UI theo byte có thể làm tách chuỗi, theo code point cũng có thể tách dấu hoặc emoji tổ hợp.</p>
+<p><a href="https://www.unicode.org/versions/Unicode17.0.0/">Unicode Core Specification</a></p>
+<h3 id="a03.01.04">A03.01.04 — Instant, múi giờ, lịch địa phương và DST</h3>
+<p>Instant là điểm thời gian. Ngày và giờ địa phương cần timezone để ánh xạ, và có thể rơi vào khoảng bị bỏ hoặc lặp ở vùng DST. Lịch họp tuần lúc 09:00 cần lưu quy tắc, timezone khu vực và điều kiện khi giờ không tồn tại hoặc trùng. Nếu chỉ lưu offset hiện tại, giờ có thể đổi khi quy tắc vùng thay. Nếu log giao dịch, ghi instant cùng múi giờ liên quan cho phép hiển thị và điều tra.</p>
+<p><a href="https://www.iana.org/time-zones">IANA Time Zone Database</a> · <a href="https://www.rfc-editor.org/rfc/rfc5545">RFC 5545</a></p>
+<p>Quy ước biểu diễn cho biết các byte có nghĩa gì. Phần cứng quyết định chi phí di chuyển và xử lý những byte ấy. Ta sẽ lần theo một phép cộng qua cả hai lớp.</p>
+<h2 id="a03.02">A03.02 — CPU, ISA và bộ nhớ</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/">MIT Computation Structures</a></p>
+<p>Đọc từ lệnh tới thanh ghi và bộ nhớ, sau đó tìm hạn mức tốc độ theo workload.</p>
+<h3 id="a03.02.01">A03.02.01 — Cổng logic, thanh ghi, ISA và assembly</h3>
+<p>Cổng logic thực hiện phép toán trên bit. Thanh ghi giữ trạng thái có thể đọc và cập nhật theo nhịp. ISA là giao diện kiến trúc nhìn thấy được, gồm lệnh, thanh ghi và hành vi. Assembly biểu đạt chỉ thị ở mức gần ISA. Theo dấu một lệnh nạp, một phép cộng và một lệnh lưu. Cùng ISA có thể có nhiều vi kiến trúc với pipeline khác.</p>
+<p><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/">MIT Computation Structures</a></p>
+<h3 id="a03.02.02">A03.02.02 — Pipeline, branch prediction và cache locality</h3>
+<p>Pipeline chồng giai đoạn lệnh. Phụ thuộc hoặc dự đoán nhánh sai có thể giảm throughput. Cache giữ dữ liệu gần CPU. Locality theo không gian và thời gian giúp truy cập lặp hoặc liên tiếp hiệu quả. Duyệt mảng bố trí theo hàng bằng hàng trước thường làm việc với dữ liệu liền nhau hơn duyệt cột trước, dù cùng số phép tính. Đo trên kích thước vượt cache và pipeline của máy.</p>
+<p><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/">MIT Computation Structures</a></p>
+<h3 id="a03.02.03">A03.02.03 — Nhiều lõi, SIMD, GPU và DMA</h3>
+<p>Nhiều lõi thực hiện nhiều luồng, SIMD làm cùng thao tác trên nhiều lane, GPU dùng nhiều phần tử song song theo mô hình nền tảng. DMA giúp thiết bị trao đổi dữ liệu với bộ nhớ mà phần mềm không xử lý từng byte. Khi tăng GPU mà tổng thời gian không giảm, đo truyền host–device, đồng bộ và kernel. Tốc độ cải thiện phụ thuộc cấu trúc dữ liệu và nút thắt.</p>
+<p><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/">NVIDIA CUDA Programming Guide</a> · <a href="https://docs.kernel.org/core-api/dma-api-howto.html">Linux DMA API</a></p>
+<h2>Ví dụ có lời giải</h2>
+<p>Một gói ghi số lượng bằng hai byte không dấu theo big-endian. Nhận <code>01 00</code>, lấy byte đầu nhân 256 rồi cộng byte sau, được 256. Nếu đọc theo little-endian, cùng gói cho kết quả 1. Cả hai giá trị đều nằm trong miền hợp lệ nên kiểm kiểu và kiểm tràn đều không phát hiện lỗi. Một fixture trao đổi phải ghi cả dãy byte lẫn kết quả mong đợi.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Giải mã byte hai cách, so hai biểu diễn của một tên, xác định hai ca DST. Benchmark duyệt hàng/cột trên mảng đủ lớn, ghi layout, kích thước và máy.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a01.html">A01</a> · <a href="a02.html">A02</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="a02.html">Đọc trước · A02 — Toán rời rạc, logic và xác suất</a><a href="a04.html">Đọc tiếp · A04 — Hệ điều hành, Unix và lưu trữ</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

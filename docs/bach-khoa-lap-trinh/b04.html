@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>B04 — Backend, API và tích hợp · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#b04.01">B04.01 — HTTP service và đồng bộ ứng dụng</a></li><li class="h3"><a href="#b04.01.01">B04.01.01 — Routing, middleware, DI và lifecycle request</a></li><li class="h3"><a href="#b04.01.02">B04.01.02 — REST, resource design, pagination và error response</a></li><li class="h3"><a href="#b04.01.03">B04.01.03 — GraphQL, gRPC, streaming và lựa chọn transport</a></li><li class="h2"><a href="#b04.02">B04.02 — Tích hợp qua sự kiện và biên API</a></li><li class="h3"><a href="#b04.02.01">B04.02.01 — Webhook, xác nhận tính toàn vẹn và redelivery</a></li><li class="h3"><a href="#b04.02.02">B04.02.02 — Schema evolution, compatibility và hợp đồng sự kiện</a></li><li class="h3"><a href="#b04.02.03">B04.02.03 — API gateway, quota, rate limiting và tenancy</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương B04</p><h1 id="tieu-de">Backend, API và tích hợp</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://spec.openapis.org/oas/latest.html">OpenAPI</a> · <a href="https://www.rfc-editor.org/rfc/rfc9110">IETF HTTP Semantics</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Ba client dùng chung dịch vụ đặt lịch. Ứng dụng di động cần tải trang đầu qua mạng chậm, ứng dụng quản trị cần theo dõi trạng thái, còn đối tác nhận webhook. Khi phòng vừa được đặt, một client thấy dữ liệu cũ và client khác nhận sự kiện hai lần. Backend phải nói rõ lệnh nào được chấp nhận, trạng thái nào có thẩm quyền và hợp đồng nào còn dùng được sau lần phát hành kế tiếp.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>CGI và handler độc lập khiến định tuyến, kiểm tra dữ liệu và xử lý lỗi bị lặp. Framework gom các bước dùng chung thành middleware và tổ chức dependency, nhưng một endpoint vẫn có thể thay đổi hành vi ngoài dự kiến. Đặc tả API làm hành vi có thể kiểm thử. Khi đối tác hoạt động độc lập và không thể đợi cùng một request, hợp đồng sự kiện thêm cách truyền trạng thái theo thời gian.</p>
+<h2 id="b04.01">B04.01 — HTTP service và đồng bộ ứng dụng</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.rfc-editor.org/rfc/rfc9110">RFC 9110</a> · <a href="https://spec.openapis.org/oas/latest.html">OpenAPI</a></p>
+<p>Giữ tuyến HTTP đơn giản, rồi định nghĩa tài nguyên, hành vi sai và cơ chế đọc theo lô.</p>
+<h3 id="b04.01.01">B04.01.01 — Routing, middleware, DI và lifecycle request</h3>
+<p>Request tới proxy rồi router xác định phương thức và đường dẫn. Middleware có thể tạo request ID, áp deadline, kiểm tra danh tính hoặc chuyển lỗi sang envelope có cấu trúc. Handler xác thực kiểu và quyền cần thiết, gọi use case rồi chuyển kết quả thành response. Chọn thứ tự rõ, chẳng hạn middleware tạo trace trước nhánh có thể kết thúc sớm. Dependency injection đưa repository hoặc clock vào use case. Đối tượng dùng per-request giữ metadata của request riêng. Không đặt metadata người dùng vào service dùng chung nếu có thể bị quan sát từ request khác.</p>
+<p><a href="https://docs.spring.io/spring-framework/reference/web/webmvc.html">Spring MVC</a> · <a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/">ASP.NET Core middleware</a></p>
+<h3 id="b04.01.02">B04.01.02 — REST, resource design, pagination và error response</h3>
+<p>Mô hình REST xem đơn đặt lịch là tài nguyên với định danh ổn định và hành vi HTTP có nghĩa. Thiết kế list có thứ tự ổn định, ví dụ <code>(created_at, id)</code> và cursor cho vị trí trang. Khi dữ liệu bị thay đổi, cursor giảm xáo trộn do offset, nhưng vẫn cần định nghĩa liệu pagination đọc snapshot hay tập dữ liệu đang thay đổi. Trả lỗi có mã máy đọc, mô tả cho người dùng và mã tương quan để điều tra. Một conflict đặt trùng khác với lỗi định dạng. Dùng schema tài liệu hóa và contract tests để ràng buộc cả hai ca.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> · <a href="https://google.aip.dev/158">Google AIP Pagination</a></p>
+<h3 id="b04.01.03">B04.01.03 — GraphQL, gRPC, streaming và lựa chọn transport</h3>
+<p>GraphQL cho client chọn trường và có schema kiểu, hữu ích khi nhiều màn hình cần thành phần khác nhau. Backend cần giới hạn chi phí truy vấn và giữ quyền theo tài nguyên. gRPC có stub sinh từ contract và hỗ trợ unary hoặc stream. Web và hệ sinh thái cần xem proxy, tải mẫu, error model và thư viện trước khi chọn. Streaming gửi nhiều kết quả theo thời gian nhưng cần cancellation, giới hạn buffer và quy tắc khi reconnect. Với schema, thay đổi cộng thêm phải được kiểm tra trên client thật, gồm client xử lý enum và trường bắt buộc, trước khi coi là tương thích.</p>
+<p><a href="https://spec.graphql.org/">GraphQL Specification</a> · <a href="https://grpc.io/docs/what-is-grpc/core-concepts/">gRPC Core Concepts</a></p>
+<h2 id="b04.02">B04.02 — Tích hợp qua sự kiện và biên API</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.asyncapi.com/docs/reference/specification/latest">AsyncAPI</a> · <a href="https://www.rfc-editor.org/rfc/rfc9110">RFC 9110</a></p>
+<p>Khi response tức thời khó phối hợp giữa nhiều bên, dùng sự kiện có hợp đồng. Biên kết nối thực hiện kiểm soát tải, còn ứng dụng chịu trách nhiệm về ý nghĩa nghiệp vụ.</p>
+<h3 id="b04.02.01">B04.02.01 — Webhook, xác nhận tính toàn vẹn và redelivery</h3>
+<p>Webhook là request do hệ thống gửi khi sự kiện xảy ra. Bên nhận xác minh nguồn theo hợp đồng, lưu event ID và phản hồi theo quy tắc provider. Có thể xử lý nghiệp vụ sau khi đã ghi công việc bền vững. Khi bên gửi không nhận 2xx hoặc timeout, việc gửi lại có thể mang cùng event ID. Key của tác động cần bám thực thể nghiệp vụ nếu nhiều event có thể biểu diễn cùng một thay đổi. Lưu trạng thái nhận, số lần xử lý và nguyên nhân lỗi để redrive có kiểm soát. Phân quyền và thời hạn lưu giúp tránh biến log webhook thành kho dữ liệu ngoài dự kiến.</p>
+<p><a href="https://github.com/standard-webhooks/standard-webhooks">Standard Webhooks</a></p>
+<h3 id="b04.02.02">B04.02.02 — Schema evolution, compatibility và hợp đồng sự kiện</h3>
+<p>Envelope có thể giữ event ID, thời điểm, nguồn và loại. Payload mô tả sự kiện miền theo schema. Thêm trường tùy chọn thường ít gây đứt gãy hơn đổi nghĩa trường cũ, nhưng consumer kiểu nghiêm hoặc logic phân nhánh có thể vẫn bị ảnh hưởng. Giữ fixture của nhà tiêu thụ cũ và mới. Nếu chuyển <code>status</code> từ trạng thái đơn sang trạng thái thanh toán, tách trường hoặc đổi contract với kế hoạch tương thích. Ghi cách xử lý bản trùng, thứ tự, event lạc và replay. Khi replay, xem việc gửi lại email hay thay đổi tiền đã ghi có phù hợp với ý định hay không.</p>
+<p><a href="https://cloudevents.io/">CloudEvents</a> · <a href="https://www.asyncapi.com/docs/reference/specification/latest">AsyncAPI</a></p>
+<h3 id="b04.02.03">B04.02.03 — API gateway, quota, rate limiting và tenancy</h3>
+<p>Gateway có thể định tuyến và áp quota, chẳng hạn mỗi tenant nhận ngân sách request theo giây. Rate limiting giới hạn tốc độ ngắn hạn, quota thường mô tả mức sử dụng theo chu kỳ hoặc chính sách. Khi vượt giới hạn, trả tín hiệu để caller có thể chờ phù hợp. Ứng dụng vẫn phải kiểm quyền với bản ghi cụ thể. Tenant lấy từ danh tính đã xác minh và quan hệ server biết, thay vì mặc định tin một tham số client gửi. Đo riêng traffic bị giới hạn, traffic backend bận và request lỗi quyền để phân biệt ba nguyên nhân.</p>
+<p><a href="https://gateway-api.sigs.k8s.io/">Kubernetes Gateway API</a> · <a href="https://google.aip.dev/211">Google AIP Quota</a></p>
+<h2>Trang thứ hai sau khi có đơn mới</h2>
+<p>API sắp đơn mới trước theo cặp (thời điểm, ID). Trang đầu trả 105 rồi 104. Trước lần gọi thứ hai, đơn 106 được thêm ở đầu. Dùng offset 2 sẽ đọc lại 104, còn cursor chứa khóa của 104 cho phép tìm các hàng đứng sau nó như 103 và 102. Cách này dựa trên khóa sắp xếp ổn định. Nếu thời điểm của đơn cũ còn được sửa, contract cần cho biết client có thể thấy thay đổi giữa hai trang hay cần đọc một snapshot.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Thiết kế contract cho <code>POST /reservations</code>, <code>GET /reservations</code> và webhook <code>reservation.confirmed</code>. Viết ca 2 client yêu cầu cùng lịch, phân trang trong lúc có bản ghi mới và gửi webhook lặp. Báo expected status, dữ liệu lưu, log kiểm tra và hợp đồng tương thích.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a05.html">A05</a> · <a href="a06.html">A06</a> · <a href="b02.html">B02</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="b03.html">Đọc trước · B03 — Kiểm thử, phân tích và xác minh</a><a href="b05.html">Đọc tiếp · B05 — Frontend web, trình duyệt và trải nghiệm</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

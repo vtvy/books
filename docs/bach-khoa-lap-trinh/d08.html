@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>D08 — Core banking, tín dụng và open banking · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#d08.01">D08.01 — Tài khoản, tiền gửi và cho vay</a></li><li class="h3"><a href="#d08.01.01">D08.01.01 — Customer, account, product, deposit và interest</a></li><li class="h3"><a href="#d08.01.02">D08.01.02 — Origination, underwriting, disbursement và repayment</a></li><li class="h3"><a href="#d08.01.03">D08.01.03 — Delinquency, collections, restructuring và write-off</a></li><li class="h2"><a href="#d08.02">D08.02 — Liên thông ngân hàng và quản trị báo cáo</a></li><li class="h3"><a href="#d08.02.01">D08.02.01 — Consent, account information và payment initiation</a></li><li class="h3"><a href="#d08.02.02">D08.02.02 — Regulatory reporting, liquidity và operational resilience</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương D08</p><h1 id="tieu-de">Core banking, tín dụng và open banking</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a> · <a href="https://standards.openbanking.org.uk/">Open Banking UK Standards</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Khách nhận hạn mức 100 triệu, dự kiến giải ngân 60 triệu. Kênh ngân hàng trả timeout khi thực hiện lệnh. Một ngày sau, khách cho bên thứ ba quyền xem số dư. Để bảo vệ tiền và dữ liệu, hệ thống lưu riêng mốc phê duyệt, giải ngân, tác động kế toán, hợp đồng và vòng đời consent.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Core banking theo batch ưu tiên xử lý theo kỳ. Khi qua nhiều kênh, cần hợp đồng online, thông tin tài khoản cập nhật theo trạng thái và quyền chia sẻ rõ. Bản đồ capability giúp tách sổ và hệ thống quyết định khỏi kênh. Chuyển đổi còn phải giữ định danh nguồn và thời điểm tính số.</p>
+<h2 id="d08.01">D08.01 — Tài khoản, tiền gửi và cho vay</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a></p>
+<p>Mô hình sản phẩm mô tả điều được phép. Core ghi trạng thái tài khoản và thực hiện lịch và bút toán đã được xác nhận.</p>
+<h3 id="d08.01.01">D08.01.01 — Customer, account, product, deposit và interest</h3>
+<p>Customer là người hoặc tổ chức có quan hệ với ngân hàng. Product mô tả điều khoản mẫu, còn account giữ quan hệ theo hợp đồng với khách và phiên bản điều khoản áp dụng. Deposit có khoản tiền, ngày giá trị, ngày đáo hạn nếu có và lãi theo quy tắc. Dữ liệu ước tính lãi khác bút toán lãi đã phát sinh. Với tài khoản có giữ tiền, số dư khả dụng khác số trên sổ theo chính sách. Nếu điều khoản lãi đổi, tài khoản cũ có thể tiếp tục theo phiên bản cũ hoặc chuyển theo hợp đồng. Mọi sai khác cần truy tới sự kiện và tài liệu áp dụng.</p>
+<p><a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a></p>
+<h3 id="d08.01.02">D08.01.02 — Origination, underwriting, disbursement và repayment</h3>
+<p>Origination nhận hồ sơ và mục đích. Underwriting xem dữ liệu chỉ đủ theo quyền, đánh giá theo chính sách, rồi lưu quyết định và giới hạn. Phê duyệt 100 triệu có thể đi kèm điều kiện. Disbursement 60 triệu là giao dịch riêng, với kiểm trước giải ngân, khoá thao tác lặp và bằng chứng. Lịch repayment tách gốc, lãi, phí và ngày theo hợp đồng. Khi khách trả tiền, cần mô hình thứ tự phân bổ và tình huống trả trước hoặc trả thiếu, dùng một fixture công bố chính sách thay vì suy từ ví dụ sang mọi khoản vay.</p>
+<p><a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a></p>
+<h3 id="d08.01.03">D08.01.03 — Delinquency, collections, restructuring và write-off</h3>
+<p>Delinquency dựa vào ngày chốt, khoản đến hạn, số đã phân bổ và quy tắc tolerance hoặc ngày nghỉ nếu có. Collections theo dõi hành động, cam kết trả và các ràng buộc bảo vệ khách. Restructuring có thể đổi lịch và điều khoản từ một mốc, nên giữ lịch cũ cùng lý do. Write-off là xử lý tài chính theo chính sách, các nghĩa vụ liên quan còn tùy luật và hợp đồng. Khi tính báo cáo, đừng suy từ việc xóa khỏi một số dư sang việc xóa toàn bộ lịch sử khoản vay.</p>
+<p><a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a></p>
+<h2 id="d08.02">D08.02 — Liên thông ngân hàng và quản trị báo cáo</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://standards.openbanking.org.uk/">Open Banking UK Standards</a> · <a href="https://www.bis.org/committees/bcbs/standards">Basel Committee Standards</a></p>
+<p>Mở API và báo cáo cần ranh giới dữ liệu, nguồn gốc và trách nhiệm. Cơ chế chuẩn của từng thị trường có phạm vi riêng.</p>
+<h3 id="d08.02.01">D08.02.01 — Consent, account information và payment initiation</h3>
+<p>Open banking có thể cho phép truy vấn thông tin hoặc khởi tạo thanh toán theo quyền. Một consent lưu chủ thể, bên được cấp, phạm vi, tài khoản, mục đích, hiệu lực và sự kiện thu hồi. Kênh phải kiểm tra quyền truy cập ở thời điểm dùng theo profile. Khi thu hồi, định nghĩa thời điểm ngừng dữ liệu mới, dữ liệu đã chuyển và audit. Với payment initiation, quyền tạo lệnh và bằng chứng tiến trình của rail là các đối tượng riêng. Chuẩn UK đưa ví dụ về một hệ sinh thái, còn triển khai thật phải chọn đúng jurisdiction và phiên bản.</p>
+<p><a href="https://standards.openbanking.org.uk/">Open Banking UK Standards</a></p>
+<h3 id="d08.02.02">D08.02.02 — Regulatory reporting, liquidity và operational resilience</h3>
+<p>Báo cáo cần định nghĩa ngày hiệu lực, nguồn, biến đổi và người duyệt. Thanh khoản xem dòng tiền và tài sản khả dụng theo phạm vi và kỳ hạn phân tích. Khi báo cáo đổi định nghĩa, lưu phiên bản và cách đối chiếu với kỳ trước. Operational resilience xét dịch vụ trọng yếu, các phụ thuộc và cách phục hồi trong ca gián đoạn. Tạo kịch bản DR cho kênh chuyển tiền và theo dõi ảnh hưởng tới lệnh chưa rõ. Quy tắc số liệu và nghĩa vụ báo cáo chỉ có thể kết luận sau khi đối chiếu cơ quan quản lý và chính sách áp dụng.</p>
+<p><a href="https://www.bis.org/committees/bcbs/standards">Basel Committee Standards</a></p>
+<h2>Duyệt hạn mức và giải ngân có hai thời điểm</h2>
+<p>Hồ sơ L1 được duyệt hạn mức 100 triệu, nhưng chỉ nhận một yêu cầu giải ngân 60 triệu. Kênh mất phản hồi sau khi core đã ghi nhận. Khi khách thử lại, kênh truy theo mã giải ngân cũ để xác định khoản 60 triệu, thay vì lập khoản mới. Trong ví dụ chưa có giao dịch khác, tổng gốc đã giải ngân là 60 triệu. Việc còn được rút thêm bao nhiêu cần kiểm điều kiện hợp đồng và các khoản giữ đang hiệu lực.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Vẽ hồ sơ vay <code>L-01</code> và timeline duyệt 100, giải ngân 60, một khoản trả và một lần tái cơ cấu. Cho biết mỗi lần cập nhật đi vào lịch khoản vay, sổ và report nào. Mô phỏng timeout giải ngân và dựng ca consent vừa bị thu hồi trong lúc ứng dụng đang đọc.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="c05.html">C05</a> · <a href="d02.html">D02</a> · <a href="d07.html">D07</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="d07.html">Đọc trước · D07 — Fintech, thanh toán, ví và đối soát</a><a href="d09.html">Đọc tiếp · D09 — Bảo hiểm, chứng khoán và hạ tầng thị trường</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

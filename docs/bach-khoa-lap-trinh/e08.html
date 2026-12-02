@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>E08 — Product engineering, đạo đức và vai trò Tech Lead · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#e08.01">E08.01 — Kỹ thuật sản phẩm và tổ chức</a></li><li class="h3"><a href="#e08.01.01">E08.01.01 — Product outcome, roadmapping và đo giá trị</a></li><li class="h3"><a href="#e08.01.02">E08.01.02 — Estimation, build vs buy, vendor lock-in và TCO</a></li><li class="h3"><a href="#e08.01.03">E08.01.03 — Ownership, mentoring, feedback và ranh giới đội nhóm</a></li><li class="h2"><a href="#e08.02">E08.02 — Trách nhiệm nghề nghiệp, phần mềm mở và tính bền vững</a></li><li class="h3"><a href="#e08.02.01">E08.02.01 — License, copyright, open-source contribution và governance</a></li><li class="h3"><a href="#e08.02.02">E08.02.02 — Bias, privacy, lạm dụng và accessibility trong quyết định sản phẩm</a></li><li class="h3"><a href="#e08.02.03">E08.02.03 — Chi phí năng lượng, vòng đời thiết bị và phát thải phần mềm</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương E08</p><h1 id="tieu-de">Product engineering, đạo đức và vai trò Tech Lead</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://www.acm.org/binaries/content/assets/about/acm-code-of-ethics-booklet.pdf">ACM Code of Ethics</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Đội có ba yêu cầu: giảm bỏ cuộc khi checkout, thay dịch vụ bên thứ ba và bàn giao vận hành API. Tech Lead cần ưu tiên cùng bằng chứng, xem chi phí vòng đời và xem ai có thể chịu tác động ngoài dự kiến.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Tính số tính năng giúp nắm đầu ra nhưng không cho biết kết quả. Product engineering nối giả thuyết, thử và đo. Ownership, đạo đức và bền vững mở rộng tiêu chí quyết định tới tác động và khả năng bảo trì.</p>
+<h2 id="e08.01">E08.01 — Kỹ thuật sản phẩm và tổ chức</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://dora.dev/capabilities/">DORA Capabilities</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<p>Ra quyết định theo outcome, giả định và thời điểm xem lại. Đặt trách nhiệm cùng khả năng vận hành.</p>
+<h3 id="e08.01.01">E08.01.01 — Product outcome, roadmapping và đo giá trị</h3>
+<p>Outcome là thay đổi có ích trong hành vi hoặc kết quả, chẳng hạn giảm lỗi checkout sau khi người dùng bắt đầu. Roadmap mô tả giả thuyết và ưu tiên. Đặt metric, baseline và guardrail như tỷ lệ hoàn tiền. Nếu thêm retry làm tăng tỷ lệ thành công nhưng tăng khoản trùng, sửa thiết kế trước khi coi là đạt.</p>
+<p><a href="https://dora.dev/capabilities/">DORA Capabilities</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="e08.01.02">E08.01.02 — Estimation, build vs buy, vendor lock-in và TCO</h3>
+<p>Estimation ghi phạm vi, khoảng và điều chưa biết. Build vs buy xét thời gian, quyền, tích hợp và khả năng đổi nhà cung cấp. TCO gồm phí, nhân lực, đào tạo, sự cố, dữ liệu và đường rời. Ghi điều kiện revisit như chi phí qua ngưỡng hoặc API không còn đáp ứng. Tránh dùng số đơn lẻ che giả định khuất.</p>
+<p><a href="https://dora.dev/capabilities/">DORA Capabilities</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="e08.01.03">E08.01.03 — Ownership, mentoring, feedback và ranh giới đội nhóm</h3>
+<p>Ownership xác định đội chịu trách nhiệm trạng thái, sự cố và thay đổi. Mentoring dùng bài thật với phạm vi và phản hồi cụ thể. Bàn giao cần runbook, alert, quyền trực và ca diễn tập. Đội mới cần chứng minh xử lý được lỗi thường và biết gọi ai khi mất phụ thuộc, còn đội cũ cung cấp hỗ trợ trong giai đoạn chuyển.</p>
+<p><a href="https://dora.dev/capabilities/">DORA Capabilities</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h2 id="e08.02">E08.02 — Trách nhiệm nghề nghiệp, phần mềm mở và tính bền vững</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.acm.org/binaries/content/assets/about/acm-code-of-ethics-booklet.pdf">ACM Code of Ethics</a> · <a href="https://opensource.org/licenses">Open Source Initiative Licenses</a></p>
+<p>Nghĩa vụ đối với người sử dụng, cộng đồng và môi trường cần được gắn vào lựa chọn kỹ thuật cụ thể.</p>
+<h3 id="e08.02.01">E08.02.01 — License, copyright, open-source contribution và governance</h3>
+<p>License chỉ ra điều kiện sử dụng, sửa và phân phối theo văn bản. Copyright và attribution tách khỏi việc mã công khai. Lập inventory thành phần, license, thay đổi và cách phân phối. Open-source contribution cần theo quy trình dự án, quyền với nội dung và quyền duy trì. Khi không rõ nghĩa vụ, lấy nội dung gốc và review theo bối cảnh.</p>
+<p><a href="https://www.acm.org/binaries/content/assets/about/acm-code-of-ethics-booklet.pdf">ACM Code of Ethics</a> · <a href="https://opensource.org/licenses">Open Source Initiative Licenses</a></p>
+<h3 id="e08.02.02">E08.02.02 — Bias, privacy, lạm dụng và accessibility trong quyết định sản phẩm</h3>
+<p>Bias xét chênh tác động giữa nhóm, privacy xét mục đích và phạm vi dữ liệu, accessibility xét khả năng dùng. Mô tả abuse case theo tác động cần ngăn. Thử riêng hành trình nhóm bị ảnh hưởng, ghi nguy cơ và trade-off. Đưa điều kiện ngừng thử nghiệm nếu có tín hiệu tổn hại ngoài giả định.</p>
+<p><a href="https://www.acm.org/binaries/content/assets/about/acm-code-of-ethics-booklet.pdf">ACM Code of Ethics</a> · <a href="https://opensource.org/licenses">Open Source Initiative Licenses</a></p>
+<h3 id="e08.02.03">E08.02.03 — Chi phí năng lượng, vòng đời thiết bị và phát thải phần mềm</h3>
+<p>Năng lượng và phát thải cần phạm vi, thời điểm và đơn vị chức năng. So hai phương án theo cùng lượng giao dịch đúng và độ tin cậy. Xét vòng đời thiết bị và phần tài nguyên dùng chung theo phương pháp. Một cache giảm CPU nhưng tăng chi phí RAM hay dữ liệu lưu. Ghi giả định để người khác kiểm lại.</p>
+<p><a href="https://sci.greensoftware.foundation/">Software Carbon Intensity</a></p>
+<h2>Giá trị của việc giảm thao tác lặp</h2>
+<p>Một công cụ tự động tiết kiệm trung bình 4 phút trên mỗi lượt xử lý. Với 300 lượt/tháng, thời gian gộp là 20 giờ/tháng. Nếu phát triển cần 60 giờ và bảo trì 5 giờ/tháng, lợi ích ròng theo giả định là 15 giờ/tháng và điểm hòa vốn sau 4 tháng. Trước khi duyệt, kiểm số lượt thật, lỗi cần xử lý lại và liệu thời gian tiết kiệm có chuyển được sang công việc khác.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Viết decision memo cho thay provider với tiêu chí thành công, chi phí thoát, plan bàn giao và tác động người dùng. Chọn một thay đổi cần thí nghiệm và đặt guardrail.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="b01.html">B01</a> · <a href="b02.html">B02</a> · <a href="c04.html">C04</a> · <a href="c06.html">C06</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="e07.html">Đọc trước · E07 — Accessibility, quốc tế hóa và hệ thống có yêu cầu an toàn</a><a href="f01.html">Đọc tiếp · F01 — Chọn ngôn ngữ, framework và hệ công cụ theo bài toán</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

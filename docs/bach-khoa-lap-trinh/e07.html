@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>E07 — Accessibility, quốc tế hóa và hệ thống có yêu cầu an toàn · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#e07.01">E07.01 — Khả năng tiếp cận và toàn cầu hóa</a></li><li class="h3"><a href="#e07.01.01">E07.01.01 — Assistive technologies, accessible interaction và kiểm tra thực tế</a></li><li class="h3"><a href="#e07.01.02">E07.01.02 — Locale, plural, collation, RTL và translation pipeline</a></li><li class="h2"><a href="#e07.02">E07.02 — Safety-critical, assurance và vòng đời hệ thống</a></li><li class="h3"><a href="#e07.02.01">E07.02.01 — Hazard, fail-safe, fault tree và traceability</a></li><li class="h3"><a href="#e07.02.02">E07.02.02 — Ô tô, hàng không và thiết bị có kiểm soát cấu hình</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương E07</p><h1 id="tieu-de">Accessibility, quốc tế hóa và hệ thống có yêu cầu an toàn</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> · <a href="https://www.nasa.gov/reference/systems-engineering-handbook/">NASA Systems Engineering Handbook</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Người dùng không nhìn thấy focus khi dùng bàn phím. Bản dịch sang ngôn ngữ RTL làm thứ tự điều khiển khó theo. Cùng lúc, thiết bị có quy trình dừng an toàn khi mất một cảm biến. Ba ca cần yêu cầu kiểm được và bằng chứng tương ứng.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Thiết kế theo người thử đầu thường bỏ sót khả năng truy cập, locale hoặc trường hợp hệ thống nguy hiểm. Tiêu chuẩn, mô hình hazard và traceability biến hành vi đó thành điều thiết kế và kiểm chứng.</p>
+<h2 id="e07.01">E07.01 — Khả năng tiếp cận và toàn cầu hóa</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> · <a href="https://cldr.unicode.org/">Unicode CLDR</a></p>
+<p>Thử bằng nhiều phương thức và locale. Cấu trúc giao diện phải giữ nghĩa trong điều kiện đó.</p>
+<h3 id="e07.01.01">E07.01.01 — Assistive technologies, accessible interaction và kiểm tra thực tế</h3>
+<p>Bàn phím cần focus rõ, thao tác đủ và thứ tự logic. Screen reader đọc tên, vai trò và trạng thái; thay đổi động cần thông báo phù hợp mà tránh làm phiền. Tùy chọn giảm chuyển động ảnh hưởng animation không thiết yếu. Kiểm cả mức zoom, màu, luồng điều hướng và thao tác thực tế. Tự động hóa phát hiện một phần nhưng không thấy mọi lỗi trải nghiệm.</p>
+<p><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></p>
+<h3 id="e07.01.02">E07.01.02 — Locale, plural, collation, RTL và translation pipeline</h3>
+<p>Locale chi phối số, ngày, đơn vị, plural và collation. RTL cần xử lý thứ tự layout cùng text hỗn hợp và biểu tượng định hướng. Translation pipeline lưu key, ngữ cảnh và version, tránh ghép mảnh câu theo thứ tự cố định. Kiểm text mở rộng và fallback. Sắp xếp hoặc so chuỗi phải theo yêu cầu nghiệp vụ thay vì dùng mặc định binary ở mọi nơi.</p>
+<p><a href="https://cldr.unicode.org/">Unicode CLDR</a> · <a href="https://www.w3.org/International/">W3C Internationalization</a></p>
+<h2 id="e07.02">E07.02 — Safety-critical, assurance và vòng đời hệ thống</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.nasa.gov/reference/systems-engineering-handbook/">NASA Systems Engineering Handbook</a></p>
+<p>Ở hệ có tác động cao, nối nguy cơ tới yêu cầu, điều kiện kỹ thuật và bằng chứng.</p>
+<h3 id="e07.02.01">E07.02.01 — Hazard, fail-safe, fault tree và traceability</h3>
+<p>Hazard là điều kiện có thể gây tổn hại, không đồng nhất với bug. Fail-safe đặt trạng thái phù hợp khi lỗi theo ngữ cảnh, có thể cần nhiều mức mục tiêu. Fault tree đi từ sự kiện đỉnh đến phối hợp nguyên nhân. Trace hazard tới yêu cầu và phép thử, gồm chậm, lỗi nguồn hoặc dữ liệu cũ. Dùng mô phỏng và quy trình phù hợp khi thay đổi có tác động cao.</p>
+<p><a href="https://www.nasa.gov/reference/systems-engineering-handbook/">NASA Systems Engineering Handbook</a></p>
+<h3 id="e07.02.02">E07.02.02 — Ô tô, hàng không và thiết bị có kiểm soát cấu hình</h3>
+<p>Ô tô, hàng không và thiết bị có vòng đời thay đổi và yêu cầu cấu hình theo lĩnh vực. Baseline nối source, tham số, môi trường build và bằng chứng. Khi thay một mô-đun, xem vùng phụ thuộc, các giả định và ca kiểm phải chạy lại. Chọn tài liệu tiêu chuẩn đúng phân loại và phạm vi. Ví dụ chỉ bàn về quy trình và chứng cứ.</p>
+<p><a href="https://www.autosar.org/standards">AUTOSAR Standards</a> · <a href="https://www.nasa.gov/reference/systems-engineering-handbook/">NASA Systems Engineering Handbook</a></p>
+<h2>Danh sách đổi dưới con trỏ bàn phím</h2>
+<p>Người dùng mở hộp thoại từ hàng thứ ba rồi thực hiện thao tác khiến hàng đó biến mất. Khi đóng, cố trả focus về nút cũ có thể khiến bàn phím mất điểm định hướng. Chọn nút ở hàng kế tiếp còn tồn tại, hoặc tiêu đề danh sách nếu danh sách trống. Kiểm bằng Tab và screen reader cả hai trường hợp. Nhãn cần mô tả đối tượng mới để người dùng biết thao tác tiếp theo sẽ tác động lên hàng nào.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Kiểm một màn hình bằng bàn phím, screen reader và locale RTL. Dựng hazard giả lập về mất dữ liệu cảm biến, nối tới trạng thái kiểm soát và điều kiện kiểm thử.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a03.html">A03</a> · <a href="b03.html">B03</a> · <a href="b05.html">B05</a> · <a href="c06.html">C06</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="e06.html">Đọc trước · E06 — Tích hợp doanh nghiệp, low-code và tự động hóa nghiệp vụ</a><a href="e08.html">Đọc tiếp · E08 — Product engineering, đạo đức và vai trò Tech Lead</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

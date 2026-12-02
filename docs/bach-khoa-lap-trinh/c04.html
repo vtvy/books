@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>C04 — SRE, observability và phục hồi sự cố · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#c04.01">C04.01 — Telemetry, alert và độ tin cậy</a></li><li class="h3"><a href="#c04.01.01">C04.01.01 — Log, metric, trace, profile và correlation</a></li><li class="h3"><a href="#c04.01.02">C04.01.02 — SLI/SLO/SLA, error budget và burn rate</a></li><li class="h3"><a href="#c04.01.03">C04.01.03 — Cardinality, sampling và dữ liệu nhạy cảm trong log</a></li><li class="h2"><a href="#c04.02">C04.02 — Incident, năng lực và disaster recovery</a></li><li class="h3"><a href="#c04.02.01">C04.02.01 — On-call, incident command và postmortem</a></li><li class="h3"><a href="#c04.02.02">C04.02.02 — RTO, RPO, backup, restore và failover</a></li><li class="h3"><a href="#c04.02.03">C04.02.03 — Tail latency, saturation và capacity planning</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương C04</p><h1 id="tieu-de">SRE, observability và phục hồi sự cố</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a> · <a href="https://opentelemetry.io/docs/concepts/">OpenTelemetry Concepts</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Khách nhận timeout trong khi một số giao dịch vẫn commit. Tỉ lệ lỗi trung bình chưa đổi nhiều nhưng p99 tăng. Hãy tìm điểm chậm, chọn người chỉ huy sự cố và chứng minh khả năng khôi phục.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Log rời giải được triệu chứng cục bộ. Telemetry liên kết các lớp theo request, còn SLO đặt mục tiêu theo hành trình người dùng. Runbook và diễn tập chuyển kế hoạch phục hồi thành hành vi có thể đo.</p>
+<h2 id="c04.01">C04.01 — Telemetry, alert và độ tin cậy</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://opentelemetry.io/docs/concepts/">OpenTelemetry Concepts</a> · <a href="https://sre.google/sre-book/service-level-objectives/">Google SRE Service Level Objectives</a></p>
+<p>Dùng tín hiệu theo câu hỏi, rồi đặt cảnh báo theo tác động và tốc độ sử dụng ngân sách lỗi.</p>
+<h3 id="c04.01.01">C04.01.01 — Log, metric, trace, profile và correlation</h3>
+<p>Log ghi sự kiện, metric tổng hợp qua thời gian, trace nối spans của công việc, profile xem chi phí trong runtime. Trace chậm chỉ chọn nơi điều tra. Kiểm metric p95/p99 và lưu lượng để xem bao nhiêu request bị ảnh hưởng. Truyền correlation qua queue theo hợp đồng, đồng thời ghi trace ID theo quyền và tránh dữ liệu nhạy cảm.</p>
+<p><a href="https://opentelemetry.io/docs/concepts/">OpenTelemetry Concepts</a> · <a href="https://sre.google/sre-book/service-level-objectives/">Google SRE Service Level Objectives</a></p>
+<h3 id="c04.01.02">C04.01.02 — SLI/SLO/SLA, error budget và burn rate</h3>
+<p>SLI là phép đo, SLO là đích, SLA là thỏa thuận. Với mục tiêu 99,9% trong một triệu request phù hợp, 1.000 request có thể không đạt theo cách tính đã định nghĩa. Burn rate chỉ tốc độ dùng ngân sách so với mức cho phép. Cửa sổ ngắn nhạy với sự cố lớn còn cửa sổ dài phát hiện lỗi chậm. Chốt request nào được đưa vào mẫu và cách tính retry.</p>
+<p><a href="https://opentelemetry.io/docs/concepts/">OpenTelemetry Concepts</a> · <a href="https://sre.google/sre-book/service-level-objectives/">Google SRE Service Level Objectives</a></p>
+<h3 id="c04.01.03">C04.01.03 — Cardinality, sampling và dữ liệu nhạy cảm trong log</h3>
+<p>Cardinality cao xuất hiện khi metric dùng order ID hoặc customer ID làm label. Giữ dimension hữu hạn cho metric và đưa dữ liệu điều tra có quyền vào trace/log. Sampling giảm chi phí nhưng có thể mất sự cố hiếm. Chọn theo nhu cầu và test dữ liệu xuất đi. Xác định lúc che thông tin, quyền đọc và thời gian lưu.</p>
+<p><a href="https://opentelemetry.io/docs/concepts/">OpenTelemetry Concepts</a> · <a href="https://sre.google/sre-book/service-level-objectives/">Google SRE Service Level Objectives</a></p>
+<h2 id="c04.02">C04.02 — Incident, năng lực và disaster recovery</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST Contingency Planning</a></p>
+<p>Ứng phó cần một timeline, hành động làm giảm tác động và kiểm tra trước khả năng phục hồi.</p>
+<h3 id="c04.02.01">C04.02.01 — On-call, incident command và postmortem</h3>
+<p>On-call xem tác động và kích hoạt phối hợp. Incident commander điều phối, bộ phận kỹ thuật xử lý và một người cập nhật. Timeline phân rõ quan sát, suy luận và hành động. Postmortem tìm điều kiện hệ thống khiến lỗi thành sự cố và phân công biện pháp có deadline và phép đo hiệu quả. Kịch bản giống nhau nên diễn tập trước.</p>
+<p><a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST Contingency Planning</a></p>
+<h3 id="c04.02.02">C04.02.02 — RTO, RPO, backup, restore và failover</h3>
+<p>RPO là mức mất dữ liệu mục tiêu; RTO là thời gian khôi phục mục tiêu. Backup chỉ có giá trị phục hồi khi dữ liệu và key còn đọc được. Restore trong môi trường cô lập, xác nhận mốc cuối có đúng bằng chứng. Failover chuyển sang nơi phục vụ khác và không tự sửa lỗi logic đã sao chép. Báo thời gian và chênh điểm dữ liệu đo được.</p>
+<p><a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST Contingency Planning</a></p>
+<h3 id="c04.02.03">C04.02.03 — Tail latency, saturation và capacity planning</h3>
+<p>Tail latency tăng bởi queue, phụ thuộc, lock hoặc tài nguyên sát trần. Dùng metric saturation, queue depth, phân vị và time correlation. Tải tăng dần đo công suất bền, tải nhọn đo buffer, khả năng loại tải và autoscaling. Capacity planning xét warm-up và tình huống mất một vùng để biết tải dồn có vượt khả năng còn lại.</p>
+<p><a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a> · <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST Contingency Planning</a></p>
+<h2>Một giờ đốt ngân sách lỗi nhanh gấp mười lần</h2>
+<p>SLO cho phép 0,1% request xấu. Trong một giờ có 20.000 request đủ điều kiện và 200 request xấu, tỷ lệ lỗi là 1%. Burn rate trong cửa sổ này là 1% / 0,1% = 10. Nếu ngân sách của cả kỳ là 1.000 request xấu thì riêng giờ này đã dùng 20%. Cả hai con số đều có ích: một số đo tốc độ, số còn lại cho thấy ngân sách tuyệt đối bị tiêu hao.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Tính budget cho fixture một triệu request. Lập timeline lỗi từ một trace tới incident. Diễn tập từ backup có mốc dữ liệu biết trước, ghi số đo và điều kiện giảm tải.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="c01.html">C01</a> · <a href="c03.html">C03</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="c03.html">Đọc trước · C03 — Cloud, container và vận hành đa vùng</a><a href="c05.html">Đọc tiếp · C05 — Bảo mật ứng dụng và quản lý danh tính</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

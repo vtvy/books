@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>D17 — Dịch vụ khách hàng, quản trị nội dung và tự động hóa marketing · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#d17.01">D17.01 — Support, content lifecycle và marketing operations</a></li><li class="h3"><a href="#d17.01.01">D17.01.01 — Ticket, triage, SLA, escalation và knowledge base</a></li><li class="h3"><a href="#d17.01.02">D17.01.02 — CMS/DAM, revision, preview, approval và publish</a></li><li class="h3"><a href="#d17.01.03">D17.01.03 — Segment, workflow campaign, unsubscribe và attribution</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương D17</p><h1 id="tieu-de">Dịch vụ khách hàng, quản trị nội dung và tự động hóa marketing</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://github.com/odoo/documentation/blob/19.0/content/applications/services/helpdesk.rst">Odoo Helpdesk</a> · <a href="https://www.drupal.org/docs/user_guide/en/index.html">Drupal User Guide</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Khách gửi yêu cầu lúc cuối tuần, người trực gắn bài hướng dẫn đang nháp, còn hệ marketing chuẩn bị gửi chiến dịch cho khách vừa hủy đăng ký. Ba luồng cần chốt state và bằng chứng ở thời điểm quyết định.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Hộp thư và trang nội dung tĩnh ít bước, nhưng quyền, phân công và lịch sử dễ bị nhầm. Ticket, CMS và marketing automation giữ vòng đời và ghi để kiểm dữ liệu theo thời gian.</p>
+<h2 id="d17.01">D17.01 — Support, content lifecycle và marketing operations</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://github.com/odoo/documentation/blob/19.0/content/applications/services/helpdesk.rst">Odoo Helpdesk</a> · <a href="https://www.drupal.org/docs/user_guide/en/index.html">Drupal User Guide</a></p>
+<p>Tách ticket, nội dung và thông điệp gửi. Dùng phiên bản và consent có thẩm quyền để điều phối.</p>
+<h3 id="d17.01.01">D17.01.01 — Ticket, triage, SLA, escalation và knowledge base</h3>
+<p>Ticket ghi sự việc, bằng chứng, trạng thái, owner và ưu tiên. Triage xét tác động. SLA nêu mốc bắt đầu, lịch và trạng thái tạm dừng, như chờ khách nếu hợp đồng cho phép. Escalation xác định người nhận và hành động. Knowledge base cần bài hiện hành, từ khóa và chủ sở hữu để áp đúng trường hợp.</p>
+<p><a href="https://github.com/odoo/documentation/blob/19.0/content/applications/services/helpdesk.rst">Odoo Helpdesk</a></p>
+<h3 id="d17.01.02">D17.01.02 — CMS/DAM, revision, preview, approval và publish</h3>
+<p>CMS quản lý cấu trúc và revision. DAM quản lý tệp, quyền, metadata và biến thể. Preview hiển thị bản được chọn, cần giới hạn truy cập. Approval duyệt phiên bản cụ thể, publish đổi bản phục vụ. Khi sửa nháp sau duyệt, không tự public bản mới. Cache invalidation và rollback giữ khả năng đưa lại bản hợp lệ có dấu vết.</p>
+<p><a href="https://www.drupal.org/docs/user_guide/en/index.html">Drupal User Guide</a></p>
+<h3 id="d17.01.03">D17.01.03 — Segment, workflow campaign, unsubscribe và attribution</h3>
+<p>Segment là tập khách theo điều kiện tại lúc chọn. Workflow tính bước follow-up. Trước lúc gửi, kiểm lại consent hoặc suppression theo quy tắc và kênh. Unsubscribe cần có hiệu lực theo phạm vi áp dụng và audit. Attribution đặt mốc, cửa sổ và quyền dữ liệu; số chuyển đổi theo mô hình gán nguồn có thể khác số thực nếu thiếu nhận diện.</p>
+<p><a href="https://github.com/odoo/documentation/blob/19.0/content/applications/marketing/marketing_automation.rst">Odoo Marketing Automation</a> · <a href="https://www.rfc-editor.org/rfc/rfc8058">RFC 8058</a></p>
+<h2>Khách rời danh sách sau khi chiến dịch đã xếp hàng</h2>
+<p>09:00 chiến dịch chọn 500 địa chỉ đủ điều kiện. 09:10 có 7 người hủy đăng ký. Nếu chưa phát thư, 09:15 hệ kiểm suppression mới nhất trước khi gửi. Giả sử không có thay đổi nào khác, tối đa 493 địa chỉ còn đủ điều kiện. Ghi số được chọn, số bị loại và số gửi thành công thành ba chỉ số; lỗi giao thư có thể khiến số cuối còn nhỏ hơn 493.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Trace SLA qua cuối tuần và thời gian chờ khách; thử hai revision khi publish; xác nhận khách unsubscribe sau lúc vào segment bị loại trước khi gửi.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="b05.html">B05</a> · <a href="c07.html">C07</a> · <a href="d01.html">D01</a> · <a href="e04.html">E04</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="d16.html">Đọc trước · D16 — Mobility, quản lý đội xe và giao thông công cộng</a><a href="e01.html">Đọc tiếp · E01 — Đồ họa máy tính, game, mô phỏng và XR</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

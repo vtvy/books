@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>E05 — Blockchain và tính toán lượng tử · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#e05.01">E05.01 — Sổ phân tán và hợp đồng thông minh</a></li><li class="h3"><a href="#e05.01.01">E05.01.01 — Hash chain, consensus, finality và custody</a></li><li class="h3"><a href="#e05.01.02">E05.01.02 — Smart contract, gas, oracle và kiểm soát nâng cấp</a></li><li class="h3"><a href="#e05.01.03">E05.01.03 — Public, permissioned và quyền riêng tư</a></li><li class="h2"><a href="#e05.02">E05.02 — Mô hình tính toán lượng tử</a></li><li class="h3"><a href="#e05.02.01">E05.02.01 — Qubit, gate, measurement và quantum circuit</a></li><li class="h3"><a href="#e05.02.02">E05.02.02 — Noise, error correction và giới hạn thuật toán</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương E05</p><h1 id="tieu-de">Blockchain và tính toán lượng tử</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://csrc.nist.gov/pubs/ir/8202/final">NIST Blockchain Overview</a> · <a href="https://quantum.cloud.ibm.com/learning/en">IBM Quantum Learning</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một nhóm muốn chia sẻ sổ giữa nhiều tổ chức, một nhóm khác muốn thử bài tối ưu trên máy lượng tử. Hai quyết định có căn cứ hoàn toàn khác nhau. Ta tìm bảo đảm, chi phí và giới hạn của từng loại bằng ví dụ nhỏ.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Sổ do một bên duy trì có thể audit được với thiết kế phù hợp. Blockchain phối hợp các bên bằng giao thức và dữ liệu liên kết. Tính toán lượng tử là thay đổi mô hình tính, không phải bước tiếp theo của blockchain.</p>
+<h2 id="e05.01">E05.01 — Sổ phân tán và hợp đồng thông minh</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://csrc.nist.gov/pubs/ir/8202/final">NIST Blockchain Overview</a> · <a href="https://ethereum.org/en/developers/docs/">Ethereum Documentation</a></p>
+<p>Kiểm mô hình tin cậy và nguồn giá trị trước khi chọn cơ chế đồng thuận.</p>
+<h3 id="e05.01.01">E05.01.01 — Hash chain, consensus, finality và custody</h3>
+<p>Hash chain nối nội dung với dấu vết trước đó và giúp nhận biết chỉnh sửa trong mô hình tin cậy đã đặt. Consensus xác định thứ tự hoặc state chấp nhận theo giao thức. Finality biểu đạt xác nhận có thể đổi hay đã chốt theo điều kiện. Custody là quản lý khóa và quyền thao tác. Mất khóa, thay đổi quyền và đường khôi phục cần quyết định trước.</p>
+<p><a href="https://csrc.nist.gov/pubs/ir/8202/final">NIST Blockchain Overview</a> · <a href="https://ethereum.org/en/developers/docs/">Ethereum Documentation</a></p>
+<h3 id="e05.01.02">E05.01.02 — Smart contract, gas, oracle và kiểm soát nâng cấp</h3>
+<p>Smart contract là chương trình chạy theo cơ chế của nền. Gas đo hoặc giới hạn tài nguyên theo hệ. Oracle đưa dữ kiện ngoài chuỗi, nên đặt quyền cập nhật, nguồn, freshness và cách xử lý khi không có dữ liệu. Với nâng cấp, đặc tả invariant, thẩm quyền, lịch và migration dữ liệu. Mô hình lớp bên ngoài mới có thể cập nhật oracle hoặc custody.</p>
+<p><a href="https://csrc.nist.gov/pubs/ir/8202/final">NIST Blockchain Overview</a> · <a href="https://ethereum.org/en/developers/docs/">Ethereum Documentation</a></p>
+<h3 id="e05.01.03">E05.01.03 — Public, permissioned và quyền riêng tư</h3>
+<p>Public và permissioned khác điều kiện tham gia và quản trị. Sổ chia sẻ có thể làm bên tham gia thấy metadata hoặc giữ thông tin lâu hơn thiết kế API tập trung. So hệ thống với DB có audit độc lập theo mục tiêu xác minh, cách quản trị thay đổi và xóa dữ liệu. Nếu tất cả đều tin một chủ thể, chi phí phân tán cần được chứng minh bằng nhu cầu.</p>
+<p><a href="https://csrc.nist.gov/pubs/ir/8202/final">NIST Blockchain Overview</a> · <a href="https://ethereum.org/en/developers/docs/">Ethereum Documentation</a></p>
+<h2 id="e05.02">E05.02 — Mô hình tính toán lượng tử</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://quantum.cloud.ibm.com/learning/en">IBM Quantum Learning</a></p>
+<p>Đọc mạch qua trạng thái và xác suất, rồi tách kết quả mô phỏng khỏi khả năng phần cứng.</p>
+<h3 id="e05.02.01">E05.02.01 — Qubit, gate, measurement và quantum circuit</h3>
+<p>Qubit biểu diễn trạng thái lượng tử, gate biến đổi trạng thái, measurement tạo kết quả theo phân phối phụ thuộc cơ sở đo. Mạch hai qubit dùng H trên qubit đầu rồi CNOT có thể chuẩn bị trạng thái cho kết quả tương quan 00 hoặc 11 theo quy ước tiêu chuẩn lý tưởng. Mô phỏng nhiều lần và so số đo, lưu thứ tự bit theo simulator.</p>
+<p><a href="https://quantum.cloud.ibm.com/learning/en">IBM Quantum Learning</a></p>
+<h3 id="e05.02.02">E05.02.02 — Noise, error correction và giới hạn thuật toán</h3>
+<p>Noise ảnh hưởng fidelity và độ sâu mạch thực hiện được. Error correction mã hóa qubit logic bằng nhiều tài nguyên vật lý theo scheme và ngưỡng. Speedup lý thuyết thường phụ thuộc oracle, cấu trúc input và độ chính xác. Đếm qubit, độ sâu, lượt đo và chi phí chuẩn bị dữ liệu trước khi kết luận có lợi trong ứng dụng.</p>
+<p><a href="https://quantum.cloud.ibm.com/learning/en">IBM Quantum Learning</a></p>
+<h2>Một phép đo bị bỏ sót trong phép thử mạch</h2>
+<p>Khởi tạo hai qubit ở trạng thái 00, áp H lên qubit thứ nhất rồi CNOT với qubit thứ hai làm đích. Trong mô hình lý tưởng, phép đo cơ sở tính toán chỉ cho 00 hoặc 11 với xác suất mỗi kết quả bằng 1/2. Nếu chỉ báo tỷ lệ 0/1 của từng qubit riêng lẻ, một bộ sinh hai bit độc lập cũng có thể cho cùng tỷ lệ biên. Cần đếm phân phối đồng thời để kiểm tương quan. Riêng phép đo này vẫn chưa phân biệt trạng thái Bell với hỗn hợp cổ điển của 00 và 11.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>So hai lựa chọn sổ theo trust và finality. Mô phỏng mạch hai qubit, lập histogram xác suất và lặp với một mô hình noise có giả định.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a08.html">A08</a> · <a href="c01.html">C01</a> · <a href="c05.html">C05</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="e04.html">Đọc trước · E04 — Media, truyền phát, mạng xã hội và AdTech</a><a href="e06.html">Đọc tiếp · E06 — Tích hợp doanh nghiệp, low-code và tự động hóa nghiệp vụ</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>Phụ lục tình huống xuyên chương · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#t01">T01 — Đơn hàng, kho, thanh toán và bút toán</a></li><li class="h2"><a href="#t02">T02 — Từ ca làm đến bảng lương</a></li><li class="h2"><a href="#t03">T03 — Giao dịch ngân hàng bị trả kết quả trễ</a></li><li class="h2"><a href="#t04">T04 — Theo dõi nhiệt độ và truy xuất lô</a></li><li class="h2"><a href="#t05">T05 — Tìm kiếm hồ sơ hỗ trợ có trích dẫn</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Phụ lục</p><h1 id="tieu-de">Phụ lục tình huống xuyên chương</h1></header>
+          <p>Mỗi tình huống nối các chương quanh một bộ dữ liệu giả lập. Ghi lại mã đối tượng, sự kiện, trạng thái sau sự kiện và bằng chứng dùng để kết luận. Thử giải trước khi mở lời giải, rồi đổi một dữ kiện để kiểm tra cách suy luận. <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a></p>
+<h2 id="t01">T01 — Đơn hàng, kho, thanh toán và bút toán</h2>
+<ul>
+<li><strong>Chương:</strong> <a href="b04.html">B04</a>, <a href="b08.html">B08</a>, <a href="c01.html">C01</a>, <a href="d02.html">D02</a>, <a href="d04.html">D04</a>, <a href="d05.html">D05</a>, D07.</li>
+<li><strong>Dữ liệu mẫu:</strong> <code>ORD-01</code> mua 3 đơn vị <code>SKU-01</code>. Kho A giao 2, kho B giao 0. Nhà cung cấp xác nhận khoản thu <code>C9</code> là 100.000 đồng, phí 2.000 đồng. Nhật ký nhận <code>E1</code>, bản gửi lại của <code>E1</code>, rồi <code>E2</code>. Cả ba thông báo cùng xác nhận <code>C9</code> trên một tài khoản.</li>
+<li><strong>Tự làm:</strong> Lập ba cột cho lượng còn phải giao, số sự kiện khác mã và số khoản thu được ghi nhận. Tính tiền ròng. Chỉ ra khóa định danh cho từng cột.</li>
+<li><strong>Thử biến thể:</strong> <code>E3</code> xác nhận <code>C9</code> trên tài khoản khác. Theo hợp đồng giả lập trong bài, mã capture chỉ duy nhất trong phạm vi một tài khoản của một nhà cung cấp. Hệ thống nên ghi thêm bao nhiêu khoản thu?</li>
+</ul>
+<details>
+<summary>Lời giải tham khảo</summary>
+<p>Đơn còn thiếu 1 đơn vị. Nhật ký có hai mã sự kiện khác nhau và sổ ghi một khoản thu, ròng 98.000 đồng. Tách khóa nhận sự kiện <code>(nhà cung cấp, tài khoản, mã event)</code> và khóa ghi nhận khoản thu <code>(nhà cung cấp, tài khoản, mã capture)</code>. Nhánh hoàn tiền tạo chứng từ riêng và dẫn về khoản thu gốc. Trong biến thể, khóa khoản thu khác tài khoản nên ghi thêm một khoản.</p>
+</details>
+<p><a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a> · <a href="https://docs.stripe.com/payments/payment-intents">Stripe PaymentIntents</a></p>
+<h2 id="t02">T02 — Từ ca làm đến bảng lương</h2>
+<ul>
+<li><strong>Chương:</strong> <a href="a03.html">A03</a>, <a href="b02.html">B02</a>, <a href="c05.html">C05</a>, <a href="d01.html">D01</a>, <a href="d02.html">D02</a>, D03.</li>
+<li><strong>Dữ liệu mẫu:</strong> <code>SHIFT-01</code> bắt đầu lúc 22:00 ngày 30/11 và kết thúc lúc 05:00 ngày 01/12, cả hai ở UTC+7. Ca không có giờ nghỉ. Quy tắc giả lập <code>RULE-01</code> trả 80.000 đồng mỗi giờ, không có hệ số khác. Sau lúc khóa công, <code>ADJ-01</code> được duyệt để trả thêm 30 phút ở kỳ sau.</li>
+<li><strong>Tự làm:</strong> Tính số trên bản đã khóa và số điều chỉnh, sau đó mô tả dữ kiện cần lưu để kiểm lại cả hai dòng.</li>
+<li><strong>Thử biến thể:</strong> Hệ thống nhận lại <code>ADJ-01</code> sau khi đã ghi thành công. Xác định số tiền cần thêm ở lần nhận này.</li>
+</ul>
+<details>
+<summary>Lời giải tham khảo</summary>
+<p>Ca có 7 giờ được trả, nên bản khóa ghi 560.000 đồng. Điều chỉnh tạo dòng 40.000 đồng ở kỳ sau, liên kết về <code>SHIFT-01</code>, <code>RULE-01</code> và quyết định duyệt <code>ADJ-01</code>. Dùng định danh điều chỉnh để lần gửi lại làm tăng 0 đồng. Kiểm tra bản khóa vẫn ghi 560.000 đồng sau lần ghi điều chỉnh.</p>
+</details>
+<p><a href="https://github.com/odoo/documentation/blob/19.0/content/applications/hr/payroll.rst">Odoo Payroll</a> · <a href="https://www.iana.org/time-zones">IANA Time Zone Database</a></p>
+<h2 id="t03">T03 — Giao dịch ngân hàng bị trả kết quả trễ</h2>
+<ul>
+<li><strong>Chương:</strong> <a href="b04.html">B04</a>, <a href="c01.html">C01</a>, <a href="c04.html">C04</a>, <a href="c05.html">C05</a>, <a href="d02.html">D02</a>, <a href="d07.html">D07</a>, D08.</li>
+<li><strong>Dữ liệu mẫu:</strong> Yêu cầu giải ngân <code>TX-01</code> số tiền 60 triệu đồng hết thời gian chờ sau khi bên xử lý đã nhận. Khách gửi lại cùng idempotency key và cùng nội dung. Báo cáo chốt kỳ có một dòng xác nhận <code>TX-01</code> đúng số tiền, kèm giờ xử lý muộn hơn giờ gửi phía khách.</li>
+<li><strong>Tự làm:</strong> Mô tả trạng thái hiển thị lúc timeout và tiêu chí đóng đối soát. Chọn mã, số tiền và phạm vi kỳ làm bằng chứng.</li>
+<li><strong>Thử biến thể:</strong> Báo cáo đã chốt nhưng thiếu dòng <code>TX-01</code>. Hãy đặt trạng thái hồ sơ và nêu bằng chứng còn thiếu.</li>
+</ul>
+<details>
+<summary>Lời giải tham khảo</summary>
+<p>Khi hết thời gian chờ, kênh hiển thị đang xác minh. Trong bộ dữ liệu này, một dòng xác nhận cùng mã và số tiền ở đúng kỳ đủ để đóng đối soát. Giờ gửi và giờ xử lý ghi nhận hai mốc riêng. Nếu thiếu dòng, giữ hồ sơ điều tra cùng mốc chốt và yêu cầu bên xử lý xác minh kết quả theo mã <code>TX-01</code>.</p>
+</details>
+<p><a href="https://www.iso20022.org/iso-20022-message-definitions">ISO 20022 Catalogue</a> · <a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a></p>
+<h2 id="t04">T04 — Theo dõi nhiệt độ và truy xuất lô</h2>
+<ul>
+<li><strong>Chương:</strong> <a href="c04.html">C04</a>, <a href="c07.html">C07</a>, <a href="d05.html">D05</a>, <a href="d14.html">D14</a>, <a href="e02.html">E02</a>, E03.</li>
+<li><strong>Dữ liệu mẫu:</strong> Cùng một ngày và múi giờ, cảm biến cũ của <code>LOT-01</code> đo tại A lúc 09:00 và máy chủ nhận lúc 13:00. Sau khi thay, cảm biến mới đo tại B lúc 11:00 và máy chủ nhận lúc 12:00.</li>
+<li><strong>Tự làm:</strong> Sắp xếp theo giờ đo và giờ nhận. Tính độ trễ từng mẫu. Chọn trường để kiểm lại cảnh báo khi dữ liệu đến muộn.</li>
+<li><strong>Thử biến thể:</strong> Mẫu đến muộn có giờ đo nằm sau mốc hết hiệu lực của cảm biến cũ. Nêu cách xử lý trước khi dùng mẫu để tính cảnh báo.</li>
+</ul>
+<details>
+<summary>Lời giải tham khảo</summary>
+<p>Hành trình theo giờ đo là A rồi B. Theo giờ nhận là B rồi A. Mẫu A trễ 4 giờ, mẫu B trễ 1 giờ. Giữ cả hai mốc, ID cảm biến và khoảng hiệu lực. Nếu giờ đo nằm ngoài khoảng hiệu lực của thiết bị gửi, giữ mẫu cùng lý do để xác minh nguồn và giờ đo trước khi dùng cho cảnh báo.</p>
+</details>
+<p><a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a> · <a href="https://www.ogc.org/standards/sensorthings/">OGC SensorThings</a></p>
+<h2 id="t05">T05 — Tìm kiếm hồ sơ hỗ trợ có trích dẫn</h2>
+<ul>
+<li><strong>Chương:</strong> <a href="b05.html">B05</a>, <a href="b09.html">B09</a>, <a href="c05.html">C05</a>, <a href="c08.html">C08</a>, <a href="c09.html">C09</a>, D17.</li>
+<li><strong>Dữ liệu mẫu:</strong> Khách thường hỏi “Tôi có bao nhiêu ngày để trả hàng?”. Hướng dẫn công khai <code>v1</code> đã hết hiệu lực và ghi 14 ngày. Hướng dẫn công khai <code>v2</code> đang hiệu lực, ghi 30 ngày cho hàng tiêu chuẩn và 7 ngày cho hàng đặt riêng. Một tài liệu quản trị ghi 90 ngày và chỉ cấp cho quản trị viên. Khách chưa nêu loại hàng.</li>
+<li><strong>Tự làm:</strong> Chọn tài liệu đủ điều kiện truy xuất, rồi viết câu trả lời có nguồn hoặc câu hỏi làm rõ. Chấm lựa chọn tài liệu và câu trả lời theo hai tiêu chí riêng.</li>
+<li><strong>Thử biến thể:</strong> Khách trả lời rằng đây là hàng đặt riêng. Xác định câu trả lời và nguồn cần dẫn.</li>
+</ul>
+<details>
+<summary>Lời giải tham khảo</summary>
+<p>Chỉ <code>v2</code> qua cả hai điều kiện hiệu lực và quyền xem. Hỏi loại hàng vì hai mốc khác nhau. Khi xác nhận là hàng đặt riêng, trả lời 7 ngày và dẫn phần tương ứng trong <code>v2</code>. Một lần truy xuất đúng nguồn vẫn cần kiểm xem câu trả lời lấy đúng điều khoản.</p>
+</details>
+<p><a href="https://arxiv.org/abs/2005.11401">RAG paper</a> · <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST GenAI Profile</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="tra-cuu.html">Đọc trước · Phụ lục phạm vi, ranh giới và thuật ngữ</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

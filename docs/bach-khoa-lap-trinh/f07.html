@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>F07 — Các ngành ứng dụng mở rộng và phương pháp bổ sung ngành mới · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f07.01">F07.01 — Ngành dịch vụ, hoạt động cộng đồng và nội dung</a></li><li class="h3"><a href="#f07.01.01">F07.01.01 — Thể thao, giải đấu và wearable</a></li><li class="h3"><a href="#f07.01.02">F07.01.02 — Quyên góp, phi lợi nhuận và viện trợ</a></li><li class="h3"><a href="#f07.01.03">F07.01.03 — Báo chí, xuất bản, quyền nội dung và văn hóa</a></li><li class="h2"><a href="#f07.02">F07.02 — Phương pháp lập hồ sơ ngành</a></li><li class="h3"><a href="#f07.02.01">F07.02.01 — Actor, capability, process, document và invariant</a></li><li class="h3"><a href="#f07.02.02">F07.02.02 — Chuẩn ngành, phạm vi pháp lý và dữ liệu thật–giả</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương F07</p><h1 id="tieu-de">Các ngành ứng dụng mở rộng và phương pháp bổ sung ngành mới</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/">W3C DCAT</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một nhóm muốn áp mô hình sách vào hệ quản lý giải đấu, kênh viện trợ và lưu trữ tòa soạn. Mỗi ngành có định danh, bằng chứng và nghĩa vụ công bố khác nhau. Chương này đưa mẫu khảo sát có thể lặp.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Tự động hóa một nhiệm vụ giúp thấy lợi ích cục bộ. Mô hình ngành nối actor, quy trình và chuẩn trao đổi để tác giả không nhầm tài liệu vendor với luật hoặc mọi cách triển khai.</p>
+<h2 id="f07.01">F07.01 — Ngành dịch vụ, hoạt động cộng đồng và nội dung</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://www.w3.org/TR/activitystreams-core/">W3C ActivityStreams</a></p>
+<p>Chọn tình huống, nguồn dữ liệu và lý do lưu theo từng ngành.</p>
+<h3 id="f07.01.01">F07.01.01 — Thể thao, giải đấu và wearable</h3>
+<p>Giải đấu có đội, lịch đấu, kết quả tạm và kết quả xác nhận. Wearable tạo mẫu đo có phương pháp, thiết bị và timestamp. Khi sửa tỷ số, phát sự kiện cập nhật thay vì làm mất bản ghi công bố trước. Định nghĩa độ trễ và quyền dữ liệu cá nhân, phân biệt dữ liệu theo dõi vận động và kết quả chính thức.</p>
+<p><a href="https://developer.garmin.com/fit/protocol/">Garmin FIT Protocol</a> · <a href="https://iptc.org/standards/sportsml-g2/">IPTC SportsML</a></p>
+<h3 id="f07.01.02">F07.01.02 — Quyên góp, phi lợi nhuận và viện trợ</h3>
+<p>Phi lợi nhuận có cam kết tài trợ, điều kiện giải ngân, hoạt động và báo cáo. Một cam kết không đồng nghĩa đã chuyển tiền. Ghi nguồn, loại tiền, thời điểm và mục đích giới hạn. Báo cáo công khai có thể công bố tổng hợp và số đã đối soát, tránh chia quá mức chi tiết người nhận hỗ trợ.</p>
+<p><a href="https://iatistandard.org/en/iati-standard/">IATI Standard</a></p>
+<h3 id="f07.01.03">F07.01.03 — Báo chí, xuất bản, quyền nội dung và văn hóa</h3>
+<p>Tòa soạn và kho văn hóa có tác phẩm, edition, revision, ảnh và quyền sử dụng. Bản sửa có lý do, nguồn và thời điểm. Quyền phát hành khác theo vùng, kênh và thời gian. Trace khi ảnh bị thay, đâu là asset mới, bài hiện tại và bản đã được trích. Metadata hỗ trợ liên thông giữa kho và trình xem.</p>
+<p><a href="https://iptc.org/standards/newsml-g2/">IPTC NewsML-G2</a> · <a href="https://iiif.io/api/presentation/3.0/">IIIF Presentation API</a></p>
+<h2 id="f07.02">F07.02 — Phương pháp lập hồ sơ ngành</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/">W3C DCAT</a></p>
+<p>Khi thêm ngành, mô tả ranh giới và điều kiện trước khi đặt mã chương.</p>
+<h3 id="f07.02.01">F07.02.01 — Actor, capability, process, document và invariant</h3>
+<p>Actor là bên hành động. Capability là khả năng nghiệp vụ. Process mô tả phối hợp, document giữ bằng chứng, invariant xác định điều cần luôn đúng. Ví dụ giải đấu, trọng tài xác nhận kết quả theo quy định, hệ công bố theo thời điểm, một trận chỉ có một kết quả chính thức hiệu lực. Viết ngoại lệ và nguồn dữ liệu có thẩm quyền trước khi vẽ sơ đồ.</p>
+<p><a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/">W3C DCAT</a></p>
+<h3 id="f07.02.02">F07.02.02 — Chuẩn ngành, phạm vi pháp lý và dữ liệu thật–giả</h3>
+<p>Chuẩn trao đổi mô tả định dạng hoặc giao thức. Tài liệu minh họa cho một cách làm. Văn bản quy phạm có phạm vi, thẩm quyền và hiệu lực. Khi ví dụ cần dữ liệu, dùng fixture tổng hợp với giả định công khai, tránh sao thông tin cá nhân thật. Nếu luật hoặc thuật ngữ chưa xác định, gắn điểm chờ review theo địa phương.</p>
+<p><a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/">W3C DCAT</a></p>
+<h2>Đặc tả sức chứa cho một lớp học cộng đồng</h2>
+<p>Phòng có 20 ghế và 19 người đã xác nhận. Khi hai người đăng ký cùng lúc, quy tắc phân bổ cho phép một người nhận ghế cuối, người còn lại vào danh sách chờ. Hỏi người điều phối quyền ưu tiên, thời hạn giữ chỗ và cách xử lý hủy đăng ký. Các câu trả lời xác định trạng thái và thứ tự xét duyệt mà tác giả cần đưa vào hồ sơ ngành.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Chọn ngành địa phương, mô tả 5 actor, 3 chứng từ, 2 invariant và một ngoại lệ. Tạo danh mục nguồn tách luật, chuẩn trao đổi và vendor.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="d01.html">D01</a> · <a href="d11.html">D11</a> · <a href="d14.html">D14</a> · <a href="e04.html">E04</a> · <a href="e06.html">E06</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="f06.html">Đọc trước · F06 — Nền tảng tính toán chuyên dụng và mô hình triển khai mới</a><a href="f08.html">Đọc tiếp · F08 — Thuật toán nâng cao và cấu trúc dữ liệu theo workload</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>D15 — Xây dựng, dịch vụ hiện trường và bảo trì tài sản · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#d15.01">D15.01 — Dự án, bàn giao và công việc tại hiện trường</a></li><li class="h3"><a href="#d15.01.01">D15.01.01 — Work breakdown, tiến độ, change order và nghiệm thu</a></li><li class="h3"><a href="#d15.01.02">D15.01.02 — Dispatch, danh mục kỹ năng, lịch hẹn và SLA</a></li><li class="h3"><a href="#d15.01.03">D15.01.03 — Asset registry, work order, preventive maintenance và phụ tùng</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương D15</p><h1 id="tieu-de">Xây dựng, dịch vụ hiện trường và bảo trì tài sản</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://technical.buildingsmart.org/standards/ifc/">buildingSMART IFC</a> · <a href="https://learn.microsoft.com/en-us/dynamics365/field-service/overview">Microsoft Field Service</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Dự án bàn giao thiết bị theo bản vẽ v3, nhưng kỹ thuật hiện trường gặp thiết bị thay thế và khách đổi lịch. Hệ phải nối thiết kế, nghiệm thu, phiếu việc và hồ sơ tài sản qua các thay đổi.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Phiếu giấy hoạt động khi ít đội. BIM, mobile và asset registry đưa nhiều bên lên cùng một trace. Mỗi bản ghi vẫn cần ranh giới chỉnh sửa và người quyết định.</p>
+<h2 id="d15.01">D15.01 — Dự án, bàn giao và công việc tại hiện trường</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://technical.buildingsmart.org/standards/ifc/">buildingSMART IFC</a> · <a href="https://learn.microsoft.com/en-us/dynamics365/field-service/overview">Microsoft Field Service</a></p>
+<p>Work breakdown phân việc, hồ sơ bàn giao và bảo trì giữ biến động sau khi công trình hoạt động.</p>
+<h3 id="d15.01.01">D15.01.01 — Work breakdown, tiến độ, change order và nghiệm thu</h3>
+<p>Work breakdown chia dự án thành hạng mục có trách nhiệm, tiến độ và sản phẩm bàn giao. Change order ghi điều chỉnh phạm vi, giá và lịch theo thủ tục. Nghiệm thu ghi phần thỏa tiêu chí và bằng chứng, có thể một phần. Gắn tài liệu thiết kế theo phiên bản và ngày phê duyệt. Tiến độ đã báo không tự chứng minh khối lượng đã nghiệm thu.</p>
+<p><a href="https://technical.buildingsmart.org/standards/ifc/">buildingSMART IFC</a> · <a href="https://learn.microsoft.com/en-us/dynamics365/field-service/overview">Microsoft Field Service</a></p>
+<h3 id="d15.01.02">D15.01.02 — Dispatch, danh mục kỹ năng, lịch hẹn và SLA</h3>
+<p>Dispatch chọn kỹ thuật viên theo kỹ năng, vị trí, vật tư và lịch. Lịch hẹn có cửa sổ, nguồn xác nhận và thời điểm đổi. Nếu thiếu phụ tùng, chuyển trạng thái chờ và chọn thông báo, dời việc hoặc cử người phù hợp theo policy. SLA định nghĩa giờ tính, dừng, ưu tiên và escalation, ghi timeline để khách và nhóm nhìn cùng dữ kiện.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/field-service/overview">Microsoft Field Service</a></p>
+<h3 id="d15.01.03">D15.01.03 — Asset registry, work order, preventive maintenance và phụ tùng</h3>
+<p>Asset registry giữ ID cho thiết bị, vị trí và hồ sơ lắp. Work order ghi công việc, vật tư sử dụng và kết quả. Preventive maintenance đặt lịch hoặc điều kiện theo thông số. Phiếu offline có ID, version và cách đồng bộ xung đột. Khi thiết bị thay, giữ asset cũ và nối quan hệ thay thế để bảo toàn lịch sử và phân tích hao mòn.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/field-service/overview">Microsoft Field Service</a></p>
+<h2>Hai phiếu cùng nhắc đến một vị trí lắp</h2>
+<p>Bơm P1 được thay bằng bơm P2 tại cùng vị trí L. Kỹ thuật viên offline đang giữ phiếu bảo trì P1, trong khi người điều phối đã tạo lịch mới cho P2. Khi đồng bộ, gắn báo cáo cũ vào P1 và cảnh báo xung đột nếu hành động định cập nhật thiết bị đang sử dụng. Nếu chỉ khóa theo vị trí L, giờ vận hành hoặc lịch sử sửa của bơm cũ có thể bị nhập nhầm vào bơm mới.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Trace yêu cầu đổi thiết kế đến nghiệm thu và một phiếu bảo trì offline. Mô phỏng thiếu phụ tùng và hai người chỉnh cùng một phiếu.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="b06.html">B06</a> · <a href="d06.html">D06</a> · <a href="d12.html">D12</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="d14.html">Đọc trước · D14 — Nông nghiệp, năng lượng, bảo tồn và các ngành chuyên biệt</a><a href="d16.html">Đọc tiếp · D16 — Mobility, quản lý đội xe và giao thông công cộng</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>B03 — Kiểm thử, phân tích và xác minh · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#b03.01">B03.01 — Test theo mức và theo rủi ro</a></li><li class="h3"><a href="#b03.01.01">B03.01.01 — Unit, integration, E2E và acceptance</a></li><li class="h3"><a href="#b03.01.02">B03.01.02 — Fixture, mock, fake, stub và dữ liệu kiểm thử</a></li><li class="h3"><a href="#b03.01.03">B03.01.03 — Contract, load, stress, soak và chaos có kiểm soát</a></li><li class="h2"><a href="#b03.02">B03.02 — Tìm lỗi khó bộc lộ</a></li><li class="h3"><a href="#b03.02.01">B03.02.01 — Property-based testing, generators và shrinking</a></li><li class="h3"><a href="#b03.02.02">B03.02.02 — Static analysis, sanitizer, coverage và mutation testing</a></li><li class="h3"><a href="#b03.02.03">B03.02.03 — Spec, invariant và model checking</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương B03</p><h1 id="tieu-de">Kiểm thử, phân tích và xác minh</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Hai người cùng xác nhận một chỗ có thể làm hệ thống cấp vượt hạn. Các phép thử đơn vị đều đạt, nhưng phép thử toàn luồng lúc đạt lúc lỗi dù mã nguồn giữ nguyên. Chương này đặt phép kiểm ở đúng lớp và đưa lỗi có trạng thái về mô hình có thể lặp.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Test tay theo checklist phù hợp để khám phá và quan sát. Tự động hóa kiểm hành vi lặp. Khi trạng thái tăng, property, contract và model checking làm rõ phạm vi mà ví dụ đơn lẻ không đi hết.</p>
+<h2 id="b03.01">B03.01 — Test theo mức và theo rủi ro</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<p>Chọn tầng test có thể bắt sai với chi phí và tín hiệu phù hợp.</p>
+<h3 id="b03.01.01">B03.01.01 — Unit, integration, E2E và acceptance</h3>
+<p>Unit test kiểm quy tắc tính quyền và trạng thái nhỏ. Integration test dùng DB thật hoặc tương đương phù hợp để kiểm transaction quấn nhiều thao tác. E2E mô tả hành vi người dùng qua nhiều lớp và dễ bị môi trường ảnh hưởng. Acceptance xác nhận mong đợi nghiệp vụ theo tiêu chí. Đặt case giao tranh vào integration để thấy isolation và ít E2E cho onboarding hoặc kịch bản trọng yếu.</p>
+<p><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="b03.01.02">B03.01.02 — Fixture, mock, fake, stub và dữ liệu kiểm thử</h3>
+<p>Fixture tạo dữ liệu thật sự cần. Stub trả response định trước. Fake triển khai hành vi rút gọn. Mock dùng cho xác nhận tương tác theo thư viện. Đưa clock và random qua cổng để test không đợi thật, reset state độc lập và tránh phụ thuộc vào thứ tự. Nếu mock bỏ qua constraint của DB, cần integration để kiểm ràng buộc thật.</p>
+<p><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="b03.01.03">B03.01.03 — Contract, load, stress, soak và chaos có kiểm soát</h3>
+<p>Contract test xác nhận các bên hiểu schema và hành vi giống nhau. Load test xem tải dự kiến, stress đẩy qua giới hạn, soak kéo dài để phát hiện rò rỉ. Chaos kiểm giả thuyết chịu lỗi trong môi trường và phạm vi được kiểm soát. Mỗi thử nghiệm cần ngưỡng, lưu lượng, dữ liệu, điều kiện dừng và tiêu chí phục hồi. Giữ baseline đủ gần với môi trường so sánh.</p>
+<p><a href="https://docs.pact.io/">Pact</a> · <a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a></p>
+<h2 id="b03.02">B03.02 — Tìm lỗi khó bộc lộ</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://hypothesis.readthedocs.io/en/latest/">Hypothesis</a> · <a href="https://lamport.azurewebsites.net/tla/tla.html">TLA+ — Leslie Lamport</a></p>
+<p>Sinh dữ liệu và duyệt trạng thái để thấy lỗi thực sự thay vì coi chỉ số test là bảo đảm.</p>
+<h3 id="b03.02.01">B03.02.01 — Property-based testing, generators và shrinking</h3>
+<p>Property-based testing tạo nhiều input để phản bác một tính chất. Với encode/decode, chọn giá trị thuộc miền được hỗ trợ và điều kiện canonicalization. Khi lỗi, shrinking thu nhỏ ví dụ để tìm nguyên nhân. Generator cần phân bố ca rỗng, biên, dạng lồng và dữ liệu dài, không chỉ giá trị bình thường. Một property đúng cần được phát biểu trước.</p>
+<p><a href="https://hypothesis.readthedocs.io/en/latest/">Hypothesis</a></p>
+<h3 id="b03.02.02">B03.02.02 — Static analysis, sanitizer, coverage và mutation testing</h3>
+<p>Static analysis xét mã mà không chạy. Sanitizer theo dõi lỗi khi thực thi tùy cơ chế. Coverage nói phần nào được chạy, không nói assertion có phát hiện sai. Mutation testing đổi nhỏ hành vi và xem test thất bại hay không. Nếu bỏ điều kiện <code>&lt;=</code> nhưng suite vẫn pass, thêm case biên có kỳ vọng thay vì chạy thêm test vô nghĩa.</p>
+<p><a href="https://clang.llvm.org/docs/SanitizerCoverage.html">LLVM Sanitizer Coverage</a> · <a href="https://pitest.org/">PIT</a></p>
+<h3 id="b03.02.03">B03.02.03 — Spec, invariant và model checking</h3>
+<p>Đặc tả mô tả trạng thái, chuyển và invariant. Model checker duyệt trạng thái trong model đúng phạm vi. Với hai người đặt một chỗ, thêm bước kiểm và bước ghi riêng để thấy lịch xen. Counterexample cho thứ tự gây lỗi. Model không chứa độ trễ hoặc thêm retry thì không tự bao phủ vấn đề đó. Tách safety của không cấp vượt khỏi liveness của xử lý xong.</p>
+<p><a href="https://lamport.azurewebsites.net/tla/tla.html">TLA+ — Leslie Lamport</a></p>
+<h2>Sáu lịch thực thi của hai người đặt chỗ</h2>
+<p>Gọi hai thao tác của mỗi người là Đọc và Ghi. Nếu chỉ bảo toàn thứ tự Đọc trước Ghi của mỗi người, có sáu cách xen kẽ hai cặp thao tác. Trong hai cách một người làm xong cả cặp trước, người sau sẽ thấy phòng đã kín. Trong bốn cách còn lại, cả hai đều đọc lúc phòng trống. Nếu lần ghi chỉ dựa vào kết quả đã đọc và hệ lưu hai booking độc lập, cả hai booking đều được nhận. Viết test theo lịch xen kẽ cụ thể giúp tái hiện lỗi mà không cần chờ ngẫu nhiên.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Đặt một case cho mỗi tầng, dùng hai phiên DB cho cạnh tranh, viết property round-trip và tìm counterexample của mô hình đặt chỗ.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a06.html">A06</a> · <a href="a08.html">A08</a> · <a href="b01.html">B01</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="b02.html">Đọc trước · B02 — Thiết kế mã, mô hình miền và bảo trì</a><a href="b04.html">Đọc tiếp · B04 — Backend, API và tích hợp</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

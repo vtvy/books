@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>F06 — Nền tảng tính toán chuyên dụng và mô hình triển khai mới · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f06.01">F06.01 — Sandbox, kernel instrumentation và thiết kế phần cứng</a></li><li class="h3"><a href="#f06.01.01">F06.01.01 — WebAssembly, WASI và plugin isolation</a></li><li class="h3"><a href="#f06.01.02">F06.01.02 — eBPF, verifier và telemetry kernel</a></li><li class="h3"><a href="#f06.01.03">F06.01.03 — FPGA, HDL, ISA mở và acceleration</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương F06</p><h1 id="tieu-de">Nền tảng tính toán chuyên dụng và mô hình triển khai mới</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://webassembly.github.io/spec/core/">WebAssembly Core Specification</a> · <a href="https://riscv.org/specifications/">RISC-V Specifications</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một ứng dụng muốn chạy plugin từ nhiều nền và tìm nguyên nhân kernel nhận I/O chậm. Một thành phần khác có deadline thấp. Ba nhu cầu dùng ba cách tính, cô lập hoặc offload khác nhau.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Binary trực tiếp dễ dùng với môi trường đã biết. Sandbox tăng tính khả chuyển, kernel telemetry đưa tín hiệu gần hệ thống, còn logic khả trình thay đổi phần thực hiện ở phần cứng. Mỗi lớp cần đối chiếu tài nguyên và biên quyền.</p>
+<h2 id="f06.01">F06.01 — Sandbox, kernel instrumentation và thiết kế phần cứng</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://webassembly.github.io/spec/core/">WebAssembly Core Specification</a> · <a href="https://riscv.org/specifications/">RISC-V Specifications</a></p>
+<p>Chọn cơ chế theo biên thực thi, phần cứng và điều kiện kiểm chứng.</p>
+<h3 id="f06.01.01">F06.01.01 — WebAssembly, WASI và plugin isolation</h3>
+<p>WebAssembly định nghĩa mô hình module và thực thi có ranh giới. WASI đưa các interface hệ thống phù hợp với host, tùy phiên bản. Khi plugin chỉ cần đọc một thư mục, khai báo capability cần và giới hạn CPU, memory, deadline. Xác định host nào hỗ trợ cùng spec. Sandbox có hiệu quả theo runtime, cấu hình và interface được phơi.</p>
+<p><a href="https://webassembly.github.io/spec/core/">WebAssembly Core Specification</a> · <a href="https://wasi.dev/">WASI</a></p>
+<h3 id="f06.01.02">F06.01.02 — eBPF, verifier và telemetry kernel</h3>
+<p>eBPF cho phép thực thi chương trình được kiểm theo verifier và loại hook phù hợp. Dùng telemetry để đo thời gian hoặc đếm sự kiện. Chọn kích thước map, quyền attach và dữ liệu xuất phù hợp. Cảnh giác overhead nếu hook chạy rất thường. Diễn tập phòng thủ trong môi trường lab, không dựa vào tín hiệu đó để khẳng định mọi tầng không còn lỗi.</p>
+<p><a href="https://docs.kernel.org/bpf/">Linux BPF Documentation</a></p>
+<h3 id="f06.01.03">F06.01.03 — FPGA, HDL, ISA mở và acceleration</h3>
+<p>HDL mô tả mạch và FPGA cho cấu hình logic theo target. Pipeline phần cứng có thể tăng throughput sau khi dữ liệu vào đủ, đồng thời cần timing closure, giao tiếp và xác minh. ISA mở xác định giao diện lệnh, không tự định cách triển khai. So với xử lý song song phần mềm theo latency đầu tiên, throughput ổn định và chi phí tích hợp.</p>
+<p><a href="https://docs.amd.com/r/en-US/ug892-vivado-design-flows-overview">AMD Vivado Design Flows</a> · <a href="https://riscv.org/specifications/">RISC-V Specifications</a></p>
+<h2>Một bộ đếm mất sự kiện</h2>
+<p>Bộ thu chuyển 980 bản ghi ra khỏi vùng đệm trong lúc nguồn ghi nhận 1.000 sự kiện. Nếu hai bộ đếm cùng phạm vi thời gian, bắt đầu với vùng đệm rỗng và cuối kỳ còn 12 bản ghi, còn 8 sự kiện phải giải thích. So với bộ đếm rơi sự kiện, kiểm ranh giới thời gian rồi mới dùng số liệu để suy ra hành vi của hệ thống.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Đặt quyền và ngân sách cho plugin, chọn hai metric kernel để chẩn đoán và tính độ trễ–throughput của một pipeline ba giai đoạn.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a03.html">A03</a> · <a href="a04.html">A04</a> · <a href="a09.html">A09</a> · <a href="a10.html">A10</a> · <a href="c03.html">C03</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="f05.html">Đọc trước · F05 — Tin học nghiên cứu, dữ liệu học thuật và khoa học sự sống</a><a href="f07.html">Đọc tiếp · F07 — Các ngành ứng dụng mở rộng và phương pháp bổ sung ngành mới</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

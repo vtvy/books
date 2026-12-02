@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>D04 — E-commerce, marketplace, POS và subscription · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#d04.01">D04.01 — Catalog, giá và trải nghiệm mua</a></li><li class="h3"><a href="#d04.01.01">D04.01.01 — Product, variant, taxonomy, PIM và search</a></li><li class="h3"><a href="#d04.01.02">D04.01.02 — Pricing, promotion, cart và tax quote</a></li><li class="h3"><a href="#d04.01.03">D04.01.03 — Checkout, reservation, order và fulfillment</a></li><li class="h2"><a href="#d04.02">D04.02 — Vận hành bán lẻ và mô hình thương mại</a></li><li class="h3"><a href="#d04.02.01">D04.02.01 — POS, omnichannel, return và exchange</a></li><li class="h3"><a href="#d04.02.02">D04.02.02 — Marketplace, supplier payout, fee và dispute</a></li><li class="h3"><a href="#d04.02.03">D04.02.03 — Subscription, proration, usage và dunning</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương D04</p><h1 id="tieu-de">E-commerce, marketplace, POS và subscription</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a> · <a href="https://ref.gs1.org/standards/">GS1 Standards</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Khách thấy áo có hai cỡ và mua cỡ M qua web. Hàng được hứa từ hai địa điểm. Sau khi giao phần đầu, khách muốn đổi hàng ở quầy. Cửa hàng cần giữ giá lúc mua, biết đơn nào đang phục vụ và hoàn đúng phần đã thu. Chương này ghép catalog, tồn, thanh toán và phương thức bán qua cùng một đơn.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>POS cục bộ đồng hành với quầy và một kho. Cửa hàng trực tuyến cần thêm tìm kiếm, báo giá và checkout. Khi có nhiều kênh, hệ quản lý đơn phải phân phối lời hứa giao và đối soát tồn. Marketplace và subscription thêm quan hệ tài chính riêng, nhiều bên hoặc nhiều kỳ.</p>
+<h2 id="d04.01">D04.01 — Catalog, giá và trải nghiệm mua</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a></p>
+<p>Catalog tổ chức thứ có thể tìm, hiển thị hoặc bán. Checkout xác lập cam kết dựa trên phiên bản giá, hạn mức hàng và kết quả thanh toán.</p>
+<h3 id="d04.01.01">D04.01.01 — Product, variant, taxonomy, PIM và search</h3>
+<p>Product biểu diễn một mặt hàng theo cách khách tìm kiếm. Variant biểu diễn cấu hình như cỡ và màu. SKU nhận diện đơn vị có thể quản lý tồn trong mô hình doanh nghiệp. Listing theo kênh có tiêu đề, hình, quốc gia bán hoặc ngôn ngữ khác dù cùng SKU. PIM giữ mô tả và dữ liệu chủ hữu ích cho kênh. Index tìm kiếm có thể tạo từ PIM và giá bán, cập nhật với độ trễ. Trước khi checkout, xác nhận tồn và giá tại nguồn có thẩm quyền thay vì dựa hoàn toàn vào kết quả tìm kiếm.</p>
+<p><a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a></p>
+<h3 id="d04.01.02">D04.01.02 — Pricing, promotion, cart và tax quote</h3>
+<p>Giỏ hàng là ý định còn thay đổi trong khi báo giá có giả định và thời hạn. Promotion có thứ tự áp, điều kiện và cách chia ưu đãi theo dòng. Thuế có thể phụ thuộc địa chỉ, nhóm hàng và quy định, nên kết quả quote cần nêu dữ kiện nguồn. Tại thời điểm xác nhận đơn, lưu snapshot số lượng, giá đơn vị, ưu đãi, thuế và đơn vị tiền. Khi khách thay địa chỉ hoặc quote hết hạn, thể hiện giá thay đổi trước khi cam kết. Nếu hoàn một sản phẩm thuộc ưu đãi chung, tính theo cách phân bổ đã ghi để đối soát.</p>
+<p><a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a></p>
+<h3 id="d04.01.03">D04.01.03 — Checkout, reservation, order và fulfillment</h3>
+<p>Checkout kiểm thông tin nhận, tạo reservation theo TTL, xác nhận ý định thanh toán và tạo trạng thái đơn phù hợp. Phần việc qua nhiều hệ thống có thể hoàn thành riêng. Nếu PSP đã xác nhận nhưng reservation hết hạn, hệ thống nên vào một nhánh vận hành có rõ người xử lý, kiểm tra lại hàng hoặc hoàn theo chính sách. OMS phân việc fulfillment theo kho, khả năng cấp, chi phí và thời hạn. Dùng định danh khác nhau cho đơn, lần tiếp nhận thanh toán và đợt giao để một phần hoàn thành vẫn giải thích được.</p>
+<p><a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a></p>
+<h2 id="d04.02">D04.02 — Vận hành bán lẻ và mô hình thương mại</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a> · <a href="https://docs.stripe.com/billing">Stripe Billing</a></p>
+<p>Kênh bán tạo khác biệt trải nghiệm. Giữ chuẩn dữ liệu chung cho đơn, trả và nghĩa vụ để lần theo kết quả ở mọi kênh.</p>
+<h3 id="d04.02.01">D04.02.01 — POS, omnichannel, return và exchange</h3>
+<p>POS xử lý quầy, tiền mặt, thiết bị và khả năng giao dịch gián đoạn. Omnichannel cho phép mua và trả qua nhiều kênh nếu chính sách cho phép, đồng thời làm rõ hệ thống nào nhận hàng trả và hệ nào phát refund. Với trả tại quầy đơn online, liên kết dòng gốc, vị trí hàng trả, tình trạng kiểm định và quyết định có đưa lại vào tồn bán hay không. Exchange có thể mô hình thành return cùng đơn mới hoặc quy trình chuyên biệt, nhưng cả chênh tiền và movement cần có hồ sơ.</p>
+<p><a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a> · <a href="https://docs.stripe.com/billing">Stripe Billing</a></p>
+<h3 id="d04.02.02">D04.02.02 — Marketplace, supplier payout, fee và dispute</h3>
+<p>Marketplace giữ quan hệ giữa người mua, platform và bên bán. Thu 100.000 không có nghĩa trả toàn bộ 100.000 cho bên bán. Lưu gross, phí, khoản giữ, refund và nghĩa vụ trả theo hợp đồng. Một shipment thất bại có thể hoãn hoặc thay đổi payout, và dispute bổ sung kiểm soát riêng. Bảng đối soát dùng mã đơn, mã người bán, currency, mã payout và kỳ. Nếu có nhiều người bán cùng một giỏ, phân tách dòng và xác định ai chịu phí hoặc refund trước khi chốt trạng thái.</p>
+<p><a href="https://docs.stripe.com/connect">Stripe Connect</a></p>
+<h3 id="d04.02.03">D04.02.03 — Subscription, proration, usage và dunning</h3>
+<p>Subscription tách vòng đời gói, hóa đơn và lần thử thanh toán. Với fixture 30 ngày và nâng từ 100 lên 160 tại mốc còn đúng 15 ngày, một quy ước tính theo ngày cho chênh 30, trước thuế và điều chỉnh khác. Hệ thống thật cần chốt thời gian, kỳ, cách làm tròn, discount và khoảnh khắc áp quyền tính năng. Usage-based billing cần event có ID, version và cutoff. Dunning là quy trình theo dõi và thử thu lại, có thể ảnh hưởng entitlement theo chính sách đã công bố.</p>
+<p><a href="https://docs.stripe.com/billing">Stripe Billing</a></p>
+<h2>Chia một khoản giảm giá khi khách trả một món</h2>
+<p>Đơn có hai dòng giá 60.000 và 40.000 đồng. Theo chính sách giả lập, voucher 10.000 đồng được phân bổ theo giá trị, thành 6.000 và 4.000 đồng. Khách đã trả 54.000 và 36.000 đồng cho từng dòng. Khi trả dòng thứ hai tại quầy, nhân viên tra snapshot của đơn để đề xuất hoàn 36.000 đồng. Mức giá ở quầy hôm nay và tình trạng hàng nhận lại được ghi riêng.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Trace <code>ORD-01</code> xuyên catalog, giá, reservation, fulfillment và refund. Tạo ca hàng hết sau thanh toán và đổi tại POS. Ở mỗi bước ghi nguồn trạng thái và trường nào nằm trong snapshot. Tính thử nâng gói giữa kỳ rồi giải thích từng dòng hóa đơn.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="b04.html">B04</a> · <a href="b05.html">B05</a> · <a href="d01.html">D01</a> · <a href="d02.html">D02</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="d03.html">Đọc trước · D03 — HRM, ca làm và payroll</a><a href="d05.html">Đọc tiếp · D05 — Warehouse, tồn kho và logistics</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>C03 — Cloud, container và vận hành đa vùng · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#c03.01">C03.01 — Container, image và orchestration</a></li><li class="h3"><a href="#c03.01.01">C03.01.01 — VM, image layer, registry và runtime</a></li><li class="h3"><a href="#c03.01.02">C03.01.02 — Pod, Deployment, Service, ingress và scheduling</a></li><li class="h3"><a href="#c03.01.03">C03.01.03 — Resource requests, autoscaling, volume và stateful workloads</a></li><li class="h2"><a href="#c03.02">C03.02 — Kiến trúc cloud và kinh tế vận hành</a></li><li class="h3"><a href="#c03.02.01">C03.02.01 — IaaS/PaaS/SaaS, serverless và shared responsibility</a></li><li class="h3"><a href="#c03.02.02">C03.02.02 — VPC, network segmentation, IAM và multi-region</a></li><li class="h3"><a href="#c03.02.03">C03.02.03 — FinOps, unit economics, egress và carbon awareness</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương C03</p><h1 id="tieu-de">Cloud, container và vận hành đa vùng</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST Cloud Definition</a> · <a href="https://kubernetes.io/docs/concepts/">Kubernetes Concepts</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Dịch vụ kho chạy trên hai zone. Tải tăng, một Pod mới hoạt động nhưng chưa sẵn sàng, còn Pod có dữ liệu đang chờ đĩa tại zone đã mất. Hãy giải thích cách lớp mạng, scheduler và lưu trữ nhìn thấy ba tình huống.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Máy vật lý mất thời gian cấp phát. VM ảo hóa máy. Container đóng gói tiến trình và dùng kernel của môi trường chạy. Điều phối làm cho trạng thái thực tiến về mong muốn. Dịch vụ quản lý chuyển trách nhiệm theo hợp đồng và thường thay đơn vị tính chi phí.</p>
+<h2 id="c03.01">C03.01 — Container, image và orchestration</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://github.com/opencontainers/image-spec">OCI Image Specification</a> · <a href="https://kubernetes.io/docs/concepts/">Kubernetes Concepts</a></p>
+<p>Đọc từ image tới tiến trình và endpoint thực. Khả năng chạy không đủ để kết luận ứng dụng nhận được traffic.</p>
+<h3 id="c03.01.01">C03.01.01 — VM, image layer, registry và runtime</h3>
+<p>VM có hệ điều hành khách, còn container thường dùng kernel host cùng cơ chế cô lập tiến trình. Image gồm cấu hình và layers. Registry phân phối, runtime tạo container. Tag có thể đổi trỏ; digest xác định nội dung. Khi điều tra, truy digest đang chạy tới build, artifact nền và hợp đồng runtime.</p>
+<p><a href="https://github.com/opencontainers/image-spec">OCI Image Specification</a> · <a href="https://kubernetes.io/docs/concepts/">Kubernetes Concepts</a></p>
+<h3 id="c03.01.02">C03.01.02 — Pod, Deployment, Service, ingress và scheduling</h3>
+<p>Pod là đơn vị lập lịch. Deployment quản lý rollout, replica và việc thay thế theo controller. Service tạo địa chỉ logic tới endpoint. Ingress hoặc gateway phụ thuộc controller để xử lý lưu lượng. Readiness nói ứng dụng có thể nhận traffic. Nếu probe dùng dependency đang lỗi, cần xem tác động khi cả cụm cùng rút endpoint thay vì chỉ một Pod.</p>
+<p><a href="https://github.com/opencontainers/image-spec">OCI Image Specification</a> · <a href="https://kubernetes.io/docs/concepts/">Kubernetes Concepts</a></p>
+<h3 id="c03.01.03">C03.01.03 — Resource requests, autoscaling, volume và stateful workloads</h3>
+<p>Scheduler dựa trên resource requests và ràng buộc, còn limit ảnh hưởng runtime, gồm trường hợp giới hạn bộ nhớ. Autoscaling quan sát một tín hiệu có thời gian phản hồi. Volume có thể giới hạn zone. Một workload stateful bị dời node cần quyền và dữ liệu còn truy cập được. Phân biệt pending, terminated và ứng dụng đang chạy nhưng báo dữ liệu không có.</p>
+<p><a href="https://github.com/opencontainers/image-spec">OCI Image Specification</a> · <a href="https://kubernetes.io/docs/concepts/">Kubernetes Concepts</a></p>
+<h2 id="c03.02">C03.02 — Kiến trúc cloud và kinh tế vận hành</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected</a> · <a href="https://www.finops.org/framework/">FinOps Framework</a></p>
+<p>Cloud là phối hợp dịch vụ có trách nhiệm, đường mạng và phạm vi chịu lỗi khác nhau.</p>
+<h3 id="c03.02.01">C03.02.01 — IaaS/PaaS/SaaS, serverless và shared responsibility</h3>
+<p>IaaS giao nhiều lớp tự quản hơn. PaaS quản lý các phần của runtime hoặc platform. SaaS đưa phần mềm tới người dùng. Serverless triển khai theo cơ chế kích hoạt và giới hạn sử dụng cụ thể. Dù quản lý hộ, đội sử dụng vẫn chịu trách nhiệm phần cấu hình, quyền, dữ liệu và hành vi ứng dụng thuộc mình. Lập bảng cho dịch vụ thật trước khi tính công.</p>
+<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected</a> · <a href="https://www.finops.org/framework/">FinOps Framework</a></p>
+<h3 id="c03.02.02">C03.02.02 — VPC, network segmentation, IAM và multi-region</h3>
+<p>VPC giới hạn địa chỉ và luồng mạng. Segmentation quy định hợp đồng giữa nhóm tài nguyên; IAM quy định chủ thể được thực hiện hành động. Khi failover vùng, kiểm tra DNS, key, secret, quota, replication và phụ thuộc bên ngoài. Đặt phương án ngăn hai primary cùng ghi và cách trả lời khi dữ liệu dự phòng còn trễ.</p>
+<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected</a> · <a href="https://www.finops.org/framework/">FinOps Framework</a></p>
+<h3 id="c03.02.03">C03.02.03 — FinOps, unit economics, egress và carbon awareness</h3>
+<p>FinOps xem chi phí theo đơn vị có nghĩa như 1.000 giao dịch hoàn tất. Chi phí egress phụ thuộc đường đi, size, cache và điều khoản. Fixture dùng 2 TB và 0,05 đơn vị/GB, quy đổi 1 TB = 1.000 GB thì phí 100. Carbon awareness cần phạm vi đo và đơn vị chức năng, rồi theo dõi chi phí và chất lượng khi dời workload.</p>
+<p><a href="https://www.finops.org/framework/">FinOps Framework</a> · <a href="https://sci.greensoftware.foundation/">Software Carbon Intensity</a></p>
+<h2>Điều gì xảy ra khi mất một vùng khả dụng?</h2>
+<p>Hai zone có ba replica mỗi nơi, mỗi replica chịu được 100 yêu cầu/giây theo giả định đã đo. Ở tải 420 yêu cầu/giây, sáu replica xử lý trung bình 70 mỗi chiếc. Khi một zone mất, ba chiếc còn lại phải nhận 140 mỗi chiếc. Muốn tiếp tục phục vụ toàn bộ tải với mức 100, zone còn lại cần ít nhất năm replica sẵn sàng. Thời gian khởi động và quota còn quyết định có đạt được mức đó kịp lúc hay không.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Vẽ hai zone và ba kịch bản Pod pending, quá bộ nhớ, mất volume. Nêu tín hiệu phân biệt, cách vào service, chi phí bình thường và khi failover.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a04.html">A04</a> · <a href="a05.html">A05</a> · <a href="c01.html">C01</a> · <a href="c02.html">C02</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="c02.html">Đọc trước · C02 — DevOps, CI/CD, hạ tầng dưới dạng mã và platform engineering</a><a href="c04.html">Đọc tiếp · C04 — SRE, observability và phục hồi sự cố</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

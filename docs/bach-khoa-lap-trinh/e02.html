@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>E02 — Embedded, real-time, IoT và robotics · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#e02.01">E02.01 — Firmware và hệ thời gian thực</a></li><li class="h3"><a href="#e02.01.01">E02.01.01 — MCU, GPIO, UART, SPI, I²C, interrupt và DMA</a></li><li class="h3"><a href="#e02.01.02">E02.01.02 — RTOS, deadline, priority inversion và watchdog</a></li><li class="h3"><a href="#e02.01.03">E02.01.03 — Bootloader, OTA, device identity và power budget</a></li><li class="h2"><a href="#e02.02">E02.02 — IoT, công nghiệp và robotics</a></li><li class="h3"><a href="#e02.02.01">E02.02.01 — Edge, MQTT, QoS, provisioning và fleet management</a></li><li class="h3"><a href="#e02.02.02">E02.02.02 — PLC/SCADA, OPC UA, historian và giám sát OT</a></li><li class="h3"><a href="#e02.02.03">E02.02.03 — ROS 2, perception, localization, planning và control</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương E02</p><h1 id="tieu-de">Embedded, real-time, IoT và robotics</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://docs.freertos.org/">FreeRTOS Docs</a> · <a href="https://docs.ros.org/en/rolling/Concepts.html">ROS 2 Concepts</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một thiết bị lạnh đo nhiệt độ, gửi dữ liệu lên hệ thống và vẫn điều khiển tại chỗ khi mạng mất. Trong lúc cập nhật firmware thì mất điện. Chương này tách thời gian thực, trạng thái thiết bị và telemetry.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Polling trên MCU dễ triển khai nhưng dùng thời gian CPU và có độ trễ. Interrupt và RTOS giúp đáp ứng theo điều kiện. Network và robotics đưa dữ liệu qua nhiều thành phần có deadline và safety assumptions khác nhau.</p>
+<h2 id="e02.01">E02.01 — Firmware và hệ thời gian thực</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://docs.freertos.org/">FreeRTOS Docs</a> · <a href="https://docs.zephyrproject.org/latest/">Zephyr Documentation</a></p>
+<p>Thiết kế đường dữ liệu và deadline trước khi chọn driver, scheduler hoặc cập nhật từ xa.</p>
+<h3 id="e02.01.01">E02.01.01 — MCU, GPIO, UART, SPI, I²C, interrupt và DMA</h3>
+<p>MCU có CPU, RAM, flash và ngoại vi. GPIO xử lý tín hiệu mức logic. UART là giao tiếp nối tiếp theo framing, SPI và I²C có cơ chế clock, địa chỉ hoặc chip select khác. Interrupt báo dữ kiện cần phục vụ; DMA chuyển block giảm việc CPU theo byte. Tính sample rate và đầu việc trong handler. Chuyển phần nặng sang task, giữ buffer và cảnh báo khi tràn.</p>
+<p><a href="https://docs.freertos.org/">FreeRTOS Docs</a> · <a href="https://docs.zephyrproject.org/latest/">Zephyr Documentation</a></p>
+<h3 id="e02.01.02">E02.01.02 — RTOS, deadline, priority inversion và watchdog</h3>
+<p>RTOS đặt lịch theo policy và ưu tiên, deadline là mốc hoàn thành có nghĩa. Priority inversion xảy ra khi tác vụ cao chờ khóa tác vụ thấp, còn task trung gian ngăn tác vụ thấp chạy. Giảm vùng giữ khóa hoặc dùng cơ chế như priority inheritance theo nền. Watchdog phát hiện tiến trình điều khiển không báo sống, cần kiểm trạng thái sau reset và điều kiện không tạo vòng reset.</p>
+<p><a href="https://docs.freertos.org/">FreeRTOS Docs</a> · <a href="https://docs.zephyrproject.org/latest/">Zephyr Documentation</a></p>
+<h3 id="e02.01.03">E02.01.03 — Bootloader, OTA, device identity và power budget</h3>
+<p>Bootloader chọn và xác minh image theo thiết kế. OTA tải và chuyển phiên bản qua nhiều bước. Dùng phân vùng hoặc đường phục hồi phù hợp và điều kiện xác nhận boot. Khi mất điện giữa chừng, hệ thống phải xác định bản còn khởi động được. Device identity giữ quyền của từng thiết bị. Đo pin ở chế độ ngủ, truyền và cập nhật để quyết định nhịp gửi.</p>
+<p><a href="https://docs.mcuboot.com/design.html">MCUboot Design</a> · <a href="https://docs.zephyrproject.org/latest/services/pm/index.html">Zephyr Power Management</a></p>
+<h2 id="e02.02">E02.02 — IoT, công nghiệp và robotics</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html">OASIS MQTT</a> · <a href="https://docs.ros.org/en/rolling/Concepts.html">ROS 2 Concepts</a></p>
+<p>Giữ điều khiển tại nơi đáp ứng được deadline; dùng mạng để báo, điều phối và quản trị khi phù hợp.</p>
+<h3 id="e02.02.01">E02.02.01 — Edge, MQTT, QoS, provisioning và fleet management</h3>
+<p>Edge xử lý tại chỗ, giữ queue khi mất mạng. MQTT truyền qua broker, QoS có bảo đảm theo phiên và giữa endpoint theo spec. Ứng dụng vẫn cần ID và thời gian để chống ảnh hưởng lặp, lưu đủ dữ liệu khi offline. Provisioning gắn identity và cấu hình; fleet management theo dõi version, heartbeat và rollout từng nhóm.</p>
+<p><a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html">OASIS MQTT</a></p>
+<h3 id="e02.02.02">E02.02.02 — PLC/SCADA, OPC UA, historian và giám sát OT</h3>
+<p>PLC xử lý điều khiển cục bộ; SCADA quan sát và điều phối ở phạm vi tương ứng. OPC UA có mô hình thông tin và cơ chế giao tiếp dùng trong công nghiệp. Historian lưu chuỗi thời gian. Giữ telemetry và đường điều khiển tách theo quyền, deadline và đánh giá rủi ro. Nếu kết nối trung tâm mất, xác định phần chức năng tại chỗ còn chạy và cách ghi sự cố.</p>
+<p><a href="https://reference.opcfoundation.org/">OPC Foundation Online Reference</a> · <a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">NIST OT Security</a></p>
+<h3 id="e02.02.03">E02.02.03 — ROS 2, perception, localization, planning và control</h3>
+<p>ROS 2 nối node qua topic, service và action theo cơ chế. Perception giải dữ kiện cảm biến, localization ước tính pose, planning chọn đường hoặc hành vi, control theo các lệnh. Nếu robot lệch tuyến, phân biệt pose estimate sai với controller không bám. Dùng simulator, ghi timestamp, frame và trạng thái ở mỗi tầng trước khi thử phần cứng.</p>
+<p><a href="https://docs.ros.org/en/rolling/Concepts.html">ROS 2 Concepts</a> · <a href="https://docs.nav2.org/jazzy/getting_started/navigation_concepts/">Nav2 Concepts</a></p>
+<h2>Bộ đệm đủ dùng được bao lâu?</h2>
+<p>Thiết bị ghi một mẫu mỗi giây, mỗi mẫu sau mã hóa chiếm 32 byte. Bộ đệm dành riêng cho payload có 64 KiB nên giữ được 2.048 mẫu, tương đương 34 phút 8 giây. Nếu offline lâu hơn, firmware phải có chính sách khi đầy. Khi nối mạng lại, gửi từng mẫu với ID ổn định. Header, metadata và hao phí lưu trữ sẽ làm thời lượng thực tế ngắn hơn nếu chúng dùng chung vùng nhớ này.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Vẽ đường sensor→buffer→control→MQTT. Lập trace mất mạng và mất nguồn lúc OTA. Trong mô phỏng, sai một tín hiệu pose rồi xác định phần chịu trách nhiệm.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a03.html">A03</a> · <a href="a04.html">A04</a> · <a href="a05.html">A05</a> · <a href="a10.html">A10</a> · <a href="c06.html">C06</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="e01.html">Đọc trước · E01 — Đồ họa máy tính, game, mô phỏng và XR</a><a href="e03.html">Đọc tiếp · E03 — GIS, tính toán khoa học và high-performance computing</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

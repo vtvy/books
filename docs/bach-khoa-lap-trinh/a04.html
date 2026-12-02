@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>A04 — Hệ điều hành, Unix và lưu trữ · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#a04.01">A04.01 — Kernel, tiến trình và bộ nhớ ảo</a></li><li class="h3"><a href="#a04.01.01">A04.01.01 — Syscall, user/kernel mode, process và thread</a></li><li class="h3"><a href="#a04.01.02">A04.01.02 — Scheduling, context switch và IPC</a></li><li class="h3"><a href="#a04.01.03">A04.01.03 — Paging, TLB, page fault và memory mapping</a></li><li class="h2"><a href="#a04.02">A04.02 — Tệp, thiết bị và cách ly tài nguyên</a></li><li class="h3"><a href="#a04.02.01">A04.02.01 — File descriptor, inode, journaling và fsync</a></li><li class="h3"><a href="#a04.02.02">A04.02.02 — SSD, block storage, RAID và sao lưu</a></li><li class="h3"><a href="#a04.02.03">A04.02.03 — Namespaces, cgroups và giới hạn tài nguyên</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương A04</p><h1 id="tieu-de">Hệ điều hành, Unix và lưu trữ</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP — tác giả</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một tiến trình mở file bị từ chối. Tiến trình khác đọc file lần đầu chậm nhưng lần hai nhanh. Ứng dụng lại báo đã ghi thành công trước khi mất điện. Chương này lần từ syscall, bộ nhớ ảo đến ý nghĩa của ghi bền.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Chương trình chạy trực tiếp dễ truy tài nguyên nhưng không có ranh giới cho nhiều công việc. Kernel thêm quản lý tiến trình, phân quyền và bộ nhớ ảo. Hệ thống tệp và cô lập tài nguyên giúp dùng chung máy, đồng thời có nhiều tầng cache và quy tắc phải hiểu.</p>
+<h2 id="a04.01">A04.01 — Kernel, tiến trình và bộ nhớ ảo</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<p>Kernel quản lý các tài nguyên chương trình không trực tiếp điều khiển.</p>
+<h3 id="a04.01.01">A04.01.01 — Syscall, user/kernel mode, process và thread</h3>
+<p>User mode giới hạn lệnh và vùng dữ liệu chương trình đụng tới. Syscall chuyển điều khiển sang kernel để yêu cầu thao tác. Process sở hữu môi trường địa chỉ và tài nguyên theo hệ điều hành. Thread là luồng thực thi chia sẻ nhiều tài nguyên trong process. Khi mở file, kernel phân giải đường dẫn, xem thông tin quyền của tiến trình và trả lỗi phù hợp. Đừng nhầm lỗi tồn tại với chính sách truy cập.</p>
+<p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<h3 id="a04.01.02">A04.01.02 — Scheduling, context switch và IPC</h3>
+<p>Scheduler chọn thread theo chính sách và tài nguyên. Context switch lưu, phục hồi trạng thái và có thể ảnh hưởng cache. Pipe phù hợp truyền luồng giữa tiến trình. Shared memory giảm truyền bản sao ở một số thiết kế nhưng yêu cầu đồng bộ. Socket hỗ trợ trao đổi qua endpoint và có thể đi mạng. Benchmark cần xét kích thước, số lần chuyển ngữ cảnh, luồng khởi động và tình huống phía nhận chậm.</p>
+<p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<h3 id="a04.01.03">A04.01.03 — Paging, TLB, page fault và memory mapping</h3>
+<p>Paging chia vùng ảo và ánh xạ đến trang vật lý. TLB giữ một số ánh xạ gần CPU. Khi chạm địa chỉ mới, page fault có thể khiến kernel cấp trang, nạp dữ liệu tệp hoặc từ chối truy cập. Memory mapping gắn tệp hoặc vùng vào địa chỉ. Độ trễ lần đầu còn phụ thuộc trang đã có trong cache, tệp và cơ chế cấp trang. Queue I/O và page fault không cùng một khái niệm.</p>
+<p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<p>Một tiến trình có thể chờ đĩa khi chạm trang ánh xạ vào tệp. Câu hỏi tiếp theo là khi nó sửa trang hoặc ghi tệp, ai chịu trách nhiệm đưa dữ liệu tới thiết bị?</p>
+<h2 id="a04.02">A04.02 — Tệp, thiết bị và cách ly tài nguyên</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a> · <a href="https://docs.kernel.org/admin-guide/cgroup-v2.html">Linux cgroups</a></p>
+<p>Lưu trữ có nhiều lớp đảm bảo khác nhau. Tách hiển thị tài nguyên khỏi cách đo và giới hạn nó.</p>
+<h3 id="a04.02.01">A04.02.01 — File descriptor, inode, journaling và fsync</h3>
+<p>File descriptor là tham chiếu quá trình dùng cho đối tượng mở. Inode là cấu trúc metadata trong nhiều hệ tệp kiểu Unix. Tên và nội dung được quản lý theo quy tắc hệ tệp. Journaling giúp khôi phục cấu trúc hoặc dữ liệu theo chế độ, nhưng write thành công có thể chỉ báo đã vào cache. <code>fsync</code> yêu cầu đồng bộ theo contract, còn thiết kế tạo hoặc đổi tên file có thể cần đồng bộ thư mục theo hệ tệp và hệ điều hành.</p>
+<p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<h3 id="a04.02.02">A04.02.02 — SSD, block storage, RAID và sao lưu</h3>
+<p>SSD che các chi tiết flash sau giao diện block. RAID cung cấp một số đảm bảo trước lỗi thiết bị theo mức, không bảo vệ việc xóa logic hoặc hỏng ngoài giả định. Snapshot giúp quay lại mốc nếu còn truy được kho tương ứng. Backup độc lập dùng để restore khi lỗi lan hoặc mất vùng. Chọn ví dụ xóa tệp và mất một đĩa, rồi nói tầng nào phục hồi được từng loại lỗi.</p>
+<p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<h3 id="a04.02.03">A04.02.03 — Namespaces, cgroups và giới hạn tài nguyên</h3>
+<p>Namespace tạo góc nhìn khác cho tài nguyên như process hoặc mount theo triển khai. cgroups nhóm và giới hạn hoặc đo sử dụng tài nguyên trên Linux. Khi ứng dụng báo còn RAM host nhưng bị kết thúc vì limit, kiểm thông số trong cgroup, log và hành vi runtime. Namespace không tự giới hạn CPU hoặc memory. Container còn chia sẻ những tài nguyên host ngoài phạm vi được cấu hình.</p>
+<p><a href="https://docs.kernel.org/admin-guide/cgroup-v2.html">Linux cgroups</a> · <a href="https://man7.org/linux/man-pages/man7/namespaces.7.html">Linux namespaces</a></p>
+<h2>Ví dụ có lời giải</h2>
+<p>Một tác vụ tạo tệp báo cáo thay thế. Nó ghi vào tệp tạm cùng thư mục, đồng bộ nội dung theo hợp đồng hệ tệp, rồi đổi tên sang tên chính thức. Tại mốc giữa hai bước đầu, tiến trình đọc tên chính thức vẫn có thể thấy bản cũ. Sau đổi tên, muốn suy luận về mất điện còn phải xét độ bền của cập nhật thư mục. Đọc lại thành công trong cùng phiên chỉ kiểm được góc nhìn hiện tại.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Trace mở file bị từ chối, đo lần đọc đầu và sau, giải thích thời điểm dữ liệu đã ghi bền theo giả định. Dựng ca giới hạn bộ nhớ trên Linux hoặc môi trường Linux tương đương, ghi quyền và cấu hình.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a03.html">A03</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="a03.html">Đọc trước · A03 — Biểu diễn dữ liệu và kiến trúc máy tính</a><a href="a05.html">Đọc tiếp · A05 — Mạng máy tính và giao thức Internet</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

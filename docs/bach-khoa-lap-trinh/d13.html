@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>D13 — Viễn thông, dịch vụ tiện ích và hạ tầng đô thị · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#d13.01">D13.01 — Telecom BSS/OSS và vòng đời subscriber</a></li><li class="h3"><a href="#d13.01.01">D13.01.01 — Product catalog, activation, SIM/eSIM và inventory</a></li><li class="h3"><a href="#d13.01.02">D13.01.02 — Mediation, usage rating, charging và service assurance</a></li><li class="h2"><a href="#d13.02">D13.02 — Smart meter, utility billing và smart city</a></li><li class="h3"><a href="#d13.02.01">D13.02.01 — Meter, tariff, interval usage và ước lượng</a></li><li class="h3"><a href="#d13.02.02">D13.02.02 — Outage, dispatch, asset và chuỗi sự kiện đô thị</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương D13</p><h1 id="tieu-de">Viễn thông, dịch vụ tiện ích và hạ tầng đô thị</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://www.tmforum.org/oda/open-apis/">TM Forum Open APIs</a> · <a href="https://www.greenbuttonalliance.org/">Green Button Alliance</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Khách đổi gói mạng giữa kỳ, một sự kiện usage đến muộn và thiết bị điện bên khác bị mất số đo. Cả hai dịch vụ phải giải thích được số tiền và phản ứng với sự cố bằng dữ liệu nguồn.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Tính cước lô giảm chi phí nhập tay nhưng kết quả đến chậm. Telemetry, mediation và rating cho phép nhận dữ kiện liên tục. Quản trị ngữ cảnh và phiên bản giá giúp đối soát khi dữ kiện đến sai thứ tự.</p>
+<h2 id="d13.01">D13.01 — Telecom BSS/OSS và vòng đời subscriber</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.tmforum.org/oda/open-apis/">TM Forum Open APIs</a> · <a href="https://www.3gpp.org/specifications-technologies">3GPP Specifications</a></p>
+<p>Phân biệt thứ khách mua, dịch vụ được cấp và tài nguyên mạng thực tế.</p>
+<h3 id="d13.01.01">D13.01.01 — Product catalog, activation, SIM/eSIM và inventory</h3>
+<p>Product catalog mô tả gói và điều kiện. Order ghi yêu cầu. Activation tạo dịch vụ và ánh xạ SIM/eSIM hoặc tài nguyên mạng theo phạm vi. Một order thành công ở kênh chưa chắc mạng đã cấp. Resource inventory ghi phân bổ thực tế; khi đổi SIM, cập nhật vòng đời và quyền riêng, giữ nguồn từng thao tác.</p>
+<p><a href="https://www.tmforum.org/oda/open-apis/">TM Forum Open APIs</a> · <a href="https://www.3gpp.org/specifications-technologies">3GPP Specifications</a></p>
+<h3 id="d13.01.02">D13.01.02 — Mediation, usage rating, charging và service assurance</h3>
+<p>Mediation thu, chuẩn hóa và dedup usage. Rating áp phiên bản tariff. Charging hoặc billing ghi tác động trả trước hay lập hóa đơn theo quy trình. Nếu record cuối tháng đến vào tháng sau, chính sách có thể điều chỉnh kỳ theo event time hoặc xử lý khác. Giữ bản ghi nguồn, quy tắc và lý do correction. Service assurance theo chất lượng, ticket và trạng thái mạng.</p>
+<p><a href="https://www.tmforum.org/oda/open-apis/">TM Forum Open APIs</a> · <a href="https://www.3gpp.org/specifications-technologies">3GPP Specifications</a></p>
+<h2 id="d13.02">D13.02 — Smart meter, utility billing và smart city</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.greenbuttonalliance.org/">Green Button Alliance</a> · <a href="https://www.ogc.org/standard/sensorthings/">OGC SensorThings</a></p>
+<p>Đo tiện ích theo khoảng và phát hiện sự cố theo dữ kiện tại từng điểm.</p>
+<h3 id="d13.02.01">D13.02.01 — Meter, tariff, interval usage và ước lượng</h3>
+<p>Meter gửi số đo hoặc chỉ số tích lũy theo interval. Khi mất dữ liệu, giá trị ước tính cần cờ nguồn, thuật toán và phiên bản. Biểu giá có thể khác mùa, giờ hoặc mức sử dụng. Dữ kiện thay thế cần lịch sử và điều chỉnh hóa đơn nếu áp dụng. Chốt timezone, clock skew, reset công tơ và cách tính khác nếu đoạn qua mốc biểu giá.</p>
+<p><a href="https://www.greenbuttonalliance.org/">Green Button Alliance</a> · <a href="https://www.ogc.org/standard/sensorthings/">OGC SensorThings</a></p>
+<h3 id="d13.02.02">D13.02.02 — Outage, dispatch, asset và chuỗi sự kiện đô thị</h3>
+<p>Khi nhiều cảm biến báo mất, tổng hợp outage theo phạm vi và độ tin cậy. Dispatch gửi công việc với vị trí, asset và ưu tiên. Thiết bị hoạt động lại có thể phát nhiều sự kiện; link vào incident và ghi bằng chứng kết thúc theo quy trình. Tách dữ liệu công bố của thành phố khỏi chi tiết định vị hoặc vai trò nội bộ.</p>
+<p><a href="https://www.greenbuttonalliance.org/">Green Button Alliance</a> · <a href="https://www.ogc.org/standard/sensorthings/">OGC SensorThings</a></p>
+<h2>Chọn biểu giá theo thời điểm dùng</h2>
+<p>Gói giả lập đổi từ 2 lên 3 đơn vị cước mỗi phút lúc 00:00. Record R1 mô tả 4 phút sử dụng hoàn toàn trước mốc đổi nhưng đến lúc 00:05. Theo hợp đồng tính theo thời điểm sử dụng, số cước là 8. Dùng thời điểm nhận sẽ tính 12. Lưu cả hai mốc và ID R1 để có thể giải thích độ trễ, chạy lại phép tính và bỏ tác động của lần gửi trùng.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Lập fixture usage lặp, đến muộn và tariff đổi giữa kỳ. Dựng trace từ anomaly meter tới outage và phiếu xử lý.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a05.html">A05</a> · <a href="c07.html">C07</a> · <a href="d02.html">D02</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="d12.html">Đọc trước · D12 — Du lịch, khách sạn, sự kiện và bất động sản</a><a href="d14.html">Đọc tiếp · D14 — Nông nghiệp, năng lượng, bảo tồn và các ngành chuyên biệt</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

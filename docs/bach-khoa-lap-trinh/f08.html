@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>F08 — Thuật toán nâng cao và cấu trúc dữ liệu theo workload · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f08.01">F08.01 — Cây, chuỗi và cấu trúc chuyên dụng</a></li><li class="h3"><a href="#f08.01.01">F08.01.01 — Fenwick tree, segment tree và range query</a></li><li class="h3"><a href="#f08.01.02">F08.01.02 — String matching, suffix array và rolling hash</a></li><li class="h3"><a href="#f08.01.03">F08.01.03 — Persistent structure, external memory và cache-oblivious</a></li><li class="h2"><a href="#f08.02">F08.02 — Luồng dữ liệu, sketch và thuật toán quy mô lớn</a></li><li class="h3"><a href="#f08.02.01">F08.02.01 — Bloom filter, Count-Min Sketch và HyperLogLog</a></li><li class="h3"><a href="#f08.02.02">F08.02.02 — Reservoir sampling, locality-sensitive hashing và gần đúng</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương F08</p><h1 id="tieu-de">Thuật toán nâng cao và cấu trúc dữ liệu theo workload</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/">MIT Advanced Data Structures</a> · <a href="https://www.cambridge.org/core/books/mining-of-massive-datasets/9CFE54DDEC0DA5F9558597816E5848C3">Stanford Mining of Massive Datasets</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Tập log lớn hơn RAM. Nhóm cần tính tổng theo khoảng, tìm chuỗi và kiểm xem khóa có xuất hiện mà không lưu toàn bộ. Ta sẽ so lời giải chính xác, gần đúng và theo chi phí block.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Cấu trúc trong RAM giả định truy cập đủ rẻ. Với nhiều version, dữ liệu ngoài bộ nhớ hoặc stream, chi phí I/O và loại sai số quan trọng. Chọn cơ chế bằng workload đã biết và baseline.</p>
+<h2 id="f08.01">F08.01 — Cây, chuỗi và cấu trúc chuyên dụng</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/">MIT Advanced Data Structures</a></p>
+<p>Xác định loại cập nhật, phạm vi query, yêu cầu version và mô hình truy cập.</p>
+<h3 id="f08.01.01">F08.01.01 — Fenwick tree, segment tree và range query</h3>
+<p>Fenwick tree hỗ trợ tổng prefix và point update trong nhiều bài cộng, dùng bố cục mảng và thao tác theo bit. Segment tree giữ aggregate trên các đoạn, tiện cho phép kết hợp rộng hơn và range update khi có cơ chế lazy phù hợp. Đo thời gian và bộ nhớ dưới hai kiểu workload. Chốt interval gồm hay không gồm điểm cuối.</p>
+<p><a href="https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/">MIT Advanced Data Structures</a></p>
+<h3 id="f08.01.02">F08.01.02 — String matching, suffix array và rolling hash</h3>
+<p>Tìm chuỗi mẫu đơn có nhiều thuật toán tuyến tính theo mô hình. Suffix array sắp các hậu tố để truy nhiều mẫu sau xây. Rolling hash tính dấu vết cửa sổ nhanh nhưng có thể đụng hash, cần đối chiếu nội dung hoặc nói rõ xác suất sai. So chi phí xây, số truy vấn và bộ nhớ đối với corpus cụ thể, gồm Unicode và normalization.</p>
+<p><a href="https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/">MIT Advanced Data Structures</a></p>
+<h3 id="f08.01.03">F08.01.03 — Persistent structure, external memory và cache-oblivious</h3>
+<p>Persistent structure giữ được version, thường nhờ chia sẻ phần không đổi và sao đường thay đổi. External-memory algorithm tối ưu truy cập block. Cache-oblivious bố trí hoặc chia việc để tận dụng nhiều cấp mà không cần kích thước block làm tham số trong mô hình. Đếm số block đọc, lượng version còn giữ và ảnh hưởng xóa lịch sử.</p>
+<p><a href="https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/">MIT Advanced Data Structures</a></p>
+<h2 id="f08.02">F08.02 — Luồng dữ liệu, sketch và thuật toán quy mô lớn</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.cambridge.org/core/books/mining-of-massive-datasets/9CFE54DDEC0DA5F9558597816E5848C3">Stanford Mining of Massive Datasets</a></p>
+<p>Đo sai số theo loại câu hỏi, kích thước, phân bố và bộ nhớ.</p>
+<h3 id="f08.02.01">F08.02.01 — Bloom filter, Count-Min Sketch và HyperLogLog</h3>
+<p>Bloom filter trả membership gần đúng, có false positive ở cấu hình chuẩn và không false negative nếu chỉ insert và dùng đúng. Count-Min Sketch ước lượng tần suất với thiên lệch theo điều kiện mô hình append và hash. HyperLogLog ước lượng số phân biệt, không trả membership. Chọn theo query, tham số bộ nhớ và kiểm sai số trên luồng lệch.</p>
+<p><a href="https://www.cambridge.org/core/books/mining-of-massive-datasets/9CFE54DDEC0DA5F9558597816E5848C3">Stanford Mining of Massive Datasets</a></p>
+<h3 id="f08.02.02">F08.02.02 — Reservoir sampling, locality-sensitive hashing và gần đúng</h3>
+<p>Reservoir sampling giữ mẫu kích thước k của luồng không biết trước độ dài, với quy tắc để mỗi phần tử có cơ hội phù hợp. Locality-sensitive hashing tăng khả năng điểm gần rơi vào cùng bucket theo thước đo. Báo recall, chi phí xây, bộ nhớ và so exact baseline trên tập vừa đủ. Khi dữ liệu thay, đánh giá lại và gắn seed cho run.</p>
+<p><a href="https://www.cambridge.org/core/books/mining-of-massive-datasets/9CFE54DDEC0DA5F9558597816E5848C3">Stanford Mining of Massive Datasets</a></p>
+<h2>Ước lượng tần suất khi hai khóa trùng ô</h2>
+<p>Trong Count-Min Sketch dùng bộ đếm không âm và chỉ tăng, khóa A xuất hiện ba lần. Do va chạm với các khóa khác, hai hàng ở vị trí của A lần lượt chứa 5 và 3. Lấy giá trị nhỏ nhất cho ước lượng 3. Nếu cả hai hàng cùng bị cộng thêm hai lượt từ khóa khác, ước lượng thành 5. Trường hợp thứ hai giải thích vì sao ứng dụng cần giới hạn sai số khi xếp hạng.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Đo hai cấu trúc range trên input cố định. Dựng stream có phân bố lệch, tính distinct chính xác và gần đúng, kiểm tỷ lệ false positive. Lưu seed và sai số.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a07.html">A07</a> · <a href="a08.html">A08</a> · <a href="b09.html">B09</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="f07.html">Đọc trước · F07 — Các ngành ứng dụng mở rộng và phương pháp bổ sung ngành mới</a><a href="f09.html">Đọc tiếp · F09 — Phân phối phần mềm, dependency governance và đa nền tảng</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

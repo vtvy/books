@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>D16 — Mobility, quản lý đội xe và giao thông công cộng · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#d16.01">D16.01 — Lập kế hoạch, telemetry và điều phối</a></li><li class="h3"><a href="#d16.01.01">D16.01.01 — Route, stop, trip, lịch và thông báo thay đổi</a></li><li class="h3"><a href="#d16.01.02">D16.01.02 — Shared mobility, availability và định vị tài sản</a></li><li class="h3"><a href="#d16.01.03">D16.01.03 — Vehicle routing, time window và fleet dispatch</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương D16</p><h1 id="tieu-de">Mobility, quản lý đội xe và giao thông công cộng</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://gtfs.org/documentation/overview/">GTFS Documentation</a> · <a href="https://gbfs.org/">MobilityData GBFS</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Xe hiện tại tới trễ mười phút, chuyến kế tiếp theo lịch vẫn công bố bình thường, còn đội điều phối muốn đổi tuyến để kịp giờ phục vụ. Người dùng cần dữ liệu dự kiến và ước lượng thực tế có mốc.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Lịch tĩnh lên kế hoạch. Dòng telemetry bổ sung dự đoán, và tối ưu dùng các ràng buộc đội xe. Mỗi lớp cần ID chung, mức mới của dữ liệu và trách nhiệm.</p>
+<h2 id="d16.01">D16.01 — Lập kế hoạch, telemetry và điều phối</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://gtfs.org/documentation/overview/">GTFS Documentation</a> · <a href="https://gbfs.org/">MobilityData GBFS</a></p>
+<p>Giữ lịch dự kiến và realtime riêng, kiểm freshness trước khi công bố hoặc điều phối.</p>
+<h3 id="d16.01.01">D16.01.01 — Route, stop, trip, lịch và thông báo thay đổi</h3>
+<p>Route là tuyến, stop là điểm và trip là lần vận hành cụ thể theo lịch. Cập nhật realtime liên kết đúng trip và có timestamp. Một báo chậm đến sau khi chuyến đã qua có thể không còn giá trị. Giữ lịch gốc làm baseline và hiển thị thời điểm cập nhật; nếu không có realtime, nêu rõ đang dựa vào lịch.</p>
+<p><a href="https://gtfs.org/documentation/overview/">GTFS Documentation</a></p>
+<h3 id="d16.01.02">D16.01.02 — Shared mobility, availability và định vị tài sản</h3>
+<p>Shared mobility cung cấp thông tin như phương tiện hoặc chỗ có thể dùng. Feed công khai cần trường phù hợp và độ mới. Dữ liệu nội bộ có vị trí chi tiết, bảo trì và bằng chứng vận hành cần phạm vi quyền riêng. Một xe báo ở trạm nhưng đang bảo trì có thể thuộc lượng vật lý mà không thuộc lượng công bố có sẵn.</p>
+<p><a href="https://gbfs.org/">MobilityData GBFS</a></p>
+<h3 id="d16.01.03">D16.01.03 — Vehicle routing, time window và fleet dispatch</h3>
+<p>Vehicle routing tối ưu theo số xe, thời gian, tải và time windows. Đi đường ít km hơn có thể vi phạm giờ phục vụ. Ghi mục tiêu và constraint cứng, penalty mềm và cách tính thời gian. So kịch bản xe hỏng hoặc điểm khách đổi giờ, đánh giá lượng công việc chưa phục vụ và công bằng phân bổ.</p>
+<p><a href="https://developers.google.com/optimization/routing">Google OR-Tools Vehicle Routing</a></p>
+<h2>Một tuyến ngắn nhưng trễ hẹn</h2>
+<p>Xe rời kho lúc 08:00. Tuyến qua A rồi B mất 10 phút đến A, phục vụ A 20 phút và đi tiếp 10 phút đến B. B chỉ nhận trước 08:30, nên tới 08:40 đã trễ. Tuyến qua B trước mất 18 phút và đáp ứng cửa sổ. Nếu A nhận suốt buổi sáng và lượt còn lại đủ thời gian, phương án thứ hai khả thi. Kiểm điều kiện cứng trước khi so quãng đường.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Lập một lịch, một bản cập nhật trễ và ba điểm có cửa sổ thời gian. So phương án ít km với phương án đúng giờ.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="d05.html">D05</a> · <a href="d13.html">D13</a> · <a href="e03.html">E03</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="d15.html">Đọc trước · D15 — Xây dựng, dịch vụ hiện trường và bảo trì tài sản</a><a href="d17.html">Đọc tiếp · D17 — Dịch vụ khách hàng, quản trị nội dung và tự động hóa marketing</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

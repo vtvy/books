@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>E04 — Media, truyền phát, mạng xã hội và AdTech · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#e04.01">E04.01 — Audio, video và phân phối</a></li><li class="h3"><a href="#e04.01.01">E04.01.01 — Codec, container, transcoding và adaptive bitrate</a></li><li class="h3"><a href="#e04.01.02">E04.01.02 — Live, WebRTC, latency và QoE</a></li><li class="h3"><a href="#e04.01.03">E04.01.03 — Metadata, phụ đề, quyền nội dung và CDN</a></li><li class="h2"><a href="#e04.02">E04.02 — Social graph, quảng cáo và quản trị nội dung</a></li><li class="h3"><a href="#e04.02.01">E04.02.01 — Feed, social graph, federation và moderation</a></li><li class="h3"><a href="#e04.02.02">E04.02.02 — Ad auction, ad server, consent và attribution</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương E04</p><h1 id="tieu-de">Media, truyền phát, mạng xã hội và AdTech</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 HLS</a> · <a href="https://www.w3.org/TR/activitypub/">ActivityPub</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Người xem ở mạng di động muốn chuyển chất lượng mà không đứng hình. Cùng lúc feed có nội dung bị báo cáo ở một máy chủ khác và hệ quảng cáo chỉ được đo theo quyền. Chương này nối media delivery với vòng đời nội dung và tín hiệu đo.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Tải cả tệp và feed theo thời gian đơn giản. Media streaming tách encode, định dạng phân phối và lựa chọn chất lượng. Social feeds và AdTech tách xếp hạng, quản trị và consent để có thể giải thích quyết định.</p>
+<h2 id="e04.01">E04.01 — Audio, video và phân phối</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 HLS</a> · <a href="https://www.w3.org/TR/webrtc/">W3C WebRTC</a></p>
+<p>Đo quality of experience và trace dữ liệu từ nội dung gốc đến người xem.</p>
+<h3 id="e04.01.01">E04.01.01 — Codec, container, transcoding và adaptive bitrate</h3>
+<p>Codec mã hóa audio/video, container gộp luồng và metadata. Transcoding tạo rendition khác về bitrate hoặc kích thước. Adaptive bitrate chọn phiên bản theo mạng và buffer. Chọn chiều dài segment và khả năng đổi loại stream. Khi người dùng đứng hình, tách thời gian tải manifest, segment, decode và buffer.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 HLS</a> · <a href="https://www.w3.org/TR/webrtc/">W3C WebRTC</a></p>
+<h3 id="e04.01.02">E04.01.02 — Live, WebRTC, latency và QoE</h3>
+<p>Live có độ trễ từ capture tới playback. WebRTC phù hợp nhiều luồng tương tác cần delay thấp với hợp đồng mạng theo spec. Streaming phân đoạn thường dễ dùng cache hơn, với độ trễ tùy thiết kế. QoE gồm thời gian bắt đầu, stall, hình và âm. Tăng buffer giảm giật lúc mạng yếu nhưng làm phản hồi trễ, nên chọn theo mục đích.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 HLS</a> · <a href="https://www.w3.org/TR/webrtc/">W3C WebRTC</a></p>
+<h3 id="e04.01.03">E04.01.03 — Metadata, phụ đề, quyền nội dung và CDN</h3>
+<p>Metadata giữ tiêu đề, ngôn ngữ, quyền và phiên bản. Phụ đề có timing, định dạng và khả năng trợ năng. CDN giúp cache theo đường dẫn và policy. Nếu quyền thay theo vùng hoặc ngày, xác định điểm kiểm quyền, tín hiệu cache và trường hợp đổi sau khi phát hành. Test nhiều ngôn ngữ với cùng nội dung và thời điểm.</p>
+<p><a href="https://www.w3.org/TR/webvtt1/">W3C WebVTT</a> · <a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 HLS</a></p>
+<h2 id="e04.02">E04.02 — Social graph, quảng cáo và quản trị nội dung</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.w3.org/TR/activitypub/">ActivityPub</a> · <a href="https://iabtechlab.com/standards/openrtb/">IAB Tech Lab OpenRTB</a></p>
+<p>Feed và AdTech cần policy theo dữ liệu, quyền và đích phát.</p>
+<h3 id="e04.02.01">E04.02.01 — Feed, social graph, federation và moderation</h3>
+<p>Social graph giữ quan hệ và quyền thấy. Feed chọn ứng viên và xếp theo thời gian hoặc tín hiệu. Federation gửi hoạt động qua miền có chính sách khác nhau. Khi báo cáo, ghi nội dung, mốc và quyết định trong phạm vi quyền; xử lý ẩn ở miền mình khác yêu cầu phía khác gỡ. Có đường khiếu nại và rà quyền chia sẻ.</p>
+<p><a href="https://www.w3.org/TR/activitypub/">ActivityPub</a> · <a href="https://www.w3.org/TR/activitystreams-core/">W3C ActivityStreams</a></p>
+<h3 id="e04.02.02">E04.02.02 — Ad auction, ad server, consent và attribution</h3>
+<p>Ad auction chọn ứng viên theo bid và quy tắc. Ad server phân phối theo điều kiện chiến dịch. Event impression hoặc click là kết quả quan sát có thời điểm. Consent và cấu hình hạn chế dữ liệu nào đi qua, attribution chọn cửa sổ và cách gán. Báo cáo cùng một giao dịch có thể khác tùy gán nguồn; giữ định nghĩa và xem trùng.</p>
+<p><a href="https://iabtechlab.com/standards/openrtb/">IAB Tech Lab OpenRTB</a> · <a href="https://www.w3.org/TR/privacy-principles/">W3C Privacy Principles</a></p>
+<h2>Buffer mua được bao nhiêu thời gian?</h2>
+<p>Trình phát có sẵn 12 giây video mã hóa ở 4 Mbit/s. Mạng chỉ tải thêm được 2 Mbit/s. Bỏ qua overhead và giả sử bitrate đều, mỗi giây phát tiêu hao ròng nửa giây buffer. Sau 24 giây bộ đệm sẽ cạn. Chuyển sớm sang rendition thấp hơn có thể duy trì phát liên tục. Với video trực tiếp cần tương tác, tăng buffer cũng làm người xem chậm hơn sự kiện thật.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Vẽ pipeline video với ba rendition, một mạng đổi bitrate và hai ngôn ngữ. Trace một báo cáo nội dung federation và một campaign có hạn chế đo.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a05.html">A05</a> · <a href="b09.html">B09</a> · <a href="c07.html">C07</a> · <a href="c08.html">C08</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="e03.html">Đọc trước · E03 — GIS, tính toán khoa học và high-performance computing</a><a href="e05.html">Đọc tiếp · E05 — Blockchain và tính toán lượng tử</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

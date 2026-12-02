@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>D09 — Bảo hiểm, chứng khoán và hạ tầng thị trường · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#d09.01">D09.01 — InsurTech và quản lý hợp đồng</a></li><li class="h3"><a href="#d09.01.01">D09.01.01 — Quote, underwriting, policy, renewal và premium</a></li><li class="h3"><a href="#d09.01.02">D09.01.02 — Claim, evidence, reserve, settlement và reinsurance</a></li><li class="h2"><a href="#d09.02">D09.02 — Thị trường, đầu tư và hậu giao dịch</a></li><li class="h3"><a href="#d09.02.01">D09.02.01 — Order book, execution, trade capture và market data</a></li><li class="h3"><a href="#d09.02.02">D09.02.02 — Clearing, settlement, custody và corporate actions</a></li><li class="h3"><a href="#d09.02.03">D09.02.03 — Position, valuation, risk và reconciliation</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương D09</p><h1 id="tieu-de">Bảo hiểm, chứng khoán và hạ tầng thị trường</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://www.acord.org/standards-architecture">ACORD Standards</a> · <a href="https://www.fixtrading.org/standards/">FIX Trading Community</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Hợp đồng bảo hiểm đổi mức bảo vệ giữa kỳ. Trong hệ khác, lệnh chứng khoán 100 đơn vị chỉ được khớp 40. Cả hai đều cần tách ý định, quyền hoặc nghĩa vụ có hiệu lực, tài liệu bằng chứng và tác động tiền.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Giấy và tệp lô lưu tốt từng hồ sơ nhưng khó theo thay đổi và đối soát liên tục. Workflow, sổ trạng thái và chuẩn thông điệp giúp các bên hiểu cùng một nghiệp vụ theo mã, thời điểm và phạm vi.</p>
+<h2 id="d09.01">D09.01 — InsurTech và quản lý hợp đồng</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.acord.org/standards-architecture">ACORD Standards</a></p>
+<p>Theo hợp đồng và claim bằng phiên bản, thời điểm và chứng cứ.</p>
+<h3 id="d09.01.01">D09.01.01 — Quote, underwriting, policy, renewal và premium</h3>
+<p>Quote là đề xuất với giả định và hạn. Underwriting quyết định có nhận bảo hiểm, điều kiện và phí. Policy giữ quyền lợi đã hiệu lực. Endorsement thay đổi quyền hoặc điều khoản từ một mốc, khác renewal cho kỳ mới. Premium có lịch thu và có thể điều chỉnh tùy điều khoản. Tạo snapshot quyền lợi tại ngày xảy ra sự kiện thay vì chỉ đọc loại policy hiện tại.</p>
+<p><a href="https://www.acord.org/standards-architecture">ACORD Standards</a></p>
+<h3 id="d09.01.02">D09.01.02 — Claim, evidence, reserve, settlement và reinsurance</h3>
+<p>Claim nhận báo, chứng cứ và xác minh theo hợp đồng. Reserve là ước lượng nghĩa vụ theo cơ chế tài chính của bên bảo hiểm, có lịch sử thay đổi. Settlement chi theo quyết định và chứng từ. Reinsurance chia một phần rủi ro theo hợp đồng riêng, với khả năng báo cáo và đối soát. Dữ liệu claim cần audit, phạm vi truy cập và lý do thay đổi.</p>
+<p><a href="https://www.acord.org/standards-architecture">ACORD Standards</a></p>
+<h2 id="d09.02">D09.02 — Thị trường, đầu tư và hậu giao dịch</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.fixtrading.org/standards/">FIX Standards</a> · <a href="https://www.iso20022.org/iso-20022-message-definitions">ISO 20022 Catalogue</a></p>
+<p>Theo lệnh đến từng lần khớp, nghĩa vụ hậu giao dịch và định giá.</p>
+<h3 id="d09.02.01">D09.02.01 — Order book, execution, trade capture và market data</h3>
+<p>Order book chứa lệnh theo quy tắc thị trường. Một order 100 có thể có fill 40 rồi 35, còn 25 mở hoặc bị hủy. Execution mang ID và giá của lần khớp. Trade capture giữ dữ liệu giao dịch đã xác nhận. Market data quan sát giá, lệnh hoặc mức theo sản phẩm. Khi xử lý lại message, chứng minh mỗi execution chỉ tác động position một lần theo ID đúng.</p>
+<p><a href="https://www.fixtrading.org/standards/">FIX Standards</a> · <a href="https://www.iso20022.org/iso-20022-message-definitions">ISO 20022 Catalogue</a></p>
+<h3 id="d09.02.02">D09.02.02 — Clearing, settlement, custody và corporate actions</h3>
+<p>Clearing xác định nghĩa vụ hoặc xác nhận theo cơ chế thị trường. Settlement trao đổi tiền/chứng khoán, custody quản lý giữ và quyền. Corporate actions như cổ tức dùng ngày và điều kiện entitlement riêng. Đối soát kết quả theo mã giao dịch, mã công cụ, quantity, currency và effective date, đồng thời lưu trường hợp settlement chưa hoàn tất.</p>
+<p><a href="https://www.fixtrading.org/standards/">FIX Standards</a> · <a href="https://www.iso20022.org/iso-20022-message-definitions">ISO 20022 Catalogue</a></p>
+<h3 id="d09.02.03">D09.02.03 — Position, valuation, risk và reconciliation</h3>
+<p>Position là số nắm giữ tại phạm vi và mốc. Valuation áp giá và tỷ giá từ nguồn chọn. Risk xem biến động, concentration và giả định. Hai hệ có thể báo số khác vì một hệ dùng giá đóng cửa, hệ kia dùng giá cuối trước cutoff. Đối soát trước khi chỉnh số: xác nhận phiên bản giá, ngày giao dịch, ngày settle và currency.</p>
+<p><a href="https://www.bis.org/publications/principles-financial-market-infrastructures">CPMI-IOSCO PFMI</a></p>
+<h2>Một lệnh được khớp hai lần</h2>
+<p>Lệnh mua 100 đơn vị có hai execution độc lập: X1 mua 40 ở mức 10, X2 mua 35 ở mức 12. Trước phí, lượng đã khớp là 75 và giá trị là 820, còn mở 25. Khi X1 được gửi lại, nhóm vận hành vẫn thấy hai mã execution và cùng giá trị 820. Đến ngày thanh toán, đối chiếu nghĩa vụ trên 75 đơn vị đã khớp. Phần 25 còn mở có thể hủy theo quy trình của thị trường.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Vẽ quote–policy–claim–payment, rồi order–execution–settlement cho ca 40/100. Liệt kê bất biến về quyền lợi hiệu lực, lệnh còn mở và settlement chưa đến.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="d02.html">D02</a> · <a href="d07.html">D07</a> · <a href="d08.html">D08</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="d08.html">Đọc trước · D08 — Core banking, tín dụng và open banking</a><a href="d10.html">Đọc tiếp · D10 — HealthTech, hồ sơ y tế và liên thông</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

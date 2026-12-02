@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>E06 — Tích hợp doanh nghiệp, low-code và tự động hóa nghiệp vụ · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#e06.01">E06.01 — Trao đổi dữ liệu và điều phối quy trình</a></li><li class="h3"><a href="#e06.01.01">E06.01.01 — File batch, EDI, canonical model và mapping</a></li><li class="h3"><a href="#e06.01.02">E06.01.02 — ESB, iPaaS, choreography và orchestration</a></li><li class="h3"><a href="#e06.01.03">E06.01.03 — Low-code, RPA, workflow có người và quản trị connector</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương E06</p><h1 id="tieu-de">Tích hợp doanh nghiệp, low-code và tự động hóa nghiệp vụ</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://service.unece.org/trade/untdid/texts/d426_d.htm">UNECE UN/EDIFACT</a> · <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Đối tác gửi một tệp đặt hàng trễ và gửi lại theo mã khác. Quy trình RPA còn gặp màn hình đổi nút. Hệ phải xác định input nào đã nhận, bước nào có thể lặp và khi nào cần người quyết định.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Import file và macro tăng tốc ngay nhưng phụ thuộc định dạng và giao diện. EDI và contract cải thiện tương tác. ESB, iPaaS hoặc workflow đưa mapping, quyền và ngoại lệ vào quản trị rõ hơn.</p>
+<h2 id="e06.01">E06.01 — Trao đổi dữ liệu và điều phối quy trình</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://service.unece.org/trade/untdid/texts/d426_d.htm">UNECE UN/EDIFACT</a> · <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a></p>
+<p>Xác định ranh giới nơi dữ liệu đổi nghĩa. Lưu dấu lần nhận và chính sách xử lý phần việc chưa hoàn tất.</p>
+<h3 id="e06.01.01">E06.01.01 — File batch, EDI, canonical model và mapping</h3>
+<p>File batch cần quy ước tên, mốc, encoding, mã lô và checksum nếu phù hợp. EDI đặt cấu trúc thông điệp theo standard và profile đối tác. Canonical model giúp nhiều nguồn gặp nhau, nhưng mapping phải bảo toàn đơn vị và dữ liệu bắt buộc. Tệp thiếu cần alert, trễ cần policy, gửi lại cần key nghiệp vụ hoặc bảng vi phạm. Giữ dữ liệu lỗi để sửa có kiểm duyệt.</p>
+<p><a href="https://service.unece.org/trade/untdid/texts/d426_d.htm">UNECE UN/EDIFACT</a> · <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a></p>
+<h3 id="e06.01.02">E06.01.02 — ESB, iPaaS, choreography và orchestration</h3>
+<p>ESB và iPaaS cung cấp tích hợp hoặc điều phối theo nền tảng. Choreography để thành phần phản ứng với event, orchestration đặt luồng điều phối ở một nơi. Chọn nơi retry phải biết lỗi đã tác động chưa, audit cảnh báo và liên kết mã. Khi không thể hoàn nguyên kỹ thuật, dùng hành động bù nghiệp vụ có quyền và chứng từ. Đừng giấu logic chủ đạo trong quá nhiều connector.</p>
+<p><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/">Azure Architecture Patterns</a> · <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a></p>
+<h3 id="e06.01.03">E06.01.03 — Low-code, RPA, workflow có người và quản trị connector</h3>
+<p>Low-code hỗ trợ dựng workflow, RPA thao tác UI khi hệ khác không có interface phù hợp. UI đổi có thể làm bot dừng hoặc chọn sai. Kiểm state trước khi thao tác, lưu bằng chứng và chuyển người xử lý khi không chắc chắn. Connector dùng quyền tối thiểu và có lịch rotation. Workflow có người cần ca chờ, ủy quyền, hạn xử lý và lịch sử.</p>
+<p><a href="https://learn.microsoft.com/en-us/power-platform/guidance/coe/starter-kit">Microsoft Power Platform CoE</a> · <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a></p>
+<h2>Một tệp mới chứa đơn cũ</h2>
+<p>Tệp B2 đến sau B1, có checksum khác vì đối tác thêm một dòng. B1 chứa đơn O1 và O2, B2 chứa O2 và O3. Chống trùng theo checksum sẽ nhận cả hai tệp. Ở bước ghi nghiệp vụ, khóa theo đối tác và mã đơn cho phép nhận mới O3 và đối chiếu O2. Nếu O2 có số lượng khác, đưa sang luồng sửa đổi theo hợp đồng thay vì bỏ qua mọi bản ghi trùng mã.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Viết hợp đồng tệp đặt hàng có ca trễ, đổi mã và gửi lặp. So choreography và orchestration cho cùng workflow rồi mô phỏng lỗi connector sau rotation.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="b02.html">B02</a> · <a href="b04.html">B04</a> · <a href="c01.html">C01</a> · <a href="d01.html">D01</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="e05.html">Đọc trước · E05 — Blockchain và tính toán lượng tử</a><a href="e07.html">Đọc tiếp · E07 — Accessibility, quốc tế hóa và hệ thống có yêu cầu an toàn</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

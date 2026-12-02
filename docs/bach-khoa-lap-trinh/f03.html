@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>F03 — Định dạng, serialization và khả năng tương tác · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f03.01">F03.01 — Dữ liệu văn bản, nhị phân và artifact</a></li><li class="h3"><a href="#f03.01.01">F03.01.01 — CSV, JSON, XML, YAML và schema validation</a></li><li class="h3"><a href="#f03.01.02">F03.01.02 — Protobuf, Avro, CBOR và evolution</a></li><li class="h3"><a href="#f03.01.03">F03.01.03 — Compression, checksum, canonicalization và streaming</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương F03</p><h1 id="tieu-de">Định dạng, serialization và khả năng tương tác</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://json-schema.org/specification">JSON Schema</a> · <a href="https://protobuf.dev/programming-guides/">Protocol Buffers Programming Guides</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một đối tác gửi tệp CSV có dấu phẩy trong tên, một ứng dụng cũ đọc payload khác version, và hai hệ tính checksum khác dù dữ liệu nhìn giống nhau. Ta sẽ biến định dạng thành contract có fixture.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Bố cục ngầm dễ bắt đầu nhưng gây sai khi bên gửi và bên nhận đổi độc lập. Schema, mã hóa có đặc tả và canonicalization đặt quy tắc có thể kiểm thử.</p>
+<h2 id="f03.01">F03.01 — Dữ liệu văn bản, nhị phân và artifact</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://www.rfc-editor.org/rfc/rfc8259">RFC 8259 JSON</a> · <a href="https://protobuf.dev/programming-guides/">Protocol Buffers Programming Guides</a></p>
+<p>Đặt cú pháp, ngữ nghĩa và cách evolution riêng. Chọn truyền dòng hay truy cập ngẫu nhiên theo workload.</p>
+<h3 id="f03.01.01">F03.01.01 — CSV, JSON, XML, YAML và schema validation</h3>
+<p>CSV dùng quy ước delimiter, quoting, dòng và encoding theo hợp đồng. JSON có kiểu và cấu trúc nhưng vẫn cần schema. XML có cấu trúc và namespace. YAML có quy tắc style và type theo version/loader. Test dấu phân cách trong chuỗi, dòng mới, trường trống, BOM và kiểu ngầm. Chốt cách xử lý tên field trùng hoặc dữ liệu thừa theo định dạng.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180 CSV</a> · <a href="https://json-schema.org/specification">JSON Schema</a></p>
+<h3 id="f03.01.02">F03.01.02 — Protobuf, Avro, CBOR và evolution</h3>
+<p>Protobuf giữ field number và quy tắc tương thích của wire. Avro có writer schema và reader schema với cơ chế resolution. CBOR là biểu diễn nhị phân cho dữ liệu có cấu trúc, với profile riêng khi cần canonical. Dựng cặp schema cũ/mới thêm field và thử đọc hai chiều. Không đổi nghĩa hoặc tái dùng mã field cũ mà bỏ qua reader hiện có.</p>
+<p><a href="https://protobuf.dev/programming-guides/">Protocol Buffers Programming Guides</a> · <a href="https://avro.apache.org/docs/current/specification/">Apache Avro Specification</a></p>
+<h3 id="f03.01.03">F03.01.03 — Compression, checksum, canonicalization và streaming</h3>
+<p>Nén giảm byte nhưng tăng CPU và ảnh hưởng truy cập ngẫu nhiên theo cấu trúc khối. Checksum kiểm lỗi hoặc tính toàn vẹn theo cơ chế và giả định. Canonicalization tạo biểu diễn quyết định khi cần ký hoặc so byte. Streaming đọc theo block hoặc record và yêu cầu giới hạn tài nguyên. Tách validate schema với xác minh nguồn và quyền đọc.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc1952">RFC 1952 Gzip</a> · <a href="https://www.rfc-editor.org/rfc/rfc8785">RFC 8785 JSON Canonicalization</a></p>
+<h2>Một mã nhân viên mất hai số 0</h2>
+<p>Nguồn xuất mã nhân viên <code>00127</code>. Nếu bên nhận ép mã sang số nguyên rồi ghi lại dưới dạng chuỗi, kết quả thành <code>127</code>. Hai giá trị có thể dẫn tới hai hồ sơ khác nhau. Đặc tả trường là chuỗi, giữ nguyên độ dài nếu nghiệp vụ yêu cầu và thêm ca đọc → ghi → đọc với giá trị kỳ vọng <code>00127</code>. Áp dụng cùng ca kiểm tra cho cả CSV lẫn JSON.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Tạo fixture có Unicode, dấu phẩy, dòng mới và field mới. Viết hai reader rồi so kết quả. Đo đọc tuần tự và một phần dữ liệu. Xác minh cùng canonical bytes trước khi so checksum.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a03.html">A03</a> · <a href="b04.html">B04</a> · <a href="b08.html">B08</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="f02.html">Đọc trước · F02 — Debugging, profiling và tối ưu đầu cuối</a><a href="f04.html">Đọc tiếp · F04 — SaaS, enterprise onboarding và quá trình chuyển hệ thống</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

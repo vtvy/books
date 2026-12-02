@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>D10 — HealthTech, hồ sơ y tế và liên thông · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#d10.01">D10.01 — HIS/EHR, liên thông và nghĩa dữ liệu</a></li><li class="h3"><a href="#d10.01.01">D10.01.01 — Patient identity, encounter, observation và order</a></li><li class="h3"><a href="#d10.01.02">D10.01.02 — FHIR resource, profile, bundle và terminology binding</a></li><li class="h3"><a href="#d10.01.03">D10.01.03 — ICD, SNOMED CT, LOINC và hình ảnh y khoa</a></li><li class="h2"><a href="#d10.02">D10.02 — Điều phối hệ thống và bảo vệ dữ liệu</a></li><li class="h3"><a href="#d10.02.01">D10.02.01 — Consent, provenance, audit và quyền theo ngữ cảnh</a></li><li class="h3"><a href="#d10.02.02">D10.02.02 — Laboratory, pharmacy, claims và nguồn gốc kết quả</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương D10</p><h1 id="tieu-de">HealthTech, hồ sơ y tế và liên thông</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://hl7.org/fhir/">HL7 FHIR</a> · <a href="https://www.dicomstandard.org/current">DICOM Standard</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Hệ gửi kết quả gặp hai mã bệnh nhân gần giống và một bản kết quả đã sửa. Mục tiêu kỹ thuật là nối đúng định danh, phiên bản và quyền đọc trong khi giữ dấu vết, bằng dữ liệu tổng hợp.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Hồ sơ giấy và mã cục bộ thích hợp trong một đơn vị. Khi chuyển giữa hệ EHR, phòng xét nghiệm và bên chi trả, cần chuẩn resource, terminology, profile và quy định truy cập. Trao đổi đúng cú pháp vẫn cần nghĩa chung.</p>
+<h2 id="d10.01">D10.01 — HIS/EHR, liên thông và nghĩa dữ liệu</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://hl7.org/fhir/">HL7 FHIR</a></p>
+<p>Dùng resource và profile theo trường hợp triển khai. Định danh, trạng thái và từ vựng hệ thống có vòng đời riêng.</p>
+<h3 id="d10.01.01">D10.01.01 — Patient identity, encounter, observation và order</h3>
+<p>Patient identity giữ định danh có nguồn cấp. Encounter ghi lượt chăm sóc, order ghi yêu cầu, observation ghi kết quả hoặc phép đo theo mô hình. Mã cục bộ có thể va chạm giữa cơ sở. Ghép hồ sơ theo chính sách và người có quyền, lưu lý do, hỗ trợ sửa gộp sai. Đặt ca giả lập hai bệnh nhân cùng tên và một lượt khám bị gắn nhầm.</p>
+<p><a href="https://hl7.org/fhir/">HL7 FHIR</a></p>
+<h3 id="d10.01.02">D10.01.02 — FHIR resource, profile, bundle và terminology binding</h3>
+<p>FHIR resource cho khái niệm có cấu trúc. Profile ràng buộc field, cardinality, extension và terminology theo use case. Bundle gom resource theo loại và ý nghĩa giao dịch. Một Observation đúng JSON có thể sai đơn vị hoặc hệ mã, hoặc dùng subject không hợp profile. Chọn release và implementation guide rồi kiểm cả cú pháp, các ràng buộc và fixture có nghĩa.</p>
+<p><a href="https://hl7.org/fhir/">HL7 FHIR</a></p>
+<h3 id="d10.01.03">D10.01.03 — ICD, SNOMED CT, LOINC và hình ảnh y khoa</h3>
+<p>ICD phục vụ phân loại và thống kê theo phiên bản. SNOMED CT mô tả thuật ngữ lâm sàng. LOINC nhận diện quan sát và xét nghiệm theo phạm vi. DICOM cung cấp chuẩn dữ liệu và trao đổi ảnh y khoa. Mapping nhiều hệ mã cần mục đích, phiên bản và trường hợp chỉ gần đúng. Giữ nguồn mapping và không thay một mã bằng một nhãn trông giống nhau khi chưa có tiêu chí.</p>
+<p><a href="https://hl7.org/fhir/terminologies.html">HL7 FHIR Terminologies</a> · <a href="https://www.dicomstandard.org/current">DICOM Standard</a></p>
+<h2 id="d10.02">D10.02 — Điều phối hệ thống và bảo vệ dữ liệu</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://hl7.org/fhir/security.html">HL7 FHIR Security</a></p>
+<p>Audit, consent và provenance trả lời những câu hỏi khác nhau về quyền và nguồn của dữ liệu.</p>
+<h3 id="d10.02.01">D10.02.01 — Consent, provenance, audit và quyền theo ngữ cảnh</h3>
+<p>Consent biểu diễn điều kiện nếu áp dụng. Provenance ghi dữ kiện được tạo hoặc sửa bằng cách nào. Audit ghi ai truy cập và làm gì. Quyền còn có thể theo vai trò, quan hệ điều trị và mục đích. Dựng ca người phụ trách truy được kết quả, người ngoài phạm vi bị từ chối. Log chứa mã và mốc cần thiết, tránh sao thông tin nhạy cảm vượt nhu cầu.</p>
+<p><a href="https://hl7.org/fhir/security.html">HL7 FHIR Security</a></p>
+<h3 id="d10.02.02">D10.02.02 — Laboratory, pharmacy, claims và nguồn gốc kết quả</h3>
+<p>Lab có quy trình yêu cầu, lấy mẫu, kết quả sơ bộ và kết quả xác nhận hoặc sửa. Pharmacy và claims có quyết định, định danh và trạng thái riêng. Theo kết quả bằng mã nguồn và version rồi chuyển bản cập nhật, không ghi đè sao cho người đọc hiểu kết quả chưa bao giờ khác. Khi external system chậm, xác định trạng thái còn chờ và cách thông báo.</p>
+<p><a href="https://hl7.org/fhir/workflow.html">FHIR Workflow</a> · <a href="https://hl7.org/fhir/financial-module.html">FHIR Financial Module</a></p>
+<h2>Kết quả được sửa sau khi đã gửi</h2>
+<p>Trong dữ liệu tổng hợp, phòng xét nghiệm phát kết quả K7 phiên bản 1 đến hệ hồ sơ rồi gửi bản sửa phiên bản 2. Một bản sao v1 đến muộn sau v2. Lớp tiếp nhận lưu lịch sử và đối chiếu thứ tự phiên bản theo hợp đồng nguồn, nên màn hình hiện bản sửa. Khi audit, có thể xác định lúc nào hệ còn hiển thị bản đầu. Phân quyền xem lịch sử được xét cùng chủ thể và bối cảnh truy cập.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Trace đặt hẹn, order, kết quả và bản điều chỉnh với Patient tổng hợp. Kiểm theo profile và tạo hai ca truy cập trái phép hoặc trùng định danh.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="b04.html">B04</a> · <a href="b08.html">B08</a> · <a href="c05.html">C05</a> · <a href="c06.html">C06</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="d09.html">Đọc trước · D09 — Bảo hiểm, chứng khoán và hạ tầng thị trường</a><a href="d11.html">Đọc tiếp · D11 — GovTech, pháp lý, giáo dục và thư viện</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

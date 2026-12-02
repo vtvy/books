@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>A08 — Lý thuyết tính toán, tối ưu và tính toán số · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#a08.01">A08.01 — Automata, khả năng tính được và độ khó</a></li><li class="h3"><a href="#a08.01.01">A08.01.01 — DFA/NFA, regex và CFG</a></li><li class="h3"><a href="#a08.01.02">A08.01.02 — Turing machine, reduction và undecidability</a></li><li class="h3"><a href="#a08.01.03">A08.01.03 — P, NP, NP-hard và NP-complete</a></li><li class="h2"><a href="#a08.02">A08.02 — Tính toán khoa học và tối ưu</a></li><li class="h3"><a href="#a08.02.01">A08.02.01 — Sai số, conditioning, hội tụ và stability</a></li><li class="h3"><a href="#a08.02.02">A08.02.02 — Linear programming, convex optimization và constraints</a></li><li class="h3"><a href="#a08.02.03">A08.02.03 — Monte Carlo, mô phỏng sự kiện và reproducibility</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương A08</p><h1 id="tieu-de">Lý thuyết tính toán, tối ưu và tính toán số</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT Theory of Computation</a> · <a href="https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/">MIT Numerical Analysis</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một nhóm muốn kiểm mọi cấu hình của hệ thống, tìm lịch tối ưu và dự báo thời gian chờ. Có bài toán không giải được tổng quát, có bài toán giải được nhưng quá tốn, và có kết quả tính được nhưng nhạy với sai số. Chương này tách ba ranh giới.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Máy trạng thái mô tả lớp hành vi đơn giản, ngữ pháp và mô hình máy tổng quát mở rộng khả năng biểu đạt. Phân tích độ khó giúp biết giới hạn tài nguyên. Tính toán số và tối ưu bổ sung cách dùng xấp xỉ và đánh giá sai số.</p>
+<h2 id="a08.01">A08.01 — Automata, khả năng tính được và độ khó</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J</a></p>
+<p>Xác định ngôn ngữ, mô hình máy và phát biểu quyết định trước khi so khả năng.</p>
+<h3 id="a08.01.01">A08.01.01 — DFA/NFA, regex và CFG</h3>
+<p>DFA có một trạng thái chuyển cho mỗi ký hiệu; NFA cho phép nhiều nhánh, chấp nhận nếu có một đường phù hợp. Hai mô hình nhận cùng lớp ngôn ngữ chính quy. Regular expression theo nghĩa hình thức tương ứng lớp đó, còn một số engine thực tế có phần mở rộng. Dấu ngoặc lồng vô hạn cần nhớ độ sâu; context-free grammar mô tả qua quy tắc đệ quy và có thể parse bằng cơ chế phù hợp.</p>
+<p><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J</a></p>
+<h3 id="a08.01.02">A08.01.02 — Turing machine, reduction và undecidability</h3>
+<p>Máy Turing là mô hình trừu tượng để phân tích phép tính và giới hạn. Undecidability nghĩa là không có bộ quyết định luôn dừng và đúng cho mọi instance. Để chứng minh B không quyết định, có thể biến một instance của bài toán A đã biết không quyết định thành B. Nếu có lời giải tổng quát B sẽ giải được A, tạo mâu thuẫn. Một tập con thực dụng vẫn có thể kiểm bằng giả định hoặc giới hạn cụ thể.</p>
+<p><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J</a></p>
+<h3 id="a08.01.03">A08.01.03 — P, NP, NP-hard và NP-complete</h3>
+<p>P chứa bài quyết định có thể giải trong đa thức. NP chứa bài quyết định có chứng nhận kiểm được trong đa thức theo định nghĩa. NP-hard nói mọi bài trong NP giảm về bài đó theo phép giảm phù hợp; NP-complete còn thuộc NP. Chiều giảm đi từ bài đã biết khó sang bài đang xét để truyền độ khó. Với lịch tối ưu, chuyển thành câu hỏi có lịch thỏa điểm tối thiểu rồi thiết kế chứng nhận và phép kiểm.</p>
+<p><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J</a></p>
+<p>Một bài toán giải được trong mô hình hình thức vẫn có thể trả kết quả khó sử dụng khi dữ liệu đầu vào có sai số. Ta chuyển từ câu hỏi về sự tồn tại của lời giải sang chất lượng của con số tính được.</p>
+<h2 id="a08.02">A08.02 — Tính toán khoa học và tối ưu</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/">MIT 18.330</a> · <a href="https://web.stanford.edu/~boyd/cvxbook/">Boyd–Vandenberghe</a></p>
+<p>Tách đặc tính bài toán khỏi lỗi của phương pháp và mô hình đầu vào.</p>
+<h3 id="a08.02.01">A08.02.01 — Sai số, conditioning, hội tụ và stability</h3>
+<p>Conditioning mô tả mức nhạy của kết quả thật khi input đổi nhỏ. Stability hỏi thuật toán khuếch đại sai số số học ra sao. Một bài nhạy có thể khó dù phương pháp tốt. Hội tụ nói nghiệm xấp xỉ tiến tới đích theo điều kiện. Báo norm, tolerance, thước đo sai số và điều kiện dừng, không suy từ residual nhỏ ra nghiệm gần nếu hệ có condition xấu.</p>
+<p><a href="https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/">MIT 18.330</a></p>
+<h3 id="a08.02.02">A08.02.02 — Linear programming, convex optimization và constraints</h3>
+<p>Linear programming có mục tiêu và ràng buộc tuyến tính. Convex optimization tổng quát hơn với cấu trúc lồi và các điều kiện tương ứng. Ví dụ chọn số giờ cho hai máy sao cho chi phí thấp nhất mà đủ sản lượng. Khai rõ biến, đơn vị, giới hạn và mục tiêu. Nếu số xe phải nguyên, mô hình liên tục có thể trả một nghiệm không dùng được. Làm rõ khác biệt trước khi tròn.</p>
+<p><a href="https://web.stanford.edu/~boyd/cvxbook/">Boyd–Vandenberghe</a></p>
+<h3 id="a08.02.03">A08.02.03 — Monte Carlo, mô phỏng sự kiện và reproducibility</h3>
+<p>Monte Carlo lấy mẫu để ước lượng kỳ vọng hoặc xác suất. Mô phỏng sự kiện rời rạc cập nhật khi sự kiện đến, như khách vào hoặc máy xong. Ghi phân bố, seed, thời gian warm-up và số lần lặp. Seed tái lập một run chứ không chứng minh mô hình đúng. Báo khoảng bất định và thử sensitivity khi giả định thời gian phục vụ thay đổi.</p>
+<p><a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/">MIT 18.05</a> · <a href="https://simpy.readthedocs.io/en/latest/">SimPy</a></p>
+<h2>Ví dụ có lời giải</h2>
+<p>Cho hai máy đóng gói, mỗi giờ làm lần lượt 3 và 5 kiện với chi phí 4 và 6 đơn vị. Để làm ít nhất 8 kiện, đặt số giờ không âm là <code>x</code> và <code>y</code>, với điều kiện <code>3x + 5y ≥ 8</code>. Giả sử năng suất và giá thuê đều tuyến tính, hai máy sẵn sàng và có thể thuê theo phần giờ. Máy thứ hai rẻ hơn tính trên mỗi kiện (<code>6/5</code> so với <code>4/3</code>), nên mọi phương án phải trả ít nhất <code>8 × 6/5 = 9,6</code>. Chạy máy thứ hai 1,6 giờ đạt đúng cận đó.</p>
+<p>Nếu chỉ thuê trọn giờ, xét theo số giờ của máy thứ hai. Không thuê máy thứ hai thì cần ít nhất ba giờ máy thứ nhất và tốn 12. Thuê một giờ máy thứ hai thì còn thiếu 3 kiện, nên thêm một giờ máy thứ nhất và tốn tổng cộng 10. Thuê từ hai giờ máy thứ hai trở lên thì riêng máy đó đã tốn ít nhất 12. Vì vậy phương án nguyên tốt nhất là một giờ mỗi máy.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Dựng ngữ pháp dấu ngoặc, viết hướng của một reduction ví dụ, rồi mô phỏng hàng chờ với hai phân bố có cùng trung bình. Báo sai số, seed và yếu tố thay đổi kết quả.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a02.html">A02</a> · <a href="a07.html">A07</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="a07.html">Đọc trước · A07 — Cấu trúc dữ liệu và thuật toán</a><a href="a09.html">Đọc tiếp · A09 — Ngôn ngữ, compiler, runtime và hệ sinh thái</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>

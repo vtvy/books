@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ.">
+  <title>A02 — Toán rời rạc, logic và xác suất · Bách khoa lập trình</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#a02.01">A02.01 — Logic, tập hợp và chứng minh</a></li><li class="h3"><a href="#a02.01.01">A02.01.01 — Mệnh đề, vị từ và lượng từ</a></li><li class="h3"><a href="#a02.01.02">A02.01.02 — Tập hợp, quan hệ, hàm và đồ thị</a></li><li class="h3"><a href="#a02.01.03">A02.01.03 — Quy nạp, bất biến và đếm tổ hợp</a></li><li class="h2"><a href="#a02.02">A02.02 — Xác suất, thống kê và đại số tuyến tính</a></li><li class="h3"><a href="#a02.02.01">A02.02.01 — Xác suất có điều kiện, Bayes và kỳ vọng</a></li><li class="h3"><a href="#a02.02.02">A02.02.02 — Ước lượng, kiểm định và phân phối</a></li><li class="h3"><a href="#a02.02.03">A02.02.03 — Vector, ma trận, trị riêng và SVD</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
+          <header class="chapter-header"><p class="eyebrow">Chương A02</p><h1 id="tieu-de">Toán rời rạc, logic và xác suất</h1></header>
+          <p><strong>Nguồn cấp chương.</strong> <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/">MIT Mathematics for Computer Science</a></p>
+<h2>Bài toán mở đầu</h2>
+<p>Một dịch vụ đánh dấu hóa đơn có sai lệch. Quản lý nói “mọi hóa đơn đều có một người kiểm” và “cảnh báo đúng 90%”. Cả hai phát biểu còn thiếu thông tin. Chương này đưa ra cách đọc chính xác điều kiện, định lượng ngẫu nhiên và biểu diễn quan hệ bằng toán.</p>
+<h2>Từ cách cũ đến cách hiện đại</h2>
+<p>Ví dụ hữu hạn giúp gợi ý quy luật, nhưng có thể bỏ sót đầu vào hoặc biên. Logic và chứng minh đặt điều kiện chính xác. Xác suất, thống kê và đại số tuyến tính mô tả cái chưa biết hoặc các đại lượng nhiều chiều.</p>
+<h2 id="a02.01">A02.01 — Logic, tập hợp và chứng minh</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/">MIT 6.042J</a></p>
+<p>Biến câu văn thành mệnh đề, mô hình tập hợp và phần cần chứng minh.</p>
+<h3 id="a02.01.01">A02.01.01 — Mệnh đề, vị từ và lượng từ</h3>
+<p>Mệnh đề có thể đúng hoặc sai. Vị từ như <code>checks(person, invoice)</code> nhận tham số. “Mỗi hóa đơn có ai đó kiểm” là với mọi hóa đơn tồn tại một người. “Có một người kiểm mọi hóa đơn” đảo lượng từ và mạnh hơn. Dựng hai hóa đơn do hai người khác nhau kiểm để phản ví dụ cho suy luận thứ nhất kéo theo thứ hai. Phủ định “mọi” là “tồn tại cái không”, hữu ích khi test đặc tả.</p>
+<p><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/">MIT 6.042J</a></p>
+<h3 id="a02.01.02">A02.01.02 — Tập hợp, quan hệ, hàm và đồ thị</h3>
+<p>Tập hợp giữ phần tử theo khái niệm membership; quan hệ là tập bộ có thứ tự; hàm gán mỗi phần tử miền đúng một giá trị. Đồ thị có thể biểu diễn quan hệ phụ thuộc. Quan hệ thứ tự bộ phận phản xạ, phản đối xứng và bắc cầu; trạng thái không phụ thuộc nhau có thể không so được. Với DAG của build, quan hệ đi tới nếu tính cả đường dài 0 cho một thứ tự bộ phận. Một topological order chỉ là một thứ tự toàn phần phù hợp.</p>
+<p><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/">MIT 6.042J</a></p>
+<h3 id="a02.01.03">A02.01.03 — Quy nạp, bất biến và đếm tổ hợp</h3>
+<p>Quy nạp có cơ sở và bước duy trì. Thí dụ invariant của vòng cộng là sau k phần tử, accumulator bằng tổng k phần tử đầu. Trước khi chạy k=0 và tổng 0. Khi đưa một phần tử mới vào, mệnh đề vẫn đúng. Kết thúc tại k=n cho kết quả. Khi đếm tổ hợp, xác định thứ tự có quan trọng và có lặp được không. Chọn 2 người từ 4 để làm cặp có 6 cách; chọn trưởng và người kiểm trong cùng nhóm có 12 cách nếu hai vai trò khác người.</p>
+<p><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/">MIT 6.042J</a></p>
+<p>Một mệnh đề có thể chứng minh từ giả thiết. Với dữ liệu lấy mẫu, ta còn phải xác định mẫu được sinh như thế nào. Cảnh báo hóa đơn ở đầu chương cho thấy khác biệt này.</p>
+<h2 id="a02.02">A02.02 — Xác suất, thống kê và đại số tuyến tính</h2>
+<p><strong>Nguồn cấp mục.</strong> <a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/">MIT 18.05</a> · <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">MIT 18.06</a></p>
+<p>Tách xác suất của một biến cố khỏi suy luận dựa vào mẫu. Dùng ma trận khi dữ liệu nhiều chiều.</p>
+<h3 id="a02.02.01">A02.02.01 — Xác suất có điều kiện, Bayes và kỳ vọng</h3>
+<p>Nếu 1% hóa đơn sai, bộ dò phát hiện 90% ca sai và cảnh báo 5% ca đúng, kỳ vọng 9 cảnh báo thật và khoảng 49,5 cảnh báo sai trên 1.000 hóa đơn theo giả định. Xác suất sai khi đã cảnh báo khoảng 15,4%. Đây là xác suất có điều kiện đảo chiều. Bayes cập nhật theo tỷ lệ nền. Kỳ vọng là trung bình có trọng số, không cam kết số quan sát đúng bằng kỳ vọng trong một ngày.</p>
+<p><a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/">MIT 18.05</a></p>
+<h3 id="a02.02.02">A02.02.02 — Ước lượng, kiểm định và phân phối</h3>
+<p>Ước lượng từ mẫu có độ bất định. Khoảng tin cậy theo phương pháp tần suất mô tả tính chất của thủ tục lấy mẫu và dựng khoảng, không tự cho xác suất tham số rơi vào một khoảng đã tính. Kiểm định cần giả thuyết gốc, thiết kế và quy tắc trước khi xem kết quả. Với tập lớn, cải thiện 0,1% có thể được phát hiện nhưng không đáng chi phí. Báo effect size và khoảng bất định, xem cách lấy mẫu và tác động thực tế.</p>
+<p><a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/">MIT 18.05</a></p>
+<h3 id="a02.02.03">A02.02.03 — Vector, ma trận, trị riêng và SVD</h3>
+<p>Vector biểu diễn các thành phần, còn ma trận có thể biểu diễn phép biến đổi tuyến tính. Chiếu <code>(2,3)</code> lên trục x giữ <code>(2,0)</code> và mất thành phần y. Trị riêng mô tả hệ số theo hướng giữ phương đối với một biến đổi trong điều kiện phù hợp. SVD tách ma trận thành các phép biến đổi trực giao và các giá trị kỳ dị; hạ rank giữ các thành phần lớn theo tiêu chí nhất định. Giải thích phần thông tin mất tùy dữ liệu và mục tiêu.</p>
+<p><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">MIT 18.06</a></p>
+<h2>Ví dụ có lời giải</h2>
+<p>Lấy 10.000 hóa đơn để tính bằng số nguyên. Nếu có 100 hóa đơn sai, bộ dò tìm được 90. Trong 9.900 hóa đơn đúng, bộ dò báo nhầm 495. Trong 585 hóa đơn bị đánh dấu, 90 hóa đơn thật sự sai. Khi tỷ lệ nền tăng lên 10%, cùng bộ dò cho 900 cảnh báo thật và 450 cảnh báo nhầm. Xác suất sai trong nhóm bị đánh dấu tăng từ khoảng 15,4% lên 66,7% dù bộ dò giữ nguyên.</p>
+<h2>Bài thực hành và tiêu chí kiểm chứng</h2>
+<p>Chứng minh vòng cộng bằng invariant, vẽ DAG ba tác vụ, rồi tính precision ở hai tỷ lệ nền 1% và 10%. Với ma trận chiếu lên x, đưa ra hai vector khác nhau có cùng ảnh.</p>
+<p><strong>Đọc cùng chương này.</strong> <a href="a01.html">A01</a></p>
+
+          <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="a01.html">Đọc trước · A01 — Lịch sử máy tính và tư duy tính toán</a><a href="a03.html">Đọc tiếp · A03 — Biểu diễn dữ liệu và kiến trúc máy tính</a></nav>
+        </article></main>
+  </div>
+  <footer class="site-footer">Bách khoa lập trình · Bản đọc 02/12/2026</footer>
+</body>
+</html>
