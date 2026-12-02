@@ -10,14 +10,14 @@
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
-  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-w06-01-hai-cau-hoi-trong-moi-yeu-cau">W06.01 · Hai câu hỏi trong mỗi yêu cầu</a></li><li class="h2"><a href="#muc-w06-02-thiet-ke-so-thao-tac-trong-cung-co-so-du-lieu">W06.02 · Thiết kế sổ thao tác trong cùng cơ sở dữ liệu</a></li><li class="h2"><a href="#muc-w06-03-hop-nhat-ba-chieu-o-muc-truong">W06.03 · Hợp nhất ba chiều ở mức trường</a></li><li class="h3"><a href="#muc-bai-w06-e1-mot-khoa-hai-noi-dung">Bài W06-E1 · Một khóa, hai nội dung</a></li><li class="h3"><a href="#muc-bai-w06-e2-hai-phia-cung-doi-than-bai">Bài W06-E2 · Hai phía cùng đổi thân bài</a></li><li class="h3"><a href="#muc-bai-w06-e3-may-chu-dung-giua-hai-lenh">Bài W06-E3 · Máy chủ dừng giữa hai lệnh</a></li></ul></nav></details></aside>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#w06.01">W06.01 · Hai câu hỏi trong mỗi yêu cầu</a></li><li class="h2"><a href="#w06.02">W06.02 · Thiết kế sổ thao tác trong cùng cơ sở dữ liệu</a></li><li class="h2"><a href="#w06.03">W06.03 · Hợp nhất ba chiều ở mức trường</a></li><li class="h3"><a href="#w06-e1">Bài W06-E1 · Một khóa, hai nội dung</a></li><li class="h3"><a href="#w06-e2">Bài W06-E2 · Hai phía cùng đổi thân bài</a></li><li class="h3"><a href="#w06-e3">Bài W06-E3 · Máy chủ dừng giữa hai lệnh</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
         <p class="eyebrow">Phần III · Bản 2 · Hệ thống có trạng thái</p><h1>W06 · Thao tác gửi lại, phiên bản và xung đột</h1></header>
         <p>Sau chương này, bạn có thể thiết kế hai hàng rào độc lập cho việc sửa ghi chú: mã thao tác chặn tác động lặp của một yêu cầu và phiên bản chặn ghi đè một sửa đổi mới hơn. Ví dụ tiếp tục từ <a href="05-ghi-khi-mat-mang.html">W05</a>.</p>
-<h2 id="muc-w06-01-hai-cau-hoi-trong-moi-yeu-cau">W06.01 · Hai câu hỏi trong mỗi yêu cầu</h2>
+<h2 id="muc-w06-01-hai-cau-hoi-trong-moi-yeu-cau"><span id="w06.01" class="heading-code" aria-hidden="true"></span>W06.01 · Hai câu hỏi trong mỗi yêu cầu</h2>
 <p>Một máy khách gửi PATCH khi bản trên màn hình được tạo từ phiên bản 7. Máy chủ ghi thành công phiên bản 8, nhưng mạng ngắt trước khi phản hồi. Máy khách gửi lại. Nếu chỉ chạy điều kiện phiên bản, yêu cầu lặp nhận 412 dù kết quả của lần trước đã tồn tại. Nếu chỉ dùng khóa thao tác, hai máy khách khác nhau mỗi bên dùng khóa riêng vẫn có thể đè thay đổi của nhau. Giữ cả mã thao tác lẫn phiên bản.</p>
 <p>HTTP <code>If-Match</code> dùng so sánh ETag mạnh và áp dụng điều kiện trước hành động tương ứng. Với ứng dụng này, ví dụ dùng <code>If-Match: &quot;n1-v7&quot;</code> trên một biểu diễn JSON xác định. Phản hồi hiện trạng HTTP 412 giúp thiết bị biết phiên bản nền đã đổi. Khi máy chủ có bằng chứng chắc chắn một yêu cầu lặp chính là thao tác đã thành công, hợp đồng ứng dụng có thể trả kết quả thành công đã ghi. Tách hợp đồng này khỏi cách gửi lại một yêu cầu mới. <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1">RFC 9110 §13.1.1</a></p>
-<h2 id="muc-w06-02-thiet-ke-so-thao-tac-trong-cung-co-so-du-lieu">W06.02 · Thiết kế sổ thao tác trong cùng cơ sở dữ liệu</h2>
+<h2 id="muc-w06-02-thiet-ke-so-thao-tac-trong-cung-co-so-du-lieu"><span id="w06.02" class="heading-code" aria-hidden="true"></span>W06.02 · Thiết kế sổ thao tác trong cùng cơ sở dữ liệu</h2>
 <p>Tạo khóa duy nhất <code>(owner_id, operation_id)</code>. Sổ giữ tóm tắt đầu vào gồm hành động, đích, phiên bản nền và hàm băm nội dung đã chuẩn hóa, cùng kết quả cần trả lại. Ví dụ dùng cột <code>result_version</code> để đọc tối thiểu. Nếu API cam kết trả nguyên trạng phản hồi sau thao tác thì lưu biểu diễn phản hồi cần thiết. Dùng hạn lưu đủ dài theo thời gian ứng dụng cho phép gửi lại, và xử lý rõ trường hợp bản sao đã hết hạn.</p>
 <pre><code class="language-sql">CREATE TABLE note_operation (
   owner_id TEXT NOT NULL,
@@ -35,22 +35,22 @@
 <li>Ghi kết quả vào sổ rồi commit. Phản hồi thành công sau commit.</li>
 </ol>
 <p>SQLite cho phép một giao dịch ghi tại một thời điểm. Một bài lab có thể dùng <code>BEGIN IMMEDIATE</code> và xử lý bận với giới hạn thử lại. Chạy mạng hoặc gọi dịch vụ khác sau khi giữ dữ liệu cần thiết. Nếu một tác động ngoài cơ sở dữ liệu cũng cần chạy, lưu việc cần làm trong cùng giao dịch và cho tiến trình nền chuyển giao theo mã riêng. Bên nhận cần có cơ chế nhận lặp phù hợp. <a href="https://www.sqlite.org/lang_transaction.html">SQLite về giao dịch</a></p>
-<h2 id="muc-w06-03-hop-nhat-ba-chieu-o-muc-truong">W06.03 · Hợp nhất ba chiều ở mức trường</h2>
+<h2 id="muc-w06-03-hop-nhat-ba-chieu-o-muc-truong"><span id="w06.03" class="heading-code" aria-hidden="true"></span>W06.03 · Hợp nhất ba chiều ở mức trường</h2>
 <p>Điện thoại và máy tính cùng đọc bản 7. Trên điện thoại người dùng đổi tiêu đề. Trên máy tính người dùng sửa thân bài. Khi máy tính nhận 412, so từng trường giữa <strong>bản nền 7</strong>, <strong>bản trên máy chủ 8</strong> và <strong>bản sửa cục bộ</strong>. Trường chỉ đổi ở một phía lấy giá trị phía đó. Nếu hai phía đổi thành cùng giá trị, giữ giá trị chung. Nếu cả hai đổi khác nhau, mở lựa chọn rõ ràng cho người đọc. Thao tác hợp nhất gửi phiên bản nền mới và mã thao tác mới.</p>
 <p>Xóa cần chính sách riêng. Nếu máy chủ đã xóa khi máy khách đang sửa, giữ bản nháp đủ để người dùng sao chép hoặc tạo ghi chú mới theo ý mình. Nhận diện xóa bằng bản đánh dấu hoặc cơ chế đồng bộ có phạm vi, thời hạn và quy tắc rõ ràng.</p>
-<h3 id="muc-bai-w06-e1-mot-khoa-hai-noi-dung">Bài W06-E1 · Một khóa, hai nội dung</h3>
+<h3 id="muc-bai-w06-e1-mot-khoa-hai-noi-dung"><span id="w06-e1" class="heading-code" aria-hidden="true"></span>Bài W06-E1 · Một khóa, hai nội dung</h3>
 <p>K1 đã đưa ghi chú n1 lên phiên bản 8. Ba yêu cầu tiếp theo lần lượt là K1 y nguyên, K1 đổi thân bài, và K2 dựa trên bản 7. Xác định kết quả và phiên bản cuối.</p>
 <details>
 <summary>Lời giải W06-E1</summary>
 <p>K1 y nguyên trả kết quả đã ghi cho phiên bản 8 nếu quyền hiện tại và hạn lưu còn phù hợp. K1 đổi nội dung thất bại vì một mã thao tác chỉ tương ứng với một đầu vào. K2 là yêu cầu mới, gặp tiền điều kiện phiên bản cũ nên nhận 412. Phiên bản cuối vẫn là 8. Kiểm bằng đếm số hàng nhật ký và kiểm số lần cập nhật ghi chú.</p>
 </details>
-<h3 id="muc-bai-w06-e2-hai-phia-cung-doi-than-bai">Bài W06-E2 · Hai phía cùng đổi thân bài</h3>
+<h3 id="muc-bai-w06-e2-hai-phia-cung-doi-than-bai"><span id="w06-e2" class="heading-code" aria-hidden="true"></span>Bài W06-E2 · Hai phía cùng đổi thân bài</h3>
 <p>Bản 7 ghi “Mua giấy”. Bản máy chủ 8 ghi “Mua giấy A4”. Bản cục bộ từ 7 ghi “Mua giấy A5” và có tiêu đề mới. Điền kết quả hợp nhất.</p>
 <details>
 <summary>Lời giải W06-E2</summary>
 <p>Tiêu đề chỉ đổi cục bộ thì có thể giữ tự động. Thân bài có hai thay đổi khác nhau nên trình ra cả hai và giữ bản nháp. Sau khi người dùng chọn hoặc gõ bản hợp nhất, gửi mã mới với phiên bản nền 8. Nếu phiên bản 9 xuất hiện trước lúc gửi, lặp quy trình với nền phù hợp.</p>
 </details>
-<h3 id="muc-bai-w06-e3-may-chu-dung-giua-hai-lenh">Bài W06-E3 · Máy chủ dừng giữa hai lệnh</h3>
+<h3 id="muc-bai-w06-e3-may-chu-dung-giua-hai-lenh"><span id="w06-e3" class="heading-code" aria-hidden="true"></span>Bài W06-E3 · Máy chủ dừng giữa hai lệnh</h3>
 <p>Giả sử ghi chú được cập nhật thành phiên bản 8, tiến trình chết ngay trước khi ghi sổ thao tác. So đích cần đạt nếu dùng một giao dịch chung và nếu dùng hai giao dịch độc lập.</p>
 <details>
 <summary>Lời giải W06-E3</summary>
