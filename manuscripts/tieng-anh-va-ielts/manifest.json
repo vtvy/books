@@ -83,11 +83,18 @@
       "title": "E15 · Writing Task 2: lập luận có điều kiện và nhượng bộ",
       "group": "Phần VIII · Sai lệch và cách xử lý",
       "answers": 3
+    },
+    {
+      "id": "16-speaking-part-2-ke-mot-su-kien",
+      "title": "E16 · Speaking Part 2: kể một sự kiện có diễn tiến",
+      "group": "Phần IX · Quy trình và thực hành",
+      "answers": 3
     }
   ],
   "assets": [
     "audio/thu-vien-01.wav",
     "audio/cap-nhat-lich.wav",
-    "audio/dat-lich-in-ap-phich.wav"
+    "audio/dat-lich-in-ap-phich.wav",
+    "audio/speaking-giai-quyet-su-co.wav"
   ]
 }

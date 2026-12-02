@@ -109,3 +109,16 @@ Mỗi bài có một kết quả tưởng hợp lý nhưng cần kiểm thêm đ
 - [L13 · Lập hồ sơ giữ, xóa và khử nhận dạng dữ liệu](doc-phap-luat-viet-nam/13-luu-giu-va-xoa-du-lieu.html)
 - [M13 · So trước–sau với nhóm đối chiếu](marketing-thuc-hanh/13-so-truoc-sau-voi-nhom-doi-chieu.html)
 - [E15 · Phát triển lập luận IELTS Task 2](tieng-anh-va-ielts/15-writing-lap-luan-va-nhuong-bo.html)
+
+<a id="quy-trinh"></a>
+
+## Quy trình và thực hành
+
+Từ mỗi bài, thử tạo một sản phẩm có thể bàn giao: ma trận quyền, thẻ tài sản, bảng so thuê mua, phiếu đọc hợp đồng, bảng thu hồi chi phí hoặc đoạn nói đã thu lại.
+
+- [W14 · Phân quyền theo hành động và hồ sơ](web-va-ung-dung/14-phan-quyen-theo-ho-so.html)
+- [K14 · Tính nguyên giá, khấu hao và thanh lý](ke-toan-thuc-hanh/14-tai-san-va-khau-hao.html)
+- [F14 · So thuê và mua trên cùng lịch](tai-chinh-ung-dung/14-thue-hay-mua.html)
+- [L14 · Nhận diện quan hệ lao động và kiểm hình thức](doc-phap-luat-viet-nam/14-nhan-dien-quan-he-lao-dong.html)
+- [M14 · Đo chi phí thu hút và thời gian thu hồi](marketing-thuc-hanh/14-chi-phi-thu-hut-va-thu-hoi.html)
+- [E16 · Nói IELTS Part 2 từ một sự kiện có diễn tiến](tieng-anh-va-ielts/16-speaking-part-2-ke-mot-su-kien.html)
