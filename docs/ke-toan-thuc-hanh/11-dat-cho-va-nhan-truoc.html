@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="K11 · Đặt chỗ, nhận trước và đối chiếu cuối đợt · Kế toán thực hành · Thư viện sách tiếng Việt">
+  <title>K11 · Đặt chỗ, nhận trước và đối chiếu cuối đợt · Kế toán thực hành</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Kế toán thực hành</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#k11.01">K11.01 · Trạng thái đặt chỗ tạo loại số khác nhau</a></li><li class="h2"><a href="#k11.02">K11.02 · Cầu nối sang sao kê</a></li><li class="h3"><a href="#k11-e1">Bài K11-E1 · Chốt bốn số</a></li><li class="h3"><a href="#k11-e2">Bài K11-E2 · Hoàn xong sau ngày chốt</a></li><li class="h3"><a href="#k11-e3">Bài K11-E3 · Hoàn phần dịch vụ chưa cung cấp</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần V · Tình huống liên môn</p><h1>K11 · Đặt chỗ, nhận trước và đối chiếu cuối đợt</h1></header>
+        <p><strong>Đầu ra.</strong> Từ dữ liệu <a href="../lo-trinh.html#tinh-huong-chung">đợt đặt chỗ ở thư viện Mộc</a>, dựng cầu nối giữa doanh thu, nghĩa vụ và tiền qua cổng. Đơn vị là <strong>nghìn đồng</strong>. Đây là bài sổ quản trị giả định, bỏ qua thuế và giả sử mỗi lượt có một nghĩa vụ cung cấp hoàn tất trong một khung giờ.</p>
+<h2 id="muc-k11-01-trang-thai-dat-cho-tao-loai-so-khac-nhau"><span id="k11.01" class="heading-code" aria-hidden="true"></span>K11.01 · Trạng thái đặt chỗ tạo loại số khác nhau</h2>
+<p>Có 20 lượt đã nộp 60 mỗi lượt. Trong cùng đợt, 5 lượt đã hủy và hoàn đủ, 12 lượt đã được phục vụ, 3 lượt chưa đến giờ. Tổng thu 1.200. Khi cổng xác nhận thu trước, bài ghi tăng số phải nhận từ cổng và tăng khoản người đặt trả trước. Khi 5 lượt hoàn xong, giảm cả số phải nhận và nghĩa vụ tương ứng 300. Khi 12 lượt được cung cấp, chuyển 720 từ khoản nhận trước sang doanh thu. Số nhận trước còn lại 180 chưa đi qua sự kiện cung cấp.</p>
+<p>Thời điểm ghi nhận đi theo điều khoản và cách thực hiện. Ví dụ này dùng sự kiện hoàn thành khung giờ cho đơn giản. Với hồ sơ áp dụng IFRS, xem nghĩa vụ thực hiện, chuyển giao dịch vụ và cách đo tiến độ khi ghi theo thời gian. Với thực tế, cần đúng chế độ và bằng chứng của chủ thể. <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/">IFRS Foundation về thời điểm ghi nhận doanh thu dịch vụ</a></p>
+<h2 id="muc-k11-02-cau-noi-sang-sao-ke"><span id="k11.02" class="heading-code" aria-hidden="true"></span>K11.02 · Cầu nối sang sao kê</h2>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Dòng đối chiếu qua cổng</th>
+<th style="text-align:right">Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lượt nộp đã xác nhận</td>
+<td style="text-align:right">1.200</td>
+</tr>
+<tr>
+<td>Trừ lượt đã hoàn</td>
+<td style="text-align:right">−300</td>
+</tr>
+<tr>
+<td>Trừ phí</td>
+<td style="text-align:right">−24</td>
+</tr>
+<tr>
+<td>Trừ phần giữ lại</td>
+<td style="text-align:right">−60</td>
+</tr>
+<tr>
+<td>Khoản trả ròng</td>
+<td style="text-align:right">816</td>
+</tr>
+</tbody>
+</table></div>
+<p>Phí 24 là một khoản chi phí theo giả định của bài. 60 giữ lại vẫn là khoản phải nhận nếu có căn cứ về quyền thu, kỳ hạn và khả năng thu hồi. Tách từ tài khoản thanh toán trung gian sang tiểu khoản giữ lại để theo dõi. 816 về ngày 3 theo giả định. Trước mốc ngân hàng ghi có, đối chiếu trạng thái lệnh trả và xử lý khoản đang chuyển theo chính sách đang dùng. Mẫu cầu nối chi tiết ở <a href="09-doi-soat-kenh-thanh-toan.html">K09</a>.</p>
+<p>Sau khi về đủ, nếu bỏ qua các giao dịch khác, phần tăng tài sản liên quan là 816 ngân hàng + 60 còn phải nhận = 876. Phần tăng nghĩa vụ và kết quả là 180 nhận trước + 720 doanh thu − 24 phí = 876. Đây là phép kiểm vì dòng tiền ròng khác với doanh thu. <a href="../tai-chinh-ung-dung/11-dong-tien-khi-ra-mat.html">F11</a> tiếp tục từ lịch ngân hàng thực tế.</p>
+<h3 id="muc-bai-k11-e1-chot-bon-so"><span id="k11-e1" class="heading-code" aria-hidden="true"></span>Bài K11-E1 · Chốt bốn số</h3>
+<p>Tính doanh thu, nhận trước còn lại, phí, và tiền vào ngân hàng khi nhận batch. Đối chiếu tổng từng phía.</p>
+<details>
+<summary>Lời giải K11-E1</summary>
+<p>Doanh thu 720, nhận trước 180, phí 24 và ngân hàng 816. Thêm phải nhận 60, tổng tài sản liên quan là 876. Phía nghĩa vụ và kết quả cũng là 180 + 720 − 24 = 876. Kiểm ba mã độc lập: đặt chỗ, giao dịch thu/hoàn, lô trả.</p>
+</details>
+<h3 id="muc-bai-k11-e2-hoan-xong-sau-ngay-chot"><span id="k11-e2" class="heading-code" aria-hidden="true"></span>Bài K11-E2 · Hoàn xong sau ngày chốt</h3>
+<p>Giả sử một trong năm khoản hủy đã được duyệt trước chốt nhưng chưa hoàn qua cổng. Chọn hai sự kiện phải phân biệt và tính số cổng đang giữ so với bài chính, trước các khoản trả.</p>
+<details>
+<summary>Lời giải K11-E2</summary>
+<p>Phân biệt chấp nhận hoàn và thực trả. Cổng chưa chuyển khoản hoàn 60 nên số trước trả còn cao hơn 60, mọi phần khác giữ nguyên. Trên sổ nghĩa vụ, khoản này có thể cần trình bày là phải hoàn thay vì nhận trước dự kiến phục vụ theo chính sách. Doanh thu 12 lượt đã hoàn thành vẫn 720. Chưa ghi giảm tiền trung gian như đã hoàn xong khi không có chứng từ.</p>
+</details>
+<h3 id="muc-bai-k11-e3-hoan-phan-dich-vu-chua-cung-cap"><span id="k11-e3" class="heading-code" aria-hidden="true"></span>Bài K11-E3 · Hoàn phần dịch vụ chưa cung cấp</h3>
+<p>Sau mốc đã nêu, một trong ba lượt còn lại được hoàn trọn 60, dùng số từ ngân hàng và không thêm phí. Tính thay đổi.</p>
+<details>
+<summary>Lời giải K11-E3</summary>
+<p>Tiền ngân hàng giảm 60 và nghĩa vụ nhận trước giảm 60, còn 120. Doanh thu không đổi vì lượt này chưa được cung cấp. Nếu thực tế tiền do cổng ứng rồi bù vào lô sau, thay dòng giảm ngân hàng trực tiếp bằng biến động thanh toán trung gian phù hợp với chứng từ.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="10-tuoi-no-va-uoc-tinh.html">Đọc trước · K10 · Tuổi nợ, chất lượng phải thu và ước tính tổn thất</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Kế toán thực hành</footer>
+</body>
+</html>

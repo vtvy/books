@@ -55,6 +55,12 @@
       "title": "F10 · Giá trị kỳ vọng, kịch bản xấu và mức đệm tiền",
       "group": "Phần IV · Tra cứu chuyên sâu",
       "answers": 3
+    },
+    {
+      "id": "11-dong-tien-khi-ra-mat",
+      "title": "F11 · Dòng tiền ba ngày và chi phí giữ mức đệm",
+      "group": "Phần V · Tình huống liên môn",
+      "answers": 3
     }
   ]
 }

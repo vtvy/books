@@ -59,3 +59,27 @@ Mỗi chương dưới đây có thể đọc độc lập sau phần nền củ
 - [Marketing · Đặc tả sự kiện và kiểm dữ liệu đo](marketing-thuc-hanh/10-dac-ta-su-kien.html)
 - [Tiếng Anh và IELTS · Reading theo ý chính và quan điểm](tieng-anh-va-ielts/11-reading-matching-headings.html)
 - [Tiếng Anh và IELTS · Listening và phương án nhiễu](tieng-anh-va-ielts/12-listening-phuong-an-nhieu.html)
+
+<a id="tinh-huong-chung"></a>
+
+## Tình huống liên môn · Đặt chỗ ở thư viện Mộc
+
+Thư viện Mộc là một đơn vị giả định có phòng học đặt theo khung giờ. Hồ sơ dưới đây cho sáu người trong nhóm cùng làm việc: người vận hành ứng dụng, người lập sổ, người giữ lịch tiền, người kiểm hồ sơ, người đo thử nghiệm và người liên lạc với khách. Tất cả dữ liệu là giả lập.
+
+| Nguồn | Dữ kiện chung | Đơn vị và giới hạn |
+|---|---|---|
+| Mô phỏng ứng dụng | Một chỗ cuối, hai yêu cầu hợp lệ đến gần nhau. Một phản hồi rơi sau khi đã commit | Ca riêng để thử ghi đồng thời, tách khỏi lô thu |
+| Sổ đặt chỗ và cổng | 20 lượt nộp 60.000 đồng mỗi lượt. 5 đã hoàn đủ, 12 đã được phục vụ, 3 chưa đến giờ. Phí 24.000, giữ lại 60.000, khoản trả ròng đến ngân hàng ngày 3 | Lô kế toán giả định, bỏ qua thuế |
+| Lịch tiền | Cuối ngày 1 có 400.000 đồng sẵn chi. Ngày 2 cần 500.000, ngày 3 mới nhận lô. Giữ đệm 200.000 | Tiền có thể sử dụng theo ngày |
+| Nhật ký hỗ trợ và dữ liệu | Khách báo có hai email cho một khung. Phát hiện quyền đọc bảng từ bên ngoài lúc 09:10 ngày 2, thu hồi 09:18. Chưa có chứng cứ tải xuống | Tách số email khỏi số giao dịch và tách quyền đọc khỏi lượt đọc |
+| Thử nghiệm hiển thị | 400 người mỗi nhánh. A có 64 người mở hợp lệ. B có 92 dòng thô, gồm 8 lặp và 4 ngoài cửa sổ | Người mở chi tiết trong 30 phút. Tách khỏi lô thanh toán |
+| Ghi chú dành cho Minh | B17 đã xác nhận một lượt lúc 3 p.m. thứ Năm, đổi sang phòng 204, đang kiểm có bị tính tiền hai lần. Hẹn cập nhật trước hoặc đúng trưa thứ Sáu | Tình trạng dùng riêng cho bài giao tiếp |
+
+Đọc theo nhiệm vụ. Nếu học cùng nhóm, mỗi người nộp một phiếu có nguồn, kết luận và một điều cần xác minh rồi đối chiếu lẫn nhau.
+
+1. [W11 · Giữ đúng một chỗ khi hai yêu cầu tới cùng lúc](web-va-ung-dung/11-dat-cho-dung-cho.html)
+2. [K11 · Đối chiếu doanh thu, nhận trước và khoản qua cổng](ke-toan-thuc-hanh/11-dat-cho-va-nhan-truoc.html)
+3. [F11 · Lập lịch tiền ba ngày và kiểm mức đệm](tai-chinh-ung-dung/11-dong-tien-khi-ra-mat.html)
+4. [L11 · Tách hồ sơ đặt chỗ khỏi sự cố dữ liệu](doc-phap-luat-viet-nam/11-ho-so-su-co-dat-cho.html)
+5. [M11 · Tính lại thử nghiệm khi sự kiện được gửi lặp](marketing-thuc-hanh/11-doc-lai-thu-nghiem-dat-cho.html)
+6. [E13 · Viết thông báo thay đổi và hẹn cập nhật bằng tiếng Anh](tieng-anh-va-ielts/13-thong-bao-thay-doi-dat-cho.html)

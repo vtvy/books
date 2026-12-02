@@ -55,6 +55,12 @@
       "title": "K10 · Tuổi nợ, chất lượng phải thu và ước tính tổn thất",
       "group": "Phần IV · Tra cứu chuyên sâu",
       "answers": 3
+    },
+    {
+      "id": "11-dat-cho-va-nhan-truoc",
+      "title": "K11 · Đặt chỗ, nhận trước và đối chiếu cuối đợt",
+      "group": "Phần V · Tình huống liên môn",
+      "answers": 3
     }
   ]
 }

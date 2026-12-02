@@ -55,6 +55,12 @@
       "title": "M10 · Đặc tả sự kiện, phễu và kiểm dữ liệu đo",
       "group": "Phần IV · Tra cứu chuyên sâu",
       "answers": 3
+    },
+    {
+      "id": "11-doc-lai-thu-nghiem-dat-cho",
+      "title": "M11 · Đọc lại một thử nghiệm đặt chỗ sau lỗi ghi nhận",
+      "group": "Phần V · Tình huống liên môn",
+      "answers": 3
     }
   ]
 }
