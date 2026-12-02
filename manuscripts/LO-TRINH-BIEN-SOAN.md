@@ -48,7 +48,9 @@ Sau các chương chuyên sâu, dùng bài tổng hợp để tự làm một h�
 Mỗi chương dưới đây có thể đọc độc lập sau phần nền của cuốn tương ứng.
 
 - [Web · Phân trang khi dữ liệu thay đổi](web-va-ung-dung/09-phan-trang-va-con-tro.html)
+- [Web · Bộ nhớ đệm HTTP và kiểm phiên bản đọc](web-va-ung-dung/10-bo-nho-dem-http.html)
 - [Kế toán · Đối soát cổng thanh toán](ke-toan-thuc-hanh/09-doi-soat-kenh-thanh-toan.html)
+- [Kế toán · Tuổi nợ và ước tính tổn thất](ke-toan-thuc-hanh/10-tuoi-no-va-uoc-tinh.html)
 - [Tài chính · NPV, IRR và giá trị hằng năm](tai-chinh-ung-dung/09-irr-va-gia-tri-hang-nam.html)
 - [Pháp luật · Hồ sơ giao dịch từ xa](doc-phap-luat-viet-nam/09-giao-dich-tu-xa.html)
 - [Marketing · Cỡ mẫu và quy tắc dừng](marketing-thuc-hanh/09-co-mau-va-quy-tac-dung.html)

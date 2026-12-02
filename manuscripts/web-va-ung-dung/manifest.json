@@ -49,6 +49,12 @@
       "title": "W09 · Phân trang, con trỏ và danh sách đang thay đổi",
       "group": "Phần IV · Tra cứu chuyên sâu",
       "answers": 3
+    },
+    {
+      "id": "10-bo-nho-dem-http",
+      "title": "W10 · Bộ nhớ đệm HTTP và kiểm tra phiên bản đọc",
+      "group": "Phần IV · Tra cứu chuyên sâu",
+      "answers": 3
     }
   ],
   "assets": [
