@@ -10,7 +10,7 @@
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
-  <div>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h3"><a href="#muc-dua-am-thanh-ve-mot-diem-xuat-phat">Đưa âm thanh về một điểm xuất phát</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
         <p class="eyebrow">Phần II · Tạo ảnh, chuyển động và âm thanh</p><h1>5. Giọng đọc, nhạc và âm lượng</h1></header>
         <p>Tách giọng, nhạc và âm môi trường thành track riêng. Mỗi track làm một việc. Giọng đưa thông điệp. Nhạc đặt nhịp. Một chút âm môi trường có thể làm hình thuyết phục hơn. Với teaser, bắt đầu bằng giọng và nhạc, chỉ thêm lớp thứ ba nếu giúp kể chuyện.</p>
@@ -19,7 +19,7 @@
 .\Run.cmd speech --project $project --text 'Chiều xuống bên ao. Chú mèo đứng yên nghe gió qua bờ cỏ.' --voice thai-son
 </code></pre>
 <p>ACE-Step 1.5 là model nhạc trong preset hiện có, dùng checkpoint Turbo AIO. <code>--lyrics</code> nhận lời đưa vào, còn bài này dùng instrumental để nhường chỗ cho giọng đọc. Nghe từ đầu đến cuối để kiểm tiếng ngân giống lời hát, điểm kết gắt và đoạn nhạc làm mờ phụ âm. OmniVoice là hệ TTS, còn <code>thai-son</code> là preset workspace. Khi dùng giọng tham chiếu của người thật, chỉ đưa vào dự án nếu bạn có quyền phù hợp và giữ thông tin chấp thuận cùng hồ sơ tài sản. Nếu câu tiếng Việt vấp, thử viết số thành chữ, đặt dấu ngắt, tách câu rồi nghe lại từng bản. <a href="https://github.com/ACE-Music/ACE-Step-1.5">ACE-Step 1.5</a> · <a href="https://docs.comfy.org/tutorials/audio/ace-step/ace-step-v1-5">ACE-Step trong ComfyUI</a> · <a href="https://github.com/k2-fsa/OmniVoice">OmniVoice</a></p>
-<h3>Đưa âm thanh về một điểm xuất phát</h3>
+<h3 id="muc-dua-am-thanh-ve-mot-diem-xuat-phat">Đưa âm thanh về một điểm xuất phát</h3>
 <pre><code class="language-powershell">$sourceMusic = Join-Path $PWD 'projects\buoi-chieu-ben-ao\source\music-base.flac'
 $cleanMusic = Join-Path $PWD 'projects\buoi-chieu-ben-ao\source\music-normalized.wav'
 .\Run.cmd enhance-audio --input $sourceMusic --output $cleanMusic

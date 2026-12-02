@@ -28,5 +28,10 @@
     "slug": "tai-chinh-ung-dung",
     "title": "Tài chính ứng dụng",
     "description": "Tính giá trị theo thời gian, đọc dòng tiền và kiểm thử quyết định bằng kịch bản."
+  },
+  {
+    "slug": "doc-phap-luat-viet-nam",
+    "title": "Thực hành đọc pháp luật Việt Nam",
+    "description": "Tra văn bản, kiểm hiệu lực, đọc hợp đồng, tìm hiểu hộ kinh doanh, người tiêu dùng và dữ liệu cá nhân."
   }
 ]

@@ -10,10 +10,10 @@
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
-  <div>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-tu-mot-lan-bam-den-trang-thai-co-the-doc-lai">Từ một lần bấm đến trạng thái có thể đọc lại</a></li><li class="h3"><a href="#muc-bai-tap">Bài tập</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
         <p class="eyebrow">Phần I · Trình duyệt</p><h1>JavaScript, trạng thái và dữ liệu cục bộ</h1></header>
-        <h2>Từ một lần bấm đến trạng thái có thể đọc lại</h2>
+        <h2 id="muc-tu-mot-lan-bam-den-trang-thai-co-the-doc-lai">Từ một lần bấm đến trạng thái có thể đọc lại</h2>
 <p>Trạng thái là mảng ghi chú. Khi người dùng lưu, ứng dụng tạo mảng kế tiếp, ghi nó xuống bộ nhớ cục bộ rồi vẽ lại danh sách. ID sinh một lần khi tạo. Sau này, dù đổi tiêu đề hay sắp xếp, ID vẫn được dùng để tìm đúng bản ghi.</p>
 <p>Tạo <code>app.js</code> bên cạnh tệp HTML của chương trước. Chạy <code>python -m http.server 8000 --bind 127.0.0.1</code> từ thư mục đó.</p>
 <pre><code class="language-js">const key = &quot;so-tay.v1&quot;;
@@ -72,7 +72,7 @@ form.addEventListener(&quot;submit&quot;, (event) =&gt; {
 render();
 </code></pre>
 <p>Chữ nhập vào được gán bằng <code>textContent</code> để trình duyệt hiển thị như văn bản. Bộ nhớ cục bộ được tách theo origin của trình duyệt. Mở cùng trang ở một địa chỉ hoặc hồ sơ trình duyệt khác sẽ thấy kho khác. Nội dung quan trọng cần cơ chế xuất và khôi phục.</p>
-<h3>Bài tập</h3>
+<h3 id="muc-bai-tap">Bài tập</h3>
 <p>Thêm một ô lọc. Dùng <code>trim()</code> và <code>toLocaleLowerCase(&quot;vi&quot;)</code> trên cả truy vấn và tiêu đề. Trả danh sách đầy đủ nếu truy vấn rỗng. Thử lưu tiêu đề “Tưới cây”, rồi tìm “CÂY”. Để thử lỗi dữ liệu, sao lưu giá trị thật của khóa trước, gán chuỗi <code>{</code> trong DevTools rồi tải lại. Bạn cần thấy lời nhắc và dữ liệu lỗi vẫn được giữ nguyên cho việc khôi phục.</p>
 <p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">MDN về localStorage</a></p>
 <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="01-giao-dien.html">Đọc trước · Giao diện, accessibility và biểu mẫu</a><a href="03-du-lieu.html">Đọc tiếp · SQL, API và đồng bộ dữ liệu</a></nav></article></main>

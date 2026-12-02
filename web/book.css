@@ -62,6 +62,7 @@ h1 { margin: 0; font-size: clamp(2.35rem, 6vw, 4.75rem); letter-spacing: -.035em
 
 .reader { max-width: 74rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; display: grid; grid-template-columns: minmax(0, 49rem) minmax(14rem, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .reader > main { min-width: 0; grid-column: 1; grid-row: 1; }
+.reader-single { grid-template-columns: minmax(0, 49rem); justify-content: center; }
 .chapter { font: 1.18rem/1.73 var(--display); overflow-wrap: anywhere; }
 .chapter-header { padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 .chapter-header h1 { font-size: clamp(2.1rem, 4.5vw, 3.45rem); }

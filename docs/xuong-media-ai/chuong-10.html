@@ -10,10 +10,10 @@
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
-  <div>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h3"><a href="#muc-chay-client-mau-truoc">Chạy client mẫu trước</a></li><li class="h3"><a href="#muc-doc-cau-truc-server">Đọc cấu trúc server</a></li><li class="h3"><a href="#muc-chay-agent-bien-tap-co-llm-local">Chạy agent biên tập có LLM local</a></li><li class="h3"><a href="#muc-noi-mot-host-ho-tro-stdio">Nối một host hỗ trợ stdio</a></li><li class="h3"><a href="#muc-tien-tu-doc-sang-dieu-phoi">Tiến từ đọc sang điều phối</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
         <p class="eyebrow">Phần IV · Agent và MCP</p><h1>10. Lab MCP cục bộ chạy được</h1></header>
-        <h3>Chạy client mẫu trước</h3>
+        <h3 id="muc-chay-client-mau-truoc">Chạy client mẫu trước</h3>
 <p>Thực hiện từ <code>P:\videos</code>. Dùng Python riêng cho lab để giữ thư viện AIVE ổn định. Bước cài thư viện có thể đọc từ bộ wheelhouse chuẩn bị trước. Nếu bạn dùng bản offline, đặt wheel của SDK và các phụ thuộc vào <code>wheelhouse</code>, rồi dùng <code>--no-index --find-links .\wheelhouse</code> khi cài. Các bước initialize và đọc job bên dưới chạy local.</p>
 <pre><code class="language-powershell">python -m venv .\ai-media-agents-book\lab\.venv
 $labPython = Join-Path $PWD 'ai-media-agents-book\lab\.venv\Scripts\python.exe'
@@ -23,19 +23,19 @@ $labPython = Join-Path $PWD 'ai-media-agents-book\lab\.venv\Scripts\python.exe'
 &amp; $labPython .\ai-media-agents-book\lab\mcp_check.py smoke-cua-minh
 </code></pre>
 <p>Nếu đã chạy <code>smoke-cua-minh</code> ở Chương 2, dùng luôn ID đó và bỏ dòng tạo job. Kết quả mong đợi ghi <code>MCP 2025-11-25</code> với thông tin nguồn 6 giây, 640×360, <code>24/1</code>, có audio. Script kiểm initialize, công cụ, resource, prompt, đọc một trang scene và lỗi cho ID <code>..</code>. File <a href="lab/mcp_check.py">mcp_check.py</a> khởi chạy server qua stdin/stdout để bạn có thể xem toàn bộ luồng gọi.</p>
-<h3>Đọc cấu trúc server</h3>
+<h3 id="muc-doc-cau-truc-server">Đọc cấu trúc server</h3>
 <p><a href="lab/mcp_server.py">mcp_server.py</a> đăng ký hai tool. <code>media_job_overview</code> đọc thông số cơ bản và báo loại dữ liệu có thể hỏi. <code>media_job_rows</code> lấy scene, transcript hoặc plan theo trang, với <code>offset</code> bắt đầu từ 0, <code>limit</code> tối đa 20, và <code>next_offset</code> dùng để lấy phần sau. Kết quả có kiểu Pydantic và trường <code>time_base</code>. Chỉ định kiểu đầu ra rõ ràng giúp SDK công bố schema và trả <code>structuredContent</code>.</p>
 <pre><code class="language-json">{&quot;job_id&quot;: &quot;phong-van-01&quot;, &quot;artifact&quot;: &quot;transcript&quot;, &quot;offset&quot;: 0, &quot;limit&quot;: 8}
 </code></pre>
 <p>Hãy tạo job <code>phong-van-01</code> theo Chương 6 để tool có transcript thật. Đọc overview trước để biết dữ liệu nào sẵn có. Server giới hạn tên ID và file được phép, kiểm đường dẫn đã resolve, giới hạn 2 MB mỗi tệp đầu vào và cắt mỗi trường văn bản trả về ở 600 ký tự. Nếu file lớn vượt giới hạn, tạo một job ngắn hơn cho lab hoặc thiết kế kho chỉ mục cho transcript dài. Chữ trong transcript là dữ liệu nguồn. Khi làm agent, dẫn rõ phần nào là ủy quyền của người dùng, phần nào là lời thoại nhận dạng.</p>
-<h3>Chạy agent biên tập có LLM local</h3>
+<h3 id="muc-chay-agent-bien-tap-co-llm-local">Chạy agent biên tập có LLM local</h3>
 <p><a href="lab/edit_agent.py">edit_agent.py</a> là một host tối giản đi cùng sách. Client của nó đọc thông số và trang đầu của transcript qua MCP. Nếu job có cảnh và thiếu lời, script dùng trang cảnh. Host lấy tối đa tám ứng viên, giữ cue lời trọn vẹn, và đưa chúng vào <code>Run.cmd chat</code> để LLM chọn ID, nêu lý do. Sau đó host tự lấy lại timestamp theo ID trong danh sách gốc. Đây là một lượt biên tập mở đầu có dữ liệu giới hạn, phù hợp cho clip ngắn.</p>
 <p>Đợi các job GPU xong trước khi chạy. Có thể bắt đầu từ job smoke để xem kết nối, rồi thử job <code>phong-van-01</code> có transcript thật.</p>
 <pre><code class="language-powershell">.\Run.cmd start --model moe
 &amp; $labPython .\ai-media-agents-book\lab\edit_agent.py smoke-cua-minh --max-seconds 3
 </code></pre>
 <p>Với smoke, kết quả hợp lệ có <code>artifact</code> là <code>scenes</code>, khoảng <code>0–3</code> giây và <code>status</code> là <code>needs_review</code>. Agent chỉ biết biên cảnh trong bài này. Với phỏng vấn, mở nguồn ở timestamp trả về và nghe cả câu trước khi đưa đoạn vào plan. Quyết định đọc công cụ được viết thành quy tắc trong host. Lựa chọn ứng viên do model đưa ra. Đoạn mã dừng sau đề xuất để bạn sửa hoặc bỏ trước khi render.</p>
-<h3>Nối một host hỗ trợ stdio</h3>
+<h3 id="muc-noi-mot-host-ho-tro-stdio">Nối một host hỗ trợ stdio</h3>
 <p>Trong phần cấu hình MCP của host local, tạo mục có tên <code>aive-book</code>. Đặt command và args như bên dưới. Cách bọc đối tượng này tùy host.</p>
 <pre><code class="language-json">{
   &quot;command&quot;: &quot;P:/videos/ai-media-agents-book/lab/.venv/Scripts/python.exe&quot;,
@@ -43,7 +43,7 @@ $labPython = Join-Path $PWD 'ai-media-agents-book\lab\.venv\Scripts\python.exe'
 }
 </code></pre>
 <p>Nạp lại cấu hình theo hướng dẫn host. Gọi <code>media_job_overview</code> với <code>smoke-cua-minh</code>, rồi yêu cầu đọc <code>plan</code>. Kết quả cần nói rõ phút giây dựa trên nguồn 6 giây và hai clip dài tổng 3 giây. Nếu host chạy trong container hoặc WSL, đường dẫn <code>P:/...</code> phải được thay theo vị trí mà tiến trình host thực sự nhìn thấy. Nếu tools không xuất hiện, thử client mẫu trước, kiểm interpreter có gói <code>mcp</code> và xem stderr của server. Một phiên host có thể chỉ công bố tool mà không có giao diện cho resources.</p>
-<h3>Tiến từ đọc sang điều phối</h3>
+<h3 id="muc-tien-tu-doc-sang-dieu-phoi">Tiến từ đọc sang điều phối</h3>
 <p>Bản lab cung cấp MCP đọc job. Để mở rộng, thêm tool theo tác vụ cụ thể như <code>prepare_edit_proposal</code> hoặc <code>render_approved_plan</code>. Tạo adapter có tham số giới hạn và kiểm schema trước khi gọi lệnh. Một kiểu hợp đồng cho render nhận <code>job_id</code>, hash của plan đã duyệt và encoder trong danh sách <code>cpu</code>, <code>amd</code>. Adapter tự ánh xạ sang đường dẫn và output phiên bản, gọi <code>Run.cmd</code> bằng lệnh cố định, và trả ID cùng trạng thái. Tránh tham số kiểu câu lệnh tự do. Với một tiến trình dài, dùng bước nộp và tra trạng thái riêng. Khi thử mở rộng, hãy kiểm rằng việc nộp lại cùng ID không tạo bản render trùng.</p>
 <p><strong>Bài tập.</strong> Thêm một job phỏng vấn, đọc overview và trang transcript đầu. Hỏi agent đề xuất hai đoạn mở và nêu bằng chứng. Dùng tay sửa một mốc. Thực thi bản sửa qua <code>Run.cmd</code>, rồi xem khác biệt trong <code>draft.mp4</code>.</p>
 <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="chuong-09.html">Đọc trước · 9. MCP trong xưởng media</a><a href="chuong-11.html">Đọc tiếp · 11. Dựng teaser 15 giây từ đầu đến cuối</a></nav></article></main>
