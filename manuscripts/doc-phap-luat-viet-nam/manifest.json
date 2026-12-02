@@ -67,6 +67,12 @@
       "title": "L12 · Yêu cầu thương lượng và hồ sơ phản hồi",
       "group": "Phần VI · Kiểm chứng và ra quyết định",
       "answers": 3
+    },
+    {
+      "id": "13-luu-giu-va-xoa-du-lieu",
+      "title": "L13 · Hồ sơ lưu giữ, xóa và khử nhận dạng dữ liệu",
+      "group": "Phần VII · Sai lệch và cách xử lý",
+      "answers": 3
     }
   ]
 }

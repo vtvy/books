@@ -67,6 +67,12 @@
       "title": "M12 · Hiệu quả theo phân khúc và phép kiểm tương tác",
       "group": "Phần VI · Kiểm chứng và ra quyết định",
       "answers": 3
+    },
+    {
+      "id": "13-so-truoc-sau-voi-nhom-doi-chieu",
+      "title": "M13 · So trước–sau với nhóm đối chiếu và kiểm xu hướng",
+      "group": "Phần VII · Sai lệch và cách xử lý",
+      "answers": 3
     }
   ]
 }

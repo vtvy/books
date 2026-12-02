@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F13 · Cơ cấu sản phẩm và giá trị của thời gian nút thắt · Tài chính ứng dụng · Thư viện sách tiếng Việt">
+  <title>F13 · Cơ cấu sản phẩm và giá trị của thời gian nút thắt · Tài chính ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Tài chính ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f13.01">F13.01 · Chọn mẫu số theo nguồn lực thật sự thiếu</a></li><li class="h2"><a href="#f13.02">F13.02 · Mua thêm ca theo phương án thay đổi</a></li><li class="h2"><a href="#f13.03">F13.03 · Phản ví dụ cho việc chọn theo tỷ lệ</a></li><li class="h3"><a href="#f13-e1">Bài F13-E1 · Đổi mục tiêu theo nút thắt</a></li><li class="h3"><a href="#f13-e2">Bài F13-E2 · Một ca ít phút hơn</a></li><li class="h3"><a href="#f13-e3">Bài F13-E3 · Tìm giá trị của 39 phút</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần VII · Sai lệch và cách xử lý</p><h1>F13 · Cơ cấu sản phẩm và giá trị của thời gian nút thắt</h1></header>
+        <p><strong>Đầu ra.</strong> Chọn cơ cấu sản phẩm với một máy giới hạn, tính hiệu quả mua thêm giờ và nhận ra khi cách xếp hạng đơn giản không cho nghiệm tốt nhất. Bài dùng số tiền nghìn đồng của xưởng Mây và cơ sở biên đóng góp ở <a href="02-bien-dong-gop.html">F02</a>.</p>
+<h2 id="muc-f13-01-chon-mau-so-theo-nguon-luc-that-su-thieu"><span id="f13.01" class="heading-code" aria-hidden="true"></span>F13.01 · Chọn mẫu số theo nguồn lực thật sự thiếu</h2>
+<p>Máy cắt có 240 phút hôm nay. A mang biên đóng góp 90 và dùng 45 phút cho một đơn vị. B mang 72 và dùng 24 phút. Nhu cầu B tối đa 6 và A tối đa 3. Biên đóng góp là phần giá bán ròng còn sau chi phí biến đổi trong giả định bài. Tính biên trên phút máy: A = 2, B = 3. B cao hơn theo phút dù A cao hơn theo đơn vị. Khi nút thắt là thời gian máy, mục tiêu tối đa tổng đóng góp cần đọc theo phút. <a href="https://openstax.org/books/principles-managerial-accounting/pages/10-6-evaluate-and-determine-how-to-make-decisions-when-resources-are-constrained">OpenStax, ra quyết định dưới ràng buộc nguồn lực</a></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Phương án</th>
+<th style="text-align:right">Phút dùng</th>
+<th style="text-align:right">Đóng góp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 B và 2 A</td>
+<td style="text-align:right">234</td>
+<td style="text-align:right">612</td>
+</tr>
+<tr>
+<td>5 B và 2 A</td>
+<td style="text-align:right">210</td>
+<td style="text-align:right">540</td>
+</tr>
+<tr>
+<td>4 B và 3 A</td>
+<td style="text-align:right">231</td>
+<td style="text-align:right">558</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vì A và B không chia nhỏ, phép kiểm tối ưu ở quy mô này là liệt kê số B từ 0 tới 6 và số A nguyên tối đa còn làm được, giới hạn ở 3. Với bảng này, 6 B + 2 A là tốt nhất. Nếu nhiều máy cùng giới hạn, hoặc thời gian chuyển mã phụ thuộc thứ tự, cần lập mô hình ràng buộc thay vì chỉ xếp hạng một cột.</p>
+<h2 id="muc-f13-02-mua-them-ca-theo-phuong-an-thay-doi"><span id="f13.02" class="heading-code" aria-hidden="true"></span>F13.02 · Mua thêm ca theo phương án thay đổi</h2>
+<p>Nếu mua thêm 60 phút với chi phí 60 và A vẫn còn nhu cầu, công suất thành 300. Có thể làm 6 B + 3 A, dùng 279 phút. Tổng đóng góp 702, tăng 90 so với 612. Sau phí 60, phần tăng còn 30. Giả sử chi phí thông thường cho A đã nằm trong biên, khoản 60 là phần tăng thêm và ca mới không tạo điều kiện bất lợi khác. Kiểm bán được số thêm và các điều kiện phía sau máy cắt.</p>
+<p>Một phút thêm chưa tự tạo hai hoặc ba nghìn nếu không đủ ghép thành đơn vị hoàn chỉnh. Giá trị thay đổi theo tải, thời gian trống còn lại, đơn hàng, và giới hạn ở công đoạn tiếp theo. Đọc <a href="11-dong-tien-khi-ra-mat.html">F11 về lịch tiền</a> nếu cần trả ca bổ sung trước khi thu tiền.</p>
+<h2 id="muc-f13-03-phan-vi-du-cho-viec-chon-theo-ty-le"><span id="f13.03" class="heading-code" aria-hidden="true"></span>F13.03 · Phản ví dụ cho việc chọn theo tỷ lệ</h2>
+<p>Máy còn 6 phút. X dùng 4 phút, đóng góp 12. Y dùng 3 phút, đóng góp 8. Mỗi loại có đủ nhu cầu. X có 3 mỗi phút, cao hơn Y xấp xỉ 2,67 mỗi phút. Chọn X trước chỉ đạt 12 vì còn 2 phút. Làm hai Y đạt 16. Dùng tỷ lệ để hình thành giả thuyết, rồi kiểm các phương án nguyên, đặc biệt khi phần thời gian thừa lớn hoặc chênh tỷ lệ nhỏ.</p>
+<h3 id="muc-bai-f13-e1-doi-muc-tieu-theo-nut-that"><span id="f13-e1" class="heading-code" aria-hidden="true"></span>Bài F13-E1 · Đổi mục tiêu theo nút thắt</h3>
+<p>Nếu B tối đa 4 và A tối đa 3, công suất vẫn 240, cơ cấu nào tốt nhất?</p>
+<details>
+<summary>Lời giải F13-E1</summary>
+<p>Làm trọn 4 B và 3 A dùng 96 + 135 = 231 phút, đóng góp 288 + 270 = 558. Hai nhu cầu đều đã đáp ứng và biên đều dương. Không thể tăng thêm đóng góp trong phạm vi dữ kiện vì cả hai loại đã chạm mức nhu cầu.</p>
+</details>
+<h3 id="muc-bai-f13-e2-mot-ca-it-phut-hon"><span id="f13-e2" class="heading-code" aria-hidden="true"></span>Bài F13-E2 · Một ca ít phút hơn</h3>
+<p>Với nhu cầu như bài gốc, mua 30 phút, công suất thành 270. Liệt kê một phương án tốt nhất và biên thêm trước phí.</p>
+<details>
+<summary>Lời giải F13-E2</summary>
+<p>6 B + 2 A vẫn đạt 612. 5 B + 3 A dùng 255 phút, đạt 630, cao hơn 18. 6 B + 3 A cần 279 phút nên chưa làm được. Với nhu cầu A đúng 3, mọi phương án có ít B hơn 5 và không quá 3 A đều kém. Nếu nhu cầu A có thể cao hơn 3, thử thêm 4 A với 3 B (252 phút, 576) và 5 A với 1 B (249 phút, 522), cũng kém. Mua thêm chỉ tăng giá trị dương nếu phí và chi phí phụ dưới 18 theo giả định.</p>
+</details>
+<h3 id="muc-bai-f13-e3-tim-gia-tri-cua-39-phut"><span id="f13-e3" class="heading-code" aria-hidden="true"></span>Bài F13-E3 · Tìm giá trị của 39 phút</h3>
+<p>Từ công suất 240, cần ít nhất bao nhiêu phút bổ sung để giữ 6 B và tăng từ 2 lên 3 A? Tính biên đóng góp của đơn A thêm.</p>
+<details>
+<summary>Lời giải F13-E3</summary>
+<p>6 B và 3 A cần 144 + 135 = 279, nên thêm ít nhất 39. Phần tăng đóng góp là 90 trước chi phí thêm. Nếu hai phương án thuê khung 39 hoặc 60 phút cùng mở ra đúng một A nữa, kiểm giá và các thuận lợi khác thay vì suy giá trị cao hơn chỉ vì thời gian mua nhiều hơn.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="12-lam-phat-va-suc-mua.html">Đọc trước · F12 · Lạm phát, sức mua và tính nhất quán của NPV</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Tài chính ứng dụng</footer>
+</body>
+</html>

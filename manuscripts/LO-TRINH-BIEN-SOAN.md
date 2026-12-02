@@ -96,3 +96,16 @@ Trong đợt này, thử ghi một kết luận, một dòng bằng chứng và 
 - [L12 · Lập hồ sơ tiếp nhận và thương lượng](doc-phap-luat-viet-nam/12-tiep-nhan-va-thuong-luong.html)
 - [M12 · Kiểm hiệu quả khác nhau theo thiết bị](marketing-thuc-hanh/12-tac-dong-theo-phan-khuc.html)
 - [E14 · Viết overview và kiểm đơn vị số liệu](tieng-anh-va-ielts/14-writing-so-lieu-va-overview.html)
+
+<a id="sai-lech"></a>
+
+## Sai lệch và cách xử lý
+
+Mỗi bài có một kết quả tưởng hợp lý nhưng cần kiểm thêm điều kiện. Tự tìm điều kiện đó trước khi mở lời giải.
+
+- [W13 · Kiểm ca đặt sát ranh giới ngày và múi giờ](web-va-ung-dung/13-mui-gio-va-ranh-gioi.html)
+- [K13 · Tách giá, lượng dùng và sản lượng](ke-toan-thuc-hanh/13-ngan-sach-linh-hoat.html)
+- [F13 · Chọn cơ cấu sản phẩm khi thiếu giờ máy](tai-chinh-ung-dung/13-co-cau-va-nut-that.html)
+- [L13 · Lập hồ sơ giữ, xóa và khử nhận dạng dữ liệu](doc-phap-luat-viet-nam/13-luu-giu-va-xoa-du-lieu.html)
+- [M13 · So trước–sau với nhóm đối chiếu](marketing-thuc-hanh/13-so-truoc-sau-voi-nhom-doi-chieu.html)
+- [E15 · Phát triển lập luận IELTS Task 2](tieng-anh-va-ielts/15-writing-lap-luan-va-nhuong-bo.html)
