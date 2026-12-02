@@ -79,6 +79,12 @@
       "title": "W14 · Phân quyền theo hành động và hồ sơ",
       "group": "Phần VIII · Quy trình và thực hành",
       "answers": 3
+    },
+    {
+      "id": "15-gui-thong-bao-tu-outbox",
+      "title": "W15 · Outbox, thử gửi lại và xử lý việc quá hạn",
+      "group": "Phần IX · Xử lý khi điều kiện thay đổi",
+      "answers": 3
     }
   ],
   "assets": [

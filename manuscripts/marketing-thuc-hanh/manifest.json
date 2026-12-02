@@ -79,6 +79,12 @@
       "title": "M14 · Chi phí thu hút và thời gian thu hồi theo nhóm",
       "group": "Phần VIII · Quy trình và thực hành",
       "answers": 3
+    },
+    {
+      "id": "15-gia-va-do-co-gian",
+      "title": "M15 · Giá, độ co giãn và phần đóng góp sau biến phí",
+      "group": "Phần IX · Xử lý khi điều kiện thay đổi",
+      "answers": 3
     }
   ]
 }

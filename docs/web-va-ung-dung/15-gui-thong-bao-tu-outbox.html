@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W15 · Outbox, thử gửi lại và xử lý việc quá hạn · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W15 · Outbox, thử gửi lại và xử lý việc quá hạn · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#w15.01">W15.01 · Một giao dịch ghi hai ý có liên quan</a></li><li class="h2"><a href="#w15.02">W15.02 · Không để lượt cũ ghi đè lượt mới</a></li><li class="h2"><a href="#w15.03">W15.03 · Đặt luật thử lại và kiểm độ trễ</a></li><li class="h3"><a href="#w15-e1">Bài W15-E1 · Hệ thống dừng sau khi commit</a></li><li class="h3"><a href="#w15-e2">Bài W15-E2 · Phản hồi cũ về sau</a></li><li class="h3"><a href="#w15-e3">Bài W15-E3 · Hết lượt thử nhưng người đọc cần biết</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IX · Xử lý khi điều kiện thay đổi</p><h1>W15 · Outbox, thử gửi lại và xử lý việc quá hạn</h1></header>
+        <p><strong>Đầu ra.</strong> Dựng vòng đời một thông báo xác nhận đặt chỗ từ lúc commit đến lúc nhà cung cấp chấp nhận; thử hai điểm ngắt và phân biệt trạng thái chưa biết với đã gửi. Bài tiếp nối <a href="11-dat-cho-dung-cho.html">W11</a> và <a href="12-truy-vet-khi-timeout.html">W12</a>.</p>
+<h2 id="muc-w15-01-mot-giao-dich-ghi-hai-y-co-lien-quan"><span id="w15.01" class="heading-code" aria-hidden="true"></span>W15.01 · Một giao dịch ghi hai ý có liên quan</h2>
+<p>Trong cùng giao dịch, lưu B17 và một dòng outbox N17 nói có thông báo xác nhận cần gửi. Nếu giao dịch rollback thì cả hai vắng mặt. Việc gửi ra ngoài diễn ra sau commit. Dòng outbox mang loại sự kiện, mã đặt chỗ, phiên bản, trạng thái và dữ liệu tối thiểu cần thiết. Nếu để nhiều hệ thống nhận cùng sự kiện, ghi mã ổn định để bên nhận có cơ chế xử lý lặp của mình. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS, transactional outbox và yêu cầu xử lý thông điệp lặp</a></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Trạng thái trong bài</th>
+<th>Ý nghĩa</th>
+<th>Cách chuyển</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pending</code></td>
+<td>Đã ghi việc, chưa có worker giữ</td>
+<td>Worker chọn khi đến giờ thử</td>
+</tr>
+<tr>
+<td><code>sending</code></td>
+<td>Có worker giữ lượt tới một hạn</td>
+<td>Nhận phản hồi, hoặc thu hồi khi quá hạn</td>
+</tr>
+<tr>
+<td><code>accepted</code></td>
+<td>Nhà cung cấp đã xác nhận nhận yêu cầu</td>
+<td>Ghi ID phản hồi, theo dõi kết quả phát riêng nếu có</td>
+</tr>
+<tr>
+<td><code>needs_review</code></td>
+<td>Đã hết chính sách thử tự động hoặc cần xác minh thủ công</td>
+<td>Giữ bằng chứng và phân công người xử lý</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nhà cung cấp chấp nhận yêu cầu chưa chứng minh người nhận đã mở hoặc hệ thống thư đã phát thành công. Nếu nghiệp vụ cần trạng thái phát, thiết kế một nguồn cập nhật riêng và giữ rõ định nghĩa.</p>
+<h2 id="muc-w15-02-khong-de-luot-cu-ghi-de-luot-moi"><span id="w15.02" class="heading-code" aria-hidden="true"></span>W15.02 · Không để lượt cũ ghi đè lượt mới</h2>
+<p>Worker giữ bản ghi trong một giao dịch ngắn, ghi mã lượt <code>claim_token</code> và hạn giữ, rồi thực hiện gọi mạng bên ngoài giao dịch. Khi ghi nhận kết quả, chỉ lượt giữ hiện hành được cập nhật bản ghi. Ví dụ:</p>
+<pre><code class="language-sql">UPDATE outbox
+SET state = 'accepted', provider_ref = :provider_ref
+WHERE event_id = :event_id
+  AND state = 'sending'
+  AND claim_token = :claim_token;
+</code></pre>
+<p>Nếu không đổi hàng, dừng cập nhật và xét dữ liệu hiện tại. Lệnh này bảo vệ sổ trạng thái, nhưng không ngăn hai lần gọi mạng khi lượt cũ còn chạy. Nếu nhà cung cấp hỗ trợ khóa chống lặp, gửi một mã ổn định theo sự kiện, không dùng mã lượt giữ mới. Kiểm giới hạn tồn tại của khóa và điều kiện so đầu vào. Khi không có cơ chế phù hợp, timeout sau gửi có thể là “chưa biết đã nhận hay chưa”. Nên tra chứng cứ hoặc cho người xử lý trước khi thử lại những việc có hậu quả lớn.</p>
+<h2 id="muc-w15-03-dat-luat-thu-lai-va-kiem-do-tre"><span id="w15.03" class="heading-code" aria-hidden="true"></span>W15.03 · Đặt luật thử lại và kiểm độ trễ</h2>
+<p>Mô phỏng lỗi tạm thời, lỗi dữ liệu không thể sửa bằng gửi lại, và phản hồi về muộn. Chọn khoảng chờ tăng dần có nhiễu, hạn tổng và số lần tối đa phù hợp. Giữ ngày thử tiếp và lỗi đã làm sạch. Theo dõi tuổi lớn nhất của việc đang chờ, tỷ lệ tới hàng cần rà và thời gian từ commit đến chấp nhận. Sau sự cố, kiểm thứ tự thông báo theo từng lượt đặt nếu việc hủy và xác nhận đến sát nhau.</p>
+<h3 id="muc-bai-w15-e1-he-thong-dung-sau-khi-commit"><span id="w15-e1" class="heading-code" aria-hidden="true"></span>Bài W15-E1 · Hệ thống dừng sau khi commit</h3>
+<p>B17 và N17 đã commit, ứng dụng dừng trước khi gọi nhà cung cấp. Sau phục hồi cần tìm gì?</p>
+<details>
+<summary>Lời giải W15-E1</summary>
+<p>Tìm N17 tồn tại và đang chờ. Worker có thể giữ và gửi sau phục hồi theo chính sách. Không cần tạo B17 lần nữa. Một ca thử log cả thời điểm commit, thời điểm worker nhận và trạng thái cuối để kiểm việc nằm lại trong hàng.</p>
+</details>
+<h3 id="muc-bai-w15-e2-phan-hoi-cu-ve-sau"><span id="w15-e2" class="heading-code" aria-hidden="true"></span>Bài W15-E2 · Phản hồi cũ về sau</h3>
+<p>Worker X giữ lượt C1 rồi hết hạn. Y nhận C2. Phản hồi của X đến trước phản hồi Y. Điều kiện đưa X ra khỏi đường cập nhật là gì?</p>
+<details>
+<summary>Lời giải W15-E2</summary>
+<p>Bản ghi hiện mang C2, nên câu UPDATE với C1 đổi 0 hàng. Giữ quyết định theo trạng thái hiện tại và đối chiếu lần gọi nếu cần. Khi gọi nhà cung cấp, cả hai lượt dùng cùng khóa theo N17 nếu dịch vụ hỗ trợ chống lặp. C1 và C2 vẫn khác nhau để bảo vệ quyền cập nhật nội bộ.</p>
+</details>
+<h3 id="muc-bai-w15-e3-het-luot-thu-nhung-nguoi-doc-can-biet"><span id="w15-e3" class="heading-code" aria-hidden="true"></span>Bài W15-E3 · Hết lượt thử nhưng người đọc cần biết</h3>
+<p>Liên hệ của người dùng bị thiếu và không thể gửi thành công chỉ bằng thử lại. Chọn hành động và thông tin cho bộ phận hỗ trợ.</p>
+<details>
+<summary>Lời giải W15-E3</summary>
+<p>Dừng thử tự động và đưa N17 vào trạng thái cần rà theo chính sách. Ghi mã hoạt động, loại lỗi đã làm sạch và việc cần xác minh. Giữ B17 đã đặt nếu chính sách nghiệp vụ không phụ thuộc việc phát thông báo. Bộ phận hỗ trợ kiểm thông tin qua đường có quyền và dùng mã mới nếu cần một thông báo khác theo luồng.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="14-phan-quyen-theo-ho-so.html">Đọc trước · W14 · Phân quyền theo hành động và hồ sơ</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>
