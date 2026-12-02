@@ -85,6 +85,12 @@
       "title": "F15 · Ngoại tệ, khoản thu bù và lịch thanh toán",
       "group": "Phần IX · Xử lý khi điều kiện thay đổi",
       "answers": 3
+    },
+    {
+      "id": "16-chiet-khau-thanh-toan-som",
+      "title": "F16 · Chiết khấu thanh toán sớm và giá của việc trả chậm",
+      "group": "Phần X · Đọc dữ liệu và kiểm phương án",
+      "answers": 3
     }
   ]
 }

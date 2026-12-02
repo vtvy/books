@@ -85,6 +85,12 @@
       "title": "M15 · Giá, độ co giãn và phần đóng góp sau biến phí",
       "group": "Phần IX · Xử lý khi điều kiện thay đổi",
       "answers": 3
+    },
+    {
+      "id": "16-ma-hoa-phan-hoi-khach-hang",
+      "title": "M16 · Mã hóa phản hồi mở và kiểm mức nhất trí",
+      "group": "Phần X · Đọc dữ liệu và kiểm phương án",
+      "answers": 3
     }
   ]
 }

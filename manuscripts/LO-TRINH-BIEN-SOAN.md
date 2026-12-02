@@ -135,3 +135,16 @@ Hãy tính hoặc đọc tình huống ban đầu, rồi thay đúng một đi�
 - [L15 · Đọc phụ lục và hồ sơ thay đổi phạm vi](doc-phap-luat-viet-nam/15-phu-luc-va-thay-doi-pham-vi.html)
 - [M15 · Đo độ co giãn và phần đóng góp khi thay giá](marketing-thuc-hanh/15-gia-va-do-co-gian.html)
 - [E17 · Nói IELTS Part 3 bằng lý do, so sánh và ngoại lệ](tieng-anh-va-ielts/17-speaking-part-3-giai-thich.html)
+
+<a id="doc-du-lieu"></a>
+
+## Đọc dữ liệu và kiểm phương án
+
+Với mỗi bài, chọn đơn vị đếm hoặc điều kiện trước khi tính. Giữ dữ liệu nguồn để kiểm xem kết luận có thay đổi khi dùng cách đọc khác không.
+
+- [W16 · Đọc kế hoạch truy vấn và chọn chỉ mục](web-va-ung-dung/16-doc-ke-hoach-truy-van.html)
+- [K16 · Phân bổ chi phí chung theo hoạt động](ke-toan-thuc-hanh/16-phan-bo-chi-phi-theo-hoat-dong.html)
+- [F16 · So chiết khấu thanh toán với chi phí giữ tiền](tai-chinh-ung-dung/16-chiet-khau-thanh-toan-som.html)
+- [L16 · Kiểm hồ sơ chuyển dữ liệu cho nhà cung cấp](doc-phap-luat-viet-nam/16-chuyen-du-lieu-cho-nha-cung-cap.html)
+- [M16 · Mã hóa phản hồi mở và kiểm mức nhất trí](marketing-thuc-hanh/16-ma-hoa-phan-hoi-khach-hang.html)
+- [E18 · Điền tóm tắt IELTS Reading và kiểm giới hạn từ](tieng-anh-va-ielts/18-reading-dien-tom-tat.html)

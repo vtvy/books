@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F16 · Chiết khấu thanh toán sớm và giá của việc trả chậm · Tài chính ứng dụng · Thư viện sách tiếng Việt">
+  <title>F16 · Chiết khấu thanh toán sớm và giá của việc trả chậm · Tài chính ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Tài chính ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#f16.01">F16.01 · Đặt hai ngày lên một lịch</a></li><li class="h2"><a href="#f16.02">F16.02 · Quy đổi để hiểu cỡ, giữ số tiền để quyết định</a></li><li class="h2"><a href="#f16.03">F16.03 · Kiểm mức đệm trước khi chọn</a></li><li class="h3"><a href="#f16-e1">Bài F16-E1 · Thay đổi ngày trả bình thường</a></li><li class="h3"><a href="#f16-e2">Bài F16-E2 · Nguồn bổ sung trở nên đắt hơn</a></li><li class="h3"><a href="#f16-e3">Bài F16-E3 · Đệm bị dùng cho khoản khác</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần X · Đọc dữ liệu và kiểm phương án</p><h1>F16 · Chiết khấu thanh toán sớm và giá của việc trả chậm</h1></header>
+        <p><strong>Đầu ra.</strong> So trả tiền vào ngày 10 và ngày 30, tính chi phí của khoảng chờ và quyết định theo lịch tiền. Đơn vị là triệu đồng trong ví dụ. Mọi giá, điều khoản và chi phí vay đều giả định.</p>
+<h2 id="muc-f16-01-dat-hai-ngay-len-mot-lich"><span id="f16.01" class="heading-code" aria-hidden="true"></span>F16.01 · Đặt hai ngày lên một lịch</h2>
+<p>Hóa đơn 100 có điều khoản giả định <strong>2/10, net 30</strong>. Trả sớm đúng điều kiện ngày 10 là 98. Bỏ ưu đãi và trả ngày 30 là 100. Đọc hợp đồng để biết mốc nào khởi tính, khoản nào được chiết và cách xác nhận thanh toán. Trong bài, 20 ngày giữ lại 98 có giá 2, nên tỷ lệ của khoảng chờ là <code>2/98 ≈ 2,04%</code>. Đây là chi phí tương đối so với tiền giữ lại trong 20 ngày, khác với mức giảm 2% trên hóa đơn. <a href="https://openstax.org/books/principles-finance-2e/pages/19-2-what-is-trade-credit">OpenStax về điều khoản tín dụng thương mại</a></p>
+<h2 id="muc-f16-02-quy-doi-de-hieu-co-giu-so-tien-de-quyet-dinh"><span id="f16.02" class="heading-code" aria-hidden="true"></span>F16.02 · Quy đổi để hiểu cỡ, giữ số tiền để quyết định</h2>
+<p>Quy đổi đơn theo cơ sở 365 ngày cho khoảng <code>(2/98)×365/20 ≈ 37,24%</code> mỗi năm. Theo giả định lặp và ghép lãi, <code>(100/98)^(365/20) − 1 ≈ 44,59%</code>. Đây là quy đổi mô hình, không phải mức lãi công bố của nhà cung cấp. So theo cùng cơ sở ngày, phí và điều kiện khi đặt cạnh báo giá khác.</p>
+<p>Nếu huy động 98 từ ngày 10 tới ngày 30 với chi phí tăng thêm gồm lãi 1,30 và phí 0,25, chi tổng là 1,55 ngoài phần 98. So 99,55 với 100 tại ngày 30 trong giả định mọi phí cùng ngày đó, trả sớm qua nguồn này giảm 0,45. Nếu phí trả trước, tiền thực nhận và dòng ngày 10 đổi; cần tính đúng mốc. <a href="07-rang-buoc-va-no.html">F07 về lịch nợ và phí</a></p>
+<h2 id="muc-f16-03-kiem-muc-dem-truoc-khi-chon"><span id="f16.03" class="heading-code" aria-hidden="true"></span>F16.03 · Kiểm mức đệm trước khi chọn</h2>
+<p>Ngày 10 có 120 sẵn, cần giữ 30 cho vận hành. Chỉ có 90 để trả hóa đơn, thiếu 8 nếu muốn thanh toán 98. Có thể chỉ vay phần thiếu khi hợp đồng cho phép. Phí cố định có thể khiến tỷ lệ trên khoản nhỏ cao hơn, nên tính bằng tiền thay vì nhân tỷ lệ của số vay lớn. Nếu thanh toán sớm không đủ bằng chứng hoặc có tranh chấp về hóa đơn, xác minh trước khi sắp tiền.</p>
+<h3 id="muc-bai-f16-e1-thay-doi-ngay-tra-binh-thuong"><span id="f16-e1" class="heading-code" aria-hidden="true"></span>Bài F16-E1 · Thay đổi ngày trả bình thường</h3>
+<p>Giữ ưu đãi 2% ngày 10 nhưng hạn thường là ngày 40. Tính tỷ lệ khoảng chờ và quy đổi đơn theo 365 ngày.</p>
+<details>
+<summary>Lời giải F16-E1</summary>
+<p>Tỷ lệ khoảng chờ vẫn 2/98 ≈ 2,04%, nhưng kéo 30 ngày. Quy đổi đơn là <code>(2/98)×365/30 ≈ 24,83%</code> mỗi năm. Lượng tiền tiết kiệm danh nghĩa vẫn 2 theo giả định. So phương án tiền theo ngày thực.</p>
+</details>
+<h3 id="muc-bai-f16-e2-nguon-bo-sung-tro-nen-dat-hon"><span id="f16-e2" class="heading-code" aria-hidden="true"></span>Bài F16-E2 · Nguồn bổ sung trở nên đắt hơn</h3>
+<p>Chi phí vay và phí tăng lên 2,20, trả ở ngày 30. Bỏ qua ràng buộc khác. So trả sớm qua vay với trả thường.</p>
+<details>
+<summary>Lời giải F16-E2</summary>
+<p>Trả sớm thông qua vay 98 dẫn đến nghĩa vụ tổng 100,20 ngày 30. Trả theo hạn 100 thấp hơn 0,20 trong mô hình. Kiểm các yếu tố có thể đảo kết luận, như phí thực tế, khả năng được chiết và lịch tiền.</p>
+</details>
+<h3 id="muc-bai-f16-e3-dem-bi-dung-cho-khoan-khac"><span id="f16-e3" class="heading-code" aria-hidden="true"></span>Bài F16-E3 · Đệm bị dùng cho khoản khác</h3>
+<p>Ngày 10 có 120 nhưng thêm một nghĩa vụ 5 phải trả trước khi trả hóa đơn. Tính số cần bổ sung nếu muốn giữ đệm 30.</p>
+<details>
+<summary>Lời giải F16-E3</summary>
+<p>Sau nghĩa vụ 5 còn 115; giữ 30 thì có 85 để dùng. Cần 98 − 85 = 13 đúng ngày. Cập nhật cả lịch hoàn nguồn bổ sung ngày 30 và kiểm tiền thực có sẵn theo <a href="05-von-luu-dong.html">F05</a>.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="15-ngoai-te-va-lich-thanh-toan.html">Đọc trước · F15 · Ngoại tệ, khoản thu bù và lịch thanh toán</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Tài chính ứng dụng</footer>
+</body>
+</html>
