@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="M11 · Đọc lại một thử nghiệm đặt chỗ sau lỗi ghi nhận · Marketing thực hành · Thư viện sách tiếng Việt">
+  <title>M11 · Đọc lại một thử nghiệm đặt chỗ sau lỗi ghi nhận · Marketing thực hành</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Marketing thực hành</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#m11.01">M11.01 · Đặt log vào đúng thứ tự</a></li><li class="h2"><a href="#m11.02">M11.02 · Viết điều có thể kết luận</a></li><li class="h2"><a href="#m11.03">M11.03 · Tái kiểm ở lớp không dùng log lỗi</a></li><li class="h3"><a href="#m11-e1">Bài M11-E1 · Giữ đúng cửa sổ</a></li><li class="h3"><a href="#m11-e2">Bài M11-E2 · Từ mở sang đặt chỗ</a></li><li class="h3"><a href="#m11-e3">Bài M11-E3 · Viết tóm tắt hai câu</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần V · Tình huống liên môn</p><h1>M11 · Đọc lại một thử nghiệm đặt chỗ sau lỗi ghi nhận</h1></header>
+        <p><strong>Đầu ra.</strong> Sửa số đếm thử nghiệm, trình bày khoảng bất định và viết yêu cầu cho lượt đo tiếp. Xem <a href="../lo-trinh.html#tinh-huong-chung">hồ sơ chung thư viện Mộc</a>. Chỉ số chính là <strong>người đã mở trang chi tiết trong vòng 30 phút sau gán</strong>. Đây là nhóm thử nghiệm, khác với lô 20 lượt có thanh toán trong sổ kế toán.</p>
+<h2 id="muc-m11-01-dat-log-vao-dung-thu-tu"><span id="m11.01" class="heading-code" aria-hidden="true"></span>M11.01 · Đặt log vào đúng thứ tự</h2>
+<p>Nhóm gán ngẫu nhiên 400 người mỗi nhánh có dữ liệu hoạt động theo giả định bài. A dùng mô tả cũ, B hiển thị thêm số chỗ. Bảng A có 64 người hợp lệ. Bảng B thô ghi 92 dòng: 8 dòng gửi lại cùng mã, 4 ngoài cửa sổ và 80 dòng còn lại của 80 người khác nhau. Vết thời gian đã được đối chiếu. Đếm <code>event_id</code> sau kiểm tính hợp lệ và đếm người theo định nghĩa. Nhân viên phát hiện một báo cáo nhầm gọi 92 dòng là 92 người.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Cách đọc</th>
+<th style="text-align:right">A</th>
+<th style="text-align:right">B</th>
+<th style="text-align:right">Chênh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nhầm lấy dòng thô B làm số người</td>
+<td style="text-align:right">64/400 = 16%</td>
+<td style="text-align:right">92/400 = 23%</td>
+<td style="text-align:right">+7 điểm</td>
+</tr>
+<tr>
+<td>Theo người đủ điều kiện và cửa sổ</td>
+<td style="text-align:right">64/400 = 16%</td>
+<td style="text-align:right">80/400 = 20%</td>
+<td style="text-align:right">+4 điểm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dùng mã đã được phép ghi và phạm vi đo đã chọn. Xem <a href="10-dac-ta-su-kien.html">M10</a> về hợp đồng sự kiện và <a href="../web-va-ung-dung/11-dat-cho-dung-cho.html">W11</a> về sự khác nhau giữa gửi lại và thay đổi trạng thái.</p>
+<h2 id="muc-m11-02-viet-dieu-co-the-ket-luan"><span id="m11.02" class="heading-code" aria-hidden="true"></span>M11.02 · Viết điều có thể kết luận</h2>
+<p>Với mô hình hai tỷ lệ độc lập, sai số chuẩn của chênh là <code>sqrt((0,16×0,84 + 0,20×0,80)/400)</code> ≈ 0,02713. Khoảng 95% thô cho chênh +0,04 là khoảng −1,32 đến +9,32 điểm phần trăm. Giá trị ước là 16 người mở thêm trong 400 người B nếu phân nhóm và phép đo đáng tin. Đây là lượt mở trang theo người, chưa chứng minh số chỗ đã xác nhận, đã trả tiền hay đã sử dụng tăng.</p>
+<p>Trong thử nghiệm thật, kiểm lỗi đo theo nhánh, độ đủ của cửa sổ và định nghĩa mẫu số trước khi dùng khoảng. Ví dụ này chỉ minh họa việc sửa số và tính khoảng. Muốn chốt triển khai, áp ngưỡng hữu ích và kiểm các chỉ số bảo vệ từ kế hoạch, chẳng hạn tỷ lệ xác nhận khi còn chỗ hoặc tỷ lệ hủy. <a href="https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/diffprop.htm">NIST về xấp xỉ chuẩn cho chênh hai tỷ lệ</a></p>
+<h2 id="muc-m11-03-tai-kiem-o-lop-khong-dung-log-loi"><span id="m11.03" class="heading-code" aria-hidden="true"></span>M11.03 · Tái kiểm ở lớp không dùng log lỗi</h2>
+<p>Đối chiếu mẫu thao tác với nguồn độc lập như log trả trang chi tiết, bản ghi gán và mã hành vi được phép giữ. Một trang trả thành công vẫn cần kiểm có khớp định nghĩa “nội dung đã mở” hay không. Chốt báo cáo mọi người đều đủ cửa sổ. Nếu còn thiếu dữ liệu ở một nhánh, nêu giới hạn, đánh giá ảnh hưởng và sửa công cụ trước lần thử tiếp. <a href="09-co-mau-va-quy-tac-dung.html">Đọc M09 về cỡ mẫu và quy tắc dừng</a></p>
+<h3 id="muc-bai-m11-e1-giu-dung-cua-so"><span id="m11-e1" class="heading-code" aria-hidden="true"></span>Bài M11-E1 · Giữ đúng cửa sổ</h3>
+<p>Nếu bốn dòng ngoài cửa sổ đều thuộc bốn người chưa mở trước đó, tổng người mở trong cả ngày của B có thể là bao nhiêu trong phạm vi dữ kiện?</p>
+<details>
+<summary>Lời giải M11-E1</summary>
+<p>Nếu tất cả bốn dòng vẫn hợp lệ trong cửa sổ ngày đang định nghĩa, có 84 người mở trong ngày. Chỉ số 30 phút giữ 80. Hai câu hỏi cần ghi mẫu số, cửa sổ và mốc gán ngay trong tên chỉ tiêu hoặc chú thích.</p>
+</details>
+<h3 id="muc-bai-m11-e2-tu-mo-sang-dat-cho"><span id="m11-e2" class="heading-code" aria-hidden="true"></span>Bài M11-E2 · Từ mở sang đặt chỗ</h3>
+<p>B có 80 người mở và 20 đặt chỗ trong báo cáo nhóm. Sổ kế toán của ngày cũng có 20 lượt đã nộp. Có thể dùng hai số 20 thay nhau không?</p>
+<details>
+<summary>Lời giải M11-E2</summary>
+<p>So phạm vi: một số nằm trong nhánh B, theo người hoặc lượt đặt tùy hợp đồng. Số còn lại là lô thu qua cổng, có thể gồm nhánh khác và người ngoài thử nghiệm. Muốn đối chiếu, cần mối nối được phép sử dụng, cửa sổ và trạng thái thống nhất. <a href="../ke-toan-thuc-hanh/11-dat-cho-va-nhan-truoc.html">K11 về lô thu qua cổng</a></p>
+</details>
+<h3 id="muc-bai-m11-e3-viet-tom-tat-hai-cau"><span id="m11-e3" class="heading-code" aria-hidden="true"></span>Bài M11-E3 · Viết tóm tắt hai câu</h3>
+<p>Nêu kết quả sau đối chiếu và nêu một việc cần làm trước khi quyết định mở rộng.</p>
+<details>
+<summary>Lời giải M11-E3</summary>
+<p>“Sau khi loại lượt lặp và phần ngoài cửa sổ, tỷ lệ mở chi tiết là 20% ở B và 16% ở A, chênh ước +4 điểm với khoảng 95% thô từ −1,32 đến +9,32 điểm. Trước khi mở rộng, kiểm tỷ lệ xác nhận thành công và hủy theo nhóm đã gán, rồi đối chiếu với ngưỡng quyết định đã đặt.”</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="10-dac-ta-su-kien.html">Đọc trước · M10 · Đặc tả sự kiện, phễu và kiểm dữ liệu đo</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Marketing thực hành</footer>
+</body>
+</html>

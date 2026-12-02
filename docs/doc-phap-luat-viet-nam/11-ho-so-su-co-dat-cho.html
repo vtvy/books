@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="L11 · Hồ sơ sự cố đặt chỗ và dữ liệu người dùng · Thực hành đọc pháp luật Việt Nam · Thư viện sách tiếng Việt">
+  <title>L11 · Hồ sơ sự cố đặt chỗ và dữ liệu người dùng · Thực hành đọc pháp luật Việt Nam</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành đọc pháp luật Việt Nam</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#l11.01">L11.01 · Một buổi sáng có hai vấn đề</a></li><li class="h2"><a href="#l11.02">L11.02 · Đọc hai nhóm nghĩa vụ theo câu hỏi</a></li><li class="h2"><a href="#l11.03">L11.03 · Một phiếu ra quyết định có mức chắc chắn</a></li><li class="h3"><a href="#l11-e1">Bài L11-E1 · Số email có phải số giao dịch</a></li><li class="h3"><a href="#l11-e2">Bài L11-E2 · Câu kết luận quá sớm</a></li><li class="h3"><a href="#l11-e3">Bài L11-E3 · Tính thử với giả định rõ</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần V · Tình huống liên môn</p><h1>L11 · Hồ sơ sự cố đặt chỗ và dữ liệu người dùng</h1></header>
+        <p><strong>Đầu ra.</strong> Lập hai nhật ký xử lý từ <a href="../lo-trinh.html#tinh-huong-chung">đợt đặt chỗ của thư viện Mộc</a>. Tách việc cung cấp dịch vụ khỏi đánh giá sự cố dữ liệu. Bài pháp luật dùng tình huống giả định, đối chiếu nguồn ngày 02/12/2026.</p>
+<h2 id="muc-l11-01-mot-buoi-sang-co-hai-van-de"><span id="l11.01" class="heading-code" aria-hidden="true"></span>L11.01 · Một buổi sáng có hai vấn đề</h2>
+<p>Ngày 2, một người dùng báo nhận hai email xác nhận cho cùng một khung. Nhật ký giao dịch đang được rà để xác định đặt chỗ có bị ghi hai lần không. Cùng ngày, nhóm thấy liên kết bảng chứa tên và email người đặt có quyền đọc từ bên ngoài lúc 09:10. Quyền được thu hồi lúc 09:18. Chưa có chứng cứ về ai đã mở hoặc tải bảng. Lập nhật ký riêng cho mỗi vấn đề và giữ mã chứng cứ thay vì chuyển tiếp bảng có thông tin cá nhân.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Vấn đề</th>
+<th>Đã xác định</th>
+<th>Cần xác minh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xác nhận đặt chỗ</td>
+<td>Người dùng báo nhận hai email</td>
+<td>Có một hay hai bản ghi đặt chỗ, điều khoản và mã giao dịch nào được xác nhận</td>
+</tr>
+<tr>
+<td>Phạm vi dữ liệu</td>
+<td>Quyền đọc bên ngoài được phát hiện và đã thu hồi</td>
+<td>Khoảng thời gian liên kết mở, danh tính và lượt truy cập, loại dữ liệu, phát hiện vi phạm theo hồ sơ</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="muc-l11-02-doc-hai-nhom-nghia-vu-theo-cau-hoi"><span id="l11.02" class="heading-code" aria-hidden="true"></span>L11.02 · Đọc hai nhóm nghĩa vụ theo câu hỏi</h2>
+<p>Với giao kết dịch vụ, kiểm nội dung người dùng đã xem, lựa chọn xác nhận và khả năng tải lại đúng phiên bản. Theo vụ việc, kiểm có khoản thu hay hoàn nào cần xử lý, giữ đủ chứng từ để biết ai thực hiện bước nào. Xem <a href="09-giao-dich-tu-xa.html">L09 về giao dịch từ xa</a>. Hệ thống đặt chỗ có thể gửi thông báo lặp dù giao dịch chỉ ghi một lần, nên thu cả log nghiệp vụ và bản người dùng nhận.</p>
+<p>Với dữ liệu, xác định vai trò theo luồng xử lý, quyền của người nhận và các điều kiện làm phát sinh nghĩa vụ. Điều 23 Luật Bảo vệ dữ liệu cá nhân quy định khoản thời hạn và nghĩa vụ theo vai trò, phát hiện hành vi và tác động thuộc điều khoản. Giữ mốc 09:10 và 09:18 là hai sự kiện khác nhau. Nếu đánh giá có căn cứ xác định nghĩa vụ thông báo, ghi thời điểm phát hiện theo điều khoản, cơ quan, cách thông báo và nguồn chứng minh. <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/91qh.signed.pdf#page=13">Luật Bảo vệ dữ liệu cá nhân, Điều 23</a> · <a href="https://vanban.chinhphu.vn/?docid=216387&amp;pageid=27160&amp;typegroupid=4">Nghị định 356/2025/NĐ-CP</a></p>
+<h2 id="muc-l11-03-mot-phieu-ra-quyet-dinh-co-muc-chac-chan"><span id="l11.03" class="heading-code" aria-hidden="true"></span>L11.03 · Một phiếu ra quyết định có mức chắc chắn</h2>
+<p>Phiếu gồm hiện tượng, người xử lý, căn cứ có ngày, việc đã làm, dữ liệu thiếu, hạn rà lại và người có thẩm quyền quyết định. Tài liệu gốc được giữ có phân quyền. Bản làm việc dùng mã đặt chỗ và che thông tin cần bảo vệ. Dựng phần liên lạc cho khách từ tình trạng giao dịch đã xác minh, có bước liên hệ riêng thay vì đưa tên hoặc email vào báo cáo mở. <a href="../tieng-anh-va-ielts/13-thong-bao-thay-doi-dat-cho.html">E13</a> tập cách chuyển nội dung đã kiểm sang lời nhắn.</p>
+<h3 id="muc-bai-l11-e1-so-email-co-phai-so-giao-dich"><span id="l11-e1" class="heading-code" aria-hidden="true"></span>Bài L11-E1 · Số email có phải số giao dịch</h3>
+<p>Hai email cùng nhắc một mã đặt. Cần giữ gì trước khi xác nhận khách chỉ có một lượt?</p>
+<details>
+<summary>Lời giải L11-E1</summary>
+<p>Giữ hai email và thời điểm gửi, kiểm mã đặt, trạng thái trong sổ và mã giao dịch thanh toán nếu có. Đối chiếu sổ thao tác với hạn mức của khung để biết có lần tạo lặp hay chỉ gửi lặp. Khi hồ sơ đủ, thông báo đúng số lượt và hướng xử lý. <a href="../web-va-ung-dung/11-dat-cho-dung-cho.html">W11 về bất biến đặt chỗ</a></p>
+</details>
+<h3 id="muc-bai-l11-e2-cau-ket-luan-qua-som"><span id="l11-e2" class="heading-code" aria-hidden="true"></span>Bài L11-E2 · Câu kết luận quá sớm</h3>
+<p>Một báo cáo nội bộ ghi “09:18 toàn bộ bảng đã bị tải xuống”. Chỉ ra cần sửa phần nào.</p>
+<details>
+<summary>Lời giải L11-E2</summary>
+<p>09:18 chỉ xác nhận việc thu hồi quyền theo đề bài. Lời viết phù hợp hơn là “Phát hiện quyền đọc bên ngoài lúc 09:10 và thu hồi lúc 09:18; đang kiểm lượt truy cập và tải xuống”. Giữ loại quyền và nguồn log để truy vết, rồi tiếp tục đánh giá nghĩa vụ và mức tác động.</p>
+</details>
+<h3 id="muc-bai-l11-e3-tinh-thu-voi-gia-dinh-ro"><span id="l11-e3" class="heading-code" aria-hidden="true"></span>Bài L11-E3 · Tính thử với giả định rõ</h3>
+<p>Giả sử sau khi xác minh, báo cáo kết luận đơn vị thuộc vai trò và điều kiện thông báo của khoản 1 Điều 23, phát hiện hành vi lúc 09:10 ngày 02/12. Tính mốc 72 giờ theo cùng múi giờ.</p>
+<details>
+<summary>Lời giải L11-E3</summary>
+<p>Mốc là 09:10 ngày 05/12. Thời hạn phát sinh theo giả định đã cho, không lấy giờ thu hồi 09:18 để tính. Khi làm thật, người phụ trách kiểm cả vai trò, mốc phát hiện, căn cứ tác động và kênh gửi thông báo theo quy định áp dụng. Ghi người duyệt, thời điểm gửi và bằng chứng tiếp nhận.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="10-quyen-tac-gia-va-tu-lieu.html">Đọc trước · L10 · Quyền tác giả và hồ sơ tư liệu khi xuất bản</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành đọc pháp luật Việt Nam</footer>
+</body>
+</html>

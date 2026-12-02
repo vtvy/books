@@ -65,6 +65,12 @@
       "title": "E12 · Listening: nghe sửa thông tin và loại phương án nhiễu",
       "group": "Phần V · Tra cứu chuyên sâu",
       "answers": 3
+    },
+    {
+      "id": "13-thong-bao-thay-doi-dat-cho",
+      "title": "E13 · Thông báo thay đổi, xác nhận và hẹn cập nhật",
+      "group": "Phần VI · Tình huống liên môn",
+      "answers": 3
     }
   ],
   "assets": [

@@ -55,9 +55,16 @@
       "title": "W10 · Bộ nhớ đệm HTTP và kiểm tra phiên bản đọc",
       "group": "Phần IV · Tra cứu chuyên sâu",
       "answers": 3
+    },
+    {
+      "id": "11-dat-cho-dung-cho",
+      "title": "W11 · Đặt chỗ đồng thời và kiểm bất biến",
+      "group": "Phần V · Tình huống liên môn",
+      "answers": 3
     }
   ],
   "assets": [
-    "lab/w08-dong-bo.py"
+    "lab/w08-dong-bo.py",
+    "lab/w11-dat-cho.py"
   ]
 }
