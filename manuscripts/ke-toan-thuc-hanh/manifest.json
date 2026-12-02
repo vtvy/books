@@ -85,6 +85,12 @@
       "title": "K15 · Trả trước, chi phí dồn tích và bút toán đảo",
       "group": "Phần IX · Xử lý khi điều kiện thay đổi",
       "answers": 3
+    },
+    {
+      "id": "16-phan-bo-chi-phi-theo-hoat-dong",
+      "title": "K16 · Phân bổ chi phí chung theo hoạt động",
+      "group": "Phần X · Đọc dữ liệu và kiểm phương án",
+      "answers": 3
     }
   ]
 }

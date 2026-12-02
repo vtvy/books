@@ -85,6 +85,12 @@
       "title": "L15 · Phụ lục hợp đồng và hồ sơ thay đổi phạm vi",
       "group": "Phần IX · Xử lý khi điều kiện thay đổi",
       "answers": 3
+    },
+    {
+      "id": "16-chuyen-du-lieu-cho-nha-cung-cap",
+      "title": "L16 · Chuyển dữ liệu cho nhà cung cấp và kiểm mục đích",
+      "group": "Phần X · Đọc dữ liệu và kiểm phương án",
+      "answers": 3
     }
   ]
 }

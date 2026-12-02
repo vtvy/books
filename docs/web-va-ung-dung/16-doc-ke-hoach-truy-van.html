@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W16 · Đọc kế hoạch truy vấn và chọn chỉ mục · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W16 · Đọc kế hoạch truy vấn và chọn chỉ mục · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#w16.01">W16.01 · Ghi rõ đường đọc</a></li><li class="h2"><a href="#w16.02">W16.02 · So kế hoạch với mẫu có cùng kết quả</a></li><li class="h2"><a href="#w16.03">W16.03 · Đo thay vì chỉ thấy chữ SEARCH</a></li><li class="h3"><a href="#w16-e1">Bài W16-E1 · Bỏ qua cột phụ</a></li><li class="h3"><a href="#w16-e2">Bài W16-E2 · Thêm cột cần hiển thị</a></li><li class="h3"><a href="#w16-e3">Bài W16-E3 · Kiểm biên cuối và phạm vi</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần X · Đọc dữ liệu và kiểm phương án</p><h1>W16 · Đọc kế hoạch truy vấn và chọn chỉ mục</h1></header>
+        <p><strong>Đầu ra.</strong> Chạy một truy vấn trên dữ liệu mô phỏng, đối chiếu kết quả trước và sau chỉ mục, rồi giải thích chi phí nào đã đổi. Bài dùng SQLite và màn hình danh sách của <a href="09-phan-trang-va-con-tro.html">W09</a>.</p>
+<h2 id="muc-w16-01-ghi-ro-duong-doc"><span id="w16.01" class="heading-code" aria-hidden="true"></span>W16.01 · Ghi rõ đường đọc</h2>
+<p>Danh sách của chi nhánh A cần khung trong một khoảng thời gian, sắp theo lúc bắt đầu và mã khung. Biên đầu có lấy, biên cuối không lấy theo <a href="13-mui-gio-va-ranh-gioi.html">W13</a>. Giờ trong cơ sở dữ liệu là thời điểm đã chuẩn hóa thành số nguyên. Mã chi nhánh trong truy vấn lấy từ phạm vi máy chủ đã xác minh.</p>
+<pre><code class="language-sql">CREATE TABLE slot (
+    slot_id TEXT PRIMARY KEY NOT NULL,
+    branch_id TEXT NOT NULL,
+    starts_at INTEGER NOT NULL,
+    capacity INTEGER NOT NULL
+);
+
+SELECT slot_id, starts_at
+FROM slot
+WHERE branch_id = :branch
+  AND starts_at &gt;= :start
+  AND starts_at &lt; :end
+ORDER BY starts_at, slot_id
+LIMIT :page_size;
+</code></pre>
+<p>Với dữ liệu lớn hơn, chỉ chiếu trường cần cho danh sách. Nếu trang cần mở chi tiết, tách quyết định quyền và nội dung trả về của luồng chi tiết. Việc giảm số cột giúp một chỉ mục có thể bao phủ đường đọc, nhưng cần đo cả truy vấn thật và thao tác ghi.</p>
+<h2 id="muc-w16-02-so-ke-hoach-voi-mau-co-cung-ket-qua"><span id="w16.02" class="heading-code" aria-hidden="true"></span>W16.02 · So kế hoạch với mẫu có cùng kết quả</h2>
+<p>Dùng <code>EXPLAIN QUERY PLAN</code> trước câu SELECT. Ban đầu, với bảng mô phỏng chưa có chỉ mục phù hợp, SQLite có thể ghi <code>SCAN slot</code> và bước sắp xếp trong cây tạm cho ORDER BY. Sau đó tạo chỉ mục:</p>
+<pre><code class="language-sql">CREATE INDEX slot_branch_start_id
+    ON slot (branch_id, starts_at, slot_id);
+</code></pre>
+<p>Cột đầu đi theo điều kiện bằng chi nhánh. Trong một chi nhánh, thứ tự hai cột sau khớp khoảng giờ và cách sắp của truy vấn. Với hai cột được trả trong bài, kế hoạch có thể dùng chỉ mục bao phủ và không cần mở hàng bảng. Cách mô tả và lựa chọn kế hoạch có thể đổi theo phiên bản, thống kê và dữ liệu. Đọc ý nghĩa, đừng viết ứng dụng phụ thuộc vào chuỗi mô tả cố định. <a href="https://www.sqlite.org/eqp.html">SQLite về EXPLAIN QUERY PLAN</a> · <a href="https://www.sqlite.org/queryplanner.html">SQLite về chỉ mục nhiều cột</a></p>
+<h2 id="muc-w16-03-do-thay-vi-chi-thay-chu-search"><span id="w16.03" class="heading-code" aria-hidden="true"></span>W16.03 · Đo thay vì chỉ thấy chữ SEARCH</h2>
+<p>Giữ cùng bộ dữ liệu và các đầu vào đầu trang, cuối khoảng và chi nhánh ít/nhiều khung. So danh sách ID, thời gian và mức sử dụng ghi. Chạy nhiều lần vì lần đầu có thể đọc ổ đĩa, lần sau dùng cache. Kiểm thêm dung lượng chỉ mục và thời gian nhập dữ liệu. Một bảng nhỏ có thể quét nhanh hơn trong thực tế. Chỉ giữ chỉ mục nếu giúp đường đọc cần thiết với chi phí vận hành chấp nhận được.</p>
+<h3 id="muc-bai-w16-e1-bo-qua-cot-phu"><span id="w16-e1" class="heading-code" aria-hidden="true"></span>Bài W16-E1 · Bỏ qua cột phụ</h3>
+<p>Trong cùng chi nhánh, hai khung đều ở thời điểm 150. Màn hình sắp chỉ theo thời điểm. Điểm nào cần sửa để kết quả có thứ tự ổn định?</p>
+<details>
+<summary>Lời giải W16-E1</summary>
+<p>Thêm khóa phân xử <code>slot_id</code> vào ORDER BY. Khi dùng con trỏ, mang cặp <code>(starts_at, slot_id)</code> để đi tiếp. Kiểm hai khung trùng giờ nằm qua biên trang và không bị bỏ hoặc lặp.</p>
+</details>
+<h3 id="muc-bai-w16-e2-them-cot-can-hien-thi"><span id="w16-e2" class="heading-code" aria-hidden="true"></span>Bài W16-E2 · Thêm cột cần hiển thị</h3>
+<p>Trang cần thêm <code>capacity</code>, chưa có trong chỉ mục. Có cần bỏ chỉ mục vì mất bao phủ không?</p>
+<details>
+<summary>Lời giải W16-E2</summary>
+<p>SQLite vẫn có thể dùng chỉ mục để tìm/sắp, rồi mở bảng lấy <code>capacity</code>. Xem kế hoạch và đo. Có thể thử thêm cột vào cuối chỉ mục nếu đường đọc lớn và lợi ích đáng kể; thêm cột tốn dung lượng và công ghi. Giữ ràng buộc quyền và kết quả giống nhau ở hai phiên bản.</p>
+</details>
+<h3 id="muc-bai-w16-e3-kiem-bien-cuoi-va-pham-vi"><span id="w16-e3" class="heading-code" aria-hidden="true"></span>Bài W16-E3 · Kiểm biên cuối và phạm vi</h3>
+<p>Khung A ở 100, 150 và 200; một khung B ở 150. Đọc A trong <code>[100, 200)</code>. Kết quả có bao nhiêu hàng?</p>
+<details>
+<summary>Lời giải W16-E3</summary>
+<p>Hai hàng A ở 100 và 150. A ở 200 bị loại bởi biên cuối, B bị loại do khác phạm vi. Chạy cùng bộ kiểm trước và sau chỉ mục. Một truy vấn nhanh hơn nhưng thêm hàng B hoặc lấy 200 vẫn sai nghiệp vụ.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="15-gui-thong-bao-tu-outbox.html">Đọc trước · W15 · Outbox, thử gửi lại và xử lý việc quá hạn</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>
