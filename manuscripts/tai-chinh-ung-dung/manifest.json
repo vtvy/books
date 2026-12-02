@@ -61,6 +61,12 @@
       "title": "F11 · Dòng tiền ba ngày và chi phí giữ mức đệm",
       "group": "Phần V · Tình huống liên môn",
       "answers": 3
+    },
+    {
+      "id": "12-lam-phat-va-suc-mua",
+      "title": "F12 · Lạm phát, sức mua và tính nhất quán của NPV",
+      "group": "Phần VI · Kiểm chứng và ra quyết định",
+      "answers": 3
     }
   ]
 }

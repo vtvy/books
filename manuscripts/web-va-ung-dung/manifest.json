@@ -61,6 +61,12 @@
       "title": "W11 · Đặt chỗ đồng thời và kiểm bất biến",
       "group": "Phần V · Tình huống liên môn",
       "answers": 3
+    },
+    {
+      "id": "12-truy-vet-khi-timeout",
+      "title": "W12 · Truy vết yêu cầu timeout và kết quả nghiệp vụ",
+      "group": "Phần VI · Kiểm chứng và ra quyết định",
+      "answers": 3
     }
   ],
   "assets": [

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W12 · Truy vết yêu cầu timeout và kết quả nghiệp vụ · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W12 · Truy vết yêu cầu timeout và kết quả nghiệp vụ · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#w12.01">W12.01 · Dùng đúng mã để hỏi đúng câu</a></li><li class="h2"><a href="#w12.02">W12.02 · Đi theo đường commit và đường phản hồi</a></li><li class="h2"><a href="#w12.03">W12.03 · Tách chỉ số mạng và chỉ số nghiệp vụ</a></li><li class="h3"><a href="#w12-e1">Bài W12-E1 · Khoảng thời gian không có bằng chứng</a></li><li class="h3"><a href="#w12-e2">Bài W12-E2 · Một dòng biến mất</a></li><li class="h3"><a href="#w12-e3">Bài W12-E3 · Tính tỷ lệ theo hai lớp</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần VI · Kiểm chứng và ra quyết định</p><h1>W12 · Truy vết yêu cầu timeout và kết quả nghiệp vụ</h1></header>
+        <p><strong>Đầu ra.</strong> Dựng dòng thời gian từ gateway, dịch vụ và worker. Từ đó xác định yêu cầu nào hết hạn, đặt chỗ nào đã ghi và bằng chứng nào còn thiếu. Bài tiếp nối <a href="11-dat-cho-dung-cho.html">W11</a>.</p>
+<h2 id="muc-w12-01-dung-dung-ma-de-hoi-dung-cau"><span id="w12.01" class="heading-code" aria-hidden="true"></span>W12.01 · Dùng đúng mã để hỏi đúng câu</h2>
+<p>Mã lần thử HTTP trả lời “yêu cầu mạng nào?”. Mã thao tác nghiệp vụ trả lời “khách đang yêu cầu ghi việc gì?”. Mã đặt chỗ trả lời “bản ghi nào đã hình thành?”. Một thao tác (P1) có thể đi qua hai lần thử có trace khác nhau và vẫn tạo đúng một B17. Trace gồm các span mô tả từng phần xử lý. ID trace và span giúp ghép log phù hợp trong cùng đường đi. Nếu worker xử lý sau qua hàng đợi, mang mã công việc và liên hệ nhân quả phù hợp. Với hai trace độc lập, có thể ghép bằng mã đã thiết kế hoặc liên kết span, thay vì sửa chung ID. <a href="https://opentelemetry.io/docs/specs/otel/trace/data-model/">OpenTelemetry, mô hình trace</a> · <a href="https://opentelemetry.io/docs/specs/otel/logs/data-model/">OpenTelemetry, mô hình log</a></p>
+<p>Giữ riêng thời điểm sự kiện và thời điểm hệ thống ghi nhận. Trong bài, các mốc đã được căn chỉnh về cùng một đồng hồ. Ở hệ thống phân tán, so lệch đồng hồ và dùng duration đo tại cùng tiến trình hoặc quan hệ cha–con trước khi đặt các mốc sát nhau. Dùng ID giả trong bài. Khi triển khai, chọn độ chi tiết và thời hạn giữ, không đưa nội dung yêu cầu, token hoặc dữ liệu người dùng vào log nếu không cần cho chẩn đoán.</p>
+<h2 id="muc-w12-02-di-theo-duong-commit-va-duong-phan-hoi"><span id="w12.02" class="heading-code" aria-hidden="true"></span>W12.02 · Đi theo đường commit và đường phản hồi</h2>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Mốc từ 10:00:00</th>
+<th>Nguồn</th>
+<th>Trace / thao tác</th>
+<th>Quan sát</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td>Gateway</td>
+<td>T1 / P1</td>
+<td>Nhận yêu cầu, hạn phản hồi 300 ms</td>
+</tr>
+<tr>
+<td>20 ms</td>
+<td>Dịch vụ</td>
+<td>T1 / P1</td>
+<td>Bắt đầu giao dịch</td>
+</tr>
+<tr>
+<td>140 ms</td>
+<td>Cơ sở dữ liệu</td>
+<td>T1 / P1</td>
+<td>Commit B17 và việc gửi xác nhận</td>
+</tr>
+<tr>
+<td>300 ms</td>
+<td>Gateway</td>
+<td>T1 / P1</td>
+<td>Hết thời gian chờ kết quả, trả 504</td>
+</tr>
+<tr>
+<td>500 ms</td>
+<td>Gateway</td>
+<td>T2 / P1</td>
+<td>Người dùng thử lại với cùng mã</td>
+</tr>
+<tr>
+<td>550 ms</td>
+<td>Dịch vụ</td>
+<td>T2 / P1</td>
+<td>Đọc B17 từ kết quả đã lưu, trả 200</td>
+</tr>
+<tr>
+<td>900 ms</td>
+<td>Worker</td>
+<td>Tác vụ J17 cho B17</td>
+<td>Xác nhận gửi email lần đầu</td>
+</tr>
+</tbody>
+</table></div>
+<p>504 cho biết gateway không nhận phản hồi kịp trong hệ thống mô phỏng; dòng commit cho biết tác động đã được ghi. Mốc 900 ms thuộc tác vụ nền và không giải thích trực tiếp vì sao phản hồi T1 không tới sau commit. Cần kiểm khoảng từ 140 tới 300, nguồn có thể gồm log gửi phản hồi, thời gian xử lý tiếp hoặc lỗi đường truyền. Sau đó xem điều kiện <a href="06-thao-tac-lap.html">retry cùng mã</a>.</p>
+<h2 id="muc-w12-03-tach-chi-so-mang-va-chi-so-nghiep-vu"><span id="w12.03" class="heading-code" aria-hidden="true"></span>W12.03 · Tách chỉ số mạng và chỉ số nghiệp vụ</h2>
+<p>Bảng theo mạng đếm hai yêu cầu, một 504 và một 200. Bảng đặt chỗ theo thao tác đếm một đặt thành công. Dùng tỷ lệ timeout theo yêu cầu để phát hiện trải nghiệm kém; dùng tỷ lệ trạng thái cuối theo thao tác để đánh giá nghiệp vụ. Ghi rõ nếu trạng thái cuối chưa biết do thiếu log hoặc sổ nghiệp vụ. Giữ một ma trận thời gian: trước commit, sau commit trước phản hồi, gửi lại, xử lý nền. Ở mỗi ca xác định đầu ra nhìn từ ba phía gồm khách, sổ nghiệp vụ và tác vụ đã phát.</p>
+<h3 id="muc-bai-w12-e1-khoang-thoi-gian-khong-co-bang-chung"><span id="w12-e1" class="heading-code" aria-hidden="true"></span>Bài W12-E1 · Khoảng thời gian không có bằng chứng</h3>
+<p>Cần kiểm khoảng nào để chẩn đoán T1? Có thể kết luận worker chậm gây 504 từ bảng không?</p>
+<details>
+<summary>Lời giải W12-E1</summary>
+<p>Kiểm đường sau commit khoảng 140–300 ms, và xem mốc ghi phản hồi, thời gian xử lý tại ứng dụng, kết nối hoặc cấu hình gateway. Worker gửi email ở 900 ms qua đường nền. Chưa có bằng chứng rằng nó nằm trên đường phản hồi T1, nên giữ câu đó dưới dạng giả thuyết nếu cấu hình về sau cho thấy có phụ thuộc.</p>
+</details>
+<h3 id="muc-bai-w12-e2-mot-dong-bien-mat"><span id="w12-e2" class="heading-code" aria-hidden="true"></span>Bài W12-E2 · Một dòng biến mất</h3>
+<p>Giả sử mất dòng commit và T2 cũng trả 504. Có được kết luận không đặt chỗ không?</p>
+<details>
+<summary>Lời giải W12-E2</summary>
+<p>Chưa đủ. Hai lần hết hạn là quan sát đường mạng. Kiểm sổ đặt chỗ và sổ thao tác bằng quyền phù hợp, tìm P1 và trạng thái đã ghi. Nếu hệ thống chưa xác nhận được, báo đang kiểm thay vì tạo yêu cầu mới khác mã. Bài kiểm còn cần xác định lý do thiếu log và nguồn nào đủ tin cậy để kết luận.</p>
+</details>
+<h3 id="muc-bai-w12-e3-tinh-ty-le-theo-hai-lop"><span id="w12-e3" class="heading-code" aria-hidden="true"></span>Bài W12-E3 · Tính tỷ lệ theo hai lớp</h3>
+<p>Trong 500 thao tác, có 540 yêu cầu mạng và 45 timeout. Sau đối chiếu, 475 thao tác có bản ghi thành công, 20 thất bại và 5 chưa rõ. Tính hai chỉ số và giải thích 5 bản chưa rõ.</p>
+<details>
+<summary>Lời giải W12-E3</summary>
+<p>Tỷ lệ timeout theo mạng là 45/540 ≈ 8,33%. Tỷ lệ thành công xác nhận trên toàn bộ thao tác là 475/500 = 95%. Báo thêm 1% chưa rõ. Trong số các thao tác đã biết, 475/495 ≈ 95,96%, trả lời câu hỏi khác. Giữ 5 bản chưa rõ trong báo cáo, mở phiếu đối chiếu và cập nhật khi có bằng chứng.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="11-dat-cho-dung-cho.html">Đọc trước · W11 · Đặt chỗ đồng thời và kiểm bất biến</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>

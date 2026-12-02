@@ -83,3 +83,16 @@ Thư viện Mộc là một đơn vị giả định có phòng học đặt the
 4. [L11 · Tách hồ sơ đặt chỗ khỏi sự cố dữ liệu](doc-phap-luat-viet-nam/11-ho-so-su-co-dat-cho.html)
 5. [M11 · Tính lại thử nghiệm khi sự kiện được gửi lặp](marketing-thuc-hanh/11-doc-lai-thu-nghiem-dat-cho.html)
 6. [E13 · Viết thông báo thay đổi và hẹn cập nhật bằng tiếng Anh](tieng-anh-va-ielts/13-thong-bao-thay-doi-dat-cho.html)
+
+<a id="kiem-chung"></a>
+
+## Kiểm chứng và ra quyết định
+
+Trong đợt này, thử ghi một kết luận, một dòng bằng chứng và một điều kiện có thể làm thay đổi kết luận. So lời giải sau khi tự làm.
+
+- [W12 · Truy vết timeout và kết quả nghiệp vụ](web-va-ung-dung/12-truy-vet-khi-timeout.html)
+- [K12 · Điều chỉnh sổ với chứng từ và dấu vết](ke-toan-thuc-hanh/12-dieu-chinh-co-dau-vet.html)
+- [F12 · So dòng tiền danh nghĩa và thực](tai-chinh-ung-dung/12-lam-phat-va-suc-mua.html)
+- [L12 · Lập hồ sơ tiếp nhận và thương lượng](doc-phap-luat-viet-nam/12-tiep-nhan-va-thuong-luong.html)
+- [M12 · Kiểm hiệu quả khác nhau theo thiết bị](marketing-thuc-hanh/12-tac-dong-theo-phan-khuc.html)
+- [E14 · Viết overview và kiểm đơn vị số liệu](tieng-anh-va-ielts/14-writing-so-lieu-va-overview.html)
