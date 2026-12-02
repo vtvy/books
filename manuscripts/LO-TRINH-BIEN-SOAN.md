@@ -52,6 +52,8 @@ Mỗi chương dưới đây có thể đọc độc lập sau phần nền củ
 - [Kế toán · Đối soát cổng thanh toán](ke-toan-thuc-hanh/09-doi-soat-kenh-thanh-toan.html)
 - [Kế toán · Tuổi nợ và ước tính tổn thất](ke-toan-thuc-hanh/10-tuoi-no-va-uoc-tinh.html)
 - [Tài chính · NPV, IRR và giá trị hằng năm](tai-chinh-ung-dung/09-irr-va-gia-tri-hang-nam.html)
+- [Tài chính · Giá trị kỳ vọng và mức đệm tiền](tai-chinh-ung-dung/10-gia-tri-ky-vong-va-rui-ro.html)
 - [Pháp luật · Hồ sơ giao dịch từ xa](doc-phap-luat-viet-nam/09-giao-dich-tu-xa.html)
+- [Pháp luật · Quyền tác giả và hồ sơ tư liệu](doc-phap-luat-viet-nam/10-quyen-tac-gia-va-tu-lieu.html)
 - [Marketing · Cỡ mẫu và quy tắc dừng](marketing-thuc-hanh/09-co-mau-va-quy-tac-dung.html)
 - [Tiếng Anh và IELTS · Reading theo ý chính và quan điểm](tieng-anh-va-ielts/11-reading-matching-headings.html)
