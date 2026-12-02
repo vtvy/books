@@ -27,3 +27,14 @@ Mỗi cuốn giữ nguyên địa chỉ các chương nền và thêm các chư�
 4. **Pháp luật.** Tra văn bản theo ngày, xử lý hồ sơ giao dịch, đối chiếu trách nhiệm và mô phỏng sự cố dữ liệu.
 5. **Marketing.** Thiết kế mẫu nghiên cứu, đọc hiệu quả tăng thêm và phân tích nhóm người dùng quay lại.
 6. **Tiếng Anh và IELTS.** Luyện theo cụm và diễn ngôn, làm bài tích hợp và phân tích các bản sửa bằng tiêu chí.
+
+### Sáu bài tổng hợp
+
+Sau các chương chuyên sâu, dùng bài tổng hợp để tự làm một hồ sơ đầu cuối rồi đối chiếu lời giải. Mỗi bài có dữ liệu và kết quả để người khác kiểm lại.
+
+- [Web và ứng dụng · Lần theo một lượt đồng bộ bị ngắt](web-va-ung-dung/08-lab-dong-bo.html)
+- [Kế toán · Đối chiếu và sửa bộ số nháp](ke-toan-thuc-hanh/08-lab-doi-chieu.html)
+- [Tài chính · Quyết định theo giá trị và lịch tiền](tai-chinh-ung-dung/08-lab-quyet-dinh.html)
+- [Pháp luật · Dựng một hồ sơ giao dịch điện tử](doc-phap-luat-viet-nam/08-lab-ho-so.html)
+- [Marketing · Đọc một thử nghiệm từ đầu đến cuối](marketing-thuc-hanh/08-lab-bao-cao-thu-nghiem.html)
+- [Tiếng Anh và IELTS · Tóm tắt, phản hồi và tự chữa](tieng-anh-va-ielts/10-lab-tom-tat-va-phan-hoi.html)

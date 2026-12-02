@@ -21,7 +21,7 @@ Lưu bản xuất gốc ở kho có phân quyền. Tạo bản làm việc để
 
 ### Bài L06-E1 · Một ảnh cắt mất đầu thư
 
-Ánh chụp màn hình nguyên câu “đồng ý”, không có tệp, ngày và danh tính. Nêu ba dữ kiện cần tìm.
+Ảnh chụp màn hình hiện câu “đồng ý”, thiếu tệp, ngày và danh tính. Nêu ba dữ kiện cần tìm.
 
 <details>
 <summary>Lời giải L06-E1</summary>

@@ -12,13 +12,13 @@ Dự kiến 50/50. Kết quả có 2.500 người đủ điều kiện ở khâu
 
 ## M06.03 · Tính phần tăng và nhìn giới hạn
 
-Trong bộ số sạch khác, mỗi nhánh có 2.500 người. A mở bài 250, B mở bài 300. Chênh tuyệt đối 12% − 10% = 2 điểm phần trăm; chênh tương đối 20%. Ước tính số mở tăng thêm trong 2.500 người B là 50. Với chi phí thử là 1,5 triệu và quy ước gán toàn bộ chi phí cho phần tăng của kỳ, tỷ lệ quan sát là 30 nghìn mỗi lượt mở tăng thêm. Khi chênh nhỏ hoặc khoảng bất định bao gồm 0, tỷ lệ chi phí trên kết quả tăng thêm kém ổn định. Ghi cả chi phí và khoảng kết quả thay vì coi một tỷ lệ là chắc chắn.
+Trong bộ số sạch khác, mỗi nhánh có 2.500 người. A có 250 người mở ít nhất một bài, B có 300. Chênh tuyệt đối 12% − 10% = 2 điểm phần trăm; chênh tương đối 20%. Ước tính B tăng thêm 50 người mở bài. Với chi phí thử là 1,5 triệu và quy ước gán toàn bộ chi phí cho phần tăng của kỳ, tỷ lệ quan sát là 30 nghìn mỗi người mở bài tăng thêm. Khi chênh nhỏ hoặc khoảng bất định bao gồm 0, tỷ lệ chi phí trên kết quả tăng thêm kém ổn định. Báo cáo cả chi phí và khoảng kết quả.
 
 Phần tăng thêm ước bằng chênh giữa nhóm thử với đối chứng phù hợp. Số lần mở được một kênh gán công lao cho thấy một quy tắc ghi nhận. Một người có thể tự mở bài dù không thấy nội dung kênh đó. [Google Ads, nghiên cứu Conversion Lift và nhóm giữ lại](https://support.google.com/google-ads/answer/12005564)
 
 ### Bài M06-E1 · Số quan sát và số tăng thêm
 
-A có 200 lượt mở từ 2.000 người. B có 360 từ 3.000, tỷ lệ khác nhau do thiết kế gán 40/60. Ước phần tăng ở B.
+A có 200 trong 2.000 người mở bài. B có 360 trong 3.000, cỡ nhóm khác nhau theo thiết kế gán 40/60. Ước phần tăng ở B.
 
 <details>
 <summary>Lời giải M06-E1</summary>
