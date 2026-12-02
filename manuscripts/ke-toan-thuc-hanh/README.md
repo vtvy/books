@@ -1,0 +1,5 @@
+## Làm quen với sổ sách
+
+Cuốn này theo một tháng của Kho giấy Mây, một tình huống giả định. Mọi số trong các bảng tính bằng **triệu đồng**. Bài tập dùng sổ kép quản trị và giả định bỏ qua thuế để người học theo dõi thời điểm ghi nhận. Khi áp dụng, tra chế độ kế toán đúng với loại chủ thể, kỳ và phương pháp tính thuế. [Thông tư 152/2025/TT-BTC về kế toán hộ và cá nhân kinh doanh](https://vanban.chinhphu.vn/?docid=216533&pageid=27160&typegroupid=6)
+
+Chuẩn bị bốn bảng trống: chứng từ, nhật ký, công nợ/tồn kho và đối chiếu ngân hàng. Đọc lần lượt rồi tự giải trước khi mở đáp án. Bài cuối yêu cầu giải thích vì sao một kỳ có lợi nhuận mà tiền từ hoạt động vẫn giảm.

@@ -1,0 +1,24 @@
+{
+  "chapters": [
+    {
+      "id": "01-chung-tu",
+      "title": "Từ chứng từ đến giao dịch",
+      "group": "Phần I · Ghi nhận"
+    },
+    {
+      "id": "02-but-toan",
+      "title": "Nợ, Có và sổ chi tiết",
+      "group": "Phần I · Ghi nhận"
+    },
+    {
+      "id": "03-doi-chieu",
+      "title": "Đối chiếu và khóa sổ cuối kỳ",
+      "group": "Phần II · Báo cáo"
+    },
+    {
+      "id": "04-bao-cao",
+      "title": "Đọc ba báo cáo từ cùng bộ số",
+      "group": "Phần II · Báo cáo"
+    }
+  ]
+}

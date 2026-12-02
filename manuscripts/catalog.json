@@ -18,5 +18,10 @@
     "slug": "web-va-ung-dung",
     "title": "Thực hành web và ứng dụng",
     "description": "Xây một ứng dụng ghi chép từ giao diện HTML đến dữ liệu, API, kiểm thử và triển khai."
+  },
+  {
+    "slug": "ke-toan-thuc-hanh",
+    "title": "Kế toán thực hành",
+    "description": "Đọc chứng từ, ghi sổ, khóa kỳ và hiểu các báo cáo qua một bộ số liệu xuyên suốt."
   }
 ]
