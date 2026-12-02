@@ -1,0 +1,37 @@
+{
+  "chapters": [
+    {
+      "id": "01-cau-va-cum",
+      "title": "Nền tảng câu, cụm từ và phát âm",
+      "group": "Phần I · Xây nền"
+    },
+    {
+      "id": "02-listening",
+      "title": "Listening · nghe để ghi đúng thông tin",
+      "group": "Phần II · Bốn kỹ năng"
+    },
+    {
+      "id": "03-reading",
+      "title": "Reading · tìm chính xác bằng chứng",
+      "group": "Phần II · Bốn kỹ năng"
+    },
+    {
+      "id": "04-writing",
+      "title": "Writing · tổ chức dữ kiện và lập luận",
+      "group": "Phần II · Bốn kỹ năng"
+    },
+    {
+      "id": "05-speaking",
+      "title": "Speaking · nói đủ ý và dễ hiểu",
+      "group": "Phần II · Bốn kỹ năng"
+    },
+    {
+      "id": "06-ke-hoach-luyen",
+      "title": "Chẩn đoán và luyện theo lỗi",
+      "group": "Phần III · Tự học"
+    }
+  ],
+  "assets": [
+    "audio/thu-vien-01.wav"
+  ]
+}
