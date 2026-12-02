@@ -57,6 +57,10 @@ def check():
         chapters = {chapter["id"] + ".html" for chapter in collection["chapters"]}
         assert chapters <= set(pages[directory / "index.html"].urls), slug
         assert {path.name for path in pages if path.parent == directory} == chapters | {"index.html"}, slug
+        for chapter in collection["chapters"]:
+            if "answers" in chapter:
+                page = pages[directory / (chapter["id"] + ".html")]
+                assert page.closed_answers == chapter["answers"] > 0, (slug, chapter["id"])
 
     for path, page in pages.items():
         assert page.h1s == 1, path

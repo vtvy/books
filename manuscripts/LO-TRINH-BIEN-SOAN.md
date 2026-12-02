@@ -16,3 +16,14 @@ Thư viện dùng tiếng Việt, mỗi môn có tình huống, bài tự làm v
 Mỗi chương có một đầu ra, một tình huống dùng số hoặc dữ liệu giả và một cách tự kiểm. Tên sách tham khảo giúp người đọc tra cứu tiếp. Ví dụ, câu hỏi và lời giải được soạn mới. Kiểm tra ngày hiệu lực với văn bản pháp luật, tài liệu kỳ thi với đơn vị tổ chức, công thức bằng tính lại và bài code bằng đầu vào cụ thể. Giữ các mã chương đã phát hành để đường dẫn cũ vẫn dùng được.
 
 Khi học, ghi ngày đọc, bài nộp, lỗi và thời điểm làm lại. Sau một tuần, thực hiện lại bằng tình huống mới. Kết quả làm được là bằng chứng tiến bộ.
+
+## Biên soạn bản 2
+
+Mỗi cuốn giữ nguyên địa chỉ các chương nền và thêm các chương chuyên sâu theo thứ tự trong mục lục. Chương mới bắt đầu bằng đầu ra cụ thể, lần theo dữ liệu hoặc chứng cứ, kiểm một tình huống khó và có lời giải mở riêng sau đề.
+
+1. **Web và ứng dụng.** Làm rõ dữ liệu khi mất mạng, thao tác lặp, cập nhật đồng thời và khôi phục sau phát hành.
+2. **Kế toán.** Đi sâu vào cắt kỳ, trả hàng, giá vốn, công nợ và bộ hồ sơ đối chiếu.
+3. **Tài chính.** Lập mô hình dòng tiền, thử độ nhạy, phân tích phương án có ràng buộc và đọc lịch trả nợ.
+4. **Pháp luật.** Tra văn bản theo ngày, xử lý hồ sơ giao dịch, đối chiếu trách nhiệm và mô phỏng sự cố dữ liệu.
+5. **Marketing.** Thiết kế mẫu nghiên cứu, đọc hiệu quả tăng thêm và phân tích nhóm người dùng quay lại.
+6. **Tiếng Anh và IELTS.** Luyện theo cụm và diễn ngôn, làm bài tích hợp và phân tích các bản sửa bằng tiêu chí.
