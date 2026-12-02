@@ -36,7 +36,7 @@ Giữ mô hình có 2,5 vốn lưu động. Cuối năm 3 chỉ thu về 2 thay 
 <details>
 <summary>Lời giải F06-E2</summary>
 
-Dòng năm 3 giảm 0,5, trị hiện tại giảm 0,5/1,10³ ≈ 0,376. NPV còn khoảng 1,22 triệu. Kiểm riêng lý do tồn thất và ghi bằng chứng để cập nhật tỷ lệ thu hồi khi có dữ liệu.
+Dòng năm 3 giảm 0,5, trị hiện tại giảm 0,5/1,10³ ≈ 0,376. NPV còn khoảng 1,22 triệu. Kiểm lý do tổn thất và ghi bằng chứng để cập nhật tỷ lệ thu hồi khi có dữ liệu.
 
 </details>
 
