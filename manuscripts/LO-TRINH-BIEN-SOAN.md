@@ -56,4 +56,6 @@ Mỗi chương dưới đây có thể đọc độc lập sau phần nền củ
 - [Pháp luật · Hồ sơ giao dịch từ xa](doc-phap-luat-viet-nam/09-giao-dich-tu-xa.html)
 - [Pháp luật · Quyền tác giả và hồ sơ tư liệu](doc-phap-luat-viet-nam/10-quyen-tac-gia-va-tu-lieu.html)
 - [Marketing · Cỡ mẫu và quy tắc dừng](marketing-thuc-hanh/09-co-mau-va-quy-tac-dung.html)
+- [Marketing · Đặc tả sự kiện và kiểm dữ liệu đo](marketing-thuc-hanh/10-dac-ta-su-kien.html)
 - [Tiếng Anh và IELTS · Reading theo ý chính và quan điểm](tieng-anh-va-ielts/11-reading-matching-headings.html)
+- [Tiếng Anh và IELTS · Listening và phương án nhiễu](tieng-anh-va-ielts/12-listening-phuong-an-nhieu.html)

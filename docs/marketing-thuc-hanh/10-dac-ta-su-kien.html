@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="M10 · Đặc tả sự kiện, phễu và kiểm dữ liệu đo · Marketing thực hành · Thư viện sách tiếng Việt">
+  <title>M10 · Đặc tả sự kiện, phễu và kiểm dữ liệu đo · Marketing thực hành</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Marketing thực hành</a></nav></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#m10.01">M10.01 · Từ câu hỏi đến hợp đồng dữ liệu</a></li><li class="h2"><a href="#m10.02">M10.02 · Đếm theo một mốc và một đơn vị</a></li><li class="h2"><a href="#m10.03">M10.03 · Kiểm số liệu bằng những ca có kết quả biết trước</a></li><li class="h3"><a href="#m10-e1">Bài M10-E1 · Phân biệt giờ nhận và giờ mở</a></li><li class="h3"><a href="#m10-e2">Bài M10-E2 · ID giống và ID khác</a></li><li class="h3"><a href="#m10-e3">Bài M10-E3 · Kiểm trước khi so phiên bản</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IV · Tra cứu chuyên sâu</p><h1>M10 · Đặc tả sự kiện, phễu và kiểm dữ liệu đo</h1></header>
+        <p><strong>Đầu ra.</strong> Viết đặc tả đủ để hai người tính cùng một tỷ lệ từ nhật ký. Bản đồ Đọc dùng chỉ số “người được gán thử nghiệm đã mở ít nhất một bài trong vòng 30 phút”.</p>
+<h2 id="muc-m10-01-tu-cau-hoi-den-hop-dong-du-lieu"><span id="m10.01" class="heading-code" aria-hidden="true"></span>M10.01 · Từ câu hỏi đến hợp đồng dữ liệu</h2>
+<p>Phân biệt việc bấm nút, điều hướng thành công và nội dung hiển thị được. Nếu câu hỏi là “có mở được bài không?”, chọn sự kiện phát khi nội dung bài đã sẵn sàng theo tiêu chí ứng dụng, thay vì ngay lúc bấm. Một đặc tả ghi tên, điều kiện phát, thời điểm, hệ thống sở hữu, thuộc tính bắt buộc, phiên bản và quy tắc chống trùng. Ví dụ <code>article_opened</code> lưu <code>event_id</code>, <code>article_id</code>, thời gian xảy ra, phiên bản và mã người dùng theo phạm vi đo được phép. Mã ghi chú, nội dung bài riêng, email và số điện thoại không cần cho chỉ số này.</p>
+<p>Kiểm căn cứ và phạm vi ghi nhận trước khi kết nối dữ liệu. Danh mục chuyển đổi cần ghi nguồn, hạn lưu và người được truy cập. Với nền tảng có sự kiện chuẩn, cân nhắc dùng hợp đồng khuyến nghị khi khớp ý nghĩa, rồi kiểm phiên bản và môi trường trước khi xem báo cáo. <a href="https://support.google.com/analytics/answer/9267735">Google Analytics, sự kiện và tham số</a> · <a href="https://support.google.com/analytics/answer/7201382">Google Analytics, DebugView</a></p>
+<h2 id="muc-m10-02-dem-theo-mot-moc-va-mot-don-vi"><span id="m10.02" class="heading-code" aria-hidden="true"></span>M10.02 · Đếm theo một mốc và một đơn vị</h2>
+<p>Bảng thử gồm bốn người đều đủ điều kiện và có dữ liệu theo giả định. Mỗi người chỉ thuộc một nhóm gán chính thức. Dùng giờ xảy ra đã thống nhất, rồi lấy mỗi người tối đa một lần. Ở bài này, cửa sổ từ lúc gán đến hết phút 30, gồm hai đầu.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Người</th>
+<th>Giờ gán</th>
+<th>Nhật ký hành vi</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>08:00</td>
+<td>Mở 08:02, sự kiện gửi lại cùng ID</td>
+<td>Đạt, đếm một</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>09:00</td>
+<td>Mở 08:59, không có mở sau gán</td>
+<td>Ngoài cửa sổ</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>10:00</td>
+<td>Bấm 10:01, lỗi tải trang</td>
+<td>Chưa mở</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>23:55</td>
+<td>Mở 00:05 ngày kế tiếp</td>
+<td>Đạt, cách 10 phút</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tỷ lệ 2/4 = 50%. Nếu phân cửa sổ theo ngày lịch, U4 có thể bị bỏ. Nếu thay sự kiện thành lượt bấm, U3 có thể được đếm sai. Nếu một lần mở hợp lệ cũng gửi hai ID khác nhau do hai đoạn mã cùng chạy, khử trùng lặp theo <code>event_id</code> chỉ loại được lượt gửi lại chung ID. Kiểm song song tỷ lệ cấp người và tỷ lệ lỗi phát sự kiện cấp hành động.</p>
+<h2 id="muc-m10-03-kiem-so-lieu-bang-nhung-ca-co-ket-qua-biet-truoc"><span id="m10.03" class="heading-code" aria-hidden="true"></span>M10.03 · Kiểm số liệu bằng những ca có kết quả biết trước</h2>
+<p>Tạo người thử giả. Bấm một lần, tải lỗi một lần, tắt kết nối rồi gửi lại, mở cùng bài hai lần, đổi ngày và kiểm thiết bị khác. So tín hiệu trình duyệt, log tiếp nhận và bảng báo cáo sau độ trễ ghi nhận. Đọc thứ tự với ba trường khi phù hợp: thời gian xảy ra, thời gian nhận và thời gian xử lý. Có trường hợp log đến muộn nhưng vẫn nằm trong cửa sổ hành vi. Luôn xác định thời điểm đóng sổ báo cáo để biết lúc nào được cập nhật.</p>
+<p>Nếu nhánh B trội do tỷ lệ gửi log khác, kiểm <a href="06-tac-dong-tang-them.html">tỷ lệ mẫu</a> và đối chiếu nguồn độc lập trước. Mẫu số thí nghiệm cần giữ nhóm người được gán theo định nghĩa đã chọn. Với nhóm không thể quan sát theo căn cứ hoặc công cụ đo, ghi phạm vi và phân tích thiếu dữ liệu trước khi đưa ra kết luận.</p>
+<h3 id="muc-bai-m10-e1-phan-biet-gio-nhan-va-gio-mo"><span id="m10-e1" class="heading-code" aria-hidden="true"></span>Bài M10-E1 · Phân biệt giờ nhận và giờ mở</h3>
+<p>U5 được gán 12:00. Ứng dụng mở bài lúc 12:20, thiết bị gửi lại lúc 12:45. Theo định nghĩa trên, có đếm không?</p>
+<details>
+<summary>Lời giải M10-E1</summary>
+<p>Nếu giờ xảy ra đáng tin và hệ thống tiếp nhận trong giới hạn dữ liệu đến muộn đã định, đếm vì 12:20 là trong cửa sổ. Giữ 12:45 để theo dõi độ trễ, đồng thời ghi quy tắc hiệu chỉnh đồng hồ thiết bị. Nếu chưa xác minh được 12:20, đánh dấu dữ liệu cần kiểm.</p>
+</details>
+<h3 id="muc-bai-m10-e2-id-giong-va-id-khac"><span id="m10-e2" class="heading-code" aria-hidden="true"></span>Bài M10-E2 · ID giống và ID khác</h3>
+<p>Một người mở bài hai lần thật. Sự kiện lần đầu bị gửi lại cùng ID. Tính số mở và số người mở.</p>
+<details>
+<summary>Lời giải M10-E2</summary>
+<p>Có ba dòng thô. Sau khi loại dòng gửi lại theo ID, còn hai lượt mở. Chỉ số người mở đếm một người nếu có ít nhất một lượt trong cửa sổ. Báo cáo phải đặt đúng tên đơn vị để tránh đọc 2 là hai người.</p>
+</details>
+<h3 id="muc-bai-m10-e3-kiem-truoc-khi-so-phien-ban"><span id="m10-e3" class="heading-code" aria-hidden="true"></span>Bài M10-E3 · Kiểm trước khi so phiên bản</h3>
+<p>Sau khi đổi bộ ghi, số mở nhánh B tăng 6% còn lượt tải trang thành công ở nguồn độc lập giữ nguyên. Viết hai bước đối chiếu.</p>
+<details>
+<summary>Lời giải M10-E3</summary>
+<p>Tách theo phiên bản rồi chạy một thao tác với tài khoản thử để xem một lần hiển thị sinh mấy sự kiện và chúng có chung ID hay không. Tiếp đó nối mẫu với log tải thành công theo thời gian, người thử và mã bài đủ dùng, kiểm chênh theo nhánh. Chỉ đọc tác động sau khi giải thích phần chênh do thay công cụ.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="09-co-mau-va-quy-tac-dung.html">Đọc trước · M09 · Cỡ mẫu, ngưỡng hữu ích và quy tắc dừng</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Marketing thực hành</footer>
+</body>
+</html>

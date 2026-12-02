@@ -59,10 +59,17 @@
       "title": "E11 · Reading: headings, quan điểm và bằng chứng",
       "group": "Phần V · Tra cứu chuyên sâu",
       "answers": 3
+    },
+    {
+      "id": "12-listening-phuong-an-nhieu",
+      "title": "E12 · Listening: nghe sửa thông tin và loại phương án nhiễu",
+      "group": "Phần V · Tra cứu chuyên sâu",
+      "answers": 3
     }
   ],
   "assets": [
     "audio/thu-vien-01.wav",
-    "audio/cap-nhat-lich.wav"
+    "audio/cap-nhat-lich.wav",
+    "audio/dat-lich-in-ap-phich.wav"
   ]
 }
