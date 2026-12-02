@@ -44,5 +44,8 @@
       "group": "Phần III · Bản 2 · Hệ thống có trạng thái",
       "answers": 3
     }
+  ],
+  "assets": [
+    "lab/w08-dong-bo.py"
   ]
 }
