@@ -10,12 +10,12 @@
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
-  <div>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-bat-dau-tu-hai-thao-tac-cua-nguoi-doc">Bắt đầu từ hai thao tác của người đọc</a></li><li class="h3"><a href="#muc-tao-khung-html">Tạo khung HTML</a></li><li class="h3"><a href="#muc-tu-kiem-tra">Tự kiểm tra</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
         <p class="eyebrow">Phần I · Trình duyệt</p><h1>Giao diện, accessibility và biểu mẫu</h1></header>
-        <h2>Bắt đầu từ hai thao tác của người đọc</h2>
+        <h2 id="muc-bat-dau-tu-hai-thao-tac-cua-nguoi-doc">Bắt đầu từ hai thao tác của người đọc</h2>
 <p>Người dùng mở ứng dụng để nhớ một việc và để tìm lại việc đã ghi. Vì vậy trang đầu có biểu mẫu ở trên và danh sách ở dưới. Nút lưu hoạt động bằng chuột, cảm ứng và bàn phím. Tiêu đề của ghi chú vẫn có nghĩa khi danh sách được đọc bằng công nghệ hỗ trợ. Viết hai kịch bản trước khi chọn thư viện giao diện: “Mở trang, ghi Tưới cây và lưu” và “Tìm từ cây, đọc lại ghi chú”.</p>
-<h3>Tạo khung HTML</h3>
+<h3 id="muc-tao-khung-html">Tạo khung HTML</h3>
 <p>Đặt đoạn sau vào <code>index.html</code>, điền khung HTML đầy đủ với <code>lang=&quot;vi&quot;</code>, UTF-8 và viewport. Tiêu đề trang xuất hiện ở tab, còn <code>h1</code> đặt tên cho màn hình.</p>
 <pre><code class="language-html">&lt;main&gt;
   &lt;h1&gt;Sổ Tay&lt;/h1&gt;
@@ -36,7 +36,7 @@
 </code></pre>
 <p>Tên trường dùng trong dữ liệu, còn nhãn dùng cho người đọc. Bấm vào chữ “Tiêu đề” sẽ đưa con trỏ vào trường tương ứng. Trình duyệt chặn tiêu đề rỗng và báo lỗi ở trường. Khi lưu thành công, thông báo ngắn trong vùng trạng thái giúp cả người dùng trình đọc màn hình biết thao tác đã hoàn tất.</p>
 <p>CSS có thể bắt đầu bằng <code>main { max-width: 42rem; margin-inline: auto; padding: 1rem; }</code> và <code>form { display: grid; gap: .6rem; }</code>. Mở ở chiều rộng 320 px, phóng chữ 200%, thử Tab từ thanh địa chỉ vào biểu mẫu. Nếu dấu focus khó thấy, đặt <code>:focus-visible { outline: 3px solid currentColor; outline-offset: .2rem; }</code>.</p>
-<h3>Tự kiểm tra</h3>
+<h3 id="muc-tu-kiem-tra">Tự kiểm tra</h3>
 <p>Thử bấm Lưu khi bỏ trống tiêu đề, dùng Tab tới nút, rồi quay lại bằng Shift + Tab. Thử kích hoạt nhãn bằng chuột để kiểm tra mối nối. Ghi thứ tự focus và lỗi đã gặp. Một kết quả đạt là thứ tự trường tiêu đề, trường nội dung, nút lưu tương ứng với thứ tự đọc. Web có sẵn kiểm tra đầu vào phía trình duyệt. Chương dữ liệu sẽ lặp lại các ràng buộc ở máy chủ để bảo đảm tính nhất quán.</p>
 <p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms">MDN về biểu mẫu HTML</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility">MDN về khả năng tiếp cận</a></p>
 <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="02-trang-thai.html">Đọc tiếp · JavaScript, trạng thái và dữ liệu cục bộ</a></nav></article></main>

@@ -10,10 +10,10 @@
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
-  <div>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h3"><a href="#muc-tu-shot-brief-toi-anh-master">Từ shot brief tới ảnh master</a></li><li class="h3"><a href="#muc-bia-doc-va-thumbnail-ngang">Bìa dọc và thumbnail ngang</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
         <p class="eyebrow">Phần II · Tạo ảnh, chuyển động và âm thanh</p><h1>3. Ảnh chủ đạo, biến thể và thumbnail</h1></header>
-        <h3>Từ shot brief tới ảnh master</h3>
+        <h3 id="muc-tu-shot-brief-toi-anh-master">Từ shot brief tới ảnh master</h3>
 <p>Ảnh tĩnh có thể làm bìa, storyboard và frame tham chiếu cho video. Chọn một bố cục gốc, sau đó giữ các điểm nhận diện khi sửa. Bài này dùng mèo cam có ngực trắng nhỏ, bờ ao ở nửa dưới và ánh chiều phía trái. Với video dọc, hãy chừa khoảng trống phía trên và dưới để đặt chữ sau khi xem trên điện thoại. Lập danh sách các chi tiết cần khóa từ ảnh đã duyệt. Một seed hỗ trợ so sánh trong cùng cấu hình. Muốn tái lập cần ghi cả model, workflow, độ phân giải, steps và môi trường chạy.</p>
 <pre><code class="language-powershell">$project = 'buoi-chieu-ben-ao'
 $imagePrompt = 'Vertical watercolor frame, one orange cat with a small white chest patch on a village pond bank, warm golden light from the left, dark reeds, peaceful, open space above the cat, no text'
@@ -27,7 +27,7 @@ $imagePrompt = 'Vertical watercolor frame, one orange cat with a small white che
 .\Run.cmd review-image --input $base --brief 'One orange cat with white chest, room above subject, no accidental text'
 </code></pre>
 <p>Review local có thể đòi chuyển từ ComfyUI sang LLM. Hoàn tất batch ảnh và kiểm tra queue trước. Lưu nhận xét máy làm gợi ý, rồi mở ảnh ở 100% nhìn mắt, tai, chân, mép bóng và nền. Thu ảnh xuống cỡ icon để kiểm bố cục. Nếu sửa một vùng làm mèo đổi màu hoặc đổi dáng, ghi chú vùng mới và quay về bản master để thử lại.</p>
-<h3>Bìa dọc và thumbnail ngang</h3>
+<h3 id="muc-bia-doc-va-thumbnail-ngang">Bìa dọc và thumbnail ngang</h3>
 <p>Giữ bản bìa dọc cho teaser. Đối với thumbnail ngang, dùng backdrop có chủ thể bên phải và khoảng trống ở trái. CLI <code>thumbnail</code> ghép tiêu đề tiếng Việt sau bước sinh nền. Bản 1280×720 cần kiểm font và dấu bằng mắt.</p>
 <pre><code class="language-powershell">.\Run.cmd thumbnail --project $project --model flux-klein --prompt 'Wide watercolor, orange cat at right beside a pond, dark open sky at left for a title, no writing' --title 'CHIỀU BÊN AO'
 </code></pre>

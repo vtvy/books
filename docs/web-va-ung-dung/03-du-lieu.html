@@ -10,10 +10,10 @@
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav></header>
-  <div>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-mo-hinh-du-lieu-va-ranh-gioi-trach-nhiem">Mô hình dữ liệu và ranh giới trách nhiệm</a></li><li class="h3"><a href="#muc-hop-dong-http-toi-thieu">Hợp đồng HTTP tối thiểu</a></li><li class="h3"><a href="#muc-bai-tap-sql">Bài tập SQL</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
         <p class="eyebrow">Phần II · Máy chủ</p><h1>SQL, API và đồng bộ dữ liệu</h1></header>
-        <h2>Mô hình dữ liệu và ranh giới trách nhiệm</h2>
+        <h2 id="muc-mo-hinh-du-lieu-va-ranh-gioi-trach-nhiem">Mô hình dữ liệu và ranh giới trách nhiệm</h2>
 <p>Khi cần đồng bộ nhiều thiết bị, máy chủ giữ bản ghi chính và mỗi thiết bị gửi yêu cầu cập nhật. Bắt đầu bằng hai câu hỏi: ai sở hữu ghi chú và khi hai thiết bị sửa cùng lúc thì bản nào được lưu? Dưới đây là lược đồ SQLite cho bài tập. <code>owner_id</code> lấy từ phiên đã xác thực trên máy chủ. <code>version</code> phục vụ phát hiện ghi đè.</p>
 <pre><code class="language-sql">CREATE TABLE note (
   id TEXT PRIMARY KEY NOT NULL,
@@ -29,14 +29,14 @@ CREATE INDEX note_by_owner ON note(owner_id, id);
 SET title = :title, body = :body, version = version + 1
 WHERE id = :id AND owner_id = :owner_id AND version = :version;
 </code></pre>
-<h3>Hợp đồng HTTP tối thiểu</h3>
+<h3 id="muc-hop-dong-http-toi-thieu">Hợp đồng HTTP tối thiểu</h3>
 <ul>
 <li><code>GET /notes</code> trả các ghi chú của tài khoản và mã 200. Khi danh sách dài, thêm giới hạn và con trỏ ổn định.</li>
 <li><code>POST /notes</code> tạo ghi chú, trả 201 và địa chỉ của bản ghi vừa tạo. Nếu trình duyệt có thể gửi lại khi mạng gián đoạn, giữ một khóa theo lần tạo và ràng buộc duy nhất theo tài khoản.</li>
 <li><code>PATCH /notes/{id}</code> sửa trường đã gửi và kiểm phiên bản. Giữ dữ liệu người dùng đang nhập ở giao diện khi có xung đột.</li>
 <li><code>DELETE /notes/{id}</code> xóa hoặc đánh dấu xóa theo chính sách lưu trữ. Ghi rõ hành vi khi yêu cầu lặp lại.</li>
 </ul>
-<h3>Bài tập SQL</h3>
+<h3 id="muc-bai-tap-sql">Bài tập SQL</h3>
 <p>Tạo bản ghi <code>n1</code> cho người A với phiên bản 1. Mô phỏng hai thiết bị đọc phiên bản 1. Thiết bị thứ nhất sửa thành “Hạt giống” và truy vấn thay đổi một hàng. Thiết bị thứ hai dùng cùng phiên bản, truy vấn thay đổi 0 hàng. Đọc lại phiên bản 2 và thử thông tin của người B, truy vấn vẫn thay đổi 0 hàng. Dùng biến liên kết ở thư viện truy cập dữ liệu để giữ câu lệnh và giá trị tách biệt.</p>
 <p><a href="https://www.sqlite.org/lang_createtable.html">SQLite CREATE TABLE</a> · <a href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110 về HTTP</a></p>
 <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="02-trang-thai.html">Đọc trước · JavaScript, trạng thái và dữ liệu cục bộ</a><a href="04-phat-hanh.html">Đọc tiếp · Kiểm thử và phát hành</a></nav></article></main>

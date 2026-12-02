@@ -2,6 +2,7 @@
 
 import json
 import re
+import unicodedata
 from html import escape
 from pathlib import Path
 from shutil import copyfile
@@ -33,7 +34,7 @@ def layout(title, depth, body, sidebar="", book_link=None, series=TITLE, script=
     description = "Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ." if series == TITLE else f"{page_title} · Thư viện sách tiếng Việt"
     footer = f"{TITLE} · Bản đọc {EDITION}" if series == TITLE else series
     book_breadcrumb = f'<span aria-hidden="true">/</span>{link(book_link, series)}' if book_link else ""
-    has_sidebar = ' class="reader"' if sidebar else ''
+    reader_class = ' class="reader"' if sidebar else ' class="reader reader-single"' if book_link else ""
     script_tag = f'\n  <script src="{root}assets/{script}" defer></script>' if script else ""
     return f'''<!doctype html>
 <html lang="vi">
@@ -47,7 +48,7 @@ def layout(title, depth, body, sidebar="", book_link=None, series=TITLE, script=
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện">{link(root + 'index.html', 'Thư viện')}{book_breadcrumb}</nav></header>
-  <div{has_sidebar}>{sidebar}
+  <div{reader_class}>{sidebar}
     <main id="noi-dung" tabindex="-1">{body}</main>
   </div>
   <footer class="site-footer">{escape(footer)}</footer>
@@ -56,15 +57,27 @@ def layout(title, depth, body, sidebar="", book_link=None, series=TITLE, script=
 '''
 
 
-def render(text, routes, page):
+def render(text, routes, page, heading_links=False):
     tokens = MD.parse(text)
     contents = []
+    seen = set()
     for index, token in enumerate(tokens):
         if token.type == "heading_open":
             label = tokens[index + 1].content
             code = re.match(r"(?:[A-F]\d{2}(?:\.\d{2}){1,2}|T\d{2})(?= — )", label)
-            if code:
-                anchor = code[0].lower()
+            if code or (heading_links and token.tag in {"h2", "h3"}):
+                if code:
+                    anchor = code[0].lower()
+                else:
+                    normalized = unicodedata.normalize("NFKD", label.lower().replace("đ", "d"))
+                    plain = ''.join(char for char in normalized if not unicodedata.combining(char))
+                    base = re.sub(r"[^a-z0-9]+", "-", plain).strip("-") or "muc"
+                    anchor = f"muc-{base}"
+                    sequence = 2
+                    while anchor in seen:
+                        anchor = f"muc-{base}-{sequence}"
+                        sequence += 1
+                seen.add(anchor)
                 token.attrSet("id", anchor)
                 contents.append((anchor, label, token.tag))
         if token.type == "inline":
@@ -207,7 +220,7 @@ def build_reading_collection(collection):
     for index, chapter in enumerate(chapters):
         code = chapter["id"]
         text = (source / f"{code}.md").read_text(encoding="utf-8")
-        html, contents = render(text, routes, code)
+        html, contents = render(text, routes, code, heading_links=True)
         cover = chapter.get("cover")
         art = f'<figure><img src="{escape(cover)}" alt="Bìa truyện {escape(titles[code])}" width="800" height="500"></figure>' if cover else ""
         article = f"""<article class="chapter"><header class="chapter-header">

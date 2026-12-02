@@ -10,7 +10,7 @@
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Xưởng media với AI agents và MCP</a></nav></header>
-  <div>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h3"><a href="#muc-bai-thu-cpu-co-san">Bài thử CPU có sẵn</a></li><li class="h3"><a href="#muc-bo-tri-tep-cua-du-an-xuyen-suot">Bố trí tệp của dự án xuyên suốt</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
         <p class="eyebrow">Phần I · Thiết kế quy trình</p><h1>2. Chuẩn bị xưởng local</h1></header>
         <p>Mở PowerShell ở <code>P:\videos</code>. Mọi lệnh AIVE trong sách chạy qua <code>Run.cmd</code>. Launcher chuyển thư mục làm việc nội bộ sang <code>ai-video-editor</code>, vì vậy truyền đường dẫn tuyệt đối cho tệp và job. <code>Join-Path $PWD ...</code> tạo đường dẫn từ gốc khi bạn đứng đúng thư mục. Đặt mỗi thử nghiệm trong folder riêng để giữ nguồn và dễ quay lại.</p>
@@ -22,12 +22,12 @@
 <p>Ngày 02/12/2026, <code>doctor</code> thấy FFmpeg, FFprobe, Kdenlive 26.08.3 và thiết bị AMD RX 9060 XT với khoảng 16 GB VRAM. Probe thấy file cho <code>9b</code>, <code>27b</code>, <code>moe</code>, Whisper ROCm, FLUX Klein, Wan, ACE-Step và các model ảnh khác. Lúc kiểm tra, ComfyUI ở 8189 đang tắt. Với model mới tải, so dung lượng và SHA-256 với bản phát hành đáng tin cậy trước khi thử nạp. <code>doctor</code> kiểm sự hiện diện của tệp.</p>
 <p>Cấu hình gốc là <code>workspace.toml</code>. Cổng local của ComfyUI là 8189, LLM là 8766. Workspace stories dùng 8188 và 8765. Khi cần biết ComfyUI có sẵn sàng nhận job, xem <code>.\Run.cmd comfy status</code>. Nếu dịch vụ đang chạy, mở <code>http://127.0.0.1:8189/queue</code> để xem job trước khi dùng một lệnh có khả năng chuyển dịch vụ. Giữ cả stories trong lịch sử dụng GPU. Các custom node của ComfyUI tắt ở workspace này, vì vậy một workflow tải từ mạng cần kiểm tra node và model trước khi dùng.</p>
 <p><code>9b</code> là điểm xuất phát cho bản thử. <code>moe</code> có projector để dùng ảnh và đã có số đo riêng trong ghi chú workspace. <code>27b</code> cũng có file projector, đồng thời số đo cũ cho thấy nạp và sinh chậm hơn trên máy này. Đo lại theo việc cụ thể. Với transcript, tiêu chí có thể là giữ mốc và số câu trọn ý. Với vision, dùng ba frame có chi tiết bạn đã biết. Bản quantization, context, VRAM và thời gian nạp tác động lên kết quả. Ở máy khác, bắt đầu bằng một mẫu nhỏ. <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></p>
-<h3>Bài thử CPU có sẵn</h3>
+<h3 id="muc-bai-thu-cpu-co-san">Bài thử CPU có sẵn</h3>
 <p>Bài thử sinh clip 640×360, 24 FPS, 6 giây với âm thử. Hai đoạn <code>0,5–2,0</code> và <code>3,0–4,5</code> tạo bản dựng 3 giây. Script chạy analyze, ghi plan thủ công, render, export và kiểm tra hai stream cùng hai tệp timeline. Dùng ID mới khi chạy lại.</p>
 <pre><code class="language-powershell">.\ai-media-agents-book\lab\smoke.ps1 -JobId smoke-cua-minh
 </code></pre>
 <p>Mở <code>ai-media-agents-book\lab\jobs\smoke-cua-minh\draft.mp4</code> và xem hai điểm cắt. Bài này cô lập lỗi đường dẫn, FFmpeg và schema trước khi bạn đưa ASR, LLM hay model sinh ảnh vào. Nếu dùng PowerShell 7, <code>Set-Content -Encoding utf8</code> ghi UTF-8 phù hợp với loader của AIVE. Trong Windows PowerShell 5.1, khi tự tạo JSON hãy lưu UTF-8 không BOM bằng trình soạn thảo. Script lab tự dùng bộ ghi UTF-8 không BOM.</p>
-<h3>Bố trí tệp của dự án xuyên suốt</h3>
+<h3 id="muc-bo-tri-tep-cua-du-an-xuyen-suot">Bố trí tệp của dự án xuyên suốt</h3>
 <pre><code class="language-powershell">.\Run.cmd projects
 # Chạy dòng dưới khi ID chưa xuất hiện trong danh sách.
 .\Run.cmd project-new buoi-chieu-ben-ao --name 'Một buổi chiều bên ao'

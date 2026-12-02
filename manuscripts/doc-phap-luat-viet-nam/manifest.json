@@ -1,0 +1,24 @@
+{
+  "chapters": [
+    {
+      "id": "01-tra-van-ban",
+      "title": "Tìm văn bản và đọc điều khoản",
+      "group": "Phần I · Phương pháp"
+    },
+    {
+      "id": "02-hop-dong",
+      "title": "Hợp đồng, thỏa thuận và chứng cứ điện tử",
+      "group": "Phần I · Phương pháp"
+    },
+    {
+      "id": "03-chu-the",
+      "title": "Chủ thể và thủ tục đăng ký",
+      "group": "Phần II · Tình huống"
+    },
+    {
+      "id": "04-nguoi-tieu-dung",
+      "title": "Người tiêu dùng và dữ liệu cá nhân",
+      "group": "Phần II · Tình huống"
+    }
+  ]
+}
