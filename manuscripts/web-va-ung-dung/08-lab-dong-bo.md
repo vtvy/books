@@ -4,6 +4,12 @@
 
 Ghi chú n1 của A ở bản 4, tiêu đề “Giấy”, thân “Mua 1 ram”. Hai thiết bị X/Y đã đọc bản 4. X gửi X1 thay tiêu đề thành “Vật tư”, máy chủ commit rồi mất phản hồi. Y gửi Y1 thay thân thành “Mua 2 ram” từ bản 4. X gửi lại X1. Sau đó cả hai thiết bị hoạt động bình thường. Giả sử sổ thao tác chỉ lưu thao tác đã commit, khóa gồm chủ sở hữu và mã, kết quả giữ phiên bản lúc commit. Bảng cần có các cột theo thứ tự: yêu cầu, bản trước, có commit hay không, phiên bản trả về hoặc trạng thái, bản hiện hành, yêu cầu còn chờ.
 
+### Chạy ca mô phỏng
+
+[Tải mã lab Python](lab/w08-dong-bo.py). Từ thư mục chứa tệp, chạy `python w08-dong-bo.py` hoặc `python3 w08-dong-bo.py` tùy môi trường. Mã dùng SQLite trong bộ nhớ, chỉ cần thư viện chuẩn. Dữ liệu lab dùng các cụm tiếng Anh tương ứng để đầu ra dễ đọc giữa Windows và macOS.
+
+Thử đọc và dự đoán chuỗi kết quả trước khi chạy. Sau đó tìm dòng `raise SimulatedDisconnect`, chuyển điểm ngắt vào bên trong giao dịch ngay trước khi ghi sổ, rồi dự đoán tình trạng của cả hai bảng sau khi ngoại lệ làm giao dịch được hoàn tác. File lab tập trung vào logic giao dịch phía máy chủ. ID chủ sở hữu là dữ liệu mô phỏng đã qua xác thực. Trong ứng dụng thật nó đến từ phiên do máy chủ kiểm.
+
 ### Bài W08-E1 · Lập bảng cho từng bước
 
 Tính kết quả X1, Y1, X1 gửi lại. Sau đó cho Y so ba chiều và gửi Y2. Chỉ ra trạng thái cuối và số dòng lưu.

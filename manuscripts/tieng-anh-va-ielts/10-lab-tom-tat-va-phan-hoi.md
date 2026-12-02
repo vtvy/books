@@ -4,7 +4,7 @@
 
 > The library study room is open until 8 p.m. on weekdays. Groups of more than four must reserve a table. Visitors may borrow a whiteboard marker at the front desk.
 
-> Thursday update: the study room will close at 6 p.m. this week for an equipment check. Reservations made for after 6 p.m. have been moved to the community room. The community room does not have a whiteboard.
+> This Thursday only, the study room will close at 6 p.m. for an equipment check. That evening's reservations for after 6 p.m. have been moved to the community room. The community room does not have a whiteboard.
 
 Bạn đã đặt bàn cho nhóm sáu người lúc 6:30 p.m. thứ Năm tuần này. Một thành viên đến 7 p.m. và định trình bày bằng bảng trắng. Sau khi đọc, phân loại: thay đổi trong tuần, quy tắc chung giữ nguyên, điểm cần xác nhận.
 
