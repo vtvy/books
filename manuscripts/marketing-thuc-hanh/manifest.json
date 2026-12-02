@@ -1,0 +1,24 @@
+{
+  "chapters": [
+    {
+      "id": "01-khao-sat",
+      "title": "Hỏi và quan sát nhu cầu",
+      "group": "Phần I · Nghiên cứu"
+    },
+    {
+      "id": "02-dinh-vi",
+      "title": "Phân khúc, định vị và đề xuất giá trị",
+      "group": "Phần I · Nghiên cứu"
+    },
+    {
+      "id": "03-noi-dung",
+      "title": "Thông điệp, nội dung và kênh",
+      "group": "Phần II · Thực hành"
+    },
+    {
+      "id": "04-thu-nghiem",
+      "title": "Chỉ số, thử nghiệm và giữ chân",
+      "group": "Phần II · Thực hành"
+    }
+  ]
+}
