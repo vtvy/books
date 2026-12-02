@@ -19,6 +19,24 @@
       "id": "04-nguoi-tieu-dung",
       "title": "Người tiêu dùng và dữ liệu cá nhân",
       "group": "Phần II · Tình huống"
+    },
+    {
+      "id": "05-hieu-luc-theo-thoi-diem",
+      "title": "L05 · Hiệu lực theo thời điểm và văn bản hợp nhất",
+      "group": "Phần III · Bản 2 · Phân tích hồ sơ",
+      "answers": 2
+    },
+    {
+      "id": "06-ho-so-dien-tu",
+      "title": "L06 · Chứng cứ điện tử và chuỗi sự kiện giao kết",
+      "group": "Phần III · Bản 2 · Phân tích hồ sơ",
+      "answers": 2
+    },
+    {
+      "id": "07-dien-tap-du-lieu",
+      "title": "L07 · Diễn tập sự cố dữ liệu và xác định vai trò",
+      "group": "Phần III · Bản 2 · Phân tích hồ sơ",
+      "answers": 3
     }
   ]
 }
