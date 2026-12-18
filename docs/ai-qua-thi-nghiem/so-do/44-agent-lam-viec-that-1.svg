@@ -9,14 +9,6 @@
 <path d="M147.6,414.0 L147.6,472.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
 <path d="M125.2,564.4 L88.6,632.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M165.6,566.3 L192.9,632.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
-<rect x="254.9" y="311.0" width="72.5" height="20" rx="4" fill="#fffefa"/>
-<text x="291.2" y="325.0" font-size="12" fill="#524e63" text-anchor="middle">chưa xong</text>
-<rect x="128.1" y="433.0" width="38.9" height="20" rx="4" fill="#fffefa"/>
-<text x="147.6" y="447.0" font-size="12" fill="#524e63" text-anchor="middle">xong</text>
-<rect x="87.4" y="588.2" width="38.9" height="20" rx="4" fill="#fffefa"/>
-<text x="106.9" y="602.2" font-size="12" fill="#524e63" text-anchor="middle">đúng</text>
-<rect x="163.1" y="589.2" width="32.2" height="20" rx="4" fill="#fffefa"/>
-<text x="179.2" y="603.2" font-size="12" fill="#524e63" text-anchor="middle">sai</text>
 <rect x="40.3" y="28.0" width="214.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="147.6" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Dựng trạng thái ban đầu</text>
 <rect x="74.5" y="128.0" width="146.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
@@ -34,4 +26,12 @@
 <text x="77.2" y="658.0" font-size="14" fill="#24233a" text-anchor="middle">Đạt</text>
 <rect x="149.2" y="632.0" width="104.8" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
 <text x="201.6" y="658.0" font-size="14" fill="#24233a" text-anchor="middle">Không đạt</text>
+<rect x="254.9" y="311.0" width="72.5" height="20" rx="4" fill="#fffefa"/>
+<text x="291.2" y="325.0" font-size="12" fill="#524e63" text-anchor="middle">chưa xong</text>
+<rect x="128.1" y="433.0" width="38.9" height="20" rx="4" fill="#fffefa"/>
+<text x="147.6" y="447.0" font-size="12" fill="#524e63" text-anchor="middle">xong</text>
+<rect x="87.4" y="588.2" width="38.9" height="20" rx="4" fill="#fffefa"/>
+<text x="106.9" y="602.2" font-size="12" fill="#524e63" text-anchor="middle">đúng</text>
+<rect x="163.1" y="589.2" width="32.2" height="20" rx="4" fill="#fffefa"/>
+<text x="179.2" y="603.2" font-size="12" fill="#524e63" text-anchor="middle">sai</text>
 </svg>

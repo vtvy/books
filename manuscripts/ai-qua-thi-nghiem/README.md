@@ -12,7 +12,7 @@ Sách có bốn bài tổng hợp. [Bài thứ nhất](11-lab-danh-gia-mo-hinh.m
 
 ## Sách dừng ở đâu
 
-Sách cố đi tới giới hạn của những gì đã được kiểm chứng vào cuối năm 2026, và dừng ở đó. Phần XII tập hợp những giới hạn đã được chứng minh hoặc đo được. Phần XIII đi qua những mảng đang chuyển động nhanh nhất: AI trong khoa học, agent làm việc thật trên máy tính, độ trung thực của chuỗi suy nghĩ, co giãn tính toán lúc suy luận, mô hình nhỏ và chưng cất, robot và xe tự lái, và lập kế hoạch. [Bài tổng hợp thứ tư](42-lab-ban-do-gioi-han.md) chia mọi giới hạn trong sách thành ba ô: đã chứng minh với giả định, đo được trong thí nghiệm, và còn mở.
+Sách cố đi tới giới hạn của những gì đã được kiểm chứng vào cuối năm 2026, và dừng ở đó. Các bảng dưới đây là cách kiểm điều đó: đối chiếu mục lục với ba bản tổng kết có uy tín, và mỗi lần rà soát tìm ra chỗ thiếu thì chỗ đó được viết thành chương. Phần XII tập hợp những giới hạn đã được chứng minh hoặc đo được. Phần XIII đi qua những mảng đang chuyển động nhanh nhất: AI trong khoa học, agent làm việc thật trên máy tính, độ trung thực của chuỗi suy nghĩ, co giãn tính toán lúc suy luận, mô hình nhỏ và chưng cất, robot và xe tự lái, và lập kế hoạch. Phần XIV lấp những chỗ còn thiếu mà một lần rà soát độc lập chỉ ra: bẻ khóa và phòng thủ, cách GRPO và DPO cập nhật mô hình, câu hỏi học tăng cường có tạo năng lực mới không, chứng minh hình thức, quên có chủ đích, và mã hóa vị trí RoPE. Phần XV đối chiếu tiếp với các bản tổng kết năm 2026 và thêm năm chủ đề mới: mô hình nhận ra bài kiểm, toán bằng ngôn ngữ tự nhiên ở IMO 2025, độ tin cậy của bộ đánh giá và bảng xếp hạng, lọc dữ liệu tiền huấn luyện, và mô hình video như mô hình thế giới. [Bài tổng hợp thứ tư](42-lab-ban-do-gioi-han.md) chia mọi giới hạn trong sách thành ba ô: đã chứng minh với giả định, đo được trong thí nghiệm, và còn mở.
 
 Vượt qua ô “còn mở” là nghiên cứu chưa có câu trả lời: vì sao mạng lớn khái quát được, kỹ năng của mô hình sau là gì, bên trong mô hình thật sự diễn ra điều gì, và làm sao giám sát AI giỏi hơn người. Sách không đoán thay những câu trả lời đó. Những con số đo năng lực, như điểm trên các bộ đánh giá, sẽ cũ đi nhanh. Các phép tính thì không cũ: khoảng tin cậy, tỷ lệ cơ sở, lỗi cộng dồn, cách chấm có phạt và định luật Goodhart vẫn là công cụ để đọc những con số mới.
 
@@ -24,11 +24,34 @@ Vượt qua ô “còn mở” là nghiên cứu chưa có câu trả lời: vì
 | 2. AI vào đời sống: thiết bị y tế, xe tự lái | T43, T48 |
 | 3. Doanh nghiệp đầu tư và dùng AI kỷ lục | ngoài phạm vi |
 | 4. Mỹ dẫn đầu về số mô hình, Trung Quốc thu hẹp khoảng cách | ngoài phạm vi |
-| 5. Hệ sinh thái AI có trách nhiệm phát triển không đều | T19, T22, T36, T39 |
+| 5. Hệ sinh thái AI có trách nhiệm phát triển không đều | T19, T22, T36, T39, T50, T54 |
 | 6. Mức lạc quan về AI khác nhau giữa các nước | ngoài phạm vi |
 | 7. AI hiệu quả hơn, rẻ hơn, mô hình mở bắt kịp | T25, T47 |
 | 8. Chính phủ tăng quy định và đầu tư | ngoài phạm vi |
 | 9. Giáo dục khoa học máy tính mở rộng | ngoài phạm vi |
 | 10. Tính toán huấn luyện gấp đôi mỗi 5 tháng, biên ngày càng sít | T17, T34 |
-| 11. AI nhận giải Nobel và giải Turing | T12, T13, T18, T43 |
-| 12. Suy luận phức tạp vẫn là thách thức | T38, T49 |
+| 11. AI nhận giải Nobel và giải Turing (cho học tăng cường) | T12, T13, T18, T43, T51 |
+| 12. Suy luận phức tạp vẫn là thách thức | T38, T49, T52, T53 |
+
+Bảng thứ hai đối chiếu với các biện pháp kỹ thuật mà [Báo cáo An toàn AI Quốc tế 2025](https://arxiv.org/abs/2501.17805) xem xét ở mục 3.4.
+
+| Biện pháp trong báo cáo | Chương |
+| --- | --- |
+| Huấn luyện đối kháng, chống bẻ khóa | T50 |
+| Quên có chủ đích | T54 |
+| Diễn giải mô hình | T33 |
+| Watermark và phát hiện nội dung do AI sinh | T41 |
+| Học từ phản hồi của người, huấn luyện mô hình đáng tin hơn | T18, T36, T51 |
+
+Bảng thứ ba đối chiếu với những điểm kỹ thuật mới mà [AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report) và [Báo cáo An toàn AI Quốc tế 2026](https://arxiv.org/abs/2602.21012) nêu ra.
+
+| Điểm mới năm 2026 | Chương |
+| --- | --- |
+| Mô hình phân biệt bài kiểm với lúc dùng thật, lợi dụng kẽ hở của bài kiểm | T45, T56 |
+| Huy chương vàng IMO 2025 bằng ngôn ngữ tự nhiên, chấm chứng minh tự động | T53, T57 |
+| Câu hỏi sai trong bộ đánh giá, thứ hạng trên Arena phản ánh việc thích nghi với nền tảng | T35, T58 |
+| Lọc dữ liệu huấn luyện, chống tinh chỉnh tấn công cho mô hình mở trọng số | T54, T59 |
+| Mô hình video nắm được chuyển động của vật, mô hình nền tảng thế giới cho robot | T29, T48, T60 |
+| Học tăng cường với phần thưởng kiểm được, co giãn lúc suy luận | T27, T46, T51, T52 |
+| Agent và độ dài nhiệm vụ tăng gấp đôi theo chu kỳ | T35, T44 |
+| Xe tự lái ở quy mô lớn, mô hình thị giác ngôn ngữ hành động | T48 |

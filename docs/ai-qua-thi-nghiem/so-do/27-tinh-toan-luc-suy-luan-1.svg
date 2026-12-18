@@ -9,12 +9,6 @@
 <path d="M90.4,419.0 L129.0,477.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
 <path d="M195.5,419.0 L156.9,477.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M226.7,498.0 C291.9,498.0 291.9,160.0 209.1,160.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
-<rect x="88.1" y="334.9" width="38.9" height="20" rx="4" fill="#fffefa"/>
-<text x="107.6" y="348.9" font-size="12" fill="#524e63" text-anchor="middle">đúng</text>
-<rect x="162.3" y="334.9" width="32.2" height="20" rx="4" fill="#fffefa"/>
-<text x="178.4" y="348.9" font-size="12" fill="#524e63" text-anchor="middle">sai</text>
-<rect x="249.0" y="319.0" width="65.8" height="20" rx="4" fill="#fffefa"/>
-<text x="281.9" y="333.0" font-size="12" fill="#524e63" text-anchor="middle">vòng sau</text>
 <rect x="102.3" y="28.0" width="81.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="143.0" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Đề bài</text>
 <rect x="78.8" y="128.0" width="128.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
@@ -28,4 +22,10 @@
 <text x="209.4" y="403.0" font-size="14" fill="#24233a" text-anchor="middle">Thưởng 0</text>
 <rect x="59.2" y="477.0" width="167.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="143.0" y="503.0" font-size="14" fill="#24233a" text-anchor="middle">Cập nhật trọng số</text>
+<rect x="88.1" y="334.9" width="38.9" height="20" rx="4" fill="#fffefa"/>
+<text x="107.6" y="348.9" font-size="12" fill="#524e63" text-anchor="middle">đúng</text>
+<rect x="162.3" y="334.9" width="32.2" height="20" rx="4" fill="#fffefa"/>
+<text x="178.4" y="348.9" font-size="12" fill="#524e63" text-anchor="middle">sai</text>
+<rect x="249.0" y="319.0" width="65.8" height="20" rx="4" fill="#fffefa"/>
+<text x="281.9" y="333.0" font-size="12" fill="#524e63" text-anchor="middle">vòng sau</text>
 </svg>

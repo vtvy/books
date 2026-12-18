@@ -1,4 +1,4 @@
-Most of this book is about AI that works with text, images and code. This chapter looks at AI that controls physical things in the real world: robots and self-driving cars. According to the AI Index 2025, Waymo was giving more than 150,000 self-driving rides each week. This chapter works out by hand how a language model turns a robot’s actions into tokens, and why reliability in the real world is much harder to reach than on a screen. [RT-2 paper](https://arxiv.org/abs/2307.15818)
+Most of this book is about AI that works with text, images and code. This chapter looks at AI that controls physical things in the real world: robots and self-driving cars. According to the AI Index 2025, Waymo was giving more than 150,000 self-driving rides each week, and the AI Index 2026 records that the number had risen to about 450,000 rides a week across five U.S. cities. This chapter works out by hand how a language model turns a robot’s actions into tokens, and why reliability in the real world is much harder to reach than on a screen. [RT-2 paper](https://arxiv.org/abs/2307.15818)
 
 ## Actions as tokens
 

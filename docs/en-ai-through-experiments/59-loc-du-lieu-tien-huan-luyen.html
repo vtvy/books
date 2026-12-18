@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T59 · Filtering pretraining data: safeguards for open-weight models · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T59 · Filtering pretraining data: safeguards for open-weight models · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/59-loc-du-lieu-tien-huan-luyen.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-what-is-never-learned-need-not-be-forgotten">What is never learned need not be forgotten</a></li><li class="h2"><a href="#muc-defence-in-depth">Defence in depth</a></li><li class="h3"><a href="#t59-e1">Exercise T59-E1 · How much data is filtered</a></li><li class="h3"><a href="#t59-e2">Exercise T59-E2 · The attacker’s cost</a></li><li class="h3"><a href="#t59-e3">Exercise T59-E3 · Layers added together</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XV · The 2026 Frontier</p><h1>T59 · Filtering pretraining data: safeguards for open-weight models</h1></header>
+        <p>T54 showed that unlearning often only suppresses knowledge. With open-weight models, the problem is even harder: anyone who downloads the model can fine-tune it to strip away the safety layer. The International AI Safety Report 2026 judges that filtering training data is an effective measure against some unwanted capabilities. This chapter reads a 2025 experiment and works out by hand why not letting the model learn something in the first place is more robust than making the model forget it later. <a href="https://arxiv.org/abs/2602.21012">International AI Safety Report 2026</a></p>
+<h2 id="muc-what-is-never-learned-need-not-be-forgotten">What is never learned need not be forgotten</h2>
+<p>O’Brien et al. in 2025 filtered text on dual-use topics related to biothreats out of the pretraining data, then trained 6.9-billion-parameter models from scratch. Their strong filter removed 8.42% of the pretraining documents, and all the filtering cost less than 1% of the training compute. Earlier post-training measures withstood only a few dozen steps of adversarial fine-tuning. The models trained on filtered data withstood up to 10,000 steps and 300 million tokens of biothreat-related text, an order of magnitude better than the older methods, with no drop seen in unrelated capabilities. <a href="https://arxiv.org/abs/2508.06601">Deep Ignorance paper</a></p>
+<h2 id="muc-defence-in-depth">Defence in depth</h2>
+<p>Data filtering is not enough on its own. The authors found that a filtered model can still use hazardous information if that information is put into its context, such as through the search tools in T20. So several layers are needed, each blocking one kind of risk: data filtering so that the model does not know by itself, safety training so that the model refuses, the classifiers in T50 to block inputs and outputs, and monitoring in real use.</p>
+<figure class="diagram"><img src="so-do/59-loc-du-lieu-tien-huan-luyen-1.svg" alt="The layers of defence for a model. Pretraining data filtering means the model does not know hazardous knowledge by itself, and is robust to adversarial fine-tuning. Safety training teaches the model to refuse. Classifiers block inputs and outputs. Monitoring in real use detects misuse. Information put in through the context gets past the data filtering layer, so the later layers are needed." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h3 id="muc-exercise-t59-e1-how-much-data-is-filtered"><span id="t59-e1" class="heading-code" aria-hidden="true"></span>Exercise T59-E1 · How much data is filtered</h3>
+<p>A pretraining dataset has 500 billion tokens. Assuming documents are all the same length, about how many tokens does removing 8.42% of the documents remove? To still train on the full 550 billion tokens as the original model did, how many times must the remaining data be passed through?</p>
+<details>
+<summary>Solution T59-E1</summary>
+<p>0.0842 × 500 ≈ 42 billion tokens removed, leaving about 458 billion tokens. To train on the full 550 billion tokens: 550 / 458 ≈ 1.2 times, that is a little more than one pass. The paper also says that the filtered models were trained for a little more than one pass to match the number of tokens of the original model. Repeating the same data is one of the directions T34 mentioned for when data runs short.</p>
+</details>
+<h3 id="muc-exercise-t59-e2-the-attacker-s-cost"><span id="t59-e2" class="heading-code" aria-hidden="true"></span>Exercise T59-E2 · The attacker’s cost</h3>
+<p>Suppose an old measure is stripped away after 50 fine-tuning steps, while the filtered model withstands 10,000 steps. By how many times does the cost of the attack rise? Why is “withstands 10,000 steps” still not absolute safety?</p>
+<details>
+<summary>Solution T59-E2</summary>
+<p>10,000 / 50 = 200 times. But safety is not absolute for three reasons: the attacker can use more steps or better data; the knowledge can be put in through the context; and the filter may miss some documents. As in T50, the practical goal is to make attacks much more expensive, not to make them impossible.</p>
+</details>
+<h3 id="muc-exercise-t59-e3-layers-added-together"><span id="t59-e3" class="heading-code" aria-hidden="true"></span>Exercise T59-E3 · Layers added together</h3>
+<p>Three independent layers of defence each block 90% of attempts. What is the probability that one attempt gets past all three layers? If two layers are not independent, for example both fooled by the same way of phrasing, how does the result change?</p>
+<details>
+<summary>Solution T59-E3</summary>
+<p>0.1 × 0.1 × 0.1 = 0.001, that is 1 in 1,000. If two layers are fooled by the same way of phrasing, when one layer lets an attempt through, the other does too. Those two layers are almost only one, and the probability of getting through is close to 0.1 × 0.1 = 0.01, 10 times higher. So the best layers are layers that work in different ways, such as data filtering and classifiers.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="58-do-tin-cay-cua-bang-xep-hang.html">Previous · T58 · How far to trust benchmarks and leaderboards</a><a href="60-mo-hinh-video-va-the-gioi.html">Next · T60 · Video models and world models</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T58 · Độ tin cậy của bộ đánh giá và bảng xếp hạng · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T58 · Độ tin cậy của bộ đánh giá và bảng xếp hạng · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/58-do-tin-cay-cua-bang-xep-hang.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-cau-hoi-sai-trong-bo-danh-gia">Câu hỏi sai trong bộ đánh giá</a></li><li class="h2"><a href="#muc-ao-giac-cua-bang-xep-hang">Ảo giác của bảng xếp hạng</a></li><li class="h3"><a href="#t58-e1">Bài T58-E1 · 27 phiên bản</a></li><li class="h3"><a href="#t58-e2">Bài T58-E2 · Dữ liệu không đều</a></li><li class="h3"><a href="#t58-e3">Bài T58-E3 · Đọc đúng con số 42%</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XV · Biên năm 2026</p><h1>T58 · Độ tin cậy của bộ đánh giá và bảng xếp hạng</h1></header>
+        <p>T35 xét nhiễm dữ liệu và bộ đánh giá bão hòa. AI Index 2026 nêu thêm hai vấn đề: chính các câu hỏi trong bộ đánh giá có thể sai, và thứ hạng trên bảng xếp hạng có thể phản ánh việc thích nghi với nền tảng hơn là năng lực thật. Bài này tính tay vì sao chọn bản tốt nhất trong nhiều phiên bản làm điểm cao lên, và đọc đúng con số “tới 42%” mà báo cáo đưa ra. <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">AI Index 2026, Stanford HAI</a></p>
+<h2 id="muc-cau-hoi-sai-trong-bo-danh-gia">Câu hỏi sai trong bộ đánh giá</h2>
+<p>Truong và cộng sự năm 2025 dùng thống kê trên cách các mô hình trả lời từng câu để đánh dấu những câu đáng ngờ, rồi nhờ chuyên gia xem lại. Trên chín bộ đánh giá phổ biến, cách này đạt độ chuẩn tới 84%. AI Index 2026 báo tỷ lệ câu không hợp lệ từ 2% trên MMLU Math tới 42% trên GSM8K. Cần đọc kỹ: con số trong biểu đồ là độ chuẩn trên 50 câu bị đánh dấu đầu tiên, tức trong 50 câu phương pháp nghi ngờ nhất, có bao nhiêu phần trăm được chuyên gia xác nhận là sai. Nó không có nghĩa 42% toàn bộ GSM8K bị sai. <a href="https://arxiv.org/abs/2511.16842">Bài báo Fantastic Bugs and Where to Find Them in AI Benchmarks</a></p>
+<h2 id="muc-ao-giac-cua-bang-xep-hang">Ảo giác của bảng xếp hạng</h2>
+<p>Singh và cộng sự năm 2025 xem xét Chatbot Arena, bảng xếp hạng dựa trên người dùng so cặp câu trả lời theo mô hình Bradley–Terry ở T18. Họ thấy một số nhà phát triển thử riêng nhiều phiên bản trước khi công bố, rồi chỉ giữ điểm của bản tốt nhất. Trường hợp cực đoan là 27 phiên bản riêng của Meta trước khi ra Llama 4. Dữ liệu cũng không đều: Google và OpenAI ước tính nhận 19,2% và 20,4% toàn bộ dữ liệu của Arena, trong khi 83 mô hình mở trọng số cộng lại chỉ nhận 29,7%. Thêm dữ liệu Arena có thể làm tăng hiệu năng tương đối tới 112% trên chính phân phối của Arena. <a href="https://arxiv.org/abs/2504.20879">Bài báo The Leaderboard Illusion</a></p>
+<p>Vì sao chọn bản tốt nhất làm điểm cao lên? Điểm đo được của mỗi phiên bản bằng năng lực thật cộng nhiễu. Dù mọi phiên bản giỏi như nhau, bản có nhiễu may mắn nhất sẽ có điểm cao nhất. Đây là cùng hiện tượng với Goodhart ở T36: khi một con số trở thành mục tiêu để chọn, nó bị đẩy lên quá năng lực thật.</p>
+<p><img src="hinh/t58-diem-cao-nhat.svg" alt="Đường điểm cao nhất kỳ vọng theo số phiên bản N từ 1 đến 30, tính bằng độ lệch chuẩn của nhiễu: 0 với 1 phiên bản, 0,56 với 2, 1,16 với 5, 1,54 với 10 và 2,00 với 27 phiên bản." /></p>
+<h3 id="muc-bai-t58-e1-27-phien-ban"><span id="t58-e1" class="heading-code" aria-hidden="true"></span>Bài T58-E1 · 27 phiên bản</h3>
+<p>27 phiên bản có cùng năng lực thật. Điểm đo được dao động với độ lệch chuẩn 5 điểm. Dùng hình để ước lượng bản tốt nhất cao hơn năng lực thật bao nhiêu điểm. Nếu chỉ thử 2 phiên bản thì sao?</p>
+<details>
+<summary>Lời giải T58-E1</summary>
+<p>Với 27 phiên bản, điểm cao nhất kỳ vọng cao hơn khoảng 2,00 độ lệch chuẩn, tức 2 × 5 = 10 điểm. Với 2 phiên bản, khoảng 0,56 × 5 ≈ 2,8 điểm. Không ai gian lận, nhưng việc chọn bản tốt nhất rồi chỉ công bố bản đó đủ làm điểm cao hơn năng lực thật. Cách sửa là công bố mọi phiên bản đã thử, hoặc đo lại bản được chọn trên dữ liệu mới.</p>
+</details>
+<h3 id="muc-bai-t58-e2-du-lieu-khong-deu"><span id="t58-e2" class="heading-code" aria-hidden="true"></span>Bài T58-E2 · Dữ liệu không đều</h3>
+<p>Tính tổng phần dữ liệu Arena của Google và OpenAI. Mỗi mô hình mở trọng số nhận trung bình bao nhiêu? Một nhà phát triển lớn nhận gấp bao nhiêu lần một mô hình mở trung bình?</p>
+<details>
+<summary>Lời giải T58-E2</summary>
+<p>Google và OpenAI: 19,2 + 20,4 = 39,6%. Mỗi mô hình mở trung bình: 29,7 / 83 ≈ 0,36%. Google nhận khoảng 19,2 / 0,36 ≈ 54 lần, OpenAI khoảng 20,4 / 0,36 ≈ 57 lần. Ai có nhiều dữ liệu của bảng xếp hạng hơn thì có thể tinh chỉnh cho hợp với bảng đó hơn.</p>
+</details>
+<h3 id="muc-bai-t58-e3-doc-dung-con-so-42"><span id="t58-e3" class="heading-code" aria-hidden="true"></span>Bài T58-E3 · Đọc đúng con số 42%</h3>
+<p>Trên GSM8K, trong 50 câu bị phương pháp đánh dấu, 42% được chuyên gia xác nhận là sai. Có bao nhiêu câu? Vì sao không thể kết luận 42% bộ GSM8K bị sai? Nếu 3% số câu của một bộ đánh giá không thể trả lời đúng, điểm tối đa thật sự là bao nhiêu, và điều này ảnh hưởng gì khi mọi mô hình đều gần 97%?</p>
+<details>
+<summary>Lời giải T58-E3</summary>
+<p>0,42 × 50 = 21 câu. Phương pháp chọn ra 50 câu đáng ngờ nhất, nên tỷ lệ sai trong nhóm này cao hơn nhiều so với cả bộ. Muốn biết tỷ lệ của cả bộ, phải kiểm một mẫu ngẫu nhiên như ở T10. Nếu 3% câu không thể trả lời đúng, điểm tối đa thật sự là 97%. Khi các mô hình đều gần 97%, khác biệt còn lại chủ yếu là nhiễu và câu sai, như hiện tượng bão hòa ở T35.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="57-toan-bang-ngon-ngu-tu-nhien.html">Đọc trước · T57 · Toán bằng ngôn ngữ tự nhiên: IMO 2025 và chấm chứng minh tự động</a><a href="59-loc-du-lieu-tien-huan-luyen.html">Đọc tiếp · T59 · Lọc dữ liệu tiền huấn luyện: an toàn cho mô hình mở trọng số</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

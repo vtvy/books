@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>pass@k của mô hình gốc và mô hình sau học tăng cường trên bốn bài giả định</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Học tăng cường thắng ở k nhỏ, thua ở k lớn</text>
+<text x="696.0" y="30.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400" font-style="italic">Đường minh họa, không phải số đo thật</text>
+<line x1="72.0" y1="312.0" x2="550.0" y2="312.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="316.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0%</text>
+<line x1="72.0" y1="255.0" x2="550.0" y2="255.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="259.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">25%</text>
+<line x1="72.0" y1="198.0" x2="550.0" y2="198.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="202.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">50%</text>
+<line x1="72.0" y1="141.0" x2="550.0" y2="141.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="145.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">75%</text>
+<line x1="72.0" y1="84.0" x2="550.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">100%</text>
+<line x1="72.0" y1="312.0" x2="72.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">1</text>
+<line x1="191.5" y1="312.0" x2="191.5" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="191.5" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">4</text>
+<line x1="311.0" y1="312.0" x2="311.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="311.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">16</text>
+<line x1="430.5" y1="312.0" x2="430.5" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="430.5" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">64</text>
+<line x1="550.0" y1="312.0" x2="550.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="550.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">256</text>
+<line x1="72.0" y1="312.0" x2="550.0" y2="312.0" stroke="#524e63" stroke-width="1"/>
+<text x="311.0" y="356.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">số lần thử k, thang log</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">pass@k</text>
+<path d="M72.0,240.2 L79.5,237.5 L86.9,234.9 L94.4,232.4 L101.9,229.8 L109.3,227.3 L116.8,224.8 L124.3,222.3 L131.8,219.8 L139.2,217.3 L146.7,214.7 L154.2,212.2 L161.6,209.6 L169.1,206.9 L176.6,204.3 L184.0,201.6 L191.5,198.9 L199.0,196.2 L206.4,193.4 L213.9,190.7 L221.4,188.1 L228.8,185.4 L236.3,182.8 L243.8,180.2 L251.2,177.7 L258.7,175.2 L266.2,172.7 L273.7,170.2 L281.1,167.8 L288.6,165.3 L296.1,162.8 L303.5,160.3 L311.0,157.8 L318.5,155.2 L325.9,152.6 L333.4,150.0 L340.9,147.3 L348.3,144.6 L355.8,141.8 L363.3,139.1 L370.8,136.4 L378.2,133.7 L385.7,131.0 L393.2,128.3 L400.6,125.8 L408.1,123.2 L415.6,120.8 L423.0,118.4 L430.5,116.1 L438.0,113.9 L445.4,111.7 L452.9,109.6 L460.4,107.5 L467.8,105.5 L475.3,103.6 L482.8,101.7 L490.2,99.8 L497.7,98.1 L505.2,96.4 L512.7,94.8 L520.1,93.2 L527.6,91.8 L535.1,90.6 L542.5,89.4 L550.0,88.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72.0,210.0 L79.5,208.2 L86.9,206.6 L94.4,205.2 L101.9,203.9 L109.3,202.8 L116.8,201.8 L124.3,201.0 L131.8,200.3 L139.2,199.7 L146.7,199.2 L154.2,198.9 L161.6,198.6 L169.1,198.4 L176.6,198.3 L184.0,198.2 L191.5,198.1 L199.0,198.1 L206.4,198.0 L213.9,198.0 L221.4,198.0 L228.8,198.0 L236.3,198.0 L243.8,198.0 L251.2,198.0 L258.7,198.0 L266.2,198.0 L273.7,198.0 L281.1,198.0 L288.6,198.0 L296.1,198.0 L303.5,198.0 L311.0,198.0 L318.5,198.0 L325.9,198.0 L333.4,198.0 L340.9,198.0 L348.3,198.0 L355.8,198.0 L363.3,198.0 L370.8,198.0 L378.2,198.0 L385.7,198.0 L393.2,198.0 L400.6,198.0 L408.1,198.0 L415.6,198.0 L423.0,198.0 L430.5,198.0 L438.0,198.0 L445.4,198.0 L452.9,198.0 L460.4,198.0 L467.8,198.0 L475.3,198.0 L482.8,198.0 L490.2,198.0 L497.7,198.0 L505.2,198.0 L512.7,198.0 L520.1,198.0 L527.6,198.0 L535.1,198.0 L542.5,198.0 L550.0,198.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="560.0" y="92.4" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">mô hình gốc</text>
+<text x="560.0" y="202.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">sau học tăng cường</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Xác suất đúng mỗi lần: gốc 0,9; 0,3; 0,05; 0,01. Sau học tăng cường: 0,99; 0,8; 0; 0.</text>
+</svg>

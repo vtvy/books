@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 647" width="384" height="647" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The learning loop of AlphaProof. A problem written in words is translated into a Lean statement. The model proposes proof steps. The Lean checker checks each step. If the proof is complete and right, it is used to retrain the model. If it is wrong, the model looks for another approach.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="384" height="647" fill="#fffefa"/>
+<path d="M168.9,70.0 L168.9,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M168.9,170.0 L168.9,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M168.9,292.0 L168.9,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M168.9,419.0 L168.9,477.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M260.5,384.5 C343.8,384.5 343.8,260.0 242.9,260.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<path d="M168.9,519.0 L168.9,577.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="86.8" y="28.0" width="164.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="168.9" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Problem in words</text>
+<rect x="28.0" y="128.0" width="281.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="168.9" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Translate into a Lean statement</text>
+<rect x="96.9" y="228.0" width="144.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="168.9" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Model proposes</text>
+<text x="168.9" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">proof steps</text>
+<polygon points="168.9,350.0 260.5,384.5 168.9,419.0 77.3,384.5" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="168.9" y="389.5" font-size="14" fill="#24233a" text-anchor="middle">Lean checker</text>
+<rect x="84.0" y="477.0" width="169.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="168.9" y="503.0" font-size="14" fill="#24233a" text-anchor="middle">Retrain the model</text>
+<rect x="103.6" y="577.0" width="130.6" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="168.9" y="603.0" font-size="14" fill="#24233a" text-anchor="middle">Next problem</text>
+<rect x="125.9" y="438.0" width="85.9" height="20" rx="4" fill="#fffefa"/>
+<text x="168.9" y="452.0" font-size="12" fill="#524e63" text-anchor="middle">fully right</text>
+<rect x="310.0" y="312.2" width="47.5" height="20" rx="4" fill="#fffefa"/>
+<text x="333.8" y="326.2" font-size="12" fill="#524e63" text-anchor="middle">wrong</text>
+</svg>

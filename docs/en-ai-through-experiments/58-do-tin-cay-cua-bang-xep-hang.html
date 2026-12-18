@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T58 · How far to trust benchmarks and leaderboards · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T58 · How far to trust benchmarks and leaderboards · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/58-do-tin-cay-cua-bang-xep-hang.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-wrong-questions-in-benchmarks">Wrong questions in benchmarks</a></li><li class="h2"><a href="#muc-the-leaderboard-illusion">The leaderboard illusion</a></li><li class="h3"><a href="#t58-e1">Exercise T58-E1 · 27 variants</a></li><li class="h3"><a href="#t58-e2">Exercise T58-E2 · Uneven data</a></li><li class="h3"><a href="#t58-e3">Exercise T58-E3 · Reading the 42% correctly</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XV · The 2026 Frontier</p><h1>T58 · How far to trust benchmarks and leaderboards</h1></header>
+        <p>T35 looked at data contamination and saturated benchmarks. The AI Index 2026 raises two more problems: the questions in a benchmark may themselves be wrong, and a rank on a leaderboard may reflect adapting to the platform more than real capability. This chapter works out by hand why picking the best of many variants inflates the score, and reads correctly the “up to 42%” figure that the report gives. <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">AI Index 2026, Stanford HAI</a></p>
+<h2 id="muc-wrong-questions-in-benchmarks">Wrong questions in benchmarks</h2>
+<p>Truong et al. in 2025 used statistics on how models answer each question to flag suspicious questions, then asked experts to review them. Across nine popular benchmarks, this method reached a precision of up to 84%. The AI Index 2026 reports rates of invalid questions from 2% on MMLU Math to 42% on GSM8K. This needs a careful reading: the number in the chart is the precision on the first 50 flagged questions, that is, of the 50 questions the method finds most suspicious, what percentage experts confirmed as wrong. It does not mean that 42% of all of GSM8K is wrong. <a href="https://arxiv.org/abs/2511.16842">Fantastic Bugs and Where to Find Them in AI Benchmarks paper</a></p>
+<h2 id="muc-the-leaderboard-illusion">The leaderboard illusion</h2>
+<p>Singh et al. in 2025 examined Chatbot Arena, a leaderboard based on users comparing pairs of answers with the Bradley–Terry model from T18. They found that some developers privately test many variants before release, then keep only the score of the best one. The extreme case is 27 private variants from Meta before the release of Llama 4. The data is also uneven: Google and OpenAI are estimated to receive 19.2% and 20.4% of all Arena data, while 83 open-weight models together receive only 29.7%. Adding Arena data can raise relative performance by up to 112% on the Arena distribution itself. <a href="https://arxiv.org/abs/2504.20879">The Leaderboard Illusion paper</a></p>
+<p>Why does picking the best variant inflate the score? The measured score of each variant equals its real capability plus noise. Even if all variants are equally good, the one with the luckiest noise will have the highest score. This is the same effect as Goodhart’s law in T36: when a number becomes a target for selection, it is pushed above real capability.</p>
+<p><img src="hinh/t58-diem-cao-nhat.svg" alt="Line of the expected best score against the number of variants N from 1 to 30, in standard deviations of the noise: 0 with 1 variant, 0.56 with 2, 1.16 with 5, 1.54 with 10 and 2.00 with 27 variants." /></p>
+<h3 id="muc-exercise-t58-e1-27-variants"><span id="t58-e1" class="heading-code" aria-hidden="true"></span>Exercise T58-E1 · 27 variants</h3>
+<p>27 variants have the same real capability. Their measured scores vary with a standard deviation of 5 points. Use the figure to estimate how many points the best variant is above its real capability. What if only 2 variants are tested?</p>
+<details>
+<summary>Solution T58-E1</summary>
+<p>With 27 variants, the expected best score is about 2.00 standard deviations higher, that is 2 × 5 = 10 points. With 2 variants, about 0.56 × 5 ≈ 2.8 points. Nobody cheats, but picking the best variant and publishing only that one is enough to put the score above real capability. The fix is to publish every variant tested, or to measure the chosen variant again on new data.</p>
+</details>
+<h3 id="muc-exercise-t58-e2-uneven-data"><span id="t58-e2" class="heading-code" aria-hidden="true"></span>Exercise T58-E2 · Uneven data</h3>
+<p>Calculate the total share of Arena data for Google and OpenAI. How much does each open-weight model receive on average? How many times more does one large developer receive than an average open model?</p>
+<details>
+<summary>Solution T58-E2</summary>
+<p>Google and OpenAI: 19.2 + 20.4 = 39.6%. Each open model on average: 29.7 / 83 ≈ 0.36%. Google receives about 19.2 / 0.36 ≈ 54 times as much, and OpenAI about 20.4 / 0.36 ≈ 57 times. Whoever has more of a leaderboard’s data can fine-tune more closely to that leaderboard.</p>
+</details>
+<h3 id="muc-exercise-t58-e3-reading-the-42-correctly"><span id="t58-e3" class="heading-code" aria-hidden="true"></span>Exercise T58-E3 · Reading the 42% correctly</h3>
+<p>On GSM8K, of the 50 questions flagged by the method, 42% were confirmed by experts as wrong. How many questions is that? Why can we not conclude that 42% of GSM8K is wrong? If 3% of the questions in a benchmark cannot be answered correctly, what is the true maximum score, and what does this mean when every model is close to 97%?</p>
+<details>
+<summary>Solution T58-E3</summary>
+<p>0.42 × 50 = 21 questions. The method picks the 50 most suspicious questions, so the error rate in this group is much higher than in the whole benchmark. To know the rate for the whole benchmark, you must check a random sample as in T10. If 3% of the questions cannot be answered correctly, the true maximum score is 97%. When models are all close to 97%, the remaining differences are mostly noise and wrong questions, like the saturation effect in T35.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="57-toan-bang-ngon-ngu-tu-nhien.html">Previous · T57 · Mathematics in natural language: IMO 2025 and automatic proof grading</a><a href="59-loc-du-lieu-tien-huan-luyen.html">Next · T59 · Filtering pretraining data: safeguards for open-weight models</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

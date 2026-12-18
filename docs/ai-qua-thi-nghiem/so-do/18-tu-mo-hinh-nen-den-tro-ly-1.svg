@@ -8,8 +8,6 @@
 <path d="M136.4,436.0 L136.4,494.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M136.4,558.0 L136.4,616.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
 <path d="M244.8,648.0 C278.8,648.0 278.8,282.0 197.5,282.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
-<rect x="235.9" y="455.0" width="65.8" height="20" rx="4" fill="#fffefa"/>
-<text x="268.8" y="469.0" font-size="12" fill="#524e63" text-anchor="middle">vòng sau</text>
 <rect x="76.2" y="28.0" width="120.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="136.4" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Mô hình nền</text>
 <rect x="76.2" y="128.0" width="120.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
@@ -27,4 +25,6 @@
 <rect x="28.0" y="616.0" width="216.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="136.4" y="642.0" font-size="14" fill="#24233a" text-anchor="middle">Tối ưu theo điểm thưởng</text>
 <text x="136.4" y="664.0" font-size="14" fill="#24233a" text-anchor="middle">không đi quá xa</text>
+<rect x="235.9" y="455.0" width="65.8" height="20" rx="4" fill="#fffefa"/>
+<text x="268.8" y="469.0" font-size="12" fill="#524e63" text-anchor="middle">vòng sau</text>
 </svg>

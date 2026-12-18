@@ -293,6 +293,72 @@
       "title": "T49 · Lập kế hoạch: thế giới khối và PlanBench",
       "group": "Phần XIII · Biên đang chuyển động",
       "answers": 3
+    },
+    {
+      "id": "50-be-khoa-va-phong-thu",
+      "title": "T50 · Bẻ khóa và phòng thủ: Best-of-N và bộ phân loại",
+      "group": "Phần XIV · Những mảnh ghép còn thiếu",
+      "answers": 3
+    },
+    {
+      "id": "51-grpo-va-dpo",
+      "title": "T51 · GRPO và DPO: mô hình được cập nhật thế nào",
+      "group": "Phần XIV · Những mảnh ghép còn thiếu",
+      "answers": 3
+    },
+    {
+      "id": "52-hoc-tang-cuong-mai-sac",
+      "title": "T52 · Học tăng cường mở rộng hay chỉ mài sắc",
+      "group": "Phần XIV · Những mảnh ghép còn thiếu",
+      "answers": 3
+    },
+    {
+      "id": "53-chung-minh-hinh-thuc",
+      "title": "T53 · Chứng minh hình thức: AlphaProof và Lean",
+      "group": "Phần XIV · Những mảnh ghép còn thiếu",
+      "answers": 3
+    },
+    {
+      "id": "54-quen-co-chu-dich",
+      "title": "T54 · Quên có chủ đích: WMDP và RMU",
+      "group": "Phần XIV · Những mảnh ghép còn thiếu",
+      "answers": 3
+    },
+    {
+      "id": "55-ma-hoa-vi-tri-rope",
+      "title": "T55 · Mã hóa vị trí bằng phép quay: RoPE",
+      "group": "Phần XIV · Những mảnh ghép còn thiếu",
+      "answers": 3
+    },
+    {
+      "id": "56-nhan-biet-bai-kiem",
+      "title": "T56 · Mô hình nhận ra bài kiểm: hành động lén và đánh giá an toàn",
+      "group": "Phần XV · Biên năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "57-toan-bang-ngon-ngu-tu-nhien",
+      "title": "T57 · Toán bằng ngôn ngữ tự nhiên: IMO 2025 và chấm chứng minh tự động",
+      "group": "Phần XV · Biên năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "58-do-tin-cay-cua-bang-xep-hang",
+      "title": "T58 · Độ tin cậy của bộ đánh giá và bảng xếp hạng",
+      "group": "Phần XV · Biên năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "59-loc-du-lieu-tien-huan-luyen",
+      "title": "T59 · Lọc dữ liệu tiền huấn luyện: an toàn cho mô hình mở trọng số",
+      "group": "Phần XV · Biên năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "60-mo-hinh-video-va-the-gioi",
+      "title": "T60 · Mô hình video và mô hình thế giới",
+      "group": "Phần XV · Biên năm 2026",
+      "answers": 3
     }
   ],
   "assets": [
@@ -330,6 +396,13 @@
     "hinh/t45-giam-sat-suy-nghi.svg",
     "hinh/t46-tinh-toan-suy-luan.svg",
     "hinh/t47-chung-cat.svg",
-    "hinh/t49-the-gioi-khoi.svg"
+    "hinh/t49-the-gioi-khoi.svg",
+    "hinh/t50-be-khoa.svg",
+    "hinh/t52-mai-sac.svg",
+    "hinh/t54-quen-co-chu-dich.svg",
+    "hinh/t55-rope.svg",
+    "hinh/t56-nhan-biet-danh-gia.svg",
+    "hinh/t58-diem-cao-nhat.svg",
+    "hinh/t60-mo-hinh-video.svg"
   ]
 }

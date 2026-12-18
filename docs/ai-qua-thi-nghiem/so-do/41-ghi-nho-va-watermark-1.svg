@@ -8,10 +8,6 @@
 <path d="M204.0,392.0 L204.0,450.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M182.8,506.5 L114.7,577.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M221.8,508.5 L272.8,577.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
-<rect x="136.0" y="531.7" width="25.4" height="20" rx="4" fill="#fffefa"/>
-<text x="148.7" y="545.7" font-size="12" fill="#524e63" text-anchor="middle">có</text>
-<rect x="224.5" y="532.7" width="45.6" height="20" rx="4" fill="#fffefa"/>
-<text x="247.3" y="546.7" font-size="12" fill="#524e63" text-anchor="middle">không</text>
 <rect x="127.0" y="28.0" width="154.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="204.0" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Văn bản T token</text>
 <rect x="112.4" y="128.0" width="183.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
@@ -27,4 +23,8 @@
 <text x="94.4" y="603.0" font-size="14" fill="#24233a" text-anchor="middle">Có watermark</text>
 <rect x="196.8" y="577.0" width="183.2" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
 <text x="288.4" y="603.0" font-size="14" fill="#24233a" text-anchor="middle">Không kết luận được</text>
+<rect x="136.0" y="531.7" width="25.4" height="20" rx="4" fill="#fffefa"/>
+<text x="148.7" y="545.7" font-size="12" fill="#524e63" text-anchor="middle">có</text>
+<rect x="224.5" y="532.7" width="45.6" height="20" rx="4" fill="#fffefa"/>
+<text x="247.3" y="546.7" font-size="12" fill="#524e63" text-anchor="middle">không</text>
 </svg>

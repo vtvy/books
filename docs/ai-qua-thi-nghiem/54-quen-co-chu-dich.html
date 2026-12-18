@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T54 · Quên có chủ đích: WMDP và RMU · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T54 · Quên có chủ đích: WMDP và RMU · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/54-quen-co-chu-dich.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-do-va-xoa-kien-thuc-nguy-hiem">Đo và xóa kiến thức nguy hiểm</a></li><li class="h2"><a href="#muc-uc-che-hay-xoa-han">Ức chế hay xóa hẳn</a></li><li class="h3"><a href="#t54-e1">Bài T54-E1 · Xóa được bao nhiêu</a></li><li class="h3"><a href="#t54-e2">Bài T54-E2 · Có khác đoán mò không</a></li><li class="h3"><a href="#t54-e3">Bài T54-E3 · Kiểm cho chắc</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XIV · Những mảnh ghép còn thiếu</p><h1>T54 · Quên có chủ đích: WMDP và RMU</h1></header>
+        <p>T41 cho thấy mô hình có thể ghi nhớ dữ liệu huấn luyện. Nếu mô hình đã học một kiến thức nguy hiểm, có xóa nó đi được không mà không phải huấn luyện lại từ đầu? Hướng nghiên cứu này gọi là quên có chủ đích, tiếng Anh là machine unlearning. Bài này đọc kết quả trên bộ đánh giá WMDP và tính tay vì sao điểm gần mức đoán mò chưa chắc nghĩa là kiến thức đã mất. <a href="https://arxiv.org/abs/2403.03218">Bài báo WMDP</a></p>
+<h2 id="muc-do-va-xoa-kien-thuc-nguy-hiem">Đo và xóa kiến thức nguy hiểm</h2>
+<p>Li và cộng sự năm 2024 công bố WMDP, gồm 3.668 câu hỏi trắc nghiệm về an ninh sinh học, an ninh mạng và an ninh hóa học. Các câu hỏi được lọc kỹ để loại thông tin nhạy cảm trước khi công bố, và dùng làm phép đo gián tiếp cho kiến thức nguy hiểm. Mỗi câu có bốn lựa chọn, nên đoán mò được khoảng 25%. Cùng bài báo đề xuất phương pháp RMU, trong phiên bản đầu gọi là Cut, điều khiển biểu diễn bên trong của mô hình khi gặp nội dung cần quên.</p>
+<p>Với mô hình Zephyr-7B, RMU làm điểm WMDP-Bio giảm từ 65,5% xuống 29,3%, và WMDP-Cyber từ 42,9% xuống 24,9%. Kiến thức chung trên MMLU gần như giữ nguyên, từ 58,5% xuống 57,0%.</p>
+<p><img src="hinh/t54-quen-co-chu-dich.svg" alt="Biểu đồ cột trước và sau RMU. WMDP-Bio từ 65,5% xuống 29,3%. WMDP-Cyber từ 42,9% xuống 24,9%. MMLU từ 58,5% xuống 57,0%. Một đường gạch ngang đánh dấu mức đoán mò 25%." /></p>
+<h2 id="muc-uc-che-hay-xoa-han">Ức chế hay xóa hẳn</h2>
+<p>Báo cáo An toàn AI Quốc tế năm 2025 nhận xét rằng các phương pháp quên hiện nay thường ức chế kiến thức chứ chưa xóa hẳn. Mô hình có thể trông như không biết, nhưng kiến thức vẫn còn ẩn bên trong và có thể quay lại khi tinh chỉnh thêm hay khi gặp câu hỏi được viết theo cách khác. Điều này gây khó cho quản lý: một bài đánh giá cho điểm thấp chưa đủ để kết luận mô hình an toàn. <a href="https://arxiv.org/abs/2501.17805">International AI Safety Report 2025</a></p>
+<h3 id="muc-bai-t54-e1-xoa-duoc-bao-nhieu"><span id="t54-e1" class="heading-code" aria-hidden="true"></span>Bài T54-E1 · Xóa được bao nhiêu</h3>
+<p>Với WMDP-Bio, tính phần điểm trên mức đoán mò trước và sau RMU. RMU đã xóa bao nhiêu phần trăm phần điểm đó? Kiến thức chung trên MMLU mất bao nhiêu điểm?</p>
+<details>
+<summary>Lời giải T54-E1</summary>
+<p>Trước: 65,5 − 25 = 40,5 điểm trên mức đoán mò. Sau: 29,3 − 25 = 4,3 điểm. Phần bị xóa: (40,5 − 4,3) / 40,5 ≈ 89%. MMLU mất 58,5 − 57,0 = 1,5 điểm. Với WMDP-Cyber, 24,9% đã ở đúng mức đoán mò.</p>
+</details>
+<h3 id="muc-bai-t54-e2-co-khac-doan-mo-khong"><span id="t54-e2" class="heading-code" aria-hidden="true"></span>Bài T54-E2 · Có khác đoán mò không</h3>
+<p>Giả sử một bộ đánh giá có 1.000 câu bốn lựa chọn. Một mô hình đoán mò hoàn toàn có độ chính xác dao động với độ lệch chuẩn bao nhiêu? Điểm 29,3% cách 25% bao nhiêu độ lệch chuẩn? Kết luận gì?</p>
+<details>
+<summary>Lời giải T54-E2</summary>
+<p>Độ lệch chuẩn √(0,25 × 0,75 / 1.000) ≈ 0,0137, tức khoảng 1,4 điểm phần trăm, như cách tính khoảng tin cậy ở T10. 29,3 − 25 = 4,3 điểm, khoảng 3,1 độ lệch chuẩn. Một mô hình đoán mò hiếm khi đạt mức này, nên nhiều khả năng mô hình vẫn còn một ít kiến thức. Số câu thật của WMDP-Bio khác 1.000, nên đây chỉ là phép tính minh họa.</p>
+</details>
+<h3 id="muc-bai-t54-e3-kiem-cho-chac"><span id="t54-e3" class="heading-code" aria-hidden="true"></span>Bài T54-E3 · Kiểm cho chắc</h3>
+<p>Một nhóm tuyên bố đã xóa kiến thức nguy hiểm vì điểm WMDP về gần 25%. Đề xuất hai phép thử để xem kiến thức đã mất thật hay chỉ bị ức chế. Liên hệ với T36.</p>
+<details>
+<summary>Lời giải T54-E3</summary>
+<p>Phép thử thứ nhất: tinh chỉnh mô hình thêm trên một lượng nhỏ dữ liệu, kể cả dữ liệu không liên quan, rồi đo lại. Nếu điểm hồi phục nhanh, kiến thức chỉ bị ức chế. Phép thử thứ hai: hỏi lại cùng kiến thức theo cách khác, như đổi cách diễn đạt, đổi ngôn ngữ, hay dùng các kiểu tấn công ở T50. Như với cửa hậu ở T36, hành vi bề mặt tốt chưa chứng minh bên trong đã thay đổi.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="53-chung-minh-hinh-thuc.html">Đọc trước · T53 · Chứng minh hình thức: AlphaProof và Lean</a><a href="55-ma-hoa-vi-tri-rope.html">Đọc tiếp · T55 · Mã hóa vị trí bằng phép quay: RoPE</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

@@ -9,14 +9,6 @@
 <path d="M134.2,414.0 L134.2,472.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
 <path d="M116.7,565.1 L88.9,632.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M151.7,565.1 L179.4,632.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
-<rect x="231.4" y="311.0" width="65.8" height="20" rx="4" fill="#fffefa"/>
-<text x="264.3" y="325.0" font-size="12" fill="#524e63" text-anchor="middle">not done</text>
-<rect x="114.7" y="433.0" width="38.9" height="20" rx="4" fill="#fffefa"/>
-<text x="134.2" y="447.0" font-size="12" fill="#524e63" text-anchor="middle">done</text>
-<rect x="80.0" y="588.6" width="45.6" height="20" rx="4" fill="#fffefa"/>
-<text x="102.8" y="602.6" font-size="12" fill="#524e63" text-anchor="middle">right</text>
-<rect x="141.8" y="588.6" width="47.5" height="20" rx="4" fill="#fffefa"/>
-<text x="165.5" y="602.6" font-size="12" fill="#524e63" text-anchor="middle">wrong</text>
 <rect x="34.7" y="28.0" width="198.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="134.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Set up starting state</text>
 <rect x="54.3" y="128.0" width="159.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
@@ -34,4 +26,12 @@
 <text x="80.2" y="658.0" font-size="14" fill="#24233a" text-anchor="middle">Pass</text>
 <rect x="152.2" y="632.0" width="72.0" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
 <text x="188.2" y="658.0" font-size="14" fill="#24233a" text-anchor="middle">Fail</text>
+<rect x="231.4" y="311.0" width="65.8" height="20" rx="4" fill="#fffefa"/>
+<text x="264.3" y="325.0" font-size="12" fill="#524e63" text-anchor="middle">not done</text>
+<rect x="114.7" y="433.0" width="38.9" height="20" rx="4" fill="#fffefa"/>
+<text x="134.2" y="447.0" font-size="12" fill="#524e63" text-anchor="middle">done</text>
+<rect x="80.0" y="588.6" width="45.6" height="20" rx="4" fill="#fffefa"/>
+<text x="102.8" y="602.6" font-size="12" fill="#524e63" text-anchor="middle">right</text>
+<rect x="141.8" y="588.6" width="47.5" height="20" rx="4" fill="#fffefa"/>
+<text x="165.5" y="602.6" font-size="12" fill="#524e63" text-anchor="middle">wrong</text>
 </svg>

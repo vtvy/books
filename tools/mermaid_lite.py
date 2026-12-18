@@ -182,6 +182,7 @@ def render(source, title_suffix=""):
     if direction in ("RL",):
         pos = {n: (width - x, y) for n, (x, y) in pos.items()}
     parts = []
+    extent = [width, height]
 
     def boundary(name, toward):
         (x, y), (w, h) = pos[name], sizes[name]
@@ -196,6 +197,8 @@ def render(source, title_suffix=""):
 
     def label_box(x, y, text):
         w = text_width(text, 12) + 12
+        extent[0] = max(extent[0], x + w / 2 + 10)
+        extent[1] = max(extent[1], y + 20)
         parts.append(f'<rect x="{x - w / 2:.1f}" y="{y - 10:.1f}" width="{w:.1f}" height="20" rx="4" fill="{SURFACE}"/>')
         parts.append(f'<text x="{x:.1f}" y="{y + 4:.1f}" font-size="12" fill="{MUTED}" text-anchor="middle">{escape(text)}</text>')
 
@@ -228,9 +231,6 @@ def render(source, title_suffix=""):
         parts.append(f'<path d="{path}" fill="none" stroke="{color}" stroke-linejoin="round" {stroke} marker-end="url(#{marker})"/>')
         if edge["label"]:
             edge["_mid"] = mid
-    for edge in edges:
-        if edge.get("_mid"):
-            label_box(*edge["_mid"], edge["label"])
     for name in order:
         (x, y), (w, h) = pos[name], sizes[name]
         shape = nodes[name]["shape"]
@@ -256,6 +256,10 @@ def render(source, title_suffix=""):
         top = y - (len(lines) - 1) * 11 + 5
         for i, line in enumerate(lines):
             parts.append(f'<text x="{x:.1f}" y="{top + i * 22:.1f}" font-size="14" fill="{INK}" text-anchor="middle">{escape(line)}</text>')
+    for edge in edges:
+        if edge.get("_mid"):
+            label_box(*edge["_mid"], edge["label"])
+    width, height = extent
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" width="{width:.0f}" height="{height:.0f}" '
             f'role="img" font-family="{FONT}">\n<title>{escape(alt)}</title>\n<defs>'
             f'<marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{MUTED}"/></marker>'

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 580" width="394" height="580" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>A chain of frames when a video model solves a maze, with a checker as the chapter proposes. The maze image and the prompt go into the model. The model generates frame by frame, each frame going one step further. A checker looks at whether each step is valid. If it reaches the goal validly, it is done; if it walks through a wall, try again.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="394" height="580" fill="#fffefa"/>
+<path d="M170.6,70.0 L170.6,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M170.6,170.0 L170.6,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M170.6,292.0 L170.6,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M170.6,452.0 L170.6,510.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M287.1,401.0 C347.1,401.0 347.1,149.0 233.9,149.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="68.9" y="28.0" width="203.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="170.6" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Maze image and prompt</text>
+<rect x="109.2" y="128.0" width="122.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="170.6" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Video model</text>
+<rect x="28.0" y="228.0" width="285.1" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="170.6" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Generate frame by frame:</text>
+<text x="170.6" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">each frame goes one step further</text>
+<polygon points="170.6,350.0 287.1,401.0 170.6,452.0 54.0,401.0" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="170.6" y="395.0" font-size="14" fill="#24233a" text-anchor="middle">Checker:</text>
+<text x="170.6" y="417.0" font-size="14" fill="#24233a" text-anchor="middle">every step valid?</text>
+<rect x="134.6" y="510.0" width="72.0" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="170.6" y="536.0" font-size="14" fill="#24233a" text-anchor="middle">Done</text>
+<rect x="100.7" y="471.0" width="139.7" height="20" rx="4" fill="#fffefa"/>
+<text x="170.6" y="485.0" font-size="12" fill="#524e63" text-anchor="middle">valid, reached goal</text>
+<rect x="289.8" y="265.0" width="94.6" height="20" rx="4" fill="#fffefa"/>
+<text x="337.1" y="279.0" font-size="12" fill="#524e63" text-anchor="middle">wrong: retry</text>
+</svg>

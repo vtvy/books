@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T55 · Position encoding by rotation: RoPE · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T55 · Position encoding by rotation: RoPE · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/55-ma-hoa-vi-tri-rope.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-position-as-an-angle-of-rotation">Position as an angle of rotation</a></li><li class="h2"><a href="#muc-the-link-with-long-context">The link with long context</a></li><li class="h3"><a href="#t55-e1">Exercise T55-E1 · Rotating a vector</a></li><li class="h3"><a href="#t55-e2">Exercise T55-E2 · Only the distance matters</a></li><li class="h3"><a href="#t55-e3">Exercise T55-E3 · The fastest and slowest wavelengths</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XIV · The Missing Pieces</p><h1>T55 · Position encoding by rotation: RoPE</h1></header>
+        <p>The attention score in T15 is the dot product of a query and a key, and it does not know which token comes before which. Without added position information, “dog bites man” and “man bites dog” look the same. GPT-2 in T16 learns a table of vectors, one for each position. Most large language models today use a different method: position encoding by rotation, called RoPE. This chapter works out that rotation by hand. <a href="https://arxiv.org/abs/2104.09864">RoFormer paper, which introduced RoPE</a></p>
+<h2 id="muc-position-as-an-angle-of-rotation">Position as an angle of rotation</h2>
+<p>Su et al. in 2021 split the query and the key into pairs of numbers, and treated each pair as a vector in the plane. For a token at position m, each pair is rotated by an angle m × θ. When the dot product is taken between a query at position m and a key at position n, the two angles of rotation are subtracted, so the score depends only on the distance m − n, not on the absolute positions. So the model understands “3 tokens apart” in the same way at the start or at the end of a text.</p>
+<p>Each pair uses a different frequency θ, with θᵢ = 10,000^(−2i/d), where d is the number of dimensions. High-frequency pairs rotate fast and tell nearby tokens apart well. Low-frequency pairs rotate slowly and encode long distances. When averaged over all pairs, the score tends to fall as the distance grows, a property the authors call long-term decay.</p>
+<p><img src="hinh/t55-rope.svg" alt="A line of the average RoPE score against the distance m − n from 1 to 10,000 on a log scale, with d = 128. The score is about 0.97 at distance 1, 0.67 at 10, 0.48 at 100 and 0.16 at 1,000, then fluctuates around 0." /></p>
+<h2 id="muc-the-link-with-long-context">The link with long context</h2>
+<p>With d = 128, the slowest pair makes one full turn after about 54,000 tokens. If a model is trained only on short texts, it has never seen the angles that go with very long distances. Many methods for extending the context today work by shrinking these angles, so that new positions still fall in the range of angles the model is used to. This is part of the reason why the long context in T26 needs both changes to the architecture and further training on long texts.</p>
+<h3 id="muc-exercise-t55-e1-rotating-a-vector"><span id="t55-e1" class="heading-code" aria-hidden="true"></span>Exercise T55-E1 · Rotating a vector</h3>
+<p>The query of one pair is q = (1, 0), and θ = 0.5 radians. Calculate q after rotation at position m = 3.</p>
+<details>
+<summary>Solution T55-E1</summary>
+<p>The angle of rotation is 3 × 0.5 = 1.5 radians. q after rotation = (cos 1.5, sin 1.5) ≈ (0.071, 0.997). The length of the vector is still 1. A rotation changes only the direction, not the size, so it does not distort the information in the query.</p>
+</details>
+<h3 id="muc-exercise-t55-e2-only-the-distance-matters"><span id="t55-e2" class="heading-code" aria-hidden="true"></span>Exercise T55-E2 · Only the distance matters</h3>
+<p>Let q = k = (1, 0) and θ = 0.5. Calculate the attention score when the query is at position 3 and the key is at position 1, then when the query is at position 10 and the key is at position 8. Compare the two results.</p>
+<details>
+<summary>Solution T55-E2</summary>
+<p>After rotation, the dot product of two unit vectors equals the cosine of the difference between their angles. Case 1: cos(3 × 0.5 − 1 × 0.5) = cos 1 ≈ 0.540. Case 2: cos(10 × 0.5 − 8 × 0.5) = cos 1 ≈ 0.540. The two results are equal because the distance is 2 in both cases. This is the relative position property of RoPE.</p>
+</details>
+<h3 id="muc-exercise-t55-e3-the-fastest-and-slowest-wavelengths"><span id="t55-e3" class="heading-code" aria-hidden="true"></span>Exercise T55-E3 · The fastest and slowest wavelengths</h3>
+<p>With d = 128 and base 10,000, calculate θ for the fastest pair (i = 0) and the slowest pair (i = 63), then calculate how many tokens it takes for each pair to rotate one full turn of 2π.</p>
+<details>
+<summary>Solution T55-E3</summary>
+<p>Fastest pair: θ₀ = 10,000⁰ = 1, one full turn after 2π ≈ 6.3 tokens. Slowest pair: θ₆₃ = 10,000^(−126/128) ≈ 1.15 × 10⁻⁴, one full turn after 2π / θ₆₃ ≈ 54,400 tokens. The fast pair tells apart tokens that sit next to each other, and the slow pair shows whether two tokens are a few thousand or a few tens of thousands of tokens apart.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="54-quen-co-chu-dich.html">Previous · T54 · Machine unlearning: WMDP and RMU</a><a href="56-nhan-biet-bai-kiem.html">Next · T56 · Models that notice tests: covert actions and safety evaluation</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

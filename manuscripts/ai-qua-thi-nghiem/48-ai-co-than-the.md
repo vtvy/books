@@ -1,4 +1,4 @@
-Phần lớn sách nói về AI làm việc với chữ, ảnh và mã. Bài này xem AI điều khiển vật thể trong thế giới thật: robot và xe tự lái. Theo AI Index 2025, Waymo đã chở hơn 150.000 chuyến tự lái mỗi tuần. Bài này tính tay cách một mô hình ngôn ngữ biến hành động của robot thành token, và vì sao độ tin cậy trong thế giới thật khó đạt hơn nhiều so với trên màn hình. [Bài báo RT-2](https://arxiv.org/abs/2307.15818)
+Phần lớn sách nói về AI làm việc với chữ, ảnh và mã. Bài này xem AI điều khiển vật thể trong thế giới thật: robot và xe tự lái. Theo AI Index 2025, Waymo đã chở hơn 150.000 chuyến tự lái mỗi tuần, và AI Index 2026 ghi nhận con số đã lên khoảng 450.000 chuyến mỗi tuần ở năm thành phố của Mỹ. Bài này tính tay cách một mô hình ngôn ngữ biến hành động của robot thành token, và vì sao độ tin cậy trong thế giới thật khó đạt hơn nhiều so với trên màn hình. [Bài báo RT-2](https://arxiv.org/abs/2307.15818)
 
 ## Hành động thành token
 

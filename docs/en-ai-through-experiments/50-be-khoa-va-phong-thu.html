@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T50 · Jailbreaks and defences: Best-of-N and classifiers · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T50 · Jailbreaks and defences: Best-of-N and classifiers · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/50-be-khoa-va-phong-thu.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-trying-enough-times">Trying enough times</a></li><li class="h2"><a href="#muc-defence-and-its-cost">Defence and its cost</a></li><li class="h3"><a href="#t50-e1">Exercise T50-E1 · The probability per try</a></li><li class="h3"><a href="#t50-e2">Exercise T50-E2 · The cost of a layer of defence</a></li><li class="h3"><a href="#t50-e3">Exercise T50-E3 · Asymmetry</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XIV · The Missing Pieces</p><h1>T50 · Jailbreaks and defences: Best-of-N and classifiers</h1></header>
+        <p>T22 looked at prompt injection, where an attacker hides instructions in data that an agent reads. This chapter looks at a different kind of attack: users write their own prompts to get past the model’s safety training. This is called jailbreaking, and such a prompt is called a jailbreak. The International AI Safety Report 2025 notes that adversarial training gives only limited robustness against new kinds of attack. This chapter works out by hand why an attacker has the advantage when allowed to try many times, and how much a layer of defence costs. <a href="https://arxiv.org/abs/2501.17805">International AI Safety Report 2025</a></p>
+<h2 id="muc-trying-enough-times">Trying enough times</h2>
+<p>Hughes et al. in 2024 proposed a very simple attack called Best-of-N. Take a request that is refused, change it at random, for example by shuffling letters or switching between upper and lower case, then send it again, until one version gets through. With 10,000 versions, the success rate reached 89% on GPT-4o and 78% on Claude 3.5 Sonnet. The method also works for images and audio, and the success rate rises steadily with the number of tries. <a href="https://arxiv.org/abs/2412.03556">Best-of-N Jailbreaking paper</a></p>
+<p>The familiar calculation from T27 explains this. If each try gets through with probability p, then after N tries the probability that at least one gets through is 1 − (1 − p)ᴺ. A very small probability on each try still becomes almost certain when N is large enough. In practice the tries are not fully independent, because some requests are much harder than others. The authors found that the success rate rises in a shape close to a power law, a little slower than the independent model, but it still rises steadily over many orders of magnitude.</p>
+<p><img src="hinh/t50-be-khoa.svg" alt="Three curves of success rate against the number of tries N on a log scale, with 1%, 0.1% and 0.01% per try. The 1% curve is close to 100% from about 500 tries, and the 0.01% curve reaches about 63% at 10,000 tries. A black dot marks the real measurement for GPT-4o: 89% at 10,000 tries." /></p>
+<h2 id="muc-defence-and-its-cost">Defence and its cost</h2>
+<p>One kind of defence is to place classifiers at both the input and the output of the model, to block anything that breaks a set of rules written in plain words. In 2025 Anthropic trained such classifiers on synthetic data generated from the set of rules, and called them Constitutional Classifiers. In more than 3,000 estimated hours of attack attempts, no tester found a single jailbreak that worked across most of the target questions. The cost was a refusal rate on real traffic that rose by 0.38 percentage points, and a compute cost at inference time that rose by 23.7%. <a href="https://arxiv.org/abs/2501.18837">Constitutional Classifiers paper</a></p>
+<p>Defence is hard because of an asymmetry: the defender must block every try, while the attacker needs only one to get through. That is why real systems usually combine several layers: safety training, classifiers, limits on the number of calls, monitoring for unusual behaviour, and least privilege as in T22.</p>
+<h3 id="muc-exercise-t50-e1-the-probability-per-try"><span id="t50-e1" class="heading-code" aria-hidden="true"></span>Exercise T50-E1 · The probability per try</h3>
+<p>Assume the tries are independent. What per-try probability p of getting through matches a rate of 89% after 10,000 tries? With that p, what is the success rate after 100 and after 1,000 tries?</p>
+<details>
+<summary>Solution T50-E1</summary>
+<p>(1 − p)¹⁰⁰⁰⁰ = 0.11, so p = 1 − 0.11^(1/10,000) ≈ 2.2 × 10⁻⁴, or about 2 in 10,000. After 100 tries: 1 − (1 − p)¹⁰⁰ ≈ 2.2%. After 1,000 tries: ≈ 19.8%. Almost every single try is blocked, but a patient attacker still wins. Because real tries are not independent, this is only a rough estimate.</p>
+</details>
+<h3 id="muc-exercise-t50-e2-the-cost-of-a-layer-of-defence"><span id="t50-e2" class="heading-code" aria-hidden="true"></span>Exercise T50-E2 · The cost of a layer of defence</h3>
+<p>A service receives 1 million valid requests each day and uses 1,000 GPU hours. When the classifiers with the figures above are added, how many more valid requests are refused each day, and how many GPU hours does the service use?</p>
+<details>
+<summary>Solution T50-E2</summary>
+<p>0.38% × 1,000,000 = 3,800 more requests refused each day. GPU hours: 1,000 × 1.237 = 1,237 hours. This is a trade-off between safety, user experience and cost. As in T03, cutting false negatives usually comes with more false positives.</p>
+</details>
+<h3 id="muc-exercise-t50-e3-asymmetry"><span id="t50-e3" class="heading-code" aria-hidden="true"></span>Exercise T50-E3 · Asymmetry</h3>
+<p>A filter blocks each try with probability 99.9%, independently from one try to the next. An attacker tries 10,000 times. On average, how many tries get through? What is the probability that at least one gets through? Why does limiting the number of calls help?</p>
+<details>
+<summary>Solution T50-E3</summary>
+<p>On average 10,000 × 0.001 = 10 tries get through. The probability that none gets through is 0.999¹⁰⁰⁰⁰ ≈ e⁻¹⁰ ≈ 4.5 × 10⁻⁵, so the probability that at least one gets through is almost exactly 1. Limiting the number of calls makes N smaller. With 100 tries, the probability of getting through falls to only 1 − 0.999¹⁰⁰ ≈ 9.5%. Good defence does not only make p small, but also makes N small and detects people who try too many times.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="49-lap-ke-hoach.html">Previous · T49 · Planning: Blocksworld and PlanBench</a><a href="51-grpo-va-dpo.html">Next · T51 · GRPO and DPO: how the model is actually updated</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

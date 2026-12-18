@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Share of chains of thought that say the model is being evaluated, before and after training, for o4-mini, o3 and an experimental model</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Training makes models notice tests more often</text>
+<line x1="90.0" y1="320.0" x2="580.0" y2="320.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="324.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0%</text>
+<line x1="90.0" y1="272.1" x2="580.0" y2="272.1" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="276.1" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">5%</text>
+<line x1="90.0" y1="224.2" x2="580.0" y2="224.2" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="228.2" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">10%</text>
+<line x1="90.0" y1="176.2" x2="580.0" y2="176.2" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="180.2" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">15%</text>
+<line x1="90.0" y1="128.3" x2="580.0" y2="128.3" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="132.3" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">20%</text>
+<rect x="122.0" y="311.4" width="54.0" height="8.6" rx="4" fill="#257de0"/>
+<text x="149.0" y="303.4" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.9</text>
+<rect x="182.0" y="267.3" width="54.0" height="52.7" rx="4" fill="#f47230"/>
+<text x="209.0" y="259.3" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">5.5</text>
+<text x="179.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">o4-mini</text>
+<text x="179.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">anti-scheming</text>
+<rect x="282.0" y="298.0" width="54.0" height="22.0" rx="4" fill="#257de0"/>
+<text x="309.0" y="290.0" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">2.3</text>
+<rect x="342.0" y="276.9" width="54.0" height="43.1" rx="4" fill="#f47230"/>
+<text x="369.0" y="268.9" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">4.5</text>
+<text x="339.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">o3</text>
+<text x="339.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">anti-scheming</text>
+<rect x="442.0" y="300.8" width="54.0" height="19.2" rx="4" fill="#257de0"/>
+<text x="469.0" y="292.8" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">2.0</text>
+<rect x="502.0" y="123.5" width="54.0" height="196.5" rx="4" fill="#f47230"/>
+<text x="529.0" y="115.5" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">20.5</text>
+<text x="499.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">experimental</text>
+<text x="499.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">capability RL</text>
+<line x1="90.0" y1="320.0" x2="580.0" y2="320.0" stroke="#524e63" stroke-width="1"/>
+<rect x="610.0" y="110.0" width="14.0" height="14.0" rx="3" fill="#257de0"/>
+<text x="632.0" y="122.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">before</text>
+<rect x="610.0" y="140.0" width="14.0" height="14.0" rx="3" fill="#f47230"/>
+<text x="632.0" y="152.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">after</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Figures from Schoen et al. The line under each name gives the kind of training.</text>
+</svg>

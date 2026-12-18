@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T59 · Lọc dữ liệu tiền huấn luyện: an toàn cho mô hình mở trọng số · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T59 · Lọc dữ liệu tiền huấn luyện: an toàn cho mô hình mở trọng số · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/59-loc-du-lieu-tien-huan-luyen.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-khong-hoc-thi-khong-phai-quen">Không học thì không phải quên</a></li><li class="h2"><a href="#muc-phong-thu-nhieu-lop">Phòng thủ nhiều lớp</a></li><li class="h3"><a href="#t59-e1">Bài T59-E1 · Lọc bao nhiêu dữ liệu</a></li><li class="h3"><a href="#t59-e2">Bài T59-E2 · Chi phí của kẻ tấn công</a></li><li class="h3"><a href="#t59-e3">Bài T59-E3 · Nhiều lớp cộng lại</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XV · Biên năm 2026</p><h1>T59 · Lọc dữ liệu tiền huấn luyện: an toàn cho mô hình mở trọng số</h1></header>
+        <p>T54 cho thấy quên có chủ đích thường chỉ ức chế kiến thức. Với mô hình mở trọng số, vấn đề còn khó hơn: ai tải mô hình về cũng có thể tinh chỉnh để gỡ lớp an toàn. Báo cáo An toàn AI Quốc tế năm 2026 nhận định rằng lọc dữ liệu huấn luyện là một biện pháp hiệu quả chống một số năng lực không mong muốn. Bài này đọc một thí nghiệm năm 2025 và tính tay vì sao không cho mô hình học ngay từ đầu bền hơn bắt mô hình quên sau. <a href="https://arxiv.org/abs/2602.21012">International AI Safety Report 2026</a></p>
+<h2 id="muc-khong-hoc-thi-khong-phai-quen">Không học thì không phải quên</h2>
+<p>O’Brien và cộng sự năm 2025 lọc văn bản về các chủ đề lưỡng dụng liên quan đến mối đe dọa sinh học ra khỏi dữ liệu tiền huấn luyện, rồi huấn luyện từ đầu các mô hình 6,9 tỷ tham số. Bộ lọc mạnh của họ bỏ 8,42% số tài liệu tiền huấn luyện, và toàn bộ việc lọc tốn chưa tới 1% tính toán huấn luyện. Các biện pháp sau huấn luyện trước đó chỉ chịu được vài chục bước tinh chỉnh tấn công. Mô hình được lọc dữ liệu chịu được tới 10.000 bước và 300 triệu token văn bản liên quan đến mối đe dọa sinh học, tốt hơn các cách cũ hơn một bậc độ lớn, mà không thấy giảm ở các năng lực không liên quan. <a href="https://arxiv.org/abs/2508.06601">Bài báo Deep Ignorance</a></p>
+<h2 id="muc-phong-thu-nhieu-lop">Phòng thủ nhiều lớp</h2>
+<p>Lọc dữ liệu không đủ một mình. Các tác giả thấy mô hình đã lọc vẫn dùng được thông tin nguy hiểm nếu thông tin đó được đưa vào ngữ cảnh, như qua công cụ tìm kiếm ở T20. Vì vậy cần nhiều lớp, mỗi lớp chặn một kiểu rủi ro: lọc dữ liệu để mô hình không tự biết, huấn luyện an toàn để mô hình từ chối, bộ phân loại ở T50 để chặn đầu vào và đầu ra, và theo dõi khi dùng thật.</p>
+<figure class="diagram"><img src="so-do/59-loc-du-lieu-tien-huan-luyen-1.svg" alt="Các lớp phòng thủ cho một mô hình. Lọc dữ liệu tiền huấn luyện làm mô hình không tự biết kiến thức nguy hiểm, bền trước tinh chỉnh tấn công. Huấn luyện an toàn dạy mô hình từ chối. Bộ phân loại chặn đầu vào và đầu ra. Theo dõi khi dùng thật phát hiện lạm dụng. Thông tin đưa vào qua ngữ cảnh vượt qua lớp lọc dữ liệu, nên cần các lớp sau." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t59-e1-loc-bao-nhieu-du-lieu"><span id="t59-e1" class="heading-code" aria-hidden="true"></span>Bài T59-E1 · Lọc bao nhiêu dữ liệu</h3>
+<p>Bộ dữ liệu tiền huấn luyện có 500 tỷ token. Giả sử các tài liệu dài như nhau, bỏ 8,42% số tài liệu là bỏ khoảng bao nhiêu token? Để vẫn huấn luyện đủ 550 tỷ token như mô hình gốc, cần đi qua phần dữ liệu còn lại bao nhiêu lần?</p>
+<details>
+<summary>Lời giải T59-E1</summary>
+<p>0,0842 × 500 ≈ 42 tỷ token bị bỏ, còn khoảng 458 tỷ token. Để huấn luyện đủ 550 tỷ token: 550 / 458 ≈ 1,2 lần, tức hơn một lượt một chút. Bài báo cũng nói mô hình đã lọc được huấn luyện hơn một lượt một chút để khớp lượng token với mô hình gốc. Học lặp trên cùng dữ liệu là một trong các hướng T34 đã nêu khi dữ liệu không còn nhiều.</p>
+</details>
+<h3 id="muc-bai-t59-e2-chi-phi-cua-ke-tan-cong"><span id="t59-e2" class="heading-code" aria-hidden="true"></span>Bài T59-E2 · Chi phí của kẻ tấn công</h3>
+<p>Giả sử một biện pháp cũ bị gỡ sau 50 bước tinh chỉnh, còn mô hình lọc dữ liệu chịu được 10.000 bước. Chi phí tấn công tăng bao nhiêu lần? Vì sao “chịu được 10.000 bước” vẫn chưa phải là an toàn tuyệt đối?</p>
+<details>
+<summary>Lời giải T59-E2</summary>
+<p>10.000 / 50 = 200 lần. Nhưng an toàn không tuyệt đối vì ba lý do: kẻ tấn công có thể dùng nhiều bước hơn hoặc dữ liệu tốt hơn; kiến thức có thể được đưa vào qua ngữ cảnh; và bộ lọc có thể bỏ sót một phần tài liệu. Như ở T50, mục tiêu thực tế là làm tấn công đắt hơn nhiều, không phải làm tấn công không thể.</p>
+</details>
+<h3 id="muc-bai-t59-e3-nhieu-lop-cong-lai"><span id="t59-e3" class="heading-code" aria-hidden="true"></span>Bài T59-E3 · Nhiều lớp cộng lại</h3>
+<p>Ba lớp phòng thủ độc lập, mỗi lớp chặn 90% số lần thử. Xác suất một lần thử vượt qua cả ba lớp là bao nhiêu? Nếu hai lớp không độc lập, ví dụ cùng bị lừa bởi một kiểu diễn đạt, kết quả thay đổi thế nào?</p>
+<details>
+<summary>Lời giải T59-E3</summary>
+<p>0,1 × 0,1 × 0,1 = 0,001, tức 1 trong 1.000. Nếu hai lớp cùng bị lừa bởi một kiểu diễn đạt, khi một lớp lọt thì lớp kia cũng lọt. Hai lớp đó gần như chỉ là một, và xác suất lọt gần 0,1 × 0,1 = 0,01, cao gấp 10 lần. Vì vậy các lớp tốt nhất là các lớp hoạt động theo cách khác nhau, như lọc dữ liệu và bộ phân loại.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="58-do-tin-cay-cua-bang-xep-hang.html">Đọc trước · T58 · Độ tin cậy của bộ đánh giá và bảng xếp hạng</a><a href="60-mo-hinh-video-va-the-gioi.html">Đọc tiếp · T60 · Mô hình video và mô hình thế giới</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

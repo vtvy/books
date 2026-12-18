@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T60 · Video models and world models · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T60 · Video models and world models · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/60-mo-hinh-video-va-the-gioi.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-a-video-model-does-what-it-was-not-taught">A video model does what it was not taught</a></li><li class="h2"><a href="#muc-chain-of-frames">Chain of frames</a></li><li class="h3"><a href="#t60-e1">Exercise T60-E1 · From pass@10 back to pass@1</a></li><li class="h3"><a href="#t60-e2">Exercise T60-E2 · The scale of the experiment</a></li><li class="h3"><a href="#t60-e3">Exercise T60-E3 · World models for robots</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XV · The 2026 Frontier</p><h1>T60 · Video models and world models</h1></header>
+        <p>T29 looked at diffusion models that generate images. The AI Index 2026 notes that video generation models are starting to grasp how objects move, bringing video closer to the idea of a world model: a system that predicts how a scene will change over time. The report also names world foundation models, such as Nvidia’s Cosmos, as one way to solve the shortage of robot data in T48, by generating synthetic physical data. This chapter reads a 2025 experiment and works out its numbers by hand. <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">AI Index 2026, Stanford HAI</a></p>
+<h2 id="muc-a-video-model-does-what-it-was-not-taught">A video model does what it was not taught</h2>
+<p>Wiedemer et al. in 2025, from Google DeepMind, tested Veo 3 on 18,384 generated videos, across 62 qualitative tasks and 7 quantitative tasks. They only wrote prompts and gave input images, with no further training. Veo 3 could find the edges of objects, segment objects, simulate buoyancy, and solve mazes. On 5 × 5 mazes, Veo 3 reached a pass@10 of 78%, compared with 14% for Veo 2. On edge detection, Veo 3 reached 0.77, while the best specialist model reached 0.90. On segmentation, Veo 3 reached an mIoU of 0.74, on a par with Nano Banana at 0.73. Specialist models are still better, but the step from Veo 2 to Veo 3 is very clear. <a href="https://arxiv.org/abs/2509.20328">Video models are zero-shot learners and reasoners paper</a></p>
+<p><img src="hinh/t60-mo-hinh-video.svg" alt="Bar chart for three tasks. 5 × 5 maze: Veo 3 0.78, Veo 2 0.14. Edges: Veo 3 0.77, specialist model 0.90. Segmentation: Veo 3 0.74, Nano Banana 0.73." /></p>
+<h2 id="muc-chain-of-frames">Chain of frames</h2>
+<p>The authors call the way Veo 3 solves mazes a chain of frames, similar to the chain of thought in T27: instead of writing each step in words, the model draws each frame, and each frame goes one step further. This also brings along the limits of the chain of thought. As in T49, nothing guarantees that each step is valid: a frame may let the character walk through a wall. To use the result for something important, such as training data for robots, a checker is still needed.</p>
+<figure class="diagram"><img src="so-do/60-mo-hinh-video-va-the-gioi-1.svg" alt="A chain of frames when a video model solves a maze, with a checker as the chapter proposes. The maze image and the prompt go into the model. The model generates frame by frame, each frame going one step further. A checker looks at whether each step is valid. If it reaches the goal validly, it is done; if it walks through a wall, try again." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h3 id="muc-exercise-t60-e1-from-pass-10-back-to-pass-1"><span id="t60-e1" class="heading-code" aria-hidden="true"></span>Exercise T60-E1 · From pass@10 back to pass@1</h3>
+<p>Assume 10 independent tries. From pass@10 = 78% for Veo 3 and 14% for Veo 2, calculate the probability p of being right on each try using 1 − (1 − p)¹⁰. How many times better is Veo 3 than Veo 2 at pass@1?</p>
+<details>
+<summary>Solution T60-E1</summary>
+<p>Veo 3: (1 − p)¹⁰ = 0.22, p = 1 − 0.22^0.1 ≈ 0.14. Veo 2: (1 − p)¹⁰ = 0.86, p = 1 − 0.86^0.1 ≈ 0.015. At pass@1, Veo 3 is about 0.14 / 0.015 ≈ 9 times better, while at pass@10 it is only 78 / 14 ≈ 5.6 times. As in T27 and T52, pass@1 and pass@k answer two different questions.</p>
+</details>
+<h3 id="muc-exercise-t60-e2-the-scale-of-the-experiment"><span id="t60-e2" class="heading-code" aria-hidden="true"></span>Exercise T60-E2 · The scale of the experiment</h3>
+<p>18,384 videos are divided among 62 + 7 tasks. On average, how many videos does each task have? For a task with about 260 videos and a success rate of 50%, about how wide is the 95% confidence interval of the rate?</p>
+<details>
+<summary>Solution T60-E2</summary>
+<p>18,384 / 69 ≈ 266 videos per task. Standard deviation of the rate: √(0.5 × 0.5 / 260) ≈ 0.031. The 95% confidence interval is about ±1.96 × 0.031 ≈ ±6 percentage points, as calculated in T10. So a difference of a few points between two models on one task is not enough to draw a conclusion.</p>
+</details>
+<h3 id="muc-exercise-t60-e3-world-models-for-robots"><span id="t60-e3" class="heading-code" aria-hidden="true"></span>Exercise T60-E3 · World models for robots</h3>
+<p>A team wants to use videos generated by a model as training data for robots. Give one benefit and two risks. Relate this to T40 and T48.</p>
+<details>
+<summary>Solution T60-E3</summary>
+<p>Benefit: real robot data is expensive and slow, as in T48, while generated video is cheap and plentiful. First risk: the videos may break physics, such as walking through walls, and a robot that learns from them will act wrongly in the real world. Second risk: as with model collapse in T40, learning too much from model-generated data can lose rare situations. Ways to reduce the risk are to check the data with physics simulation or to mix it with real data.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="59-loc-du-lieu-tien-huan-luyen.html">Previous · T59 · Filtering pretraining data: safeguards for open-weight models</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

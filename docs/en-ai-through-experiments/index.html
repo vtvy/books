@@ -6,6 +6,7 @@
   <meta name="description" content="AI Through Experiments and Calculation · Self-study library, English edition">
   <title>AI Through Experiments and Calculation</title>
   <link rel="stylesheet" href="../assets/book.css">
+  <script src="../assets/toc-filter.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#noi-dung">Skip to main content</a>
@@ -21,7 +22,7 @@
 <p>Real models are far larger, but they rest on the same ideas. The goal is not to write code. The goal is to read a claim about AI and ask the right questions: what data did the model learn from, which metric was it measured with, on which set, and who does it get wrong? The figures in the chapters are illustrative, chosen to be easy to calculate. Definitions and formulas are cited in each chapter.</p>
 <p>The book has four capstones. <a href="11-lab-danh-gia-mo-hinh.html">The first</a> evaluates a model that detects faulty invoices. <a href="23-lab-bot-ho-tro.html">The second</a> evaluates a customer support bot that uses RAG and tools, from cost and error rate to how permissions are split. <a href="37-lab-doc-the-mo-hinh.html">The third</a> reads a frontier model announcement and separates the claims that can be checked from those that cannot. <a href="42-lab-ban-do-gioi-han.html">The fourth</a> draws a map of AI’s current limits: what has been proven, what has been measured, and what is still open. Every exercise has a solution placed after the problem. Work it out yourself before opening the solution.</p>
 <h2>Where the book stops</h2>
-<p>The book tries to reach the limit of what had been checked by the end of 2026, and it stops there. Part XII collects the limits that have been proven or measured. Part XIII covers the areas moving fastest: AI in science, agents doing real work on computers, the faithfulness of chains of thought, scaling compute at test time, small models and distillation, robots and self-driving cars, and planning. <a href="42-lab-ban-do-gioi-han.html">The fourth capstone</a> sorts every limit in the book into three boxes: proven under assumptions, measured in experiments, and still open.</p>
+<p>The book tries to reach the limit of what had been checked by the end of 2026, and it stops there. The tables below are how that is checked: the contents are mapped against three authoritative overviews, and each gap a review found was written up as a chapter. Part XII collects the limits that have been proven or measured. Part XIII covers the areas moving fastest: AI in science, agents doing real work on computers, the faithfulness of chains of thought, scaling compute at test time, small models and distillation, robots and self-driving cars, and planning. Part XIV fills the gaps that an independent review pointed out: jailbreaks and defences, how GRPO and DPO update a model, whether reinforcement learning creates new ability, formal proof, machine unlearning, and RoPE position encoding. Part XV checks the book against the 2026 overviews and adds five new topics: models that notice tests, natural-language mathematics at IMO 2025, how far to trust benchmarks and leaderboards, filtering pretraining data, and video models as world models. <a href="42-lab-ban-do-gioi-han.html">The fourth capstone</a> sorts every limit in the book into three boxes: proven under assumptions, measured in experiments, and still open.</p>
 <p>Beyond the “still open” box lies research with no answer yet: why large networks generalize, what the next model will be able to do, what really happens inside a model, and how to oversee AI that is better than us. The book does not guess those answers. Ability numbers, like scores on evaluations, go stale quickly. The calculations do not: confidence intervals, base rates, compounding errors, penalty grading and Goodhart’s law remain the tools for reading the new numbers.</p>
 <p>To check whether the book reaches the frontier, the table below maps the 12 main takeaways of <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report">Stanford’s AI Index 2025</a> to chapters. The takeaways on the economy, policy, public opinion and education lie outside the book’s scope of technology and theory.</p>
 <div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
@@ -50,7 +51,7 @@
 </tr>
 <tr>
 <td>5. The responsible AI ecosystem evolves unevenly</td>
-<td>T19, T22, T36, T39</td>
+<td>T19, T22, T36, T39, T50, T54</td>
 </tr>
 <tr>
 <td>6. Optimism about AI differs between countries</td>
@@ -73,18 +74,94 @@
 <td>T17, T34</td>
 </tr>
 <tr>
-<td>11. AI earns Nobel Prizes and the Turing Award</td>
-<td>T12, T13, T18, T43</td>
+<td>11. AI earns Nobel Prizes and the Turing Award (for reinforcement learning)</td>
+<td>T12, T13, T18, T43, T51</td>
 </tr>
 <tr>
 <td>12. Complex reasoning remains a challenge</td>
-<td>T38, T49</td>
+<td>T38, T49, T52, T53</td>
+</tr>
+</tbody>
+</table></div>
+<p>A second table maps the technical measures that the <a href="https://arxiv.org/abs/2501.17805">International AI Safety Report 2025</a> reviews in section 3.4.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Measure in the report</th>
+<th>Chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adversarial training against jailbreaks</td>
+<td>T50</td>
+</tr>
+<tr>
+<td>Machine unlearning</td>
+<td>T54</td>
+</tr>
+<tr>
+<td>Interpretability</td>
+<td>T33</td>
+</tr>
+<tr>
+<td>Watermarks and detecting AI-generated content</td>
+<td>T41</td>
+</tr>
+<tr>
+<td>Learning from human feedback, training more trustworthy models</td>
+<td>T18, T36, T51</td>
+</tr>
+</tbody>
+</table></div>
+<p>A third table maps the new technical points raised by the <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">AI Index 2026</a> and the <a href="https://arxiv.org/abs/2602.21012">International AI Safety Report 2026</a>.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>New in 2026</th>
+<th>Chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Models tell tests apart from real use and exploit loopholes in evaluations</td>
+<td>T45, T56</td>
+</tr>
+<tr>
+<td>IMO 2025 gold in natural language, automatic proof grading</td>
+<td>T53, T57</td>
+</tr>
+<tr>
+<td>Invalid benchmark questions, Arena standing that reflects adaptation to the platform</td>
+<td>T35, T58</td>
+</tr>
+<tr>
+<td>Filtering training data, resisting adversarial fine-tuning of open-weight models</td>
+<td>T54, T59</td>
+</tr>
+<tr>
+<td>Video models that capture how objects move, world foundation models for robots</td>
+<td>T29, T48, T60</td>
+</tr>
+<tr>
+<td>Reinforcement learning with verifiable rewards, scaling at test time</td>
+<td>T27, T46, T51, T52</td>
+</tr>
+<tr>
+<td>Agents and task lengths that double on a regular cycle</td>
+<td>T35, T44</td>
+</tr>
+<tr>
+<td>Self-driving cars at scale, vision-language-action models</td>
+<td>T48</td>
 </tr>
 </tbody>
 </table></div>
 </section>
     <nav class="toc" aria-labelledby="muc-luc"><h2 id="muc-luc">Contents</h2>
-    <div class="toc-grid" id="cac-muc"><section class="toc-group"><h3>Part I · Learning from Data</h3><ul><li><a href="01-hoi-quy-tuyen-tinh.html">T01 · Linear regression: fitting a line by hand</a></li><li><a href="02-gradient-descent.html">T02 · Gradient descent: walking downhill step by step</a></li></ul></section><section class="toc-group"><h3>Part II · Evaluating Models</h3><ul><li><a href="03-loc-thu-rac.html">T03 · Filtering spam: confusion matrix, precision and recall</a></li><li><a href="04-qua-khop.html">T04 · Overfitting: training set and test set</a></li><li><a href="05-ty-le-co-so.html">T05 · Base rates: when accuracy misleads</a></li></ul></section><section class="toc-group"><h3>Part III · Language Models</h3><ul><li><a href="06-doan-tu-tiep-theo.html">T06 · Guessing the next word by counting: the bigram model</a></li><li><a href="07-softmax-va-nhiet-do.html">T07 · Softmax and temperature: from scores to probabilities</a></li><li><a href="08-vecto-nhung.html">T08 · Embedding vectors and cosine similarity</a></li></ul></section><section class="toc-group"><h3>Part IV · Using AI Responsibly</h3><ul><li><a href="09-thien-lech-va-simpson.html">T09 · Bias, the four-fifths rule and Simpson’s paradox</a></li><li><a href="10-do-ty-le-loi-chatbot.html">T10 · Measuring a chatbot’s error rate: test questions and confidence intervals</a></li><li><a href="11-lab-danh-gia-mo-hinh.html">T11 · Capstone: evaluating a model that detects faulty invoices</a></li></ul></section><section class="toc-group"><h3>Part V · Neural Networks and Transformers</h3><ul><li><a href="12-no-ron-nhan-tao.html">T12 · Artificial neurons, activation functions and XOR</a></li><li><a href="13-lan-truyen-nguoc.html">T13 · Backpropagation: the chain rule on a tiny network</a></li><li><a href="14-tach-tu-bpe.html">T14 · Tokenization with BPE: models read tokens</a></li><li><a href="15-co-che-attention.html">T15 · Attention: queries, keys and values</a></li><li><a href="16-transformer-va-ngu-canh.html">T16 · Transformers, parameter counts and the context window</a></li></ul></section><section class="toc-group"><h3>Part VI · Large Language Models</h3><ul><li><a href="17-luat-co-gian.html">T17 · Pretraining and scaling laws</a></li><li><a href="18-tu-mo-hinh-nen-den-tro-ly.html">T18 · From base model to assistant: RLHF and reward models</a></li><li><a href="19-ao-giac-va-hieu-chuan.html">T19 · Hallucination and calibration: when to say “not sure”</a></li></ul></section><section class="toc-group"><h3>Part VII · Agents and AI Systems</h3><ul><li><a href="20-rag-tra-cuu.html">T20 · RAG: letting the model look things up first</a></li><li><a href="21-agent-va-cong-cu.html">T21 · Agents and tool calls: compounding errors and tokens</a></li><li><a href="22-an-toan-agent.html">T22 · Agent safety: prompt injection and least privilege</a></li><li><a href="23-lab-bot-ho-tro.html">T23 · Capstone: evaluating a customer support bot</a></li></ul></section><section class="toc-group"><h3>Part VIII · Efficiency at Scale</h3><ul><li><a href="24-mixture-of-experts.html">T24 · Mixture of experts: total and active parameters</a></li><li><a href="25-luong-tu-hoa-va-giai-ma.html">T25 · Quantization and speculative decoding</a></li><li><a href="26-ngu-canh-dai-va-ssm.html">T26 · Long context: FlashAttention, sliding windows and state space models</a></li></ul></section><section class="toc-group"><h3>Part IX · Reasoning, Images and Agents</h3><ul><li><a href="27-tinh-toan-luc-suy-luan.html">T27 · Reasoning models: voting, pass@k and reinforcement learning</a></li><li><a href="28-anh-thanh-token.html">T28 · Images as tokens: Vision Transformers and CLIP</a></li><li><a href="29-mo-hinh-khuech-tan.html">T29 · Diffusion models: adding and removing noise</a></li><li><a href="30-mcp-va-nhieu-agent.html">T30 · MCP and multi-agent systems</a></li></ul></section><section class="toc-group"><h3>Part X · The Limits of Theory</h3><ul><li><a href="31-khai-quat-hoa.html">T31 · Why large networks generalize: double descent and grokking</a></li><li><a href="32-kha-nang-dot-sinh.html">T32 · Emergent abilities or a mirage of the metric</a></li><li><a href="33-dien-giai-mo-hinh.html">T33 · Interpretability: superposition and sparse autoencoders</a></li></ul></section><section class="toc-group"><h3>Part XI · The Technology Frontier</h3><ul><li><a href="34-du-lieu-tinh-toan-nang-luong.html">T34 · Data, compute and energy: how long can growth last</a></li><li><a href="35-danh-gia-o-bien.html">T35 · Evaluation at the frontier: contamination and task length</a></li><li><a href="36-can-chinh-va-giam-sat.html">T36 · Alignment and oversight: Goodhart, backdoors and alignment faking</a></li><li><a href="37-lab-doc-the-mo-hinh.html">T37 · Capstone: reading a frontier model announcement</a></li></ul></section><section class="toc-group"><h3>Part XII · Proven Limits</h3><ul><li><a href="38-gioi-han-cua-transformer.html">T38 · Limits of transformers: serial depth and the reversal curse</a></li><li><a href="39-ao-giac-tat-yeu.html">T39 · Is hallucination inevitable: Good-Turing and grading</a></li><li><a href="40-sup-do-mo-hinh.html">T40 · Model collapse: when AI learns from AI output</a></li><li><a href="41-ghi-nho-va-watermark.html">T41 · Memorization and watermarks</a></li><li><a href="42-lab-ban-do-gioi-han.html">T42 · Capstone: a map of AI&#x27;s current limits</a></li></ul></section><section class="toc-group"><h3>Part XIII · The Moving Frontier</h3><ul><li><a href="43-ai-cho-khoa-hoc.html">T43 · AI for science: AlphaFold and protein folding</a></li><li><a href="44-agent-lam-viec-that.html">T44 · Agents at real work: SWE-bench and OSWorld</a></li><li><a href="45-suy-nghi-co-trung-thuc.html">T45 · Does the chain of thought tell the truth</a></li><li><a href="46-co-gian-luc-suy-luan.html">T46 · Scaling at test time: think longer or go bigger</a></li><li><a href="47-mo-hinh-nho-va-chung-cat.html">T47 · Small models and knowledge distillation</a></li><li><a href="48-ai-co-than-the.html">T48 · Embodied AI: robots and self-driving cars</a></li><li><a href="49-lap-ke-hoach.html">T49 · Planning: Blocksworld and PlanBench</a></li></ul></section></div></nav></main>
+    <div class="toc-filter" data-results="results" hidden><label for="tim-ten">Find by title</label>
+    <input id="tim-ten" type="search" aria-controls="cac-muc">
+    <span role="status"></span></div><div class="toc-grid" id="cac-muc"><section class="toc-group"><h3>Part I · Learning from Data</h3><ul><li><a href="01-hoi-quy-tuyen-tinh.html">T01 · Linear regression: fitting a line by hand</a></li><li><a href="02-gradient-descent.html">T02 · Gradient descent: walking downhill step by step</a></li></ul></section><section class="toc-group"><h3>Part II · Evaluating Models</h3><ul><li><a href="03-loc-thu-rac.html">T03 · Filtering spam: confusion matrix, precision and recall</a></li><li><a href="04-qua-khop.html">T04 · Overfitting: training set and test set</a></li><li><a href="05-ty-le-co-so.html">T05 · Base rates: when accuracy misleads</a></li></ul></section><section class="toc-group"><h3>Part III · Language Models</h3><ul><li><a href="06-doan-tu-tiep-theo.html">T06 · Guessing the next word by counting: the bigram model</a></li><li><a href="07-softmax-va-nhiet-do.html">T07 · Softmax and temperature: from scores to probabilities</a></li><li><a href="08-vecto-nhung.html">T08 · Embedding vectors and cosine similarity</a></li></ul></section><section class="toc-group"><h3>Part IV · Using AI Responsibly</h3><ul><li><a href="09-thien-lech-va-simpson.html">T09 · Bias, the four-fifths rule and Simpson’s paradox</a></li><li><a href="10-do-ty-le-loi-chatbot.html">T10 · Measuring a chatbot’s error rate: test questions and confidence intervals</a></li><li><a href="11-lab-danh-gia-mo-hinh.html">T11 · Capstone: evaluating a model that detects faulty invoices</a></li></ul></section><section class="toc-group"><h3>Part V · Neural Networks and Transformers</h3><ul><li><a href="12-no-ron-nhan-tao.html">T12 · Artificial neurons, activation functions and XOR</a></li><li><a href="13-lan-truyen-nguoc.html">T13 · Backpropagation: the chain rule on a tiny network</a></li><li><a href="14-tach-tu-bpe.html">T14 · Tokenization with BPE: models read tokens</a></li><li><a href="15-co-che-attention.html">T15 · Attention: queries, keys and values</a></li><li><a href="16-transformer-va-ngu-canh.html">T16 · Transformers, parameter counts and the context window</a></li></ul></section><section class="toc-group"><h3>Part VI · Large Language Models</h3><ul><li><a href="17-luat-co-gian.html">T17 · Pretraining and scaling laws</a></li><li><a href="18-tu-mo-hinh-nen-den-tro-ly.html">T18 · From base model to assistant: RLHF and reward models</a></li><li><a href="19-ao-giac-va-hieu-chuan.html">T19 · Hallucination and calibration: when to say “not sure”</a></li></ul></section><section class="toc-group"><h3>Part VII · Agents and AI Systems</h3><ul><li><a href="20-rag-tra-cuu.html">T20 · RAG: letting the model look things up first</a></li><li><a href="21-agent-va-cong-cu.html">T21 · Agents and tool calls: compounding errors and tokens</a></li><li><a href="22-an-toan-agent.html">T22 · Agent safety: prompt injection and least privilege</a></li><li><a href="23-lab-bot-ho-tro.html">T23 · Capstone: evaluating a customer support bot</a></li></ul></section><section class="toc-group"><h3>Part VIII · Efficiency at Scale</h3><ul><li><a href="24-mixture-of-experts.html">T24 · Mixture of experts: total and active parameters</a></li><li><a href="25-luong-tu-hoa-va-giai-ma.html">T25 · Quantization and speculative decoding</a></li><li><a href="26-ngu-canh-dai-va-ssm.html">T26 · Long context: FlashAttention, sliding windows and state space models</a></li></ul></section><section class="toc-group"><h3>Part IX · Reasoning, Images and Agents</h3><ul><li><a href="27-tinh-toan-luc-suy-luan.html">T27 · Reasoning models: voting, pass@k and reinforcement learning</a></li><li><a href="28-anh-thanh-token.html">T28 · Images as tokens: Vision Transformers and CLIP</a></li><li><a href="29-mo-hinh-khuech-tan.html">T29 · Diffusion models: adding and removing noise</a></li><li><a href="30-mcp-va-nhieu-agent.html">T30 · MCP and multi-agent systems</a></li></ul></section><section class="toc-group"><h3>Part X · The Limits of Theory</h3><ul><li><a href="31-khai-quat-hoa.html">T31 · Why large networks generalize: double descent and grokking</a></li><li><a href="32-kha-nang-dot-sinh.html">T32 · Emergent abilities or a mirage of the metric</a></li><li><a href="33-dien-giai-mo-hinh.html">T33 · Interpretability: superposition and sparse autoencoders</a></li></ul></section><section class="toc-group"><h3>Part XI · The Technology Frontier</h3><ul><li><a href="34-du-lieu-tinh-toan-nang-luong.html">T34 · Data, compute and energy: how long can growth last</a></li><li><a href="35-danh-gia-o-bien.html">T35 · Evaluation at the frontier: contamination and task length</a></li><li><a href="36-can-chinh-va-giam-sat.html">T36 · Alignment and oversight: Goodhart, backdoors and alignment faking</a></li><li><a href="37-lab-doc-the-mo-hinh.html">T37 · Capstone: reading a frontier model announcement</a></li></ul></section><section class="toc-group"><h3>Part XII · Proven Limits</h3><ul><li><a href="38-gioi-han-cua-transformer.html">T38 · Limits of transformers: serial depth and the reversal curse</a></li><li><a href="39-ao-giac-tat-yeu.html">T39 · Is hallucination inevitable: Good-Turing and grading</a></li><li><a href="40-sup-do-mo-hinh.html">T40 · Model collapse: when AI learns from AI output</a></li><li><a href="41-ghi-nho-va-watermark.html">T41 · Memorization and watermarks</a></li><li><a href="42-lab-ban-do-gioi-han.html">T42 · Capstone: a map of AI&#x27;s current limits</a></li></ul></section><section class="toc-group"><h3>Part XIII · The Moving Frontier</h3><ul><li><a href="43-ai-cho-khoa-hoc.html">T43 · AI for science: AlphaFold and protein folding</a></li><li><a href="44-agent-lam-viec-that.html">T44 · Agents at real work: SWE-bench and OSWorld</a></li><li><a href="45-suy-nghi-co-trung-thuc.html">T45 · Does the chain of thought tell the truth</a></li><li><a href="46-co-gian-luc-suy-luan.html">T46 · Scaling at test time: think longer or go bigger</a></li><li><a href="47-mo-hinh-nho-va-chung-cat.html">T47 · Small models and knowledge distillation</a></li><li><a href="48-ai-co-than-the.html">T48 · Embodied AI: robots and self-driving cars</a></li><li><a href="49-lap-ke-hoach.html">T49 · Planning: Blocksworld and PlanBench</a></li></ul></section><section class="toc-group"><h3>Part XIV · The Missing Pieces</h3><ul><li><a href="50-be-khoa-va-phong-thu.html">T50 · Jailbreaks and defences: Best-of-N and classifiers</a></li><li><a href="51-grpo-va-dpo.html">T51 · GRPO and DPO: how the model is actually updated</a></li><li><a href="52-hoc-tang-cuong-mai-sac.html">T52 · Does RL expand reasoning or only sharpen it</a></li><li><a href="53-chung-minh-hinh-thuc.html">T53 · Formal proof: AlphaProof and Lean</a></li><li><a href="54-quen-co-chu-dich.html">T54 · Machine unlearning: WMDP and RMU</a></li><li><a href="55-ma-hoa-vi-tri-rope.html">T55 · Position encoding by rotation: RoPE</a></li></ul></section><section class="toc-group"><h3>Part XV · The 2026 Frontier</h3><ul><li><a href="56-nhan-biet-bai-kiem.html">T56 · Models that notice tests: covert actions and safety evaluation</a></li><li><a href="57-toan-bang-ngon-ngu-tu-nhien.html">T57 · Mathematics in natural language: IMO 2025 and automatic proof grading</a></li><li><a href="58-do-tin-cay-cua-bang-xep-hang.html">T58 · How far to trust benchmarks and leaderboards</a></li><li><a href="59-loc-du-lieu-tien-huan-luyen.html">T59 · Filtering pretraining data: safeguards for open-weight models</a></li><li><a href="60-mo-hinh-video-va-the-gioi.html">T60 · Video models and world models</a></li></ul></section></div></nav></main>
   </div>
   <footer class="site-footer">AI Through Experiments and Calculation</footer>
 </body>

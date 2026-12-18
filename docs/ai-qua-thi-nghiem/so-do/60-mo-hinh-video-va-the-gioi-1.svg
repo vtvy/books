@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 580" width="351" height="580" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Chuỗi khung hình khi mô hình video giải mê cung, kèm một bộ kiểm như bài đề xuất. Ảnh mê cung và lời nhắc đi vào mô hình. Mô hình sinh từng khung hình, mỗi khung đi thêm một bước. Một bộ kiểm xem mỗi bước có hợp lệ không. Nếu tới đích hợp lệ thì xong, nếu đi xuyên tường thì thử lại.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="351" height="580" fill="#fffefa"/>
+<path d="M149.3,70.0 L149.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M149.3,170.0 L149.3,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M149.3,292.0 L149.3,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M149.3,452.0 L149.3,510.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M262.1,401.0 C304.6,401.0 304.6,149.0 219.4,149.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="40.9" y="28.0" width="216.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="149.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Ảnh mê cung và lời nhắc</text>
+<rect x="81.2" y="128.0" width="136.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="149.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Mô hình video</text>
+<rect x="28.0" y="228.0" width="242.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="149.3" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Sinh từng khung hình:</text>
+<text x="149.3" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">mỗi khung đi thêm một bước</text>
+<polygon points="149.3,350.0 262.1,401.0 149.3,452.0 36.5,401.0" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="149.3" y="395.0" font-size="14" fill="#24233a" text-anchor="middle">Bộ kiểm:</text>
+<text x="149.3" y="417.0" font-size="14" fill="#24233a" text-anchor="middle">mọi bước hợp lệ?</text>
+<rect x="113.3" y="510.0" width="72.0" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="149.3" y="536.0" font-size="14" fill="#24233a" text-anchor="middle">Xong</text>
+<rect x="89.5" y="471.0" width="119.5" height="20" rx="4" fill="#fffefa"/>
+<text x="149.3" y="485.0" font-size="12" fill="#524e63" text-anchor="middle">hợp lệ, tới đích</text>
+<rect x="248.2" y="265.0" width="92.6" height="20" rx="4" fill="#fffefa"/>
+<text x="294.6" y="279.0" font-size="12" fill="#524e63" text-anchor="middle">sai: thử lại</text>
+</svg>

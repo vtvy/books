@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 529 442" width="529" height="442" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Two ways to check a proof. The formal path: translate the problem into Lean, the model writes a Lean proof, and the Lean checker gives a certain result. The natural language path: the model reads the problem directly, writes a proof in words, an autograder gives a score close to the experts’, and a person checks again when the result matters.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="529" height="442" fill="#fffefa"/>
+<path d="M245.3,70.0 L192.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M156.5,170.0 L101.2,239.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M96.5,281.0 L136.4,350.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M287.7,70.0 L351.9,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M368.3,170.0 L349.3,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M347.8,292.0 L367.1,361.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="183.5" y="28.0" width="161.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="264.5" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Official problem</text>
+<rect x="80.6" y="128.0" width="185.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="173.4" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Translate into Lean</text>
+<rect x="28.0" y="239.0" width="112.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="84.3" y="265.0" font-size="14" fill="#24233a" text-anchor="middle">Lean proof</text>
+<rect x="64.4" y="350.0" width="181.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="154.9" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Lean checker:</text>
+<text x="154.9" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">correct or rejected</text>
+<rect x="302.1" y="128.0" width="146.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="375.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Proof in words</text>
+<rect x="176.6" y="228.0" width="324.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="338.8" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Autograder:</text>
+<text x="338.8" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">correlation 0.93 to 0.96 with experts</text>
+<rect x="281.4" y="361.0" width="183.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="373.0" y="387.0" font-size="14" fill="#24233a" text-anchor="middle">Person checks again</text>
+<rect x="303.4" y="316.5" width="108.0" height="20" rx="4" fill="#fffefa"/>
+<text x="357.4" y="330.5" font-size="12" fill="#524e63" text-anchor="middle">result matters</text>
+</svg>

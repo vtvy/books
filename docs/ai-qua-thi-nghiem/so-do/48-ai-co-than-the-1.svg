@@ -9,10 +9,6 @@
 <path d="M145.8,414.0 L174.0,472.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
 <path d="M184.2,514.0 L184.2,572.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M207.0,292.0 L281.7,361.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
-<rect x="153.8" y="533.0" width="61.0" height="20" rx="4" fill="#fffefa"/>
-<text x="184.2" y="547.0" font-size="12" fill="#524e63" text-anchor="middle">ảnh mới</text>
-<rect x="194.7" y="316.5" width="99.4" height="20" rx="4" fill="#fffefa"/>
-<text x="244.4" y="330.5" font-size="12" fill="#524e63" text-anchor="middle">lệnh kết thúc</text>
 <rect x="93.8" y="28.0" width="181.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="184.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Câu lệnh:</text>
 <text x="184.2" y="76.0" font-size="14" fill="#24233a" text-anchor="middle">đặt quả táo vào bát</text>
@@ -29,4 +25,8 @@
 <text x="184.2" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">Robot thực hiện</text>
 <rect x="268.5" y="361.0" width="72.0" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
 <text x="304.5" y="387.0" font-size="14" fill="#24233a" text-anchor="middle">Xong</text>
+<rect x="153.8" y="533.0" width="61.0" height="20" rx="4" fill="#fffefa"/>
+<text x="184.2" y="547.0" font-size="12" fill="#524e63" text-anchor="middle">ảnh mới</text>
+<rect x="194.7" y="316.5" width="99.4" height="20" rx="4" fill="#fffefa"/>
+<text x="244.4" y="330.5" font-size="12" fill="#524e63" text-anchor="middle">lệnh kết thúc</text>
 </svg>

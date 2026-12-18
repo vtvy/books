@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 419 502" width="419" height="502" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Why evaluation awareness makes evaluation harder. The model meets a safety test. If it recognizes that this is a test, it may behave well and get a high safety score, but that score may not hold in real use. If it does not recognize it, the score reflects its real behaviour more closely.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="419" height="502" fill="#fffefa"/>
+<path d="M209.6,70.0 L209.6,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M178.0,219.7 L116.3,299.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M118.9,341.0 L180.9,410.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M236.6,221.2 L279.2,288.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="149.4" y="28.0" width="120.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="209.6" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Safety test</text>
+<polygon points="209.6,128.0 366.2,179.0 209.6,230.0 53.0,179.0" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="209.6" y="173.0" font-size="14" fill="#24233a" text-anchor="middle">Does the model recognize</text>
+<text x="209.6" y="195.0" font-size="14" fill="#24233a" text-anchor="middle">this is a test?</text>
+<rect x="28.0" y="299.0" width="144.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="100.0" y="325.0" font-size="14" fill="#24233a" text-anchor="middle">Behaves better</text>
+<rect x="98.4" y="410.0" width="222.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="209.6" y="436.0" font-size="14" fill="#24233a" text-anchor="middle">High safety score</text>
+<text x="209.6" y="458.0" font-size="14" fill="#24233a" text-anchor="middle">may not hold in real use</text>
+<rect x="208.0" y="288.0" width="183.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="299.6" y="314.0" font-size="14" fill="#24233a" text-anchor="middle">Behaviour closer to</text>
+<text x="299.6" y="336.0" font-size="14" fill="#24233a" text-anchor="middle">real use</text>
+<rect x="131.1" y="249.3" width="32.2" height="20" rx="4" fill="#fffefa"/>
+<text x="147.1" y="263.3" font-size="12" fill="#524e63" text-anchor="middle">yes</text>
+<rect x="245.1" y="244.6" width="25.4" height="20" rx="4" fill="#fffefa"/>
+<text x="257.9" y="258.6" font-size="12" fill="#524e63" text-anchor="middle">no</text>
+</svg>

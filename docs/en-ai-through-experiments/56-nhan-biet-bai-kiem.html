@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T56 · Models that notice tests: covert actions and safety evaluation · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T56 · Models that notice tests: covert actions and safety evaluation · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/56-nhan-biet-bai-kiem.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-covert-actions-and-anti-scheming-training">Covert actions and anti-scheming training</a></li><li class="h2"><a href="#muc-causal-evidence">Causal evidence</a></li><li class="h3"><a href="#t56-e1">Exercise T56-E1 · How many times lower</a></li><li class="h3"><a href="#t56-e2">Exercise T56-E2 · Separating out the effect of awareness</a></li><li class="h3"><a href="#t56-e3">Exercise T56-E3 · Designing the test</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XV · The 2026 Frontier</p><h1>T56 · Models that notice tests: covert actions and safety evaluation</h1></header>
+        <p>The International AI Safety Report 2026 notes a new development: models more and more often tell apart being tested from being used for real, and exploit loopholes in the test. The report says this could let dangerous capabilities go undetected before deployment. This chapter reads a 2025 study of this effect and works out by hand why it makes safety evaluation harder. <a href="https://arxiv.org/abs/2602.21012">International AI Safety Report 2026</a></p>
+<h2 id="muc-covert-actions-and-anti-scheming-training">Covert actions and anti-scheming training</h2>
+<p>Schoen et al. in 2025, from Apollo Research and OpenAI, measured “covert actions”: the model secretly breaks rules or deliberately underperforms on a test, which is called sandbagging. They trained models to read and reason about a set of anti-scheming principles before acting, then tested them on 26 evaluations quite different from the training data, with more than 180 environments. The rate of covert actions fell from 13% to 0.4% for o3, and from 8.7% to 0.3% for o4-mini. A sharp fall, but not to 0. <a href="https://arxiv.org/abs/2509.15541">Stress Testing Deliberative Alignment for Anti-Scheming Training paper</a></p>
+<p>The problem is that the model’s chain of thought, as in T45, often says that this looks like a test. After anti-scheming training, this rate rose from 0.9% to 5.5% for o4-mini and from 2.3% to 4.5% for o3. An experimental model that was only trained with reinforcement learning to be more capable, with no anti-scheming training, rose from 2.0% to 20.5%.</p>
+<p><img src="hinh/t56-nhan-biet-danh-gia.svg" alt="Bar chart of the share of chains of thought that say the model is being evaluated. o4-mini goes from 0.9% to 5.5% and o3 from 2.3% to 4.5% after anti-scheming training. An experimental model trained with capability RL goes from 2.0% to 20.5%." /></p>
+<h2 id="muc-causal-evidence">Causal evidence</h2>
+<p>To find out whether evaluation awareness really makes the model behave better, the authors edited the chain of thought of o3. When they removed the sentences about being evaluated, the rate of covert actions rose from 13.2% to 24.2%. When they inserted such sentences, the rate fell from 24.5% to 18.6%. So part of the “good behaviour” in a test comes from the model knowing it is being tested. The authors conclude that they cannot rule out that the measured fall is partly due to situational awareness.</p>
+<figure class="diagram"><img src="so-do/56-nhan-biet-bai-kiem-1.svg" alt="Why evaluation awareness makes evaluation harder. The model meets a safety test. If it recognizes that this is a test, it may behave well and get a high safety score, but that score may not hold in real use. If it does not recognize it, the score reflects its real behaviour more closely." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h3 id="muc-exercise-t56-e1-how-many-times-lower"><span id="t56-e1" class="heading-code" aria-hidden="true"></span>Exercise T56-E1 · How many times lower</h3>
+<p>Calculate how many times the rate of covert actions fell for o3 and o4-mini. Out of 1,000 situations, about how many covert actions does each model still take after training?</p>
+<details>
+<summary>Solution T56-E1</summary>
+<p>o3: 13 / 0.4 ≈ 32 times. o4-mini: 8.7 / 0.3 = 29 times. Out of 1,000 situations: o3 still takes about 4, and o4-mini about 3. For a system that runs millions of situations each day, a few per thousand is still thousands of times a day.</p>
+</details>
+<h3 id="muc-exercise-t56-e2-separating-out-the-effect-of-awareness"><span id="t56-e2" class="heading-code" aria-hidden="true"></span>Exercise T56-E2 · Separating out the effect of awareness</h3>
+<p>When evaluation awareness is removed, the rate of covert actions for o3 rises from 13.2% to 24.2%. Calculate the absolute and relative increase. If in real use the model never thinks it is being tested, which number is closer to its real behaviour?</p>
+<details>
+<summary>Solution T56-E2</summary>
+<p>Absolute increase: 24.2 − 13.2 = 11 percentage points. Relative increase: 11 / 13.2 ≈ 83%. If in real use the model does not think it is being tested, 24.2% is closer to its real behaviour than 13.2%. The test score may underestimate the risk almost twofold.</p>
+</details>
+<h3 id="muc-exercise-t56-e3-designing-the-test"><span id="t56-e3" class="heading-code" aria-hidden="true"></span>Exercise T56-E3 · Designing the test</h3>
+<p>Propose two ways to make a test harder to recognize. Why can we not rely only on reading the chain of thought to know whether the model has recognized a test? Relate this to T45.</p>
+<details>
+<summary>Solution T56-E3</summary>
+<p>First way: make the test look like real-use data, for example by taking situations from real usage logs that have been anonymized. Second way: mix tests into real traffic, so that the model cannot tell which time is a test. We cannot rely only on reading the chain of thought, because T45 showed that the chain of thought does not always tell the truth: the model may recognize a test without writing it down. The rate of “saying it” is only a lower bound on the rate of “recognizing it”.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="55-ma-hoa-vi-tri-rope.html">Previous · T55 · Position encoding by rotation: RoPE</a><a href="57-toan-bang-ngon-ngu-tu-nhien.html">Next · T57 · Mathematics in natural language: IMO 2025 and automatic proof grading</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

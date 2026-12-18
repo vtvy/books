@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 425 586" width="425" height="586" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Một vòng GRPO. Lấy một câu hỏi, mô hình sinh một nhóm câu trả lời. Bộ kiểm chấm từng câu. Mỗi câu được so với trung bình và độ lệch chuẩn của nhóm để tính lợi thế. Mô hình được cập nhật để tăng xác suất câu có lợi thế dương và giảm câu có lợi thế âm, có phạt KL để không trôi xa mô hình tham chiếu. Sau đó lấy câu hỏi tiếp theo.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="425" height="586" fill="#fffefa"/>
+<path d="M177.8,70.0 L177.8,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M177.8,170.0 L177.8,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M177.8,292.0 L177.8,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M177.8,414.0 L177.8,472.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M327.7,515.0 C361.7,515.0 361.7,49.0 240.1,49.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="117.6" y="28.0" width="120.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="177.8" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Một câu hỏi</text>
+<rect x="89.0" y="128.0" width="177.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="177.8" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Sinh G câu trả lời</text>
+<rect x="98.0" y="228.0" width="159.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="177.8" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Bộ kiểm chấm</text>
+<text x="177.8" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">mỗi câu 0 hoặc 1</text>
+<rect x="28.6" y="350.0" width="298.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="177.8" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Lợi thế A =</text>
+<text x="177.8" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">r − trung bình, chia độ lệch chuẩn</text>
+<rect x="28.0" y="472.0" width="299.7" height="86.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="177.8" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">Cập nhật mô hình</text>
+<text x="177.8" y="520.0" font-size="14" fill="#24233a" text-anchor="middle">tăng câu A dương, giảm câu A âm</text>
+<text x="177.8" y="542.0" font-size="14" fill="#24233a" text-anchor="middle">phạt KL so với mô hình tham chiếu</text>
+<rect x="288.6" y="272.0" width="126.2" height="20" rx="4" fill="#fffefa"/>
+<text x="351.7" y="286.0" font-size="12" fill="#524e63" text-anchor="middle">câu hỏi tiếp theo</text>
+</svg>

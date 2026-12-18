@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 620" width="428" height="620" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 451 620" width="451" height="620" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
 <title>Making an image with a diffusion model. The prompt goes through a text encoder to become a vector. Starting from pure noise at step 1,000, the model predicts the noise twice, with and without the prompt, combines them with guidance weight w, removes part of the noise, and repeats until step 0 gives the image.</title>
 <defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
-<rect width="428" height="620" fill="#fffefa"/>
+<rect width="451" height="620" fill="#fffefa"/>
 <path d="M90.0,70.0 L145.9,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M255.6,70.0 L273.3,149.0 L214.8,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M170.8,170.0 L183.9,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
@@ -9,8 +9,6 @@
 <path d="M191.1,392.0 L191.1,450.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
 <path d="M303.4,471.0 C388.2,471.0 388.2,260.0 297.6,260.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M191.1,492.0 L191.1,550.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
-<rect x="315.1" y="355.5" width="126.2" height="20" rx="4" fill="#fffefa"/>
-<text x="378.2" y="369.5" font-size="12" fill="#524e63" text-anchor="middle">not yet at step 0</text>
 <rect x="28.0" y="28.0" width="83.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="69.8" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Prompt</text>
 <rect x="102.0" y="128.0" width="128.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
@@ -26,4 +24,6 @@
 <text x="191.1" y="476.0" font-size="14" fill="#24233a" text-anchor="middle">Remove part of the noise</text>
 <rect x="121.9" y="550.0" width="138.4" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
 <text x="191.1" y="576.0" font-size="14" fill="#24233a" text-anchor="middle">Image, step 0</text>
+<rect x="315.1" y="355.5" width="126.2" height="20" rx="4" fill="#fffefa"/>
+<text x="378.2" y="369.5" font-size="12" fill="#524e63" text-anchor="middle">not yet at step 0</text>
 </svg>

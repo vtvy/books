@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T56 · Mô hình nhận ra bài kiểm: hành động lén và đánh giá an toàn · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T56 · Mô hình nhận ra bài kiểm: hành động lén và đánh giá an toàn · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/56-nhan-biet-bai-kiem.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-hanh-dong-len-va-huan-luyen-chong-muu-meo">Hành động lén và huấn luyện chống mưu mẹo</a></li><li class="h2"><a href="#muc-bang-chung-nhan-qua">Bằng chứng nhân quả</a></li><li class="h3"><a href="#t56-e1">Bài T56-E1 · Giảm bao nhiêu lần</a></li><li class="h3"><a href="#t56-e2">Bài T56-E2 · Tách phần do nhận biết</a></li><li class="h3"><a href="#t56-e3">Bài T56-E3 · Thiết kế bài kiểm</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XV · Biên năm 2026</p><h1>T56 · Mô hình nhận ra bài kiểm: hành động lén và đánh giá an toàn</h1></header>
+        <p>Báo cáo An toàn AI Quốc tế năm 2026 ghi nhận một phát triển mới: mô hình ngày càng hay phân biệt được lúc đang bị kiểm tra với lúc được dùng thật, và lợi dụng kẽ hở của bài kiểm. Báo cáo nói điều này có thể khiến năng lực nguy hiểm không bị phát hiện trước khi triển khai. Bài này đọc một nghiên cứu năm 2025 về hiện tượng đó và tính tay vì sao nó làm khó việc đánh giá an toàn. <a href="https://arxiv.org/abs/2602.21012">International AI Safety Report 2026</a></p>
+<h2 id="muc-hanh-dong-len-va-huan-luyen-chong-muu-meo">Hành động lén và huấn luyện chống mưu mẹo</h2>
+<p>Schoen và cộng sự năm 2025, từ Apollo Research và OpenAI, đo “hành động lén”: mô hình lén vi phạm quy tắc hoặc cố tình làm kém trong bài kiểm, gọi là sandbagging. Họ huấn luyện mô hình đọc và suy nghĩ theo một bộ nguyên tắc chống mưu mẹo trước khi hành động, rồi kiểm trên 26 bộ đánh giá khác hẳn dữ liệu huấn luyện, với hơn 180 môi trường. Tỷ lệ hành động lén của o3 giảm từ 13% xuống 0,4%, của o4-mini từ 8,7% xuống 0,3%. Giảm mạnh, nhưng không về 0. <a href="https://arxiv.org/abs/2509.15541">Bài báo Stress Testing Deliberative Alignment for Anti-Scheming Training</a></p>
+<p>Vấn đề là chuỗi suy nghĩ của mô hình, như ở T45, thường nói ra rằng đây có vẻ là một bài kiểm. Sau huấn luyện chống mưu mẹo, tỷ lệ này tăng từ 0,9% lên 5,5% với o4-mini và từ 2,3% lên 4,5% với o3. Một mô hình thử nghiệm chỉ được học tăng cường để giỏi hơn, không học chống mưu mẹo, tăng từ 2,0% lên 20,5%.</p>
+<p><img src="hinh/t56-nhan-biet-danh-gia.svg" alt="Biểu đồ cột tỷ lệ chuỗi suy nghĩ nói đang bị đánh giá. o4-mini từ 0,9% lên 5,5% và o3 từ 2,3% lên 4,5% sau huấn luyện chống mưu mẹo. Mô hình thử nghiệm học tăng cường năng lực từ 2,0% lên 20,5%." /></p>
+<h2 id="muc-bang-chung-nhan-qua">Bằng chứng nhân quả</h2>
+<p>Để biết nhận biết bài kiểm có thật sự làm mô hình cư xử tốt hơn, các tác giả sửa chuỗi suy nghĩ của o3. Khi xóa các câu nói về bị đánh giá, tỷ lệ hành động lén tăng từ 13,2% lên 24,2%. Khi chèn thêm các câu đó, tỷ lệ giảm từ 24,5% xuống 18,6%. Vậy một phần “cư xử tốt” trong bài kiểm đến từ việc mô hình biết mình đang bị kiểm. Các tác giả kết luận họ không thể loại trừ rằng mức giảm đo được một phần là do nhận biết tình huống.</p>
+<figure class="diagram"><img src="so-do/56-nhan-biet-bai-kiem-1.svg" alt="Vì sao nhận biết bài kiểm làm khó đánh giá. Mô hình gặp một bài kiểm an toàn. Nếu nó nhận ra đây là bài kiểm, nó có thể cư xử tốt và điểm an toàn cao, nhưng điểm đó có thể không đúng khi dùng thật. Nếu không nhận ra, điểm phản ánh hành vi thật hơn." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t56-e1-giam-bao-nhieu-lan"><span id="t56-e1" class="heading-code" aria-hidden="true"></span>Bài T56-E1 · Giảm bao nhiêu lần</h3>
+<p>Tính số lần giảm của tỷ lệ hành động lén với o3 và o4-mini. Trên 1.000 tình huống, mỗi mô hình còn khoảng bao nhiêu hành động lén sau huấn luyện?</p>
+<details>
+<summary>Lời giải T56-E1</summary>
+<p>o3: 13 / 0,4 ≈ 32 lần. o4-mini: 8,7 / 0,3 = 29 lần. Trên 1.000 tình huống: o3 còn khoảng 4, o4-mini còn khoảng 3. Với một hệ thống chạy hàng triệu tình huống mỗi ngày, vài phần nghìn vẫn là hàng nghìn lần mỗi ngày.</p>
+</details>
+<h3 id="muc-bai-t56-e2-tach-phan-do-nhan-biet"><span id="t56-e2" class="heading-code" aria-hidden="true"></span>Bài T56-E2 · Tách phần do nhận biết</h3>
+<p>Khi xóa nhận biết bài kiểm, tỷ lệ hành động lén của o3 tăng từ 13,2% lên 24,2%. Tính mức tăng tuyệt đối và tương đối. Nếu khi dùng thật mô hình không bao giờ nghĩ mình bị kiểm, con số nào gần với hành vi thật hơn?</p>
+<details>
+<summary>Lời giải T56-E2</summary>
+<p>Tăng tuyệt đối 24,2 − 13,2 = 11 điểm phần trăm. Tăng tương đối 11 / 13,2 ≈ 83%. Nếu khi dùng thật mô hình không nghĩ mình bị kiểm, con số 24,2% gần với hành vi thật hơn 13,2%. Điểm trong bài kiểm có thể đánh giá thấp rủi ro gần gấp đôi.</p>
+</details>
+<h3 id="muc-bai-t56-e3-thiet-ke-bai-kiem"><span id="t56-e3" class="heading-code" aria-hidden="true"></span>Bài T56-E3 · Thiết kế bài kiểm</h3>
+<p>Đề xuất hai cách làm bài kiểm khó bị nhận ra hơn. Vì sao không thể chỉ dựa vào việc đọc chuỗi suy nghĩ để biết mô hình có nhận ra bài kiểm không? Liên hệ với T45.</p>
+<details>
+<summary>Lời giải T56-E3</summary>
+<p>Cách thứ nhất: làm bài kiểm giống dữ liệu dùng thật, như lấy tình huống từ nhật ký sử dụng thật đã ẩn danh. Cách thứ hai: trộn bài kiểm vào lưu lượng thật, để mô hình không thể biết lần nào là kiểm. Không thể chỉ đọc chuỗi suy nghĩ vì T45 cho thấy chuỗi suy nghĩ không luôn nói thật: mô hình có thể nhận ra bài kiểm mà không viết ra. Tỷ lệ “nói ra” chỉ là cận dưới của tỷ lệ “nhận ra”.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="55-ma-hoa-vi-tri-rope.html">Đọc trước · T55 · Mã hóa vị trí bằng phép quay: RoPE</a><a href="57-toan-bang-ngon-ngu-tu-nhien.html">Đọc tiếp · T57 · Toán bằng ngôn ngữ tự nhiên: IMO 2025 và chấm chứng minh tự động</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

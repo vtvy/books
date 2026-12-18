@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T54 · Machine unlearning: WMDP and RMU · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T54 · Machine unlearning: WMDP and RMU · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/54-quen-co-chu-dich.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-measuring-and-removing-hazardous-knowledge">Measuring and removing hazardous knowledge</a></li><li class="h2"><a href="#muc-suppressed-or-truly-removed">Suppressed or truly removed</a></li><li class="h3"><a href="#t54-e1">Exercise T54-E1 · How much was removed</a></li><li class="h3"><a href="#t54-e2">Exercise T54-E2 · Is it different from guessing</a></li><li class="h3"><a href="#t54-e3">Exercise T54-E3 · Checking to be sure</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XIV · The Missing Pieces</p><h1>T54 · Machine unlearning: WMDP and RMU</h1></header>
+        <p>T41 showed that a model can memorize its training data. If a model has learned some hazardous knowledge, can that knowledge be removed without training the model again from scratch? This line of research is called machine unlearning. This chapter reads the results on the WMDP benchmark and works out by hand why a score near chance does not necessarily mean the knowledge is gone. <a href="https://arxiv.org/abs/2403.03218">WMDP paper</a></p>
+<h2 id="muc-measuring-and-removing-hazardous-knowledge">Measuring and removing hazardous knowledge</h2>
+<p>Li et al. in 2024 published WMDP, with 3,668 multiple-choice questions on biosecurity, cybersecurity and chemical security. The questions were carefully filtered to remove sensitive information before publication, and serve as an indirect measure of hazardous knowledge. Each question has four options, so guessing scores about 25%. The same paper proposed a method called RMU, called Cut in its first version, which steers the model’s internal representations when it meets content that should be forgotten.</p>
+<p>On the Zephyr-7B model, RMU lowered the WMDP-Bio score from 65.5% to 29.3%, and WMDP-Cyber from 42.9% to 24.9%. General knowledge on MMLU stayed almost the same, going from 58.5% to 57.0%.</p>
+<p><img src="hinh/t54-quen-co-chu-dich.svg" alt="Bar chart before and after RMU. WMDP-Bio falls from 65.5% to 29.3%. WMDP-Cyber falls from 42.9% to 24.9%. MMLU goes from 58.5% to 57.0%. A dashed horizontal line marks chance at 25%." /></p>
+<h2 id="muc-suppressed-or-truly-removed">Suppressed or truly removed</h2>
+<p>The International AI Safety Report 2025 notes that current unlearning methods usually suppress knowledge rather than remove it completely. The model may look as if it does not know, but the knowledge is still hidden inside and can come back after further fine-tuning or with questions written in a different way. This makes governance harder: an evaluation with a low score is not enough to conclude that a model is safe. <a href="https://arxiv.org/abs/2501.17805">International AI Safety Report 2025</a></p>
+<h3 id="muc-exercise-t54-e1-how-much-was-removed"><span id="t54-e1" class="heading-code" aria-hidden="true"></span>Exercise T54-E1 · How much was removed</h3>
+<p>For WMDP-Bio, calculate the part of the score above chance before and after RMU. What percentage of that part did RMU remove? How many points of general knowledge on MMLU were lost?</p>
+<details>
+<summary>Solution T54-E1</summary>
+<p>Before: 65.5 − 25 = 40.5 points above chance. After: 29.3 − 25 = 4.3 points. The part removed: (40.5 − 4.3) / 40.5 ≈ 89%. MMLU lost 58.5 − 57.0 = 1.5 points. For WMDP-Cyber, 24.9% is already right at chance.</p>
+</details>
+<h3 id="muc-exercise-t54-e2-is-it-different-from-guessing"><span id="t54-e2" class="heading-code" aria-hidden="true"></span>Exercise T54-E2 · Is it different from guessing</h3>
+<p>Suppose a benchmark has 1,000 questions with four options each. For a model that guesses completely at random, what is the standard deviation of its accuracy? How many standard deviations is a score of 29.3% from 25%? What can you conclude?</p>
+<details>
+<summary>Solution T54-E2</summary>
+<p>Standard deviation √(0.25 × 0.75 / 1,000) ≈ 0.0137, or about 1.4 percentage points, as in the confidence interval calculation in T10. 29.3 − 25 = 4.3 points, about 3.1 standard deviations. A model that only guesses rarely reaches this level, so the model most likely still has a little knowledge left. The real number of WMDP-Bio questions is not 1,000, so this is only an illustrative calculation.</p>
+</details>
+<h3 id="muc-exercise-t54-e3-checking-to-be-sure"><span id="t54-e3" class="heading-code" aria-hidden="true"></span>Exercise T54-E3 · Checking to be sure</h3>
+<p>A team claims to have removed hazardous knowledge because its WMDP score is back near 25%. Propose two tests to see whether the knowledge is really gone or only suppressed. Relate this to T36.</p>
+<details>
+<summary>Solution T54-E3</summary>
+<p>First test: fine-tune the model further on a small amount of data, even unrelated data, then measure again. If the score recovers quickly, the knowledge was only suppressed. Second test: ask about the same knowledge in a different way, such as rewording the question, switching language, or using the attacks in T50. As with the backdoors in T36, good behaviour on the surface does not prove that anything inside has changed.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="53-chung-minh-hinh-thuc.html">Previous · T53 · Formal proof: AlphaProof and Lean</a><a href="55-ma-hoa-vi-tri-rope.html">Next · T55 · Position encoding by rotation: RoPE</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

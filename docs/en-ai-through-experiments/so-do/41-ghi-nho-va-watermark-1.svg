@@ -8,10 +8,6 @@
 <path d="M183.3,392.0 L183.3,450.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M164.1,507.7 L106.7,577.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M200.3,508.9 L248.0,577.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
-<rect x="119.3" y="532.3" width="32.2" height="20" rx="4" fill="#fffefa"/>
-<text x="135.4" y="546.3" font-size="12" fill="#524e63" text-anchor="middle">yes</text>
-<rect x="211.4" y="533.0" width="25.4" height="20" rx="4" fill="#fffefa"/>
-<text x="224.2" y="547.0" font-size="12" fill="#524e63" text-anchor="middle">no</text>
 <rect x="102.3" y="28.0" width="161.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="183.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Text of T tokens</text>
 <rect x="87.8" y="128.0" width="191.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
@@ -27,4 +23,8 @@
 <text x="89.4" y="603.0" font-size="14" fill="#24233a" text-anchor="middle">Watermarked</text>
 <rect x="186.7" y="577.0" width="151.8" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
 <text x="262.6" y="603.0" font-size="14" fill="#24233a" text-anchor="middle">Cannot conclude</text>
+<rect x="119.3" y="532.3" width="32.2" height="20" rx="4" fill="#fffefa"/>
+<text x="135.4" y="546.3" font-size="12" fill="#524e63" text-anchor="middle">yes</text>
+<rect x="211.4" y="533.0" width="25.4" height="20" rx="4" fill="#fffefa"/>
+<text x="224.2" y="547.0" font-size="12" fill="#524e63" text-anchor="middle">no</text>
 </svg>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T51 · GRPO và DPO: mô hình được cập nhật thế nào · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T51 · GRPO và DPO: mô hình được cập nhật thế nào · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/51-grpo-va-dpo.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-grpo-so-voi-ca-nhom">GRPO: so với cả nhóm</a></li><li class="h2"><a href="#muc-dpo-hoc-thang-tu-cap-uu-tien">DPO: học thẳng từ cặp ưu tiên</a></li><li class="h3"><a href="#t51-e1">Bài T51-E1 · Lợi thế trong nhóm 4</a></li><li class="h3"><a href="#t51-e2">Bài T51-E2 · Khi cả nhóm giống nhau</a></li><li class="h3"><a href="#t51-e3">Bài T51-E3 · Loss của DPO</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XIV · Những mảnh ghép còn thiếu</p><h1>T51 · GRPO và DPO: mô hình được cập nhật thế nào</h1></header>
+        <p>T18 nói mô hình được tối ưu để có điểm thưởng cao mà không trôi quá xa mô hình ban đầu, và T27 nói mô hình suy luận được thưởng khi qua bộ kiểm. Bài này tính tay cách mô hình thật sự được cập nhật, qua hai thuật toán phổ biến hiện nay: GRPO, dùng để huấn luyện mô hình suy luận DeepSeek-R1, và DPO, một cách học từ cặp ưu tiên mà không cần mô hình điểm thưởng riêng. <a href="https://arxiv.org/abs/2402.03300">Bài báo DeepSeekMath, nơi giới thiệu GRPO</a></p>
+<h2 id="muc-grpo-so-voi-ca-nhom">GRPO: so với cả nhóm</h2>
+<p>Ý tưởng của học tăng cường là tăng xác suất các câu trả lời tốt hơn mức thường gặp, và giảm xác suất các câu tệ hơn. Để biết thế nào là “hơn mức thường gặp”, thuật toán PPO dùng thêm một mô hình thứ hai, thường lớn ngang mô hình chính, để dự đoán điểm thưởng trung bình. GRPO bỏ mô hình đó. Với mỗi câu hỏi, nó sinh một nhóm G câu trả lời, chấm từng câu, rồi so mỗi câu với cả nhóm: lợi thế A = (r − trung bình) / độ lệch chuẩn. Câu có A dương được tăng xác suất, câu có A âm bị giảm. Một số hạng phạt KL, với hệ số β, giữ mô hình không trôi quá xa mô hình tham chiếu.</p>
+<p>Trong bài báo DeepSeekMath, mỗi câu hỏi có G = 64 câu trả lời và β = 0,04. Giai đoạn học tăng cường nâng điểm GSM8K từ 82,9% lên 88,2% và MATH từ 46,8% lên 51,7%. Bỏ mô hình thứ hai giúp tiết kiệm nhiều bộ nhớ khi huấn luyện.</p>
+<figure class="diagram"><img src="so-do/51-grpo-va-dpo-1.svg" alt="Một vòng GRPO. Lấy một câu hỏi, mô hình sinh một nhóm câu trả lời. Bộ kiểm chấm từng câu. Mỗi câu được so với trung bình và độ lệch chuẩn của nhóm để tính lợi thế. Mô hình được cập nhật để tăng xác suất câu có lợi thế dương và giảm câu có lợi thế âm, có phạt KL để không trôi xa mô hình tham chiếu. Sau đó lấy câu hỏi tiếp theo." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h2 id="muc-dpo-hoc-thang-tu-cap-uu-tien">DPO: học thẳng từ cặp ưu tiên</h2>
+<p>RLHF ở T18 có hai bước: huấn luyện mô hình điểm thưởng từ các cặp câu trả lời người chấm ưu tiên, rồi dùng học tăng cường để tối ưu theo điểm đó. Rafailov và cộng sự năm 2023 chỉ ra rằng có thể gộp hai bước thành một bài toán phân loại đơn giản, gọi là DPO. Với cặp câu được ưu tiên y_w và câu bị chê y_l, đặt Δ(y) = ln π(y) − ln π_ref(y), tức mô hình hiện tại tăng xác suất của y bao nhiêu so với mô hình tham chiếu. Loss là −ln σ(β × (Δ(y_w) − Δ(y_l))). Đây chính là mô hình Bradley–Terry ở T18, nhưng điểm thưởng được thay bằng β × Δ. DPO không cần mô hình điểm thưởng riêng và không cần sinh câu trả lời trong lúc huấn luyện. <a href="https://arxiv.org/abs/2305.18290">Bài báo Direct Preference Optimization</a></p>
+<h3 id="muc-bai-t51-e1-loi-the-trong-nhom-4"><span id="t51-e1" class="heading-code" aria-hidden="true"></span>Bài T51-E1 · Lợi thế trong nhóm 4</h3>
+<p>Nhóm 4 câu trả lời được chấm 1, 0, 0, 1. Tính trung bình, độ lệch chuẩn và lợi thế của mỗi câu. Nếu điểm là 1, 1, 1, 0 thì sao?</p>
+<details>
+<summary>Lời giải T51-E1</summary>
+<p>Nhóm thứ nhất: trung bình 0,5, độ lệch chuẩn 0,5, lợi thế +1, −1, −1, +1. Nhóm thứ hai: trung bình 0,75, độ lệch chuẩn √(0,75 × 0,25) ≈ 0,433. Ba câu đúng có lợi thế 0,25 / 0,433 ≈ +0,58, câu sai có lợi thế −0,75 / 0,433 ≈ −1,73. Khi phần lớn nhóm đúng, câu sai hiếm hoi bị phạt mạnh. Khi phần lớn nhóm sai, câu đúng hiếm hoi được thưởng mạnh.</p>
+</details>
+<h3 id="muc-bai-t51-e2-khi-ca-nhom-giong-nhau"><span id="t51-e2" class="heading-code" aria-hidden="true"></span>Bài T51-E2 · Khi cả nhóm giống nhau</h3>
+<p>Với G = 64, tính lợi thế khi có 16 câu đúng. Điều gì xảy ra khi cả 64 câu đều đúng, hoặc đều sai?</p>
+<details>
+<summary>Lời giải T51-E2</summary>
+<p>Trung bình 0,25, độ lệch chuẩn √(0,25 × 0,75) ≈ 0,433. Câu đúng: 0,75 / 0,433 ≈ +1,73. Câu sai: −0,25 / 0,433 ≈ −0,58. Khi cả nhóm đều đúng hoặc đều sai, mọi câu bằng trung bình, lợi thế bằng 0, và câu hỏi đó không dạy mô hình điều gì. Vì vậy câu hỏi quá dễ hay quá khó đều lãng phí tính toán. Câu hỏi có ích nhất là câu mô hình làm đúng khoảng một nửa số lần.</p>
+</details>
+<h3 id="muc-bai-t51-e3-loss-cua-dpo"><span id="t51-e3" class="heading-code" aria-hidden="true"></span>Bài T51-E3 · Loss của DPO</h3>
+<p>Với β = 0,1, tính loss DPO khi Δ(y_w) − Δ(y_l) bằng 0, bằng 2 và bằng 10. Giải thích vì sao loss lúc bắt đầu huấn luyện luôn bằng ln 2.</p>
+<details>
+<summary>Lời giải T51-E3</summary>
+<p>Hiệu 0: −ln σ(0) = −ln 0,5 ≈ 0,693. Hiệu 2: −ln σ(0,2) ≈ −ln 0,550 ≈ 0,598. Hiệu 10: −ln σ(1) ≈ −ln 0,731 ≈ 0,313. Lúc bắt đầu, mô hình hiện tại chính là mô hình tham chiếu, nên mọi Δ bằng 0 và loss bằng ln 2. Loss giảm khi mô hình tăng xác suất câu được ưu tiên nhiều hơn câu bị chê, so với mô hình tham chiếu.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="50-be-khoa-va-phong-thu.html">Đọc trước · T50 · Bẻ khóa và phòng thủ: Best-of-N và bộ phân loại</a><a href="52-hoc-tang-cuong-mai-sac.html">Đọc tiếp · T52 · Học tăng cường mở rộng hay chỉ mài sắc</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

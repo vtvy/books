@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Veo 3 against a comparison model on three visual tasks it was never trained for: 5 × 5 mazes, edge detection and segmentation</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">A video model does tasks it was never taught</text>
+<line x1="90.0" y1="320.0" x2="580.0" y2="320.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="324.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0</text>
+<line x1="90.0" y1="262.5" x2="580.0" y2="262.5" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="266.5" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0.25</text>
+<line x1="90.0" y1="205.0" x2="580.0" y2="205.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="209.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0.50</text>
+<line x1="90.0" y1="147.5" x2="580.0" y2="147.5" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="151.5" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0.75</text>
+<line x1="90.0" y1="90.0" x2="580.0" y2="90.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="94.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1</text>
+<rect x="122.0" y="140.6" width="54.0" height="179.4" rx="4" fill="#257de0"/>
+<text x="149.0" y="132.6" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.78</text>
+<rect x="182.0" y="287.8" width="54.0" height="32.2" rx="4" fill="#00b894"/>
+<text x="209.0" y="279.8" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.14</text>
+<text x="179.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">5 × 5 maze</text>
+<text x="179.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">Veo 2</text>
+<rect x="282.0" y="142.9" width="54.0" height="177.1" rx="4" fill="#257de0"/>
+<text x="309.0" y="134.9" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.77</text>
+<rect x="342.0" y="113.0" width="54.0" height="207.0" rx="4" fill="#00b894"/>
+<text x="369.0" y="105.0" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.90</text>
+<text x="339.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">edges</text>
+<text x="339.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">specialist model</text>
+<rect x="442.0" y="149.8" width="54.0" height="170.2" rx="4" fill="#257de0"/>
+<text x="469.0" y="141.8" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.74</text>
+<rect x="502.0" y="152.1" width="54.0" height="167.9" rx="4" fill="#00b894"/>
+<text x="529.0" y="144.1" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.73</text>
+<text x="499.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">segmentation</text>
+<text x="499.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">Nano Banana</text>
+<line x1="90.0" y1="320.0" x2="580.0" y2="320.0" stroke="#524e63" stroke-width="1"/>
+<rect x="610.0" y="110.0" width="14.0" height="14.0" rx="3" fill="#257de0"/>
+<text x="632.0" y="122.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Veo 3</text>
+<rect x="610.0" y="140.0" width="14.0" height="14.0" rx="3" fill="#00b894"/>
+<text x="632.0" y="152.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">comparison</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Maze: pass@10. Edges: OIS, pass@10. Segmentation: mIoU, best frame of 10 tries. The line under each name is the comparison model.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 502" width="393" height="502" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Vì sao nhận biết bài kiểm làm khó đánh giá. Mô hình gặp một bài kiểm an toàn. Nếu nó nhận ra đây là bài kiểm, nó có thể cư xử tốt và điểm an toàn cao, nhưng điểm đó có thể không đúng khi dùng thật. Nếu không nhận ra, điểm phản ánh hành vi thật hơn.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="393" height="502" fill="#fffefa"/>
+<path d="M196.7,70.0 L196.7,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M169.2,217.6 L111.1,299.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M113.4,341.0 L170.3,410.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M221.1,219.0 L263.3,288.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="115.8" y="28.0" width="161.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="196.7" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Bài kiểm an toàn</text>
+<polygon points="196.7,128.0 309.5,179.0 196.7,230.0 83.9,179.0" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="196.7" y="173.0" font-size="14" fill="#24233a" text-anchor="middle">Mô hình nhận ra</text>
+<text x="196.7" y="195.0" font-size="14" fill="#24233a" text-anchor="middle">đây là bài kiểm?</text>
+<rect x="28.0" y="299.0" width="136.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="96.1" y="325.0" font-size="14" fill="#24233a" text-anchor="middle">Cư xử tốt hơn</text>
+<rect x="59.2" y="410.0" width="275.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="196.7" y="436.0" font-size="14" fill="#24233a" text-anchor="middle">Điểm an toàn cao</text>
+<text x="196.7" y="458.0" font-size="14" fill="#24233a" text-anchor="middle">có thể không đúng khi dùng thật</text>
+<rect x="200.2" y="288.0" width="165.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="282.8" y="314.0" font-size="14" fill="#24233a" text-anchor="middle">Hành vi gần với</text>
+<text x="282.8" y="336.0" font-size="14" fill="#24233a" text-anchor="middle">lúc dùng thật hơn</text>
+<rect x="127.4" y="248.3" width="25.4" height="20" rx="4" fill="#fffefa"/>
+<text x="140.1" y="262.3" font-size="12" fill="#524e63" text-anchor="middle">có</text>
+<rect x="219.4" y="243.5" width="45.6" height="20" rx="4" fill="#fffefa"/>
+<text x="242.2" y="257.5" font-size="12" fill="#524e63" text-anchor="middle">không</text>
+</svg>

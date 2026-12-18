@@ -8,8 +8,6 @@
 <path d="M123.5,436.0 L123.5,494.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M123.5,558.0 L123.5,616.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
 <path d="M219.0,648.0 C253.0,648.0 253.0,282.0 179.0,282.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
-<rect x="203.4" y="455.0" width="79.2" height="20" rx="4" fill="#fffefa"/>
-<text x="243.0" y="469.0" font-size="12" fill="#524e63" text-anchor="middle">next round</text>
 <rect x="66.1" y="28.0" width="114.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="123.5" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Base model</text>
 <rect x="64.4" y="128.0" width="118.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
@@ -27,4 +25,6 @@
 <rect x="28.0" y="616.0" width="191.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="123.5" y="642.0" font-size="14" fill="#24233a" text-anchor="middle">Optimize for reward</text>
 <text x="123.5" y="664.0" font-size="14" fill="#24233a" text-anchor="middle">without drifting far</text>
+<rect x="203.4" y="455.0" width="79.2" height="20" rx="4" fill="#fffefa"/>
+<text x="243.0" y="469.0" font-size="12" fill="#524e63" text-anchor="middle">next round</text>
 </svg>

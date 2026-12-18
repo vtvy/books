@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 586 442" width="586" height="442" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Hai cách kiểm một chứng minh. Đường hình thức: dịch đề sang Lean, mô hình viết chứng minh Lean, trình kiểm Lean cho kết quả chắc chắn. Đường ngôn ngữ tự nhiên: mô hình đọc thẳng đề, viết chứng minh bằng lời, bộ chấm tự động cho điểm gần với chuyên gia, và người kiểm lại khi kết quả quan trọng.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="586" height="442" fill="#fffefa"/>
+<path d="M269.8,70.0 L205.6,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M167.9,170.0 L120.6,239.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M122.6,281.0 L176.8,350.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M312.2,70.0 L365.0,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M385.1,170.0 L387.7,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M393.5,292.0 L402.6,361.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="209.3" y="28.0" width="167.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="293.0" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Đề bài chính thức</text>
+<rect x="109.2" y="128.0" width="146.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="182.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Dịch sang Lean</text>
+<rect x="28.0" y="239.0" width="156.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="106.2" y="265.0" font-size="14" fill="#24233a" text-anchor="middle">Chứng minh Lean</text>
+<rect x="107.5" y="350.0" width="188.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="201.9" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Trình kiểm Lean:</text>
+<text x="201.9" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">đúng hoặc bị từ chối</text>
+<rect x="291.4" y="128.0" width="185.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="384.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Chứng minh bằng lời</text>
+<rect x="220.3" y="228.0" width="337.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="389.2" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Bộ chấm tự động:</text>
+<text x="389.2" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">tương quan 0,93 đến 0,96 với chuyên gia</text>
+<rect x="332.3" y="361.0" width="146.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="405.4" y="387.0" font-size="14" fill="#24233a" text-anchor="middle">Người kiểm lại</text>
+<rect x="331.6" y="316.5" width="133.0" height="20" rx="4" fill="#fffefa"/>
+<text x="398.1" y="330.5" font-size="12" fill="#524e63" text-anchor="middle">kết quả quan trọng</text>
+</svg>

@@ -6,10 +6,6 @@
 <path d="M216.9,192.0 L216.9,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M191.6,304.0 L97.0,377.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M230.7,310.8 L265.6,377.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
-<rect x="128.2" y="330.5" width="32.2" height="20" rx="4" fill="#fffefa"/>
-<text x="144.3" y="344.5" font-size="12" fill="#524e63" text-anchor="middle">yes</text>
-<rect x="235.4" y="333.9" width="25.4" height="20" rx="4" fill="#fffefa"/>
-<text x="248.2" y="347.9" font-size="12" fill="#524e63" text-anchor="middle">no</text>
 <rect x="168.4" y="28.0" width="97.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="216.9" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Question</text>
 <rect x="102.9" y="128.0" width="228.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
@@ -21,4 +17,8 @@
 <text x="69.8" y="403.0" font-size="14" fill="#24233a" text-anchor="middle">Answer</text>
 <rect x="147.5" y="377.0" width="258.2" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
 <text x="276.6" y="403.0" font-size="14" fill="#24233a" text-anchor="middle">Say “I don’t know”, 0 points</text>
+<rect x="128.2" y="330.5" width="32.2" height="20" rx="4" fill="#fffefa"/>
+<text x="144.3" y="344.5" font-size="12" fill="#524e63" text-anchor="middle">yes</text>
+<rect x="235.4" y="333.9" width="25.4" height="20" rx="4" fill="#fffefa"/>
+<text x="248.2" y="347.9" font-size="12" fill="#524e63" text-anchor="middle">no</text>
 </svg>

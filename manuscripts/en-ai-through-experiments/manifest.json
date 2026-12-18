@@ -293,6 +293,72 @@
       "title": "T49 · Planning: Blocksworld and PlanBench",
       "group": "Part XIII · The Moving Frontier",
       "answers": 3
+    },
+    {
+      "id": "50-be-khoa-va-phong-thu",
+      "title": "T50 · Jailbreaks and defences: Best-of-N and classifiers",
+      "group": "Part XIV · The Missing Pieces",
+      "answers": 3
+    },
+    {
+      "id": "51-grpo-va-dpo",
+      "title": "T51 · GRPO and DPO: how the model is actually updated",
+      "group": "Part XIV · The Missing Pieces",
+      "answers": 3
+    },
+    {
+      "id": "52-hoc-tang-cuong-mai-sac",
+      "title": "T52 · Does RL expand reasoning or only sharpen it",
+      "group": "Part XIV · The Missing Pieces",
+      "answers": 3
+    },
+    {
+      "id": "53-chung-minh-hinh-thuc",
+      "title": "T53 · Formal proof: AlphaProof and Lean",
+      "group": "Part XIV · The Missing Pieces",
+      "answers": 3
+    },
+    {
+      "id": "54-quen-co-chu-dich",
+      "title": "T54 · Machine unlearning: WMDP and RMU",
+      "group": "Part XIV · The Missing Pieces",
+      "answers": 3
+    },
+    {
+      "id": "55-ma-hoa-vi-tri-rope",
+      "title": "T55 · Position encoding by rotation: RoPE",
+      "group": "Part XIV · The Missing Pieces",
+      "answers": 3
+    },
+    {
+      "id": "56-nhan-biet-bai-kiem",
+      "title": "T56 · Models that notice tests: covert actions and safety evaluation",
+      "group": "Part XV · The 2026 Frontier",
+      "answers": 3
+    },
+    {
+      "id": "57-toan-bang-ngon-ngu-tu-nhien",
+      "title": "T57 · Mathematics in natural language: IMO 2025 and automatic proof grading",
+      "group": "Part XV · The 2026 Frontier",
+      "answers": 3
+    },
+    {
+      "id": "58-do-tin-cay-cua-bang-xep-hang",
+      "title": "T58 · How far to trust benchmarks and leaderboards",
+      "group": "Part XV · The 2026 Frontier",
+      "answers": 3
+    },
+    {
+      "id": "59-loc-du-lieu-tien-huan-luyen",
+      "title": "T59 · Filtering pretraining data: safeguards for open-weight models",
+      "group": "Part XV · The 2026 Frontier",
+      "answers": 3
+    },
+    {
+      "id": "60-mo-hinh-video-va-the-gioi",
+      "title": "T60 · Video models and world models",
+      "group": "Part XV · The 2026 Frontier",
+      "answers": 3
     }
   ],
   "assets": [
@@ -330,6 +396,13 @@
     "hinh/t45-giam-sat-suy-nghi.svg",
     "hinh/t46-tinh-toan-suy-luan.svg",
     "hinh/t47-chung-cat.svg",
-    "hinh/t49-the-gioi-khoi.svg"
+    "hinh/t49-the-gioi-khoi.svg",
+    "hinh/t50-be-khoa.svg",
+    "hinh/t52-mai-sac.svg",
+    "hinh/t54-quen-co-chu-dich.svg",
+    "hinh/t55-rope.svg",
+    "hinh/t56-nhan-biet-danh-gia.svg",
+    "hinh/t58-diem-cao-nhat.svg",
+    "hinh/t60-mo-hinh-video.svg"
   ]
 }

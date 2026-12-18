@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T57 · Toán bằng ngôn ngữ tự nhiên: IMO 2025 và chấm chứng minh tự động · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T57 · Toán bằng ngôn ngữ tự nhiên: IMO 2025 và chấm chứng minh tự động · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/57-toan-bang-ngon-ngu-tu-nhien.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-tu-lean-sang-ngon-ngu-tu-nhien">Từ Lean sang ngôn ngữ tự nhiên</a></li><li class="h2"><a href="#muc-ai-cham-chung-minh">Ai chấm chứng minh</a></li><li class="h3"><a href="#t57-e1">Bài T57-E1 · Hai năm, hai con số</a></li><li class="h3"><a href="#t57-e2">Bài T57-E2 · Tương quan 0,96 nghĩa là gì</a></li><li class="h3"><a href="#t57-e3">Bài T57-E3 · Lọt lưới ở quy mô lớn</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XV · Biên năm 2026</p><h1>T57 · Toán bằng ngôn ngữ tự nhiên: IMO 2025 và chấm chứng minh tự động</h1></header>
+        <p>T53 dừng ở IMO 2024, khi hệ thống cần người dịch đề sang Lean và mất tới ba ngày cho một bài. Một năm sau, kết quả thay đổi rõ rệt. Ở IMO 2025, một phiên bản nâng cao của Gemini Deep Think đạt mức huy chương vàng khi làm bài hoàn toàn bằng ngôn ngữ tự nhiên, trong thời gian thi. Bài này so hai năm và tính tay câu hỏi mới nảy sinh: ai chấm các chứng minh viết bằng lời. <a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/">Bài viết của Google DeepMind về Gemini Deep Think ở IMO 2025</a></p>
+<h2 id="muc-tu-lean-sang-ngon-ngu-tu-nhien">Từ Lean sang ngôn ngữ tự nhiên</h2>
+<p>Năm 2025, mô hình đọc thẳng đề chính thức, viết chứng minh bằng lời, và làm xong trong giới hạn 4,5 giờ của mỗi buổi thi. Nó giải trọn vẹn 5 trên 6 bài, được 35 trên 42 điểm. Bài làm được các giám khảo của IMO chấm chính thức. Khoảng 8% thí sinh đạt huy chương vàng mỗi năm. So với năm 2024: không còn bước dịch sang Lean, thời gian từ vài ngày xuống vài giờ, và điểm từ 28 lên 35. AI Index 2026 ghi lại cùng lúc hai điều: AI giành huy chương vàng IMO, nhưng vẫn chưa đọc giờ trên đồng hồ một cách đáng tin. <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">AI Index 2026, Stanford HAI</a></p>
+<h2 id="muc-ai-cham-chung-minh">Ai chấm chứng minh</h2>
+<p>Bỏ Lean nghĩa là bỏ bộ kiểm chắc chắn ở T53. Chứng minh bằng lời phải do người chấm, mà người chấm giỏi thì ít. Luong và cộng sự năm 2025 xây bộ IMO-Bench để đo và chấm tự động: IMO-AnswerBench có 400 bài có đáp số ngắn, IMO-ProofBench chấm chứng minh theo hướng dẫn chi tiết, và IMO-GradingBench có 1.000 lượt chấm của người. Mô hình đạt 80,0% trên AnswerBench và 65,7% trên phần nâng cao của ProofBench, hơn mô hình tốt nhất không phải Gemini 42,4 điểm ở phần này. Theo AI Index 2026, điểm của bộ chấm tự động khớp với điểm của chuyên gia với hệ số tương quan Pearson 0,96 ở phần cơ bản và 0,93 ở phần nâng cao. Các tác giả vẫn khuyên người kiểm lại khi kết quả quan trọng. <a href="https://arxiv.org/abs/2511.01846">Bài báo Towards Robust Mathematical Reasoning</a></p>
+<figure class="diagram"><img src="so-do/57-toan-bang-ngon-ngu-tu-nhien-1.svg" alt="Hai cách kiểm một chứng minh. Đường hình thức: dịch đề sang Lean, mô hình viết chứng minh Lean, trình kiểm Lean cho kết quả chắc chắn. Đường ngôn ngữ tự nhiên: mô hình đọc thẳng đề, viết chứng minh bằng lời, bộ chấm tự động cho điểm gần với chuyên gia, và người kiểm lại khi kết quả quan trọng." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t57-e1-hai-nam-hai-con-so"><span id="t57-e1" class="heading-code" aria-hidden="true"></span>Bài T57-E1 · Hai năm, hai con số</h3>
+<p>Tính tỷ lệ điểm năm 2024 và năm 2025. Mỗi bài tối đa 7 điểm: mỗi năm hệ thống giải trọn bao nhiêu bài? Nếu năm 2024 mất tới 72 giờ cho một bài, giới hạn 4,5 giờ năm 2025 ngắn hơn bao nhiêu lần?</p>
+<details>
+<summary>Lời giải T57-E1</summary>
+<p>2024: 28 / 42 ≈ 66,7%, tức 4 bài trọn vẹn. 2025: 35 / 42 ≈ 83,3%, tức 5 bài trọn vẹn. 72 / 4,5 = 16 lần. Năm 2025 hệ thống còn tự đọc đề, nên so sánh với thí sinh công bằng hơn nhiều so với điều đã bàn ở T53-E2.</p>
+</details>
+<h3 id="muc-bai-t57-e2-tuong-quan-0-96-nghia-la-gi"><span id="t57-e2" class="heading-code" aria-hidden="true"></span>Bài T57-E2 · Tương quan 0,96 nghĩa là gì</h3>
+<p>Bình phương hệ số tương quan cho biết bao nhiêu phần biến động của điểm chuyên gia được bộ chấm tự động giải thích. Tính cho r = 0,96 và r = 0,93. Tương quan cao có đảm bảo bộ chấm đúng với từng bài không?</p>
+<details>
+<summary>Lời giải T57-E2</summary>
+<p>0,96² ≈ 0,92 và 0,93² ≈ 0,86. Bộ chấm giải thích khoảng 92% và 86% biến động của điểm chuyên gia. Tương quan cao chỉ nói hai bộ điểm đi cùng nhau trên tổng thể. Nó không đảm bảo từng bài được chấm đúng: một bộ chấm có thể đúng trung bình mà vẫn chấm sai một số bài, nhất là bài có lỗi tinh vi. Đó là lý do người vẫn kiểm lại khi kết quả quan trọng.</p>
+</details>
+<h3 id="muc-bai-t57-e3-lot-luoi-o-quy-mo-lon"><span id="t57-e3" class="heading-code" aria-hidden="true"></span>Bài T57-E3 · Lọt lưới ở quy mô lớn</h3>
+<p>Một mô hình viết 1.000 chứng minh, trong đó 30% có lỗi. Bộ chấm tự động chấp nhận nhầm 2% số chứng minh có lỗi. Có bao nhiêu chứng minh sai được chấp nhận? So với trình kiểm Lean thì sao?</p>
+<details>
+<summary>Lời giải T57-E3</summary>
+<p>Số chứng minh có lỗi: 0,3 × 1.000 = 300. Số bị chấp nhận nhầm: 0,02 × 300 = 6. Với trình kiểm Lean, con số này bằng 0, miễn là mệnh đề Lean được dịch đúng. Đây là đánh đổi giữa hai đường: ngôn ngữ tự nhiên nhanh và không cần dịch, nhưng bộ kiểm không chắc chắn. Nếu dùng chứng minh được chấp nhận để huấn luyện tiếp, như ở T53, 6 chứng minh sai đó có thể dạy mô hình những lỗi tinh vi.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="56-nhan-biet-bai-kiem.html">Đọc trước · T56 · Mô hình nhận ra bài kiểm: hành động lén và đánh giá an toàn</a><a href="58-do-tin-cay-cua-bang-xep-hang.html">Đọc tiếp · T58 · Độ tin cậy của bộ đánh giá và bảng xếp hạng</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T57 · Mathematics in natural language: IMO 2025 and automatic proof grading · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T57 · Mathematics in natural language: IMO 2025 and automatic proof grading · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/57-toan-bang-ngon-ngu-tu-nhien.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-from-lean-to-natural-language">From Lean to natural language</a></li><li class="h2"><a href="#muc-who-grades-the-proofs">Who grades the proofs</a></li><li class="h3"><a href="#t57-e1">Exercise T57-E1 · Two years, two numbers</a></li><li class="h3"><a href="#t57-e2">Exercise T57-E2 · What a correlation of 0.96 means</a></li><li class="h3"><a href="#t57-e3">Exercise T57-E3 · Slipping through at scale</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XV · The 2026 Frontier</p><h1>T57 · Mathematics in natural language: IMO 2025 and automatic proof grading</h1></header>
+        <p>T53 stopped at IMO 2024, when the system needed people to translate the problems into Lean and took up to three days for one problem. A year later, the result changed clearly. At IMO 2025, an advanced version of Gemini Deep Think reached gold-medal standard while working entirely in natural language, within the exam time. This chapter compares the two years and works out by hand the new question that arises: who grades proofs written in words. <a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/">Google DeepMind’s post on Gemini Deep Think at IMO 2025</a></p>
+<h2 id="muc-from-lean-to-natural-language">From Lean to natural language</h2>
+<p>In 2025, the model read the official problems directly, wrote its proofs in words, and finished within the 4.5-hour limit of each exam session. It fully solved 5 of the 6 problems, scoring 35 out of 42 points. Its work was officially graded by the IMO coordinators. About 8% of contestants win a gold medal each year. Compared with 2024: there is no longer a step of translating into Lean, the time went from several days to a few hours, and the score went from 28 to 35. The AI Index 2026 records two things side by side: AI won an IMO gold medal, but still cannot reliably read the time on a clock. <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">AI Index 2026, Stanford HAI</a></p>
+<h2 id="muc-who-grades-the-proofs">Who grades the proofs</h2>
+<p>Dropping Lean means dropping the certain checker in T53. Proofs in words must be graded by people, and good graders are few. Luong et al. in 2025 built IMO-Bench to measure and grade automatically: IMO-AnswerBench has 400 problems with short answers, IMO-ProofBench grades proofs against detailed guidelines, and IMO-GradingBench has 1,000 human gradings. The model scored 80.0% on AnswerBench and 65.7% on the advanced part of ProofBench, 42.4 points more than the best non-Gemini model on this part. According to the AI Index 2026, the autograder’s scores matched the experts’ scores with a Pearson correlation of 0.96 on the basic part and 0.93 on the advanced part. The authors still advise human checking when the result matters. <a href="https://arxiv.org/abs/2511.01846">Towards Robust Mathematical Reasoning paper</a></p>
+<figure class="diagram"><img src="so-do/57-toan-bang-ngon-ngu-tu-nhien-1.svg" alt="Two ways to check a proof. The formal path: translate the problem into Lean, the model writes a Lean proof, and the Lean checker gives a certain result. The natural language path: the model reads the problem directly, writes a proof in words, an autograder gives a score close to the experts’, and a person checks again when the result matters." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h3 id="muc-exercise-t57-e1-two-years-two-numbers"><span id="t57-e1" class="heading-code" aria-hidden="true"></span>Exercise T57-E1 · Two years, two numbers</h3>
+<p>Calculate the share of points in 2024 and in 2025. Each problem is worth at most 7 points: how many problems did the system fully solve each year? If in 2024 it took up to 72 hours for one problem, how many times shorter is the 4.5-hour limit of 2025?</p>
+<details>
+<summary>Solution T57-E1</summary>
+<p>2024: 28 / 42 ≈ 66.7%, that is 4 problems fully solved. 2025: 35 / 42 ≈ 83.3%, that is 5 problems fully solved. 72 / 4.5 = 16 times. In 2025 the system also read the problems itself, so the comparison with contestants is much fairer than the one discussed in T53-E2.</p>
+</details>
+<h3 id="muc-exercise-t57-e2-what-a-correlation-of-0-96-means"><span id="t57-e2" class="heading-code" aria-hidden="true"></span>Exercise T57-E2 · What a correlation of 0.96 means</h3>
+<p>The square of the correlation coefficient tells how much of the variation in the experts’ scores is explained by the autograder. Calculate it for r = 0.96 and r = 0.93. Does a high correlation guarantee that the grader is right on each problem?</p>
+<details>
+<summary>Solution T57-E2</summary>
+<p>0.96² ≈ 0.92 and 0.93² ≈ 0.86. The grader explains about 92% and 86% of the variation in the experts’ scores. A high correlation only says that the two sets of scores move together overall. It does not guarantee that each proof is graded correctly: a grader can be right on average and still grade some proofs wrongly, especially proofs with subtle errors. That is why people still check again when the result matters.</p>
+</details>
+<h3 id="muc-exercise-t57-e3-slipping-through-at-scale"><span id="t57-e3" class="heading-code" aria-hidden="true"></span>Exercise T57-E3 · Slipping through at scale</h3>
+<p>A model writes 1,000 proofs, of which 30% contain errors. The autograder wrongly accepts 2% of the proofs with errors. How many wrong proofs are accepted? How does this compare with the Lean checker?</p>
+<details>
+<summary>Solution T57-E3</summary>
+<p>Proofs with errors: 0.3 × 1,000 = 300. Wrongly accepted: 0.02 × 300 = 6. With the Lean checker, this number is 0, as long as the Lean statement is translated correctly. This is the trade-off between the two paths: natural language is fast and needs no translation, but the checker is not certain. If accepted proofs are used for further training, as in T53, those 6 wrong proofs may teach the model subtle errors.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="56-nhan-biet-bai-kiem.html">Previous · T56 · Models that notice tests: covert actions and safety evaluation</a><a href="58-do-tin-cay-cua-bang-xep-hang.html">Next · T58 · How far to trust benchmarks and leaderboards</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

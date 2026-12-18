@@ -9,12 +9,6 @@
 <path d="M103.3,419.0 L142.5,477.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
 <path d="M210.1,419.0 L170.9,477.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
 <path d="M245.5,498.0 C319.3,498.0 319.3,160.0 223.9,160.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
-<rect x="97.5" y="335.6" width="45.6" height="20" rx="4" fill="#fffefa"/>
-<text x="120.3" y="349.6" font-size="12" fill="#524e63" text-anchor="middle">right</text>
-<rect x="169.3" y="335.6" width="47.5" height="20" rx="4" fill="#fffefa"/>
-<text x="193.1" y="349.6" font-size="12" fill="#524e63" text-anchor="middle">wrong</text>
-<rect x="269.7" y="319.0" width="79.2" height="20" rx="4" fill="#fffefa"/>
-<text x="309.3" y="333.0" font-size="12" fill="#524e63" text-anchor="middle">next round</text>
 <rect x="111.0" y="28.0" width="91.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="156.7" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Problem</text>
 <rect x="91.4" y="128.0" width="130.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
@@ -28,4 +22,10 @@
 <text x="224.3" y="403.0" font-size="14" fill="#24233a" text-anchor="middle">Reward 0</text>
 <rect x="67.9" y="477.0" width="177.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
 <text x="156.7" y="503.0" font-size="14" fill="#24233a" text-anchor="middle">Update the weights</text>
+<rect x="97.5" y="335.6" width="45.6" height="20" rx="4" fill="#fffefa"/>
+<text x="120.3" y="349.6" font-size="12" fill="#524e63" text-anchor="middle">right</text>
+<rect x="169.3" y="335.6" width="47.5" height="20" rx="4" fill="#fffefa"/>
+<text x="193.1" y="349.6" font-size="12" fill="#524e63" text-anchor="middle">wrong</text>
+<rect x="269.7" y="319.0" width="79.2" height="20" rx="4" fill="#fffefa"/>
+<text x="309.3" y="333.0" font-size="12" fill="#524e63" text-anchor="middle">next round</text>
 </svg>

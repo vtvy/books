@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T51 · GRPO and DPO: how the model is actually updated · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T51 · GRPO and DPO: how the model is actually updated · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/51-grpo-va-dpo.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-grpo-comparing-with-the-whole-group">GRPO: comparing with the whole group</a></li><li class="h2"><a href="#muc-dpo-learning-directly-from-preference-pairs">DPO: learning directly from preference pairs</a></li><li class="h3"><a href="#t51-e1">Exercise T51-E1 · Advantages in a group of 4</a></li><li class="h3"><a href="#t51-e2">Exercise T51-E2 · When the whole group is the same</a></li><li class="h3"><a href="#t51-e3">Exercise T51-E3 · The DPO loss</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XIV · The Missing Pieces</p><h1>T51 · GRPO and DPO: how the model is actually updated</h1></header>
+        <p>T18 said that a model is optimized to get a high reward score without drifting too far from the original model, and T27 said that reasoning models are rewarded when they pass a checker. This chapter works out by hand how the model is actually updated, through two popular algorithms today: GRPO, used to train the reasoning model DeepSeek-R1, and DPO, a way to learn from preference pairs without a separate reward model. <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath paper, which introduced GRPO</a></p>
+<h2 id="muc-grpo-comparing-with-the-whole-group">GRPO: comparing with the whole group</h2>
+<p>The idea of reinforcement learning is to raise the probability of answers that are better than usual, and to lower the probability of answers that are worse. To know what “better than usual” means, the PPO algorithm uses a second model, often as large as the main model, to predict the average reward. GRPO drops that model. For each question, it generates a group of G answers, scores each one, then compares each answer with the whole group: the advantage A = (r − mean) / standard deviation. Answers with a positive A have their probability raised, and answers with a negative A have it lowered. A KL penalty term, with coefficient β, keeps the model from drifting too far from the reference model.</p>
+<p>In the DeepSeekMath paper, each question has G = 64 answers and β = 0.04. The reinforcement learning stage raised the GSM8K score from 82.9% to 88.2% and the MATH score from 46.8% to 51.7%. Dropping the second model saves a lot of memory during training.</p>
+<figure class="diagram"><img src="so-do/51-grpo-va-dpo-1.svg" alt="One round of GRPO. Take a question, and the model generates a group of answers. The checker scores each answer. Each answer is compared with the mean and standard deviation of the group to calculate its advantage. The model is updated to raise the probability of answers with a positive advantage and lower those with a negative advantage, with a KL penalty so that it does not drift far from the reference model. Then take the next question." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h2 id="muc-dpo-learning-directly-from-preference-pairs">DPO: learning directly from preference pairs</h2>
+<p>RLHF in T18 has two steps: train a reward model from pairs of answers where a rater preferred one, then use reinforcement learning to optimize for that score. Rafailov et al. in 2023 showed that the two steps can be merged into one simple classification problem, called DPO. For a pair with the preferred answer y_w and the rejected answer y_l, let Δ(y) = ln π(y) − ln π_ref(y), that is, how much the current model has raised the probability of y compared with the reference model. The loss is −ln σ(β × (Δ(y_w) − Δ(y_l))). This is exactly the Bradley–Terry model from T18, but with the reward score replaced by β × Δ. DPO needs no separate reward model and does not need to generate answers during training. <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization paper</a></p>
+<h3 id="muc-exercise-t51-e1-advantages-in-a-group-of-4"><span id="t51-e1" class="heading-code" aria-hidden="true"></span>Exercise T51-E1 · Advantages in a group of 4</h3>
+<p>A group of 4 answers is scored 1, 0, 0, 1. Calculate the mean, the standard deviation and the advantage of each answer. What if the scores are 1, 1, 1, 0?</p>
+<details>
+<summary>Solution T51-E1</summary>
+<p>First group: mean 0.5, standard deviation 0.5, advantages +1, −1, −1, +1. Second group: mean 0.75, standard deviation √(0.75 × 0.25) ≈ 0.433. The three right answers have advantage 0.25 / 0.433 ≈ +0.58, and the wrong answer has advantage −0.75 / 0.433 ≈ −1.73. When most of the group is right, the rare wrong answer is punished hard. When most of the group is wrong, the rare right answer is rewarded strongly.</p>
+</details>
+<h3 id="muc-exercise-t51-e2-when-the-whole-group-is-the-same"><span id="t51-e2" class="heading-code" aria-hidden="true"></span>Exercise T51-E2 · When the whole group is the same</h3>
+<p>With G = 64, calculate the advantages when 16 answers are right. What happens when all 64 answers are right, or all are wrong?</p>
+<details>
+<summary>Solution T51-E2</summary>
+<p>Mean 0.25, standard deviation √(0.25 × 0.75) ≈ 0.433. Right answer: 0.75 / 0.433 ≈ +1.73. Wrong answer: −0.25 / 0.433 ≈ −0.58. When the whole group is right or the whole group is wrong, every answer equals the mean, the advantage is 0, and that question teaches the model nothing. So questions that are too easy or too hard both waste compute. The most useful questions are the ones the model gets right about half of the time.</p>
+</details>
+<h3 id="muc-exercise-t51-e3-the-dpo-loss"><span id="t51-e3" class="heading-code" aria-hidden="true"></span>Exercise T51-E3 · The DPO loss</h3>
+<p>With β = 0.1, calculate the DPO loss when Δ(y_w) − Δ(y_l) is 0, 2 and 10. Explain why the loss at the start of training is always ln 2.</p>
+<details>
+<summary>Solution T51-E3</summary>
+<p>Difference 0: −ln σ(0) = −ln 0.5 ≈ 0.693. Difference 2: −ln σ(0.2) ≈ −ln 0.550 ≈ 0.598. Difference 10: −ln σ(1) ≈ −ln 0.731 ≈ 0.313. At the start, the current model is exactly the reference model, so every Δ is 0 and the loss is ln 2. The loss falls when the model raises the probability of the preferred answer more than that of the rejected answer, compared with the reference model.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="50-be-khoa-va-phong-thu.html">Previous · T50 · Jailbreaks and defences: Best-of-N and classifiers</a><a href="52-hoc-tang-cuong-mai-sac.html">Next · T52 · Does RL expand reasoning or only sharpen it</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

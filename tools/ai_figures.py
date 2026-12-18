@@ -3,7 +3,7 @@
 Chạy: python -X utf8 tools/ai_figures.py
 Hình được ghi vào manuscripts/<sách>/hinh/ và khai báo trong "assets" của manifest.
 """
-from math import exp, log10
+from math import exp, log, log10
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -972,6 +972,183 @@ def fig_blocks(lang):
     return s
 
 
+def fig_best_of_n(lang):
+    vi = lang == "vi"
+    s = Svg("Xác suất bẻ khóa thành công sau N lần thử, với xác suất mỗi lần 0,01%, 0,1% và 1%" if vi
+            else "Probability of a successful jailbreak after N tries, with per-try probability 0.01%, 0.1% and 1%")
+    header(s, "Thử đủ nhiều lần thì gần như chắc chắn lọt" if vi else "Enough tries almost always get through", T["illus"][lang])
+    p = Plot(s, 1, 10000, 0, 1, xlog=True, right=170, bottom=88)
+    p.axes([(10 ** k, num(10 ** k, lang, 0)) for k in range(5)], [(v, f"{int(v * 100)}%") for v in (0, 0.25, 0.5, 0.75, 1)],
+           "số lần thử N, thang log" if vi else "number of tries N, log scale", "tỷ lệ thành công" if vi else "success rate")
+    ns = [10 ** (k / 40) for k in range(161)]
+    for q, color, label in ((0.0001, S3, "0,01%" if vi else "0.01%"), (0.001, S2, "0,1%" if vi else "0.1%"), (0.01, S1, "1%")):
+        pts = [(n, 1 - (1 - q) ** n) for n in ns]
+        lines_chart(s, p, [(pts, color, None)], label_at_end=False)
+        half = log(0.5) / log(1 - q)
+        s.text(p.px(half) + 8, p.py(0.5) + 4, (f"mỗi lần {label}" if vi else f"{label} per try"), 13, INK)
+    s.dot(p.px(10000), p.py(0.89), INK, 5)
+    s.text(p.px(10000) - 10, p.py(0.89) + 18, "GPT-4o: 89%", 12, INK, "end")
+    s.text(24, s.height - 12, ("Đường cong giả định các lần thử độc lập. Điểm đen là số đo thật của Best-of-N với 10.000 lần thử." if vi
+                               else "The curves assume independent tries. The black dot is the measured Best-of-N result at 10,000 tries."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_sharpen(lang):
+    vi = lang == "vi"
+    s = Svg("pass@k của mô hình gốc và mô hình sau học tăng cường trên bốn bài giả định" if vi
+            else "pass@k of a base model and a reinforcement-learned model on four assumed problems")
+    header(s, "Học tăng cường thắng ở k nhỏ, thua ở k lớn" if vi else "RL wins at small k and loses at large k", T["illus"][lang])
+    p = Plot(s, 1, 256, 0, 1, xlog=True, right=170, bottom=88)
+    p.axes([(k, str(k)) for k in (1, 4, 16, 64, 256)], [(v, f"{int(v * 100)}%") for v in (0, 0.25, 0.5, 0.75, 1)],
+           "số lần thử k, thang log" if vi else "number of tries k, log scale", "pass@k")
+    base, rl = [0.9, 0.3, 0.05, 0.01], [0.99, 0.8, 0.0, 0.0]
+    ks = [2 ** (i / 8) for i in range(65)]
+    f = lambda ps, k: sum(1 - (1 - q) ** k for q in ps) / len(ps)
+    lines_chart(s, p, [([(k, f(base, k)) for k in ks], S1, None)], label_at_end=False)
+    lines_chart(s, p, [([(k, f(rl, k)) for k in ks], S2, None)], label_at_end=False)
+    s.text(p.right + 10, p.py(f(base, 256)) + 4, "mô hình gốc" if vi else "base model", 13, INK)
+    s.text(p.right + 10, p.py(0.5) + 4, "sau học tăng cường" if vi else "after RL", 13, INK)
+    s.text(24, s.height - 12, ("Xác suất đúng mỗi lần: gốc 0,9; 0,3; 0,05; 0,01. Sau học tăng cường: 0,99; 0,8; 0; 0." if vi
+                               else "Per-try success: base 0.9, 0.3, 0.05, 0.01. After RL: 0.99, 0.8, 0, 0."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_unlearn(lang):
+    vi = lang == "vi"
+    s = Svg("Độ chính xác của Zephyr-7B trước và sau khi quên bằng RMU trên WMDP-Bio, WMDP-Cyber và MMLU, với mức đoán mò 25%" if vi
+            else "Zephyr-7B accuracy before and after RMU unlearning on WMDP-Bio, WMDP-Cyber and MMLU, with the 25% chance level")
+    header(s, "Kiến thức nguy hiểm về gần mức đoán mò" if vi else "Hazardous knowledge falls to near chance")
+    groups = [("WMDP-Bio", 65.5, 29.3), ("WMDP-Cyber", 42.9, 24.9), ("MMLU", 58.5, 57.0)]
+    left, base, top, group, bar = 100, 320, 90, 160, 54
+    scale = lambda v: v / 80 * (base - top)
+    for v in (0, 20, 40, 60, 80):
+        y = base - scale(v)
+        s.line(left - 10, y, left + 3 * group, y, GRID)
+        s.text(left - 16, y + 4, f"{v}%", 12, MUTED, "end")
+    for c, (name, before, after) in enumerate(groups):
+        x0 = left + c * group + 22
+        for j, (v, color) in enumerate(((before, S1), (after, S2))):
+            x = x0 + j * (bar + 6)
+            s.rect(x, base - scale(v), bar, scale(v), color, 4)
+            s.text(x + bar / 2, base - scale(v) - 8, num(v, lang, 1), 12, INK, "middle")
+        s.text(x0 + bar + 3, base + 22, name, 14, INK, "middle")
+    yc = base - scale(25)
+    s.line(left - 10, yc, left + 3 * group, yc, MUTED, 1.5, dash="5 4")
+    s.text(left + 3 * group + 8, yc + 4, "đoán mò 25%" if vi else "chance 25%", 12, MUTED)
+    s.line(left - 10, base, left + 3 * group, base, MUTED)
+    for j, (color, label) in enumerate(((S1, "trước" if vi else "before"), (S2, "sau RMU" if vi else "after RMU"))):
+        s.rect(left + 3 * group + 30, 110 + j * 30, 14, 14, color, 3)
+        s.text(left + 3 * group + 52, 122 + j * 30, label, 13, INK)
+    s.text(24, s.height - 12, ("Số liệu từ bài báo WMDP. Mọi câu hỏi có bốn lựa chọn." if vi
+                               else "Figures from the WMDP paper. Every question has four options."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_rope(lang):
+    vi = lang == "vi"
+    s = Svg("Điểm attention trung bình của RoPE theo khoảng cách giữa hai token, với 64 tần số" if vi
+            else "Average RoPE attention score by distance between two tokens, with 64 frequencies")
+    header(s, "Token càng xa, điểm trung bình càng nhỏ" if vi else "The farther apart, the lower the average score")
+    import math
+    th = [10000 ** (-2 * i / 128) for i in range(64)]
+    g = lambda d: sum(math.cos(d * t) for t in th) / 64
+    p = Plot(s, 1, 10000, -0.25, 1, xlog=True, right=60, bottom=88)
+    p.axes([(10 ** k, num(10 ** k, lang, 0)) for k in range(5)], [(v, num(v, lang, 2 if v in (-0.25, 0.25, 0.75) else 1) if v else "0") for v in (-0.25, 0, 0.25, 0.5, 0.75, 1)],
+           "khoảng cách m − n, thang log" if vi else "distance m − n, log scale", "điểm trung bình" if vi else "average score")
+    ds = [10 ** (k / 20) for k in range(81)]
+    lines_chart(s, p, [([(d, g(d)) for d in ds], S1, None)], label_at_end=False)
+    for d in (1, 10, 100, 1000):
+        s.dot(p.px(d), p.py(g(d)), S1)
+        s.text(p.px(d) + 4, p.py(g(d)) - 14, num(g(d), lang, 2), 12, INK)
+    s.text(24, s.height - 12, ("q = k, chiều 128, cơ số 10.000. Điểm bằng trung bình cos((m − n)θᵢ) trên 64 tần số θᵢ." if vi
+                               else "q = k, dimension 128, base 10,000. The score is the mean of cos((m − n)θᵢ) over 64 frequencies θᵢ."), 12, MUTED, italic=True)
+    return s
+
+
+def grouped_bars(s, groups, colors, legend, ymax, ticks, fmt, lang, left=100, base=320, top=90, group=160, bar=54, digits=2):
+    scale = lambda v: v / ymax * (base - top)
+    for v in ticks:
+        y = base - scale(v)
+        s.line(left - 10, y, left + len(groups) * group, y, GRID)
+        s.text(left - 16, y + 4, fmt(v), 12, MUTED, "end")
+    for c, (name, vals, under) in enumerate(groups):
+        x0 = left + c * group + 22
+        for j, v in enumerate(vals):
+            x = x0 + j * (bar + 6)
+            s.rect(x, base - scale(v), bar, scale(v), colors[j], 4)
+            s.text(x + bar / 2, base - scale(v) - 8, num(v, lang, digits), 12, INK, "middle")
+        s.text(x0 + bar + 3, base + 22, name, 14, INK, "middle")
+        if under:
+            s.text(x0 + bar + 3, base + 40, under, 12, MUTED, "middle")
+    s.line(left - 10, base, left + len(groups) * group, base, MUTED)
+    for j, label in enumerate(legend):
+        s.rect(left + len(groups) * group + 30, 110 + j * 30, 14, 14, colors[j], 3)
+        s.text(left + len(groups) * group + 52, 122 + j * 30, label, 13, INK)
+
+
+def fig_eval_awareness(lang):
+    vi = lang == "vi"
+    s = Svg("Tỷ lệ chuỗi suy nghĩ nói rằng mình đang bị đánh giá, trước và sau huấn luyện, cho o4-mini, o3 và một mô hình thử nghiệm" if vi
+            else "Share of chains of thought that say the model is being evaluated, before and after training, for o4-mini, o3 and an experimental model")
+    header(s, "Huấn luyện làm mô hình nhận ra bài kiểm nhiều hơn" if vi else "Training makes models notice tests more often")
+    groups = [("o4-mini", [0.9, 5.5], "chống mưu mẹo" if vi else "anti-scheming"),
+              ("o3", [2.3, 4.5], "chống mưu mẹo" if vi else "anti-scheming"),
+              ("thử nghiệm" if vi else "experimental", [2.0, 20.5], "học tăng cường năng lực" if vi else "capability RL")]
+    grouped_bars(s, groups, [S1, S2], ["trước" if vi else "before", "sau" if vi else "after"], 24, (0, 5, 10, 15, 20),
+                 lambda v: f"{v}%", lang, digits=1)
+    s.text(24, s.height - 12, ("Số liệu từ bài báo của Schoen và cộng sự. Dòng dưới tên cho biết kiểu huấn luyện." if vi
+                               else "Figures from Schoen et al. The line under each name gives the kind of training."), 12, MUTED, italic=True)
+    return s
+
+
+def expected_max(n, steps=4000):
+    from math import erf, exp, pi, sqrt
+    total, lo, hi = 0.0, -8.0, 8.0
+    h = (hi - lo) / steps
+    for i in range(steps + 1):
+        x = lo + i * h
+        w = 0.5 if i in (0, steps) else 1.0
+        phi = exp(-x * x / 2) / sqrt(2 * pi)
+        cdf = 0.5 * (1 + erf(x / sqrt(2)))
+        total += w * x * n * phi * cdf ** (n - 1)
+    return total * h
+
+
+def fig_max_noise(lang):
+    vi = lang == "vi"
+    s = Svg("Điểm cao nhất kỳ vọng khi chọn bản tốt nhất trong N phiên bản có cùng năng lực thật, tính theo số độ lệch chuẩn của nhiễu" if vi
+            else "Expected best score when picking the best of N variants with the same true skill, in standard deviations of the noise")
+    header(s, "Chọn bản tốt nhất làm điểm cao hơn năng lực thật" if vi else "Picking the best variant inflates the score")
+    p = Plot(s, 1, 30, 0, 2.5, right=60, bottom=88)
+    p.axes([(n, str(n)) for n in (1, 5, 10, 15, 20, 25, 30)], [(v, num(v, lang, 1)) for v in (0, 0.5, 1, 1.5, 2, 2.5)],
+           "số phiên bản thử riêng N" if vi else "number of privately tested variants N", "độ lệch chuẩn" if vi else "standard deviations")
+    pts = [(n, expected_max(n)) for n in range(1, 31)]
+    lines_chart(s, p, [(pts, S1, None)], label_at_end=False)
+    for n in (1, 2, 5, 10, 27):
+        v = expected_max(n)
+        s.dot(p.px(n), p.py(v), S1)
+        s.text(p.px(n) + (6 if n < 27 else -6), p.py(v) - 12, num(v, lang, 2), 12, INK, "start" if n < 27 else "end")
+    s.text(p.px(27) - 6, p.py(expected_max(27)) + 22, "27 phiên bản" if vi else "27 variants", 12, MUTED, "end")
+    s.text(24, s.height - 12, ("Mỗi phiên bản có điểm đo bằng năng lực thật cộng nhiễu chuẩn. Đường là kỳ vọng của điểm lớn nhất." if vi
+                               else "Each variant scores its true skill plus normal noise. The line is the expected largest score."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_video(lang):
+    vi = lang == "vi"
+    s = Svg("Veo 3 so với một mô hình đối chứng trên ba nhiệm vụ thị giác chưa từng được huấn luyện: mê cung 5 × 5, tìm cạnh và phân vùng" if vi
+            else "Veo 3 against a comparison model on three visual tasks it was never trained for: 5 × 5 mazes, edge detection and segmentation")
+    header(s, "Mô hình video làm được việc nó không được dạy" if vi else "A video model does tasks it was never taught")
+    groups = [("mê cung 5 × 5" if vi else "5 × 5 maze", [0.78, 0.14], "Veo 2"),
+              ("tìm cạnh" if vi else "edges", [0.77, 0.90], "mô hình chuyên dụng" if vi else "specialist model"),
+              ("phân vùng" if vi else "segmentation", [0.74, 0.73], "Nano Banana")]
+    grouped_bars(s, groups, [S1, S3], ["Veo 3", "đối chứng" if vi else "comparison"], 1, (0, 0.25, 0.5, 0.75, 1),
+                 lambda v: num(v, lang, 2) if v not in (0, 1) else str(v), lang)
+    s.text(24, s.height - 12, ("Mê cung: pass@10. Tìm cạnh: OIS, pass@10. Phân vùng: mIoU, khung tốt nhất trong 10 lần. Dòng dưới tên là mô hình đối chứng." if vi
+                               else "Maze: pass@10. Edges: OIS, pass@10. Segmentation: mIoU, best frame of 10 tries. The line under each name is the comparison model."), 12, MUTED, italic=True)
+    return s
+
+
 FIGURES = {
     "t12-ham-kich-hoat.svg": fig_activation,
     "t13-lan-truyen-nguoc.svg": fig_backprop,
@@ -1008,6 +1185,13 @@ FIGURES = {
     "t46-tinh-toan-suy-luan.svg": fig_test_time,
     "t47-chung-cat.svg": fig_soft_targets,
     "t49-the-gioi-khoi.svg": fig_blocks,
+    "t50-be-khoa.svg": fig_best_of_n,
+    "t52-mai-sac.svg": fig_sharpen,
+    "t54-quen-co-chu-dich.svg": fig_unlearn,
+    "t55-rope.svg": fig_rope,
+    "t56-nhan-biet-danh-gia.svg": fig_eval_awareness,
+    "t58-diem-cao-nhat.svg": fig_max_noise,
+    "t60-mo-hinh-video.svg": fig_video,
 }
 
 if __name__ == "__main__":
