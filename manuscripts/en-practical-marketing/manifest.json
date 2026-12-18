@@ -1,0 +1,138 @@
+{
+  "chapters": [
+    {
+      "id": "01-khao-sat",
+      "title": "Asking about and observing needs",
+      "group": "Part I · Research"
+    },
+    {
+      "id": "02-dinh-vi",
+      "title": "Segmentation, positioning and value proposition",
+      "group": "Part I · Research"
+    },
+    {
+      "id": "03-noi-dung",
+      "title": "Messages, content and channels",
+      "group": "Part II · Practice"
+    },
+    {
+      "id": "04-thu-nghiem",
+      "title": "Metrics, experiments and retention",
+      "group": "Part II · Practice"
+    },
+    {
+      "id": "05-mau-va-bang-hoi",
+      "title": "M05 · Sampling, asking questions and reading bias",
+      "group": "Part III · Edition 2 · Measurement and diagnosis",
+      "answers": 3
+    },
+    {
+      "id": "06-tac-dong-tang-them",
+      "title": "M06 · Experiments, incremental lift and sample checks",
+      "group": "Part III · Edition 2 · Measurement and diagnosis",
+      "answers": 3
+    },
+    {
+      "id": "07-nhom-quay-lai",
+      "title": "M07 · User cohorts, retention and mix effects",
+      "group": "Part III · Edition 2 · Measurement and diagnosis",
+      "answers": 3
+    },
+    {
+      "id": "08-lab-bao-cao-thu-nghiem",
+      "title": "M08 · Capstone: reading an experiment from start to finish",
+      "group": "Part III · Edition 2 · Measurement and diagnosis",
+      "answers": 3
+    },
+    {
+      "id": "09-co-mau-va-quy-tac-dung",
+      "title": "M09 · Sample size, usefulness thresholds and stopping rules",
+      "group": "Part IV · In-depth reference",
+      "answers": 3
+    },
+    {
+      "id": "10-dac-ta-su-kien",
+      "title": "M10 · Event specifications, funnels and measurement data checks",
+      "group": "Part IV · In-depth reference",
+      "answers": 3
+    },
+    {
+      "id": "11-doc-lai-thu-nghiem-dat-cho",
+      "title": "M11 · Rereading a booking experiment after a logging error",
+      "group": "Part V · Cross-disciplinary cases",
+      "answers": 3
+    },
+    {
+      "id": "12-tac-dong-theo-phan-khuc",
+      "title": "M12 · Effects by segment and the interaction test",
+      "group": "Part VI · Verification and decision-making",
+      "answers": 3
+    },
+    {
+      "id": "13-so-truoc-sau-voi-nhom-doi-chieu",
+      "title": "M13 · Before–after comparison with a comparison group and trend checks",
+      "group": "Part VII · Bias and how to handle it",
+      "answers": 3
+    },
+    {
+      "id": "14-chi-phi-thu-hut-va-thu-hoi",
+      "title": "M14 · Acquisition cost and payback period by cohort",
+      "group": "Part VIII · Process and practice",
+      "answers": 3
+    },
+    {
+      "id": "15-gia-va-do-co-gian",
+      "title": "M15 · Price, elasticity and contribution after variable costs",
+      "group": "Part IX · Handling changed conditions",
+      "answers": 3
+    },
+    {
+      "id": "16-ma-hoa-phan-hoi-khach-hang",
+      "title": "M16 · Coding open-ended feedback and checking agreement",
+      "group": "Part X · Reading data and testing options",
+      "answers": 3
+    },
+    {
+      "id": "17-thu-nghiem-theo-chi-nhanh",
+      "title": "M17 · Branch-level experiments and spillover",
+      "group": "Part XI · Service quality and measurement limits",
+      "answers": 3
+    },
+    {
+      "id": "18-cua-so-quy-ket",
+      "title": "M18 · Attributing sign-ups by time of touch",
+      "group": "Part XII · Sequence and timing",
+      "answers": 3
+    },
+    {
+      "id": "19-nguoi-dung-duy-nhat",
+      "title": "M19 · Counting unique users across weeks and channels",
+      "group": "Part XIII · Combining, splitting and rounding",
+      "answers": 3
+    },
+    {
+      "id": "20-gioi-han-tan-suat",
+      "title": "M20 · Frequency caps by marginal value",
+      "group": "Part XIV · Thresholds and limits",
+      "answers": 3
+    },
+    {
+      "id": "21-brief-va-nghiem-thu",
+      "title": "M21 · Creative briefs and measurable acceptance criteria",
+      "group": "Part XV · Handover and delegation",
+      "answers": 3
+    },
+    {
+      "id": "22-bao-cao-thu-nghiem-cho-lanh-dao",
+      "title": "M22 · Reporting experiments with estimates and intervals",
+      "group": "Part XVI · Presenting results to decision-makers",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-bao-cao-chien-dich-quy",
+      "title": "M23 · Capstone: quarterly campaign report",
+      "group": "Part XVII · End-of-book capstone",
+      "answers": 3
+    }
+  ]
+}

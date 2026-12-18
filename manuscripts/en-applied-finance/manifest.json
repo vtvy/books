@@ -1,0 +1,138 @@
+{
+  "chapters": [
+    {
+      "id": "01-thoi-gian",
+      "title": "Money today and money in the future",
+      "group": "Part I · Measurement"
+    },
+    {
+      "id": "02-bien-dong-gop",
+      "title": "Costs, contribution margin and break-even",
+      "group": "Part I · Measurement"
+    },
+    {
+      "id": "03-du-bao-tien",
+      "title": "Weekly cash forecasting",
+      "group": "Part II · Decisions"
+    },
+    {
+      "id": "04-kich-ban",
+      "title": "Net present value and scenario analysis",
+      "group": "Part II · Decisions"
+    },
+    {
+      "id": "05-von-luu-dong",
+      "title": "F05 · Working capital and the rolling cash schedule",
+      "group": "Part III · Edition 2 · Financial models",
+      "answers": 3
+    },
+    {
+      "id": "06-thu-do-nhay",
+      "title": "F06 · Incremental cash flows and sensitivity analysis",
+      "group": "Part III · Edition 2 · Financial models",
+      "answers": 3
+    },
+    {
+      "id": "07-rang-buoc-va-no",
+      "title": "F07 · Resource limits and debt service capacity",
+      "group": "Part III · Edition 2 · Financial models",
+      "answers": 3
+    },
+    {
+      "id": "08-lab-quyet-dinh",
+      "title": "F08 · Capstone: deciding by value and cash schedule",
+      "group": "Part III · Edition 2 · Financial models",
+      "answers": 3
+    },
+    {
+      "id": "09-irr-va-gia-tri-hang-nam",
+      "title": "F09 · NPV, IRR and equivalent annual value",
+      "group": "Part IV · In-depth reference",
+      "answers": 3
+    },
+    {
+      "id": "10-gia-tri-ky-vong-va-rui-ro",
+      "title": "F10 · Expected value, the bad scenario and the cash buffer",
+      "group": "Part IV · In-depth reference",
+      "answers": 3
+    },
+    {
+      "id": "11-dong-tien-khi-ra-mat",
+      "title": "F11 · Three-day cash flow and the cost of keeping a buffer",
+      "group": "Part V · Cross-disciplinary cases",
+      "answers": 3
+    },
+    {
+      "id": "12-lam-phat-va-suc-mua",
+      "title": "F12 · Inflation, purchasing power and NPV consistency",
+      "group": "Part VI · Verification and decision-making",
+      "answers": 3
+    },
+    {
+      "id": "13-co-cau-va-nut-that",
+      "title": "F13 · Product mix and the value of bottleneck time",
+      "group": "Part VII · Deviations and how to handle them",
+      "answers": 3
+    },
+    {
+      "id": "14-thue-hay-mua",
+      "title": "F14 · Lease or buy: present value and payment schedule",
+      "group": "Part VIII · Process and practice",
+      "answers": 3
+    },
+    {
+      "id": "15-ngoai-te-va-lich-thanh-toan",
+      "title": "F15 · Foreign currency, offsetting receipts and the payment schedule",
+      "group": "Part IX · Handling changed conditions",
+      "answers": 3
+    },
+    {
+      "id": "16-chiet-khau-thanh-toan-som",
+      "title": "F16 · Early payment discounts and the price of paying late",
+      "group": "Part X · Reading data and testing options",
+      "answers": 3
+    },
+    {
+      "id": "17-du-phong-tien-theo-kich-ban",
+      "title": "F17 · Scenario-based liquidity reserves and percentiles",
+      "group": "Part XI · Service quality and the limits of measurement",
+      "answers": 3
+    },
+    {
+      "id": "18-dau-ky-cuoi-ky",
+      "title": "F18 · Bringing a series of payments to the same date",
+      "group": "Part XII · Sequence and timing",
+      "answers": 3
+    },
+    {
+      "id": "19-lich-tra-gop-lam-tron",
+      "title": "F19 · Instalment schedules with rounding and an adjusted final payment",
+      "group": "Part XIII · Combining, splitting and rounding",
+      "answers": 3
+    },
+    {
+      "id": "20-han-muc-va-phi-cam-ket",
+      "title": "F20 · Overdraft facilities, commitment fees and the edge of the limit",
+      "group": "Part XIV · Thresholds and limits",
+      "answers": 3
+    },
+    {
+      "id": "21-ban-giao-mo-hinh",
+      "title": "F21 · Model handover and independent checks",
+      "group": "Part XV · Handover and delegation",
+      "answers": 3
+    },
+    {
+      "id": "22-khuyen-nghi-mot-trang",
+      "title": "F22 · Payback, NPV and the one-page recommendation",
+      "group": "Part XVI · Presenting results to decision-makers",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-mo-phong-thu-hai",
+      "title": "F23 · Capstone: project value, debt schedule and credit limit",
+      "group": "Part XVII · End-of-book capstone",
+      "answers": 3
+    }
+  ]
+}

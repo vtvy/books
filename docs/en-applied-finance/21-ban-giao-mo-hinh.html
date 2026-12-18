@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F21 · Model handover and independent checks · Applied Finance · Self-study library, English edition">
+  <title>F21 · Model handover and independent checks · Applied Finance</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Applied Finance</a></nav><a class="lang-switch" href="../tai-chinh-ung-dung/21-ban-giao-mo-hinh.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-a-check-that-shares-the-same-source-does-not-catch-the-error">A check that shares the same source does not catch the error</a></li><li class="h2"><a href="#muc-the-handover-pack">The handover pack</a></li><li class="h3"><a href="#f21-e1">Exercise F21-E1 · Sample result</a></li><li class="h3"><a href="#f21-e2">Exercise F21-E2 · Direction check</a></li><li class="h3"><a href="#f21-e3">Exercise F21-E3 · An assumption without a source</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XV · Handover and delegation</p><h1>F21 · Model handover and independent checks</h1></header>
+        <p>A three-month revenue model is handed over to a new person. The model has a check line &quot;total by month equals total by product&quot;, and that line shows a match. Even so, one number has been hard-coded over a formula. This exercise sets up independent checks so the recipient can use the model with confidence. Units are thousand VND. <a href="https://en.wikipedia.org/wiki/Financial_modeling">Financial modeling, English Wikipedia</a></p>
+<h2 id="muc-a-check-that-shares-the-same-source-does-not-catch-the-error">A check that shares the same source does not catch the error</h2>
+<p>Product P1 sells 100, 120 and 140 units at a price of 50. Product P2 sells 80, 80 and 90 units at a price of 70. P1 revenue is 5,000, 6,000 and 7,000. P2 revenue is 5,600, 5,600 and 6,300. The three-month total is 35,500.</p>
+<p>Later, the P2 quantity for month 3 is changed to 100. The corresponding revenue cell should become 7,000. The previous modeller typed 6,300 into that cell by hand, so it does not change. The check line that adds by row and by column still matches, because both methods add the same revenue cells. A check that takes a different route does catch it: total P2 quantity is 260, times a price of 70 gives 18,200. P2 revenue in the model is only 17,500. The difference of 700 points to the hard-coded cell.</p>
+<h2 id="muc-the-handover-pack">The handover pack</h2>
+<p>The handover pack has three parts. The first part is the assumptions page: each assumption has a source, an update date and an owner. The second part is a list of intentionally hard-coded cells; outside that list, every calculated cell must be a formula. The third part is the independent checks and a set of sample results. The recipient changes an assumption whose result is known in advance, for example raising the P1 price by 10%, then compares with the expected figure.</p>
+<h3 id="muc-exercise-f21-e1-sample-result"><span id="f21-e1" class="heading-code" aria-hidden="true"></span>Exercise F21-E1 · Sample result</h3>
+<p>After fixing the hard-coded cell, raise the P1 price to 55. What must total three-month revenue be?</p>
+<details>
+<summary>Solution F21-E1</summary>
+<p>P1 has 360 units × 55 = 19,800. P2 has 260 units × 70 = 18,200. The total is 38,000. If the model gives a different figure, find the cell that does not read the price from the assumptions page.</p>
+</details>
+<h3 id="muc-exercise-f21-e2-direction-check"><span id="f21-e2" class="heading-code" aria-hidden="true"></span>Exercise F21-E2 · Direction check</h3>
+<p>Another check requires that revenue does not fall when price rises and quantity stays the same. Why is this check useful even though it does not give a specific figure?</p>
+<details>
+<summary>Solution F21-E2</summary>
+<p>It catches sign errors or wrong references without any prior calculation. For example, a formula that subtracts the price by mistake will make revenue fall when price rises. The direction check supplements the sample results; it does not replace them.</p>
+</details>
+<h3 id="muc-exercise-f21-e3-an-assumption-without-a-source"><span id="f21-e3" class="heading-code" aria-hidden="true"></span>Exercise F21-E3 · An assumption without a source</h3>
+<p>The assumptions page says &quot;P2 grows 12% per month from month 4&quot;, with no source. What should the recipient do before using the model for next quarter's plan?</p>
+<details>
+<summary>Solution F21-E3</summary>
+<p>Flag the assumption as unsourced, ask the previous modeller for the basis and run a sensitivity: at 0%, 6% and 12%, how much does next quarter's revenue change? If the decision does not change within that range, the assumption matters little. If the decision changes, you need a source before presenting.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="20-han-muc-va-phi-cam-ket.html">Previous · F20 · Overdraft facilities, commitment fees and the edge of the limit</a><a href="22-khuyen-nghi-mot-trang.html">Next · F22 · Payback, NPV and the one-page recommendation</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Applied Finance</footer>
+</body>
+</html>

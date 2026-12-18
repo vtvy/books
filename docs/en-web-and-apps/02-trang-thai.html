@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JavaScript, state and local data · Web and Apps in Practice · Self-study library, English edition">
+  <title>JavaScript, state and local data · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/02-trang-thai.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-from-one-click-to-state-you-can-read-back">From one click to state you can read back</a></li><li class="h3"><a href="#muc-exercise">Exercise</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part I · The browser</p><h1>JavaScript, state and local data</h1></header>
+        <h2 id="muc-from-one-click-to-state-you-can-read-back">From one click to state you can read back</h2>
+<p>The state is an array of notes. When the user saves, the app builds the next array, writes it to local storage, then redraws the list. The ID is generated once, at creation. Later, even after the title changes or the list is re-sorted, the ID is still used to find the right record.</p>
+<p>Create <code>app.js</code> next to the HTML file from the previous chapter. Run <code>python -m http.server 8000 --bind 127.0.0.1</code> from that folder.</p>
+<pre><code class="language-js">const key = &quot;so-tay.v1&quot;;
+const form = document.querySelector(&quot;#ghi-chu&quot;);
+const list = document.querySelector(&quot;#ket-qua&quot;);
+const status = document.querySelector(&quot;#trang-thai&quot;);
+let notes = [];
+
+try {
+  const stored = JSON.parse(localStorage.getItem(key) ?? &quot;[]&quot;);
+  if (!Array.isArray(stored) || !stored.every(
+    (note) =&gt; note &amp;&amp; typeof note.id === &quot;string&quot; &amp;&amp;
+      typeof note.title === &quot;string&quot; &amp;&amp; typeof note.body === &quot;string&quot;
+  )) throw new Error(&quot;Dữ liệu sai cấu trúc&quot;);
+  notes = stored;
+} catch {
+  status.textContent = &quot;Không đọc được dữ liệu cũ. Cần sao lưu và kiểm tra.&quot;;
+  form.querySelector(&quot;button&quot;).disabled = true;
+}
+
+function render() {
+  const items = notes.map(({ title, body }) =&gt; {
+    const item = document.createElement(&quot;li&quot;);
+    const heading = document.createElement(&quot;h3&quot;);
+    const paragraph = document.createElement(&quot;p&quot;);
+    heading.textContent = title;
+    paragraph.textContent = body;
+    item.append(heading, paragraph);
+    return item;
+  });
+  list.replaceChildren(...items);
+}
+
+form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  event.preventDefault();
+  const data = new FormData(form);
+  const title = data.get(&quot;title&quot;).trim();
+  if (!title) {
+    status.textContent = &quot;Hãy nhập tiêu đề.&quot;;
+    form.elements.title.focus();
+    return;
+  }
+  const next = [{ id: crypto.randomUUID(), title, body: data.get(&quot;body&quot;) }, ...notes];
+  try {
+    localStorage.setItem(key, JSON.stringify(next));
+  } catch {
+    status.textContent = &quot;Chưa lưu được. Bạn có thể sao chép nội dung đang nhập.&quot;;
+    return;
+  }
+  notes = next;
+  form.reset();
+  render();
+  status.textContent = &quot;Đã lưu ghi chú.&quot;;
+  form.elements.title.focus();
+});
+render();
+</code></pre>
+<p>Typed text is assigned with <code>textContent</code> so the browser displays it as text. Local storage is separated by the browser's origin. Opening the same page at a different address or in a different browser profile shows a different store. Important content needs a way to export and restore it.</p>
+<h3 id="muc-exercise">Exercise</h3>
+<p>Add a filter box. Apply <code>trim()</code> and <code>toLocaleLowerCase(&quot;vi&quot;)</code> to both the query and the title. Return the full list if the query is empty. Save the title &quot;Tưới cây&quot; (Water the plants), then search for &quot;CÂY&quot;. To test bad data, first back up the real value of the key, set it to the string <code>{</code> in DevTools, then reload. You should see the warning, and the bad data should stay untouched for recovery.</p>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">MDN on localStorage</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="01-giao-dien.html">Previous · Interface, accessibility and forms</a><a href="03-du-lieu.html">Next · SQL, APIs and data sync</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

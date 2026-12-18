@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="M11 · Rereading a booking experiment after a logging error · Practical Marketing · Self-study library, English edition">
+  <title>M11 · Rereading a booking experiment after a logging error · Practical Marketing</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Practical Marketing</a></nav><a class="lang-switch" href="../marketing-thuc-hanh/11-doc-lai-thu-nghiem-dat-cho.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#m11.01">M11.01 · Put the logs in the right order</a></li><li class="h2"><a href="#m11.02">M11.02 · Write what you can conclude</a></li><li class="h2"><a href="#m11.03">M11.03 · Recheck at a layer that does not use the faulty log</a></li><li class="h3"><a href="#m11-e1">Exercise M11-E1 · Keep the right window</a></li><li class="h3"><a href="#m11-e2">Exercise M11-E2 · From opens to bookings</a></li><li class="h3"><a href="#m11-e3">Exercise M11-E3 · Write a two-sentence summary</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part V · Cross-disciplinary cases</p><h1>M11 · Rereading a booking experiment after a logging error</h1></header>
+        <p><strong>Output.</strong> Correct the experiment counts, present the uncertainty range and write requirements for the next measurement round. See the <a href="../lo-trinh.html#tinh-huong-chung">shared Mộc library case file</a>. The primary metric is <strong>people who opened the detail page within 30 minutes of assignment</strong>. This is the experiment group, distinct from the batch of 20 paid bookings in the accounting ledger.</p>
+<h2 id="muc-m11-01-put-the-logs-in-the-right-order"><span id="m11.01" class="heading-code" aria-hidden="true"></span>M11.01 · Put the logs in the right order</h2>
+<p>The team randomly assigns 400 people per arm who have activity data under the lesson's assumptions. A uses the old description; B also shows the number of seats. Table A has 64 valid people. Raw table B records 92 rows: 8 resent rows with the same ID, 4 outside the window and the remaining 80 rows from 80 different people. The timestamps have been reconciled. Count <code>event_id</code> after the validity check and count people by the definition. Staff find a report that mistakenly called 92 rows 92 people.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Reading</th>
+<th style="text-align:right">A</th>
+<th style="text-align:right">B</th>
+<th style="text-align:right">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mistaking raw B rows for people</td>
+<td style="text-align:right">64/400 = 16%</td>
+<td style="text-align:right">92/400 = 23%</td>
+<td style="text-align:right">+7 points</td>
+</tr>
+<tr>
+<td>By eligible people and window</td>
+<td style="text-align:right">64/400 = 16%</td>
+<td style="text-align:right">80/400 = 20%</td>
+<td style="text-align:right">+4 points</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use IDs you are permitted to log and the measurement scope you chose. See <a href="10-dac-ta-su-kien.html">M10</a> on event contracts and <a href="../web-va-ung-dung/11-dat-cho-dung-cho.html">W11</a> on the difference between a resend and a state change.</p>
+<h2 id="muc-m11-02-write-what-you-can-conclude"><span id="m11.02" class="heading-code" aria-hidden="true"></span>M11.02 · Write what you can conclude</h2>
+<p>Under a model of two independent proportions, the standard error of the difference is <code>sqrt((0.16×0.84 + 0.20×0.80)/400)</code> ≈ 0.02713. The rough 95% interval for the +0.04 difference is about −1.32 to +9.32 percentage points. The point estimate is 16 additional openers among the 400 people in B, if assignment and measurement are reliable. This is page opens counted by person; it does not show that confirmed, paid or used seats increased.</p>
+<p>In a real experiment, check measurement errors by arm, window completeness and the denominator definition before using the interval. This example only illustrates correcting the counts and calculating the interval. To decide on rollout, apply the useful threshold and check the guardrail metrics from the plan, such as the confirmation rate when seats remain or the cancellation rate. <a href="https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/diffprop.htm">NIST on the normal approximation for the difference of two proportions</a></p>
+<h2 id="muc-m11-03-recheck-at-a-layer-that-does-not-use-the-faulty-log"><span id="m11.03" class="heading-code" aria-hidden="true"></span>M11.03 · Recheck at a layer that does not use the faulty log</h2>
+<p>Compare a sample of actions with independent sources such as the detail page response log, the assignment records and the behaviour IDs you are permitted to keep. A page that returned successfully still needs checking against the definition of “content opened”. Close the report only when everyone has a full window. If one arm still has missing data, state the limitation, assess its impact and fix the tooling before the next test. <a href="09-co-mau-va-quy-tac-dung.html">Read M09 on sample size and stopping rules</a></p>
+<h3 id="muc-exercise-m11-e1-keep-the-right-window"><span id="m11-e1" class="heading-code" aria-hidden="true"></span>Exercise M11-E1 · Keep the right window</h3>
+<p>If the four out-of-window rows all belong to four people who had not opened earlier, what could B's total number of openers for the whole day be, within the given data?</p>
+<details>
+<summary>Solution M11-E1</summary>
+<p>If all four rows are still valid within the day window being defined, there are 84 openers for the day. The 30-minute metric keeps 80. Both questions need the denominator, window and assignment anchor stated in the metric name or a note.</p>
+</details>
+<h3 id="muc-exercise-m11-e2-from-opens-to-bookings"><span id="m11-e2" class="heading-code" aria-hidden="true"></span>Exercise M11-E2 · From opens to bookings</h3>
+<p>B has 80 openers and 20 bookings in the team report. The day's accounting ledger also has 20 paid bookings. Can the two 20s be used interchangeably?</p>
+<details>
+<summary>Solution M11-E2</summary>
+<p>Compare the scopes: one number is within arm B, counted by person or by booking depending on the contract. The other is a batch collected through the payment gateway and may include other arms and people outside the experiment. To reconcile them, you need a permitted join key, a shared window and consistent statuses. <a href="../ke-toan-thuc-hanh/11-dat-cho-va-nhan-truoc.html">K11 on gateway collection batches</a></p>
+</details>
+<h3 id="muc-exercise-m11-e3-write-a-two-sentence-summary"><span id="m11-e3" class="heading-code" aria-hidden="true"></span>Exercise M11-E3 · Write a two-sentence summary</h3>
+<p>State the result after reconciliation and one thing to do before deciding to expand.</p>
+<details>
+<summary>Solution M11-E3</summary>
+<p>“After removing duplicate sends and out-of-window rows, the detail-page open rate is 20% in B and 16% in A, an estimated difference of +4 points with a rough 95% interval from −1.32 to +9.32 points. Before expanding, check the successful confirmation and cancellation rates by assigned group, then compare them with the decision threshold you set.”</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="10-dac-ta-su-kien.html">Previous · M10 · Event specifications, funnels and measurement data checks</a><a href="12-tac-dong-theo-phan-khuc.html">Next · M12 · Effects by segment and the interaction test</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Practical Marketing</footer>
+</body>
+</html>

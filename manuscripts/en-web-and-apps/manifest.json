@@ -1,0 +1,142 @@
+{
+  "chapters": [
+    {
+      "id": "01-giao-dien",
+      "title": "Interface, accessibility and forms",
+      "group": "Part I · The browser"
+    },
+    {
+      "id": "02-trang-thai",
+      "title": "JavaScript, state and local data",
+      "group": "Part I · The browser"
+    },
+    {
+      "id": "03-du-lieu",
+      "title": "SQL, APIs and data sync",
+      "group": "Part II · The server"
+    },
+    {
+      "id": "04-phat-hanh",
+      "title": "Testing and release",
+      "group": "Part II · The server"
+    },
+    {
+      "id": "05-ghi-khi-mat-mang",
+      "title": "W05 · Local data and syncing while offline",
+      "group": "Part III · Edition 2 · Stateful systems",
+      "answers": 3
+    },
+    {
+      "id": "06-thao-tac-lap",
+      "title": "W06 · Resent operations, versions and conflicts",
+      "group": "Part III · Edition 2 · Stateful systems",
+      "answers": 3
+    },
+    {
+      "id": "07-phuc-hoi-phat-hanh",
+      "title": "W07 · Release, data migration and recovery",
+      "group": "Part III · Edition 2 · Stateful systems",
+      "answers": 2
+    },
+    {
+      "id": "08-lab-dong-bo",
+      "title": "W08 · Lab: checking an interrupted sync round",
+      "group": "Part III · Edition 2 · Stateful systems",
+      "answers": 3
+    },
+    {
+      "id": "09-phan-trang-va-con-tro",
+      "title": "W09 · Pagination, cursors and changing lists",
+      "group": "Part IV · In-depth reference",
+      "answers": 3
+    },
+    {
+      "id": "10-bo-nho-dem-http",
+      "title": "W10 · HTTP caching and read version checks",
+      "group": "Part IV · In-depth reference",
+      "answers": 3
+    },
+    {
+      "id": "11-dat-cho-dung-cho",
+      "title": "W11 · Concurrent booking and invariant checks",
+      "group": "Part V · Cross-disciplinary cases",
+      "answers": 3
+    },
+    {
+      "id": "12-truy-vet-khi-timeout",
+      "title": "W12 · Tracing timed-out requests and business outcomes",
+      "group": "Part VI · Verification and decision-making",
+      "answers": 3
+    },
+    {
+      "id": "13-mui-gio-va-ranh-gioi",
+      "title": "W13 · Local dates, time zones and booking boundaries",
+      "group": "Part VII · Discrepancies and how to handle them",
+      "answers": 3
+    },
+    {
+      "id": "14-phan-quyen-theo-ho-so",
+      "title": "W14 · Authorization by action and record",
+      "group": "Part VIII · Process and practice",
+      "answers": 3
+    },
+    {
+      "id": "15-gui-thong-bao-tu-outbox",
+      "title": "W15 · Outbox, retries and handling overdue jobs",
+      "group": "Part IX · Handling changed conditions",
+      "answers": 3
+    },
+    {
+      "id": "16-doc-ke-hoach-truy-van",
+      "title": "W16 · Reading query plans and choosing indexes",
+      "group": "Part X · Reading data and checking options",
+      "answers": 3
+    },
+    {
+      "id": "17-slo-va-ngan-sach-loi",
+      "title": "W17 · Reliability targets and error budgets",
+      "group": "Part XI · Service quality and the limits of measurement",
+      "answers": 3
+    },
+    {
+      "id": "18-phan-trang-bang-con-tro",
+      "title": "W18 · Pagination while the list is changing",
+      "group": "Part XII · Sequence and timing",
+      "answers": 3
+    },
+    {
+      "id": "19-chia-tien-va-lam-tron",
+      "title": "W19 · Splitting money by ratio so the total still matches",
+      "group": "Part XIII · Combining, splitting and rounding",
+      "answers": 3
+    },
+    {
+      "id": "20-gioi-han-toc-do",
+      "title": "W20 · Rate limiting with a token bucket",
+      "group": "Part XIV · Thresholds and limits",
+      "answers": 3
+    },
+    {
+      "id": "21-ban-giao-khoa-truy-cap",
+      "title": "W21 · Rotating access keys when the owner leaves the project",
+      "group": "Part XV · Handover and delegation",
+      "answers": 3
+    },
+    {
+      "id": "22-bao-cao-sau-su-co",
+      "title": "W22 · Post-incident reports: timeline, impact and action items",
+      "group": "Part XVI · Presenting results to decision-makers",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-dat-nhom",
+      "title": "W23 · Lab: splitting money, limiting invitations and reporting an incident",
+      "group": "Part XVII · End-of-book capstone",
+      "answers": 3
+    }
+  ],
+  "assets": [
+    "lab/w08-dong-bo.py",
+    "lab/w11-dat-cho.py"
+  ]
+}

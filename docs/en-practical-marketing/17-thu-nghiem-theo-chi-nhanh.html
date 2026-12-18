@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="M17 · Branch-level experiments and spillover · Practical Marketing · Self-study library, English edition">
+  <title>M17 · Branch-level experiments and spillover · Practical Marketing</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Practical Marketing</a></nav><a class="lang-switch" href="../marketing-thuc-hanh/17-thu-nghiem-theo-chi-nhanh.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#m17.01">M17.01 · Choose the assignment level by how the intervention works</a></li><li class="h2"><a href="#m17.02">M17.02 · Report sample size by cluster</a></li><li class="h2"><a href="#m17.03">M17.03 · Check movement between the two groups</a></li><li class="h3"><a href="#m17-e1">Exercise M17-E1 · Weighted pooling</a></li><li class="h3"><a href="#m17-e2">Exercise M17-E2 · Measuring 100 more visits</a></li><li class="h3"><a href="#m17-e3">Exercise M17-E3 · Customers see the sign at both places</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XI · Service quality and measurement limits</p><h1>M17 · Branch-level experiments and spillover</h1></header>
+        <p><strong>Output.</strong> Choose the assignment level when customers all see the same change, calculate results by branch and state the conditions for inference. The example replaces signage at eight branches.</p>
+<h2 id="muc-m17-01-choose-the-assignment-level-by-how-the-intervention-works"><span id="m17.01" class="heading-code" aria-hidden="true"></span>M17.01 · Choose the assignment level by how the intervention works</h2>
+<p>A sign at the door affects everyone at that location. If you assign by individual customer, customers still see the same sign. Randomising by branch helps limit contamination within one location. Record a rule for when one customer visits several places. If branches share staff or readers, effects can still spill over. <a href="https://blogs.worldbank.org/en/impactevaluations/designing-experiments-to-measure-spillover-effects">World Bank on spillover effects in experiments</a></p>
+<p>A has four branches with completion rates of 20%, 25%, 25% and 30%, averaging 25%. B has 25%, 30%, 30% and 35%, averaging 30%. The difference is +5 points by average branch. The branch average answers a question about a typical service location, while pooling by person describes the observed customer mix. If sizes differ, the two results can diverge.</p>
+<h2 id="muc-m17-02-report-sample-size-by-cluster"><span id="m17.02" class="heading-code" aria-hidden="true"></span>M17.02 · Report sample size by cluster</h2>
+<p>Eight branches with 100 customers each make 800 observations and eight units of assignment. Customers at the same branch may be more alike because they go through the same process. With equal cluster sizes and an intra-cluster correlation of 0.03, the design effect is about <code>1 + (100 − 1) × 0.03 = 3.97</code>. Dividing 800/3.97 ≈ 202 only expresses relative precision in a simple model. The calculation does not create more independent units of assignment. Size the sample and analyse by the number of clusters, the stratification and the original outcomes. <a href="https://blogs.worldbank.org/en/impactevaluations/tools-of-the-trade-intra-cluster-correlations">World Bank on intra-cluster correlation</a></p>
+<h2 id="muc-m17-03-check-movement-between-the-two-groups"><span id="m17.03" class="heading-code" aria-hidden="true"></span>M17.03 · Check movement between the two groups</h2>
+<p>If B customers go to A to avoid crowds, traffic at both places can change. Record the connections before the test, the rule for analysing by unit of assignment and how exposure is measured. Choose guardrail metrics such as waiting time or the number who leave the queue, and keep the measurement rules from <a href="10-dac-ta-su-kien.html">M10</a>. A few clusters can still help you learn about operations; the conclusion must stay within its scope and state its uncertainty.</p>
+<h3 id="muc-exercise-m17-e1-weighted-pooling"><span id="m17-e1" class="heading-code" aria-hidden="true"></span>Exercise M17-E1 · Weighted pooling</h3>
+<p>Two branches have 20/100 and 90/300 completions. Calculate the branch average and the pooled rate.</p>
+<details>
+<summary>Solution M17-E1</summary>
+<p>The branch average is (20% + 30%)/2 = 25%. Pooled by customer, it is 110/400 = 27.5%. The larger branch carries more weight in the pooled figure. Choose according to the goal you set.</p>
+</details>
+<h3 id="muc-exercise-m17-e2-measuring-100-more-visits"><span id="m17-e2" class="heading-code" aria-hidden="true"></span>Exercise M17-E2 · Measuring 100 more visits</h3>
+<p>Compare adding visits at existing branches with adding new branches to increase information.</p>
+<details>
+<summary>Solution M17-E2</summary>
+<p>With a positive intra-cluster correlation, adding independently assigned branches usually provides more valuable information than many visits at the same place. Check the cost, feasibility, number of clusters and assignment method. Plan power for the cluster design instead of only increasing the total number of people.</p>
+</details>
+<h3 id="muc-exercise-m17-e3-customers-see-the-sign-at-both-places"><span id="m17-e3" class="heading-code" aria-hidden="true"></span>Exercise M17-E3 · Customers see the sign at both places</h3>
+<p>Group B often goes to A. Write what to check and how to report.</p>
+<details>
+<summary>Solution M17-E3</summary>
+<p>Record the assigned branch, the exposure branch and the outcome to assess the degree of contamination. Report by the predefined method and note the limitation due to spillover. If you need to separate the spillover effect, design the next round with enough clusters and analysis rules, instead of reassigning customers by where they moved.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="16-ma-hoa-phan-hoi-khach-hang.html">Previous · M16 · Coding open-ended feedback and checking agreement</a><a href="18-cua-so-quy-ket.html">Next · M18 · Attributing sign-ups by time of touch</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Practical Marketing</footer>
+</body>
+</html>

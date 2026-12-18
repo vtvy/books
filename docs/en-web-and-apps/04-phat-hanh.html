@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Testing and release · Web and Apps in Practice · Self-study library, English edition">
+  <title>Testing and release · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/04-phat-hanh.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-from-running-on-your-machine-to-an-address-people-can-open">From running on your machine to an address people can open</a></li><li class="h3"><a href="#muc-process-checklist">Process checklist</a></li><li class="h3"><a href="#muc-final-course-project">Final course project</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part II · The server</p><h1>Testing and release</h1></header>
+        <h2 id="muc-from-running-on-your-machine-to-an-address-people-can-open">From running on your machine to an address people can open</h2>
+<p>The single-device version uses static HTML, CSS and JavaScript, so it can go on GitHub Pages. The multi-device version needs an application server, a database, an HTTPS certificate, configuration management and data recovery. Freeze the version to release before you create the environment. Keep a set of examples with fake data so everyone can reproduce a bug.</p>
+<h3 id="muc-process-checklist">Process checklist</h3>
+<ol>
+<li>Test over local HTTP. Open the page directly, reload, and look at the Network panel. For paths under the repo name, use relative links for files in the same project.</li>
+<li>Teach someone else to deploy from a clean repository. On GitHub Pages, choose the source branch and folder in Settings → Pages. Put the static build in the right folder and check the URL GitHub reports after the build.</li>
+<li>On the live site, create a note with Vietnamese diacritics, reload, shrink the screen, use the keyboard and try bad data. Check for JavaScript errors and failed HTTP requests.</li>
+<li>Record the commit hash of the running version. When you find a bug, record the environment, the steps, the expected result and the actual result, then link the test case. If the version has a server, try restoring a copy of the data into a test environment before you need to do it for real.</li>
+</ol>
+<h3 id="muc-final-course-project">Final course project</h3>
+<p>Add a delete button with confirmation and the ability to export JSON. Run these three cases: add then reload; search with no results then clear the filter; delete an item while the list is filtered. In the third case, keep the ID of the item to delete. Using its position in the filtered results can delete a different item when the order of the source data differs from the display order.</p>
+<p>Give the test version to one person with only the URL and two tasks: &quot;write down tomorrow's task&quot; and &quot;find the task you just wrote&quot;. They must complete both and show how they can tell the note was saved. If they ask &quot;Where is my task?&quot;, check how the interface responds and follow it through to the fix.</p>
+<p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Docs on configuring a publishing source</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="03-du-lieu.html">Previous · SQL, APIs and data sync</a><a href="05-ghi-khi-mat-mang.html">Next · W05 · Local data and syncing while offline</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F16 · Early payment discounts and the price of paying late · Applied Finance · Self-study library, English edition">
+  <title>F16 · Early payment discounts and the price of paying late · Applied Finance</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Applied Finance</a></nav><a class="lang-switch" href="../tai-chinh-ung-dung/16-chiet-khau-thanh-toan-som.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#f16.01">F16.01 · Placing two dates on one schedule</a></li><li class="h2"><a href="#f16.02">F16.02 · Converting to understand scale, keeping amounts to decide</a></li><li class="h2"><a href="#f16.03">F16.03 · Checking the buffer before choosing</a></li><li class="h3"><a href="#f16-e1">Exercise F16-E1 · Changing the normal payment date</a></li><li class="h3"><a href="#f16-e2">Exercise F16-E2 · The additional source becomes more expensive</a></li><li class="h3"><a href="#f16-e3">Exercise F16-E3 · The buffer is used for another item</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part X · Reading data and testing options</p><h1>F16 · Early payment discounts and the price of paying late</h1></header>
+        <p><strong>Output.</strong> Compare paying on day 10 and on day 30, calculate the cost of the waiting period and decide based on the cash schedule. Units are million VND in the example. All prices, terms and borrowing costs are assumed.</p>
+<h2 id="muc-f16-01-placing-two-dates-on-one-schedule"><span id="f16.01" class="heading-code" aria-hidden="true"></span>F16.01 · Placing two dates on one schedule</h2>
+<p>An invoice of 100 has assumed terms of <strong>2/10, net 30</strong>. Paying early on day 10, meeting the condition, costs 98. Giving up the discount and paying on day 30 costs 100. Read the contract to know which date starts the count, which amounts are discounted and how payment is confirmed. In this exercise, keeping 98 for 20 days costs 2, so the rate for the waiting period is <code>2/98 ≈ 2.04%</code>. This is the relative cost against the cash kept for 20 days, which differs from the 2% reduction on the invoice. <a href="https://openstax.org/books/principles-finance-2e/pages/19-2-what-is-trade-credit">OpenStax on trade credit terms</a></p>
+<h2 id="muc-f16-02-converting-to-understand-scale-keeping-amounts-to-decide"><span id="f16.02" class="heading-code" aria-hidden="true"></span>F16.02 · Converting to understand scale, keeping amounts to decide</h2>
+<p>A simple conversion on a 365-day basis gives about <code>(2/98)×365/20 ≈ 37.24%</code> per year. Assuming repetition and compounding, <code>(100/98)^(365/20) − 1 ≈ 44.59%</code>. This is a model conversion, not an interest rate published by the supplier. Compare on the same day basis, fees and conditions when you set it next to other quotes.</p>
+<p>If you raise 98 from day 10 to day 30 with incremental costs of 1.30 interest and a 0.25 fee, the total cost is 1.55 on top of the 98. Comparing 99.55 with 100 on day 30, assuming all fees fall on that day, paying early through this source saves 0.45. If the fee is paid upfront, the cash actually received and the day 10 flow change; you must calculate at the correct dates. <a href="07-rang-buoc-va-no.html">F07 on the debt schedule and fees</a></p>
+<h2 id="muc-f16-03-checking-the-buffer-before-choosing"><span id="f16.03" class="heading-code" aria-hidden="true"></span>F16.03 · Checking the buffer before choosing</h2>
+<p>On day 10 there is 120 available, and 30 must be kept for operations. Only 90 is available to pay the invoice, 8 short if you want to pay 98. You may borrow only the shortfall if the contract allows it. A fixed fee can make the rate on a small amount higher, so calculate in money instead of multiplying by the rate for a large loan. If the early payment lacks sufficient evidence or the invoice is disputed, verify before arranging the cash.</p>
+<h3 id="muc-exercise-f16-e1-changing-the-normal-payment-date"><span id="f16-e1" class="heading-code" aria-hidden="true"></span>Exercise F16-E1 · Changing the normal payment date</h3>
+<p>Keep the 2% discount on day 10, but the normal due date is day 40. Calculate the waiting-period rate and the simple conversion on a 365-day basis.</p>
+<details>
+<summary>Solution F16-E1</summary>
+<p>The waiting-period rate is still 2/98 ≈ 2.04%, but it now spans 30 days. The simple conversion is <code>(2/98)×365/30 ≈ 24.83%</code> per year. The nominal saving is still 2 under the assumptions. Compare the cash options by actual dates.</p>
+</details>
+<h3 id="muc-exercise-f16-e2-the-additional-source-becomes-more-expensive"><span id="f16-e2" class="heading-code" aria-hidden="true"></span>Exercise F16-E2 · The additional source becomes more expensive</h3>
+<p>Borrowing costs and fees rise to 2.20, paid on day 30. Ignore other constraints. Compare paying early with a loan against paying normally.</p>
+<details>
+<summary>Solution F16-E2</summary>
+<p>Paying early by borrowing 98 leads to a total obligation of 100.20 on day 30. Paying 100 on the due date is 0.20 lower in the model. Check the factors that could reverse the conclusion, such as actual fees, eligibility for the discount and the cash schedule.</p>
+</details>
+<h3 id="muc-exercise-f16-e3-the-buffer-is-used-for-another-item"><span id="f16-e3" class="heading-code" aria-hidden="true"></span>Exercise F16-E3 · The buffer is used for another item</h3>
+<p>On day 10 there is 120, but an extra obligation of 5 must be paid before the invoice. Calculate the amount to add if you want to keep a buffer of 30.</p>
+<details>
+<summary>Solution F16-E3</summary>
+<p>After the obligation of 5, 115 remains; keeping 30 leaves 85 to use. You need 98 − 85 = 13 on that day. Update the repayment schedule for the additional source on day 30 as well, and check the cash actually available as in <a href="05-von-luu-dong.html">F05</a>.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="15-ngoai-te-va-lich-thanh-toan.html">Previous · F15 · Foreign currency, offsetting receipts and the payment schedule</a><a href="17-du-phong-tien-theo-kich-ban.html">Next · F17 · Scenario-based liquidity reserves and percentiles</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Applied Finance</footer>
+</body>
+</html>

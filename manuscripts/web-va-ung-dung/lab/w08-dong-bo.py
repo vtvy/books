@@ -4,7 +4,6 @@ import hashlib
 import json
 import sqlite3
 
-
 SCHEMA = """
 CREATE TABLE note (
     owner TEXT NOT NULL,

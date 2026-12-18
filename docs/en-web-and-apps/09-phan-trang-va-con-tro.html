@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W09 · Pagination, cursors and changing lists · Web and Apps in Practice · Self-study library, English edition">
+  <title>W09 · Pagination, cursors and changing lists · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/09-phan-trang-va-con-tro.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#w09.01">W09.01 · Fix the order before splitting into pages</a></li><li class="h2"><a href="#w09.02">W09.02 · Implement a keyset cursor</a></li><li class="h2"><a href="#w09.03">W09.03 · Decide what &quot;load more&quot; means</a></li><li class="h3"><a href="#w09-e1">Exercise W09-E1 · An insert between two loads</a></li><li class="h3"><a href="#w09-e2">Exercise W09-E2 · Exactly equal creation values</a></li><li class="h3"><a href="#w09-e3">Exercise W09-E3 · Changing the filter while loading</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · In-depth reference</p><h1>W09 · Pagination, cursors and changing lists</h1></header>
+        <p><strong>Output.</strong> Write two queries yourself: one opens the first page and one opens the next page. Change the data between the two requests and check whether the user reads a note twice, misses one, or sees a note outside their scope.</p>
+<h2 id="muc-w09-01-fix-the-order-before-splitting-into-pages"><span id="w09.01" class="heading-code" aria-hidden="true"></span>W09.01 · Fix the order before splitting into pages</h2>
+<p>Open a Sổ Tay list with 50,000 notes. If you only write <code>LIMIT 20</code>, the program has not said which 20 rows come first. If you use <code>ORDER BY created_key DESC</code> and many notes share the same value, the order inside each group of equal values still has no rule. Choose a stable and unique key: <code>(created_key, id)</code>. In this lesson, <code>created_key</code> is an integer the server assigns at creation and never changes on edit. The ID is unique within one user's scope. Both columns are required.</p>
+<p>Suppose the data is sorted descending: <code>(107,&quot;d&quot;), (107,&quot;c&quot;), (106,&quot;z&quot;), (105,&quot;a&quot;)</code>. A first page of two rows ends at <code>(107,&quot;c&quot;)</code>. The next page must select rows <strong>smaller than the whole pair in lexicographic order</strong>: keys smaller than 107, or key 107 with an ID lower than c. Keep the operator, the sort direction and the string comparison rule consistent. <a href="https://www.sqlite.org/rowvalue.html">SQLite on row values and scrolling window queries</a></p>
+<h2 id="muc-w09-02-implement-a-keyset-cursor"><span id="w09.02" class="heading-code" aria-hidden="true"></span>W09.02 · Implement a keyset cursor</h2>
+<p>In SQLite, create an index with the owner column first, then the two sort columns. The first page drops the pair condition. The next page adds it and still uses a limit of 21 to learn whether a row exists after the 20th. Return only 20 rows to the browser. Build the cursor from <strong>the 20th row returned</strong>; row 21 is handled on the next request.</p>
+<pre><code class="language-sql">CREATE INDEX note_by_owner_and_created ON note(owner_id, created_key DESC, id DESC);
+
+SELECT id, created_key, title
+FROM note
+WHERE owner_id = :owner_id
+  AND (created_key, id) &lt; (:last_key, :last_id)
+ORDER BY created_key DESC, id DESC
+LIMIT :limit_plus_one;
+</code></pre>
+<p>If the query for 21 returns 20 rows or fewer, send an end-of-list marker. A service that filters through several layers or scans partitions may return fewer rows than requested and still have a cursor. State the contract clearly: the client continues based on the cursor. Bind the cursor to the filter and the order, give it an expiry, and either check a signature or keep state on the server, depending on the design. A signed string only prevents tampering. If the data is sensitive, use a reference ID or another suitable mechanism to keep it private. Even with a valid cursor, authenticate and authorise again against the current session on every request. <a href="https://google.aip.dev/158">Google AIP-158, guidance on page tokens</a></p>
+<h2 id="muc-w09-03-decide-what-load-more-means"><span id="w09.03" class="heading-code" aria-hidden="true"></span>W09.03 · Decide what &quot;load more&quot; means</h2>
+<p>If a new row is inserted above the cursor, it does not appear on the next page. For a live list, the UI can show &quot;New notes available&quot; and reload from the top. If an old row is deleted, the next page simply no longer has it. If you sort by a mutable attribute such as <code>updated_at</code>, a row can move across the page boundary and cause a miss or a duplicate. Decide whether the product follows creation order, allows a refresh, or needs a consistent snapshot.</p>
+<p>Capping results at the highest creation key of the first page can exclude rows created after that key. It still does not preserve the old state of rows that were edited or deleted. For an export that needs a true snapshot, use a snapshot mechanism suited to the data store, such as reading versioned data at a consistent point. Choose the snapshot lifetime to balance user experience and storage.</p>
+<h3 id="muc-exercise-w09-e1-an-insert-between-two-loads"><span id="w09-e1" class="heading-code" aria-hidden="true"></span>Exercise W09-E1 · An insert between two loads</h3>
+<p>At first the order is D, C, B, A. The first page takes D/C. Before page two loads, a new X appears ahead of D. Compare <code>OFFSET 2</code> with a cursor after C.</p>
+<details>
+<summary>Solution W09-E1</summary>
+<p>The list becomes X/D/C/B/A. Skipping the first two rows reads C again, then B. The cursor after C returns B/A, and X only appears on refresh. This is a property of an order that keeps changing, even when the data is always sorted correctly.</p>
+</details>
+<h3 id="muc-exercise-w09-e2-exactly-equal-creation-values"><span id="w09-e2" class="heading-code" aria-hidden="true"></span>Exercise W09-E2 · Exactly equal creation values</h3>
+<p>With data <code>(107,&quot;d&quot;), (107,&quot;c&quot;), (107,&quot;b&quot;), (106,&quot;a&quot;)</code>, the first page takes d/c. Show the bug if the next page only uses <code>created_key &lt; 107</code>.</p>
+<details>
+<summary>Solution W09-E2</summary>
+<p>Row b, also at 107, is skipped. The pair condition <code>(created_key, id) &lt; (107,&quot;c&quot;)</code> keeps b, then a. Write a test case with at least three rows sharing a key, where the tied rows cross the page boundary.</p>
+</details>
+<h3 id="muc-exercise-w09-e3-changing-the-filter-while-loading"><span id="w09-e3" class="heading-code" aria-hidden="true"></span>Exercise W09-E3 · Changing the filter while loading</h3>
+<p>The first page uses the &quot;all&quot; filter. The user switches to &quot;tagged work&quot;, but the UI sends the old cursor again. Settle how the browser and the server handle this.</p>
+<details>
+<summary>Solution W09-E3</summary>
+<p>The browser drops the old list and cursor and loads the first page with the new filter. The server checks that the filter matches the one bound to the cursor and returns a contract error if it differs. If a response for the old filter arrives later, the UI uses a request ID or query session to discard responses that no longer apply. On every request, the server restricts results to the current account's permissions.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="08-lab-dong-bo.html">Previous · W08 · Lab: checking an interrupted sync round</a><a href="10-bo-nho-dem-http.html">Next · W10 · HTTP caching and read version checks</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

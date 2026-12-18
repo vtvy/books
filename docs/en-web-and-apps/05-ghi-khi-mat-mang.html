@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W05 · Local data and syncing while offline · Web and Apps in Practice · Self-study library, English edition">
+  <title>W05 · Local data and syncing while offline · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/05-ghi-khi-mat-mang.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#w05.01">W05.01 · Separate the version being read, the version being edited and the send request</a></li><li class="h2"><a href="#w05.02">W05.02 · Change state through one local transaction</a></li><li class="h2"><a href="#w05.03">W05.03 · Follow two edits to the same note</a></li><li class="h3"><a href="#w05-e1">Exercise W05-E1 · Power off at exactly the wrong time</a></li><li class="h3"><a href="#w05-e2">Exercise W05-E2 · The response arrives while an edit is pending</a></li><li class="h3"><a href="#w05-e3">Exercise W05-E3 · Login session expires after a train ride</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part III · Edition 2 · Stateful systems</p><h1>W05 · Local data and syncing while offline</h1></header>
+        <p>After this chapter, you can follow one edit from the moment the user presses Save to the moment the server confirms it, even if the browser closes partway through. The practice file contains one note, a send queue and a state log.</p>
+<h2 id="muc-w05-01-separate-the-version-being-read-the-version-being-edited-and-the-send-request"><span id="w05.01" class="heading-code" aria-hidden="true"></span>W05.01 · Separate the version being read, the version being edited and the send request</h2>
+<p>In <a href="02-trang-thai.html">the single-device version</a>, the notes array and <code>localStorage</code> are enough to show the data again after a page load. Once there is a server, you must also remember which work has been sent, which version the server has confirmed up to, and which edit the interface is showing. Storing only a &quot;not synced&quot; flag on a note easily blurs the boundary between two consecutive edits.</p>
+<p>Sổ Tay uses three records:</p>
+<ul>
+<li><strong>The last known server version</strong>, holding the ID, content and version. It is the base for a three-way comparison.</li>
+<li><strong>The edit on screen</strong>, for instant feedback. Two presses of Save can take the version on screen further than the version the server has confirmed.</li>
+<li><strong>The durable save request</strong>, holding the operation ID, note ID, content sent, base version and status. Keep a request in flight immutable so that a retry carries exactly the same data as before.</li>
+</ul>
+<p>A simplified first implementation allows each note at most one request in flight, plus one newer edit if the user keeps typing. Different notes can be sent independently. After the response arrives, record the new server version and build the next request from the pending edit.</p>
+<h2 id="muc-w05-02-change-state-through-one-local-transaction"><span id="w05.02" class="heading-code" aria-hidden="true"></span>W05.02 · Change state through one local transaction</h2>
+<p>IndexedDB provides transactions across several object stores in the same database. Use one <code>readwrite</code> transaction over the <code>notes</code> and <code>outbox</code> stores. Write both the edit and the request. When the transaction's complete event arrives, the interface can report &quot;Saved on this device&quot;. A single successful write request can still belong to a transaction that is aborted later. Open a separate transaction when the network response arrives. Keep the HTTP connection outside the IndexedDB transaction. <a href="https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction">MDN on IDBTransaction</a></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Event</th>
+<th>Durable change on the device</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User saves while offline</td>
+<td>Write the edit and the request in one transaction</td>
+<td>Saved on this device</td>
+</tr>
+<tr>
+<td>Send, and the connection drops before the response</td>
+<td>Keep the operation ID and content unchanged</td>
+<td>Waiting to sync</td>
+</tr>
+<tr>
+<td>Receive 200 with a new version</td>
+<td>Update the server version, confirm the matching request</td>
+<td>Synced, if no operations are pending</td>
+</tr>
+<tr>
+<td>Receive 412</td>
+<td>Keep the edit, store the new server version through the reload process</td>
+<td>Conflict needs checking</td>
+</tr>
+<tr>
+<td>Login session expires</td>
+<td>Keep data scoped to the account and pause sending</td>
+<td>Log in again to sync</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the app opens again, load the queue before deciding on a message. The &quot;synced&quot; message is based on durable state. Data in the browser still depends on the device and its storage policy. For important work, offer data export and state clearly when a backup is still needed.</p>
+<h2 id="muc-w05-03-follow-two-edits-to-the-same-note"><span id="w05.03" class="heading-code" aria-hidden="true"></span>W05.03 · Follow two edits to the same note</h2>
+<p>The known version is version 7, title &quot;Hạt giống&quot; (Seeds). Mai changes the title to &quot;Hạt giống tháng tư&quot; (April seeds) and creates O1 based on version 7. While O1 is in flight, Mai adds &quot;Mua hai túi&quot; (Buy two bags). The interface keeps the new content. The server returns success for O1 and records version 8. The device records confirmed version 8 and builds O2 from the new edit with base 8. O1 leaves the queue. O2 goes after it, so the final content and title still match the screen.</p>
+<p>If the server returns the O1 response a second time, the app matches the O1 ID against the pending request. Update only when the response belongs to an operation that is still valid and the version received fits; handling a repeat should leave the state unchanged. To understand why the server can return an old result after a network loss, read <a href="06-thao-tac-lap.html">W06</a>.</p>
+<h3 id="muc-exercise-w05-e1-power-off-at-exactly-the-wrong-time"><span id="w05-e1" class="heading-code" aria-hidden="true"></span>Exercise W05-E1 · Power off at exactly the wrong time</h3>
+<p>Suppose the machine turns off after a row is written to <code>notes</code> but before the <code>outbox</code> entry is created. Compare two sequential transactions with one shared transaction. When the app reopens, which outcomes are allowed?</p>
+<details>
+<summary>Solution W05-E1</summary>
+<p>With two sequential transactions, there is a window in which the note is saved but the queue entry is missing. Use one shared transaction so both changes complete together or are aborted together. After reopening, check for either the old version with the old queue, or both the new version and the send request. Test this by deliberately aborting the transaction after issuing the first write, then reloading both stores.</p>
+</details>
+<h3 id="muc-exercise-w05-e2-the-response-arrives-while-an-edit-is-pending"><span id="w05-e2" class="heading-code" aria-hidden="true"></span>Exercise W05-E2 · The response arrives while an edit is pending</h3>
+<p>The server confirms O1 as version 8. The interface is showing a new edit made after O1. Describe three updates and one thing the reader must see on screen.</p>
+<details>
+<summary>Solution W05-E2</summary>
+<p>Keep the screen on the new edit, record confirmed snapshot 8, then create O2 from the current version based on 8 and finish O1, all in the same local transaction. The screen keeps the pending message. A useful test case delays the O1 response, types the next change, then lets O1 return. The result must keep both changes.</p>
+</details>
+<h3 id="muc-exercise-w05-e3-login-session-expires-after-a-train-ride"><span id="w05-e3" class="heading-code" aria-hidden="true"></span>Exercise W05-E3 · Login session expires after a train ride</h3>
+<p>A edits three notes privately while offline. Then B logs in to the same browser. Design a storage key and a send policy for this situation.</p>
+<details>
+<summary>Solution W05-E3</summary>
+<p>Scope local data by account ID and workspace, for example with a compound key of scope ID and note ID. The send worker checks the scope of the current session before taking an item off the queue. B gets a separate store. Only when A logs in again is A's queue restored, under the chosen policy. Test by switching accounts while the network is unstable, watch the outgoing requests, and make sure A's content is absent from B's session.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="04-phat-hanh.html">Previous · Testing and release</a><a href="06-thao-tac-lap.html">Next · W06 · Resent operations, versions and conflicts</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

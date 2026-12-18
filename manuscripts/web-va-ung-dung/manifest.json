@@ -103,6 +103,36 @@
       "title": "W18 · Phân trang khi danh sách đang thay đổi",
       "group": "Phần XII · Thứ tự và thời điểm",
       "answers": 3
+    },
+    {
+      "id": "19-chia-tien-va-lam-tron",
+      "title": "W19 · Chia tiền theo tỷ lệ mà tổng vẫn khớp",
+      "group": "Phần XIII · Gộp, tách và làm tròn",
+      "answers": 3
+    },
+    {
+      "id": "20-gioi-han-toc-do",
+      "title": "W20 · Giới hạn tốc độ bằng thùng token",
+      "group": "Phần XIV · Ngưỡng và giới hạn",
+      "answers": 3
+    },
+    {
+      "id": "21-ban-giao-khoa-truy-cap",
+      "title": "W21 · Đổi khóa truy cập khi người phụ trách rời dự án",
+      "group": "Phần XV · Bàn giao và ủy quyền",
+      "answers": 3
+    },
+    {
+      "id": "22-bao-cao-sau-su-co",
+      "title": "W22 · Báo cáo sau sự cố: dòng thời gian, ảnh hưởng và việc cần làm",
+      "group": "Phần XVI · Trình bày kết quả cho người quyết định",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-dat-nhom",
+      "title": "W23 · Bài tổng hợp: chia tiền, giới hạn lời mời và báo cáo sự cố",
+      "group": "Phần XVII · Bài tổng hợp cuối sách",
+      "answers": 3
     }
   ],
   "assets": [

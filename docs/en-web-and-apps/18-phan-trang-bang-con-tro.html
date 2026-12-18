@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W18 · Pagination while the list is changing · Web and Apps in Practice · Self-study library, English edition">
+  <title>W18 · Pagination while the list is changing · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/18-phan-trang-bang-con-tro.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-choose-a-marker-that-both-reads-understand-the-same-way">Choose a marker that both reads understand the same way</a></li><li class="h2"><a href="#muc-when-do-you-need-a-fixed-snapshot">When do you need a fixed snapshot?</a></li><li class="h3"><a href="#w18-e1">Exercise W18-E1 · Deleting the top row</a></li><li class="h3"><a href="#w18-e2">Exercise W18-E2 · Changing the time</a></li><li class="h3"><a href="#w18-e3">Exercise W18-E3 · Knowing whether there is another page</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XII · Sequence and timing</p><h1>W18 · Pagination while the list is changing</h1></header>
+        <p>A reader opens the list of the newest manuscripts. The first page shows IDs 54 and 53. While they read, a manuscript with ID 55 appears at the top. If the next request only says &quot;skip two rows&quot;, page two starts with 53. The reader sees a row again, even though both queries did exactly what they were told.</p>
+<h2 id="muc-choose-a-marker-that-both-reads-understand-the-same-way">Choose a marker that both reads understand the same way</h2>
+<p>Assume each manuscript has a fixed, non-NULL publication time and a unique ID. Sort descending by both columns. When several are published in the same second, the higher ID comes first. After each page, store the full pair of values from the last row. This pair keeps its meaning when the number of rows before it changes. PostgreSQL requires a sufficiently deterministic order to get a predictable slice. <a href="https://www.postgresql.org/docs/current/queries-limit.html">LIMIT and OFFSET documentation</a></p>
+<pre><code class="language-sql">SELECT id, published_at, title
+FROM manuscript
+WHERE (published_at, id) &lt; ($1, $2)
+ORDER BY published_at DESC, id DESC
+LIMIT 2
+</code></pre>
+<p>The first page drops the WHERE clause. The next page uses the time and ID at the end of the previous page as the two parameters. The row comparison takes every row with an older time, plus rows with the same time but a lower ID. For example, with 54, 53 and 52 all published at 09:00, the cursor (09:00, 53) still catches 52. Storing only 09:00 would lose that row. Keep the timestamp's precision when you pass it through the URL and read it back.</p>
+<h2 id="muc-when-do-you-need-a-fixed-snapshot">When do you need a fixed snapshot?</h2>
+<p>Each page reads the state at query time. A record inserted late but carrying an old time can appear on a later page. To produce a record of the whole list at one point in time, you can store the list of IDs and content versions at export time. For a feed, you can accept updates, keep the reading order and let the reader reload from the top. When the filter changes, start again from the first page, because the old marker belongs to a different result set.</p>
+<h3 id="muc-exercise-w18-e1-deleting-the-top-row"><span id="w18-e1" class="heading-code" aria-hidden="true"></span>Exercise W18-E1 · Deleting the top row</h3>
+<p>After the page [54, 53], row 54 is deleted. The list now has 53, 52 and 51 at the same time. What do the two reading methods return?</p>
+<details>
+<summary>Solution W18-E1</summary>
+<p>Skipping two rows starts at 51 and misses 52. The cursor holding 53 returns 52 and then 51. Check by joining the two pages and looking for each ID not yet read.</p>
+</details>
+<h3 id="muc-exercise-w18-e2-changing-the-time"><span id="w18-e2" class="heading-code" aria-hidden="true"></span>Exercise W18-E2 · Changing the time</h3>
+<p>Row 52, not yet read, is moved to one minute after the 53 marker. Does a reader who keeps scrolling see 52?</p>
+<details>
+<summary>Solution W18-E2</summary>
+<p>52 now sits before the cursor, so the condition that takes older rows excludes it. Use an immutable sort key if you need to keep positions within a reading session. If you want to reflect edits, show them on the next reload.</p>
+</details>
+<h3 id="muc-exercise-w18-e3-knowing-whether-there-is-another-page"><span id="w18-e3" class="heading-code" aria-hidden="true"></span>Exercise W18-E3 · Knowing whether there is another page</h3>
+<p>The page size is two. Is receiving exactly two rows enough to enable the Next button?</p>
+<details>
+<summary>Solution W18-E3</summary>
+<p>These may be the last two rows. Query up to three rows. If there is a third row, return the first two and set the cursor at the second row. Setting it at the third row would skip that row on the next read.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="17-slo-va-ngan-sach-loi.html">Previous · W17 · Reliability targets and error budgets</a><a href="19-chia-tien-va-lam-tron.html">Next · W19 · Splitting money by ratio so the total still matches</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

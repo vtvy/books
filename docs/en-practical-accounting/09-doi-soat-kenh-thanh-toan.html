@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="K09 · Reconciling orders, payment gateway and bank · Practical Accounting · Self-study library, English edition">
+  <title>K09 · Reconciling orders, payment gateway and bank · Practical Accounting</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Practical Accounting</a></nav><a class="lang-switch" href="../ke-toan-thuc-hanh/09-doi-soat-kenh-thanh-toan.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#k09.01">K09.01 · Open three sources at once</a></li><li class="h2"><a href="#k09.02">K09.02 · From gross to net</a></li><li class="h2"><a href="#k09.03">K09.03 · Use different keys for orders and payout batches</a></li><li class="h3"><a href="#k09-e1">Exercise K09-E1 · Treating cash received as revenue</a></li><li class="h3"><a href="#k09-e2">Exercise K09-E2 · A payout arriving next month</a></li><li class="h3"><a href="#k09-e3">Exercise K09-E3 · A refund webhook sent again</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · In-depth reference</p><h1>K09 · Reconciling orders, payment gateway and bank</h1></header>
+        <p><strong>Output.</strong> Build a bridge table from three orders to one amount reaching the bank, identify the amount still sitting at the gateway and correct a transaction recorded twice. The illustrative figures are in million VND. The management books apply Mây Paper Store's assumption of ignoring taxes. <a href="https://en.wikipedia.org/wiki/Bank_reconciliation">Bank reconciliation, English Wikipedia</a></p>
+<h2 id="muc-k09-01-open-three-sources-at-once"><span id="k09.01" class="heading-code" aria-hidden="true"></span>K09.01 · Open three sources at once</h2>
+<p>The order ledger shows which goods were delivered and what the buyer still owes. The gateway report shows cash collected, fees, refunds, amounts withheld and the payout schedule. The bank statement shows which amounts actually reached the account. Each source answers a different question. One amount arriving at the bank may combine several orders and fall on a different date from the revenue.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Order</th>
+<th style="text-align:right">Collected through the gateway</th>
+<th>Status at the cut-off point</th>
+<th>Classification in the exercise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O126</td>
+<td style="text-align:right">1.8</td>
+<td>Delivered, meets recognition conditions</td>
+<td>Revenue</td>
+</tr>
+<tr>
+<td>O127</td>
+<td style="text-align:right">2.4</td>
+<td>Delivered, meets recognition conditions</td>
+<td>Revenue</td>
+</tr>
+<tr>
+<td>O128</td>
+<td style="text-align:right">1.2</td>
+<td>Not delivered, fully refunded</td>
+<td>Advance receipt, then settled on refund</td>
+</tr>
+</tbody>
+</table></div>
+<p>Assume the collections have been confirmed at the gateway. The amount customers paid increases the payment clearing account. For an order not yet delivered, the initial offsetting entry is an advance receipt. If delivery comes first and the gateway collects later, the books may reduce receivables when the gateway confirms the collection. Keep the date layers from the source system to explain timing.</p>
+<h2 id="muc-k09-02-from-gross-to-net"><span id="k09.02" class="heading-code" aria-hidden="true"></span>K09.02 · From gross to net</h2>
+<p>The gateway sheet for batch P72 shows confirmed collections of 5.4, refunds made of 1.2, fees of 0.15 and a withheld amount of 0.4. The payout is 5.4 − 1.2 − 0.15 − 0.4 = 3.65. Order O128 no longer carries an advance-receipt obligation after the refund. Revenue from the two delivered orders is 4.2, and the fee of 0.15 is tracked separately under the exercise assumptions. The 0.4 withheld is still a receivable, provided the terms give it sufficient support. Check the due date, the release conditions and the collectability. The gateway notice closes on 31 October; the bank actually receives the funds on 2 November.</p>
+<p>At 31 October, the management books may separate the 3.65 in transit from the 0.4 withheld by the gateway, if the transfer order evidence is sufficient and the policy states the classification clearly. Both sit outside the cash that has reached the bank. When the money arrives, match code P72 and record the transfer to the correct account. How this appears in the cash flow statement must follow the definition of cash and cash equivalents and the regime applicable to the entity, and it must be consistent with the statement of financial position.</p>
+<h2 id="muc-k09-03-use-different-keys-for-orders-and-payout-batches"><span id="k09.03" class="heading-code" aria-hidden="true"></span>K09.03 · Use different keys for orders and payout batches</h2>
+<p>Keep the order code, the gateway transaction code, the refund event code, the payout batch code and the statement code. One order may have several collections or refunds. One payout batch contains several orders. Load events by a code that is unique within its source and channel. Then build a reconciliation table to allocate by order code. If the amounts differ, look for a refund close to the cut-off time, a fee from another period, a withheld amount or a returned transfer. Do not allocate to the first order on the list just because the amount matches.</p>
+<h3 id="muc-exercise-k09-e1-treating-cash-received-as-revenue"><span id="k09-e1" class="heading-code" aria-hidden="true"></span>Exercise K09-E1 · Treating cash received as revenue</h3>
+<p>The data entry clerk uses the 3.65 of bank cash as revenue. State the correct figure in the exercise and the two parts to trace from the gateway report.</p>
+<details>
+<summary>Solution K09-E1</summary>
+<p>Revenue is 4.2 from O126 and O127. The net 3.65 equals collected revenue of 4.2 minus the fee of 0.15 and the withheld amount of 0.4. In the full bridge, O128 passes through a collection of 1.2 and then a refund of 1.2, so the two ends offset. Fees and withheld amounts affect the reports differently.</p>
+</details>
+<h3 id="muc-exercise-k09-e2-a-payout-arriving-next-month"><span id="k09-e2" class="heading-code" aria-hidden="true"></span>Exercise K09-E2 · A payout arriving next month</h3>
+<p>On 31 October the bank ledger does not yet show the 3.65. On 2 November the statement shows exactly that amount. Choose three pieces of evidence to close the reconciliation.</p>
+<details>
+<summary>Solution K09-E2</summary>
+<p>Take the P72 sheet with codes and adjustments, the evidence that the gateway initiated the payout, then the 2 November statement with a reference or clear enough linking evidence. Keep the 0.4 on a separate line by due date. Establish the status at 31 October from the terms and the data known, then clear the cash-in-transit status on the actual receipt date.</p>
+</details>
+<h3 id="muc-exercise-k09-e3-a-refund-webhook-sent-again"><span id="k09-e3" class="heading-code" aria-hidden="true"></span>Exercise K09-E3 · A refund webhook sent again</h3>
+<p>The O128 refund event arrives twice with the same code, while the P72 report shows only one refund. Calculate the misstatement if both are recorded the same way.</p>
+<details>
+<summary>Solution K09-E3</summary>
+<p>The payment clearing ledger is reduced by an extra 1.2, and the advance-receipt obligation is reduced by 1.2 a second time beyond the balance that needs settling. Open a reconciliation by event code, reverse the duplicate load through a linked entry and check the duplicate-prevention constraint by source. The order code is still kept, because one order can have two valid refunds with two different event codes.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="08-lab-doi-chieu.html">Previous · K08 · Capstone: from draft figures to the period-close file</a><a href="10-tuoi-no-va-uoc-tinh.html">Next · K10 · Ageing, receivables quality and loss estimates</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Practical Accounting</footer>
+</body>
+</html>

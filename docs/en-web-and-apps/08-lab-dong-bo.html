@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W08 · Lab: checking an interrupted sync round · Web and Apps in Practice · Self-study library, English edition">
+  <title>W08 · Lab: checking an interrupted sync round · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/08-lab-dong-bo.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#w08.01">W08.01 · Initial data and the contract</a></li><li class="h3"><a href="#muc-run-the-simulated-case">Run the simulated case</a></li><li class="h3"><a href="#w08-e1">Exercise W08-E1 · Build the table for each step</a></li><li class="h2"><a href="#w08.02">W08.02 · Drill faults at the boundaries</a></li><li class="h3"><a href="#w08-e2">Exercise W08-E2 · Return an old result when the server has moved on</a></li><li class="h3"><a href="#w08-e3">Exercise W08-E3 · Check the recovery path for the old API</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part III · Edition 2 · Stateful systems</p><h1>W08 · Lab: checking an interrupted sync round</h1></header>
+        <p><strong>Output.</strong> Write a trace table complete enough for someone else to reproduce the bug. Start from the design in <a href="05-ghi-khi-mat-mang.html">W05</a>, <a href="06-thao-tac-lap.html">W06</a> and <a href="07-phuc-hoi-phat-hanh.html">W07</a>. <a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API">MDN, IndexedDB API</a></p>
+<h2 id="muc-w08-01-initial-data-and-the-contract"><span id="w08.01" class="heading-code" aria-hidden="true"></span>W08.01 · Initial data and the contract</h2>
+<p>A's note n1 is at version 4, title &quot;Giấy&quot; (Paper), body &quot;Mua 1 ram&quot; (Buy 1 ream). Two devices, X and Y, have read version 4. X sends X1 changing the title to &quot;Vật tư&quot; (Supplies); the server commits, then the response is lost. Y sends Y1 changing the body to &quot;Mua 2 ram&quot; (Buy 2 reams) from version 4. X resends X1. After that, both devices work normally. Assume the operation log stores only committed operations, the key is the owner plus the ID, and the result keeps the version at commit time. The table needs these columns, in order: request, prior version, committed or not, returned version or status, current version, pending requests.</p>
+<h3 id="muc-run-the-simulated-case">Run the simulated case</h3>
+<p><a href="lab/w08-dong-bo.py">Download the Python lab code</a>. From the folder containing the file, run <code>python w08-dong-bo.py</code> or <code>python3 w08-dong-bo.py</code>, depending on your environment. The code uses in-memory SQLite and needs only the standard library. The lab data uses equivalent English phrases so the output reads the same on Windows and macOS.</p>
+<p>Read the code and predict the sequence of results before running it. Then find the line <code>raise SimulatedDisconnect</code>, move the break point inside the transaction just before the log write, and predict the state of both tables after the exception rolls back the transaction. The lab file focuses on server-side transaction logic. The owner ID is simulated data that has passed authentication. In a real app it comes from a session the server checks.</p>
+<h3 id="muc-exercise-w08-e1-build-the-table-for-each-step"><span id="w08-e1" class="heading-code" aria-hidden="true"></span>Exercise W08-E1 · Build the table for each step</h3>
+<p>Work out the results of X1, Y1 and the resent X1. Then let Y do a three-way comparison and send Y2. State the final state and the number of log rows.</p>
+<details>
+<summary>Solution W08-E1</summary>
+<p>X1 commits version 5, the log has X1, and the device still has a pending request because the response was lost. Y1 hits the stale base version 4 and gets 412; the server is at 5. X resends X1 unchanged and gets the stored version 5 result; the note does not change. Y loads version 5, keeps the new title and replaces the body with the local version. Y2, based on version 5, commits version 6 with title &quot;Vật tư&quot; (Supplies) and body &quot;Mua 2 ram&quot; (Buy 2 reams). The log has two rows, X1 and Y2; Y1 creates no success row. If X read version 5 while Y2 had already committed, it can still report X1 as synced and needs to load the new version to show the shared state.</p>
+</details>
+<h2 id="muc-w08-02-drill-faults-at-the-boundaries"><span id="w08.02" class="heading-code" aria-hidden="true"></span>W08.02 · Drill faults at the boundaries</h2>
+<p>Create three break points: before commit, after commit but before the response, and when the interface has received the response but not yet updated the queue. Run each point with exactly the same input and operation ID on the resend. Capture the version counter, the number of log rows and the device snapshot. For deterministic tests, control the break points in the simulated environment instead of trying to click fast.</p>
+<h3 id="muc-exercise-w08-e2-return-an-old-result-when-the-server-has-moved-on"><span id="w08-e2" class="heading-code" aria-hidden="true"></span>Exercise W08-E2 · Return an old result when the server has moved on</h3>
+<p>X resends X1 after Y2 has taken the server to version 6. Suppose X has seen snapshot 6 from another read before the X1 response arrives. Which state must X keep?</p>
+<details>
+<summary>Solution W08-E2</summary>
+<p>X marks X1 as complete but keeps snapshot 6. The operation response refers to version 5 at the time X1 committed, while the version 6 read shows a newer snapshot. The check must make sure the known version number never goes backwards and that the version 6 content still shows after a reload.</p>
+</details>
+<h3 id="muc-exercise-w08-e3-check-the-recovery-path-for-the-old-api"><span id="w08-e3" class="heading-code" aria-hidden="true"></span>Exercise W08-E3 · Check the recovery path for the old API</h3>
+<p>Suppose Y is on an old app version that sends only the <code>title</code> field, and it queued requests before the migration to <code>display_title</code>. Write one read case and one write case for the stage where the read source switches.</p>
+<details>
+<summary>Solution W08-E3</summary>
+<p>Read case: load with the old app against the version that has the new column, and confirm the API response still has the correct <code>title</code> under the old contract. Write case: use a request stored earlier, confirm the server understands the old field, writes both columns consistently and keeps the operation ID across retries. Check reads with both app versions. Stop the switch if the queue of a still-supported version cannot be resent yet.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="07-phuc-hoi-phat-hanh.html">Previous · W07 · Release, data migration and recovery</a><a href="09-phan-trang-va-con-tro.html">Next · W09 · Pagination, cursors and changing lists</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

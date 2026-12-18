@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="M22 · Reporting experiments with estimates and intervals · Practical Marketing · Self-study library, English edition">
+  <title>M22 · Reporting experiments with estimates and intervals · Practical Marketing</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Practical Marketing</a></nav><a class="lang-switch" href="../marketing-thuc-hanh/22-bao-cao-thu-nghiem-cho-lanh-dao.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-estimate-and-interval">Estimate and interval</a></li><li class="h2"><a href="#muc-writing-for-the-decision-maker">Writing for the decision-maker</a></li><li class="h3"><a href="#m22-e1">Exercise M22-E1 · Doubling the sample</a></li><li class="h3"><a href="#m22-e2">Exercise M22-E2 · B costs extra</a></li><li class="h3"><a href="#m22-e3">Exercise M22-E3 · A misleading summary sentence</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XVI · Presenting results to decision-makers</p><h1>M22 · Reporting experiments with estimates and intervals</h1></header>
+        <p>A sign-up page experiment has two versions. Version A has 120 sign-ups out of 2,000 viewers, or 6.0%. Version B has 150 out of 2,000, or 7.5%. Leadership asks one question: should we switch fully to B? This lesson writes an answer with an estimate, an uncertainty range and decision conditions, in no more than five sentences. <a href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval">Binomial proportion confidence interval, English Wikipedia</a></p>
+<h2 id="muc-estimate-and-interval">Estimate and interval</h2>
+<p>The difference is 1.5 percentage points. The standard error of the difference between two proportions equals the square root of 0.06 × 0.94 / 2,000 + 0.075 × 0.925 / 2,000, about 0.79 percentage points. The approximate 95% confidence interval is 1.5 ± 1.96 × 0.79, or from −0.05 to +3.05 percentage points. This interval comes close to 0. The data are consistent with B being substantially better, but they do not yet rule out the two versions being nearly equal.</p>
+<p>The confidence interval holds only if the experiment was randomised, each person was counted once and the test was not stopped early on seeing a good result. Record these conditions below the results.</p>
+<h2 id="muc-writing-for-the-decision-maker">Writing for the decision-maker</h2>
+<p>A summary could read: “B has a sign-up rate 1.5 percentage points higher than A (7.5% versus 6.0%). The true increase could be anywhere from about 0, possibly slightly negative, to about 3 points. B costs nothing extra and does not worsen any secondary metric, so we recommend switching to B. Track the sign-up rate for 4 more weeks after the switch.” The last sentence turns uncertainty into an action. If B costs extra, the recommendation must account for the low end of the interval.</p>
+<h3 id="muc-exercise-m22-e1-doubling-the-sample"><span id="m22-e1" class="heading-code" aria-hidden="true"></span>Exercise M22-E1 · Doubling the sample</h3>
+<p>If each arm has 4,000 people and the rates stay the same, what is the confidence interval?</p>
+<details>
+<summary>Solution M22-E1</summary>
+<p>The standard error shrinks by the square root of 2, to about 0.56 points. The interval becomes about +0.4 to +2.6 percentage points and no longer contains 0. The width of the interval shrinks by about 29%, not by half.</p>
+</details>
+<h3 id="muc-exercise-m22-e2-b-costs-extra"><span id="m22-e2" class="heading-code" aria-hidden="true"></span>Exercise M22-E2 · B costs extra</h3>
+<p>B uses a tool that costs an extra 300,000 VND per 1,000 viewers. Each sign-up brings 50,000 VND of contribution. Is switching to B worthwhile?</p>
+<details>
+<summary>Solution M22-E2</summary>
+<p>At the 1.5-point estimate, 1,000 viewers bring 15 extra sign-ups, or 750,000 VND, more than the 300,000 cost. The break-even increase is 0.6 points. The confidence interval still contains values below 0.6, so the report must state clearly that B could lose money.</p>
+</details>
+<h3 id="muc-exercise-m22-e3-a-misleading-summary-sentence"><span id="m22-e3" class="heading-code" aria-hidden="true"></span>Exercise M22-E3 · A misleading summary sentence</h3>
+<p>Fix the sentence: “B increased sign-ups by 25%, a significant result.”</p>
+<details>
+<summary>Solution M22-E3</summary>
+<p>“25%” is the relative increase, from 6.0% to 7.5%. State both: an increase of 1.5 percentage points, equal to 25% relative to A. Replace “significant” with the interval: the true increase could be anywhere from about 0, possibly slightly negative, to about 3 points.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="21-brief-va-nghiem-thu.html">Previous · M21 · Creative briefs and measurable acceptance criteria</a><a href="23-lab-bao-cao-chien-dich-quy.html">Next · M23 · Capstone: quarterly campaign report</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Practical Marketing</footer>
+</body>
+</html>

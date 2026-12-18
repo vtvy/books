@@ -1,4 +1,4 @@
-**Đầu ra.** Viết và nói ba biến thể của cùng một thông báo đổi lịch. Người nghe xác nhận được giờ, điều kiện và phần còn chưa chắc chắn.
+**Đầu ra.** Viết và nói ba biến thể của cùng một thông báo đổi lịch. Người nghe xác nhận được giờ, điều kiện và phần còn chưa chắc chắn. [Cụm từ cố định, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/Collocation)
 
 ## E07.01 · Ghi cụm theo chức năng
 

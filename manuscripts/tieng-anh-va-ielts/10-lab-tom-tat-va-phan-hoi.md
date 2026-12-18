@@ -1,4 +1,4 @@
-**Đầu ra.** Lưu một bảng lọc thông tin, một email ngắn và một đoạn nói đã thu lại sau khi nhận phản hồi. Đây là bài tích hợp, có thể làm cá nhân hoặc theo cặp.
+**Đầu ra.** Lưu một bảng lọc thông tin, một email ngắn và một đoạn nói đã thu lại sau khi nhận phản hồi. Đây là bài tích hợp, có thể làm cá nhân hoặc theo cặp. [IELTS Academic Writing, phần chấm điểm](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing)
 
 ## E10.01 · Đọc hai thông báo khác phạm vi
 

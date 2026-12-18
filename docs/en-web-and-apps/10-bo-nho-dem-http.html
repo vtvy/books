@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W10 · HTTP caching and read version checks · Web and Apps in Practice · Self-study library, English edition">
+  <title>W10 · HTTP caching and read version checks · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/10-bo-nho-dem-http.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#w10.01">W10.01 · Choose a policy by data and path</a></li><li class="h2"><a href="#w10.02">W10.02 · Trace a conditional GET</a></li><li class="h2"><a href="#w10.03">W10.03 · Rehearse from browser to server</a></li><li class="h3"><a href="#w10-e1">Exercise W10-E1 · Same address, code not changed</a></li><li class="h3"><a href="#w10-e2">Exercise W10-E2 · A valid ETag for a user who has logged out</a></li><li class="h3"><a href="#w10-e3">Exercise W10-E3 · Language metadata</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · In-depth reference</p><h1>W10 · HTTP caching and read version checks</h1></header>
+        <p><strong>Output.</strong> Set a cache policy per resource, trace one conditional request from 200 to 304, and show that note content is never shared between two accounts.</p>
+<h2 id="muc-w10-01-choose-a-policy-by-data-and-path"><span id="w10.01" class="heading-code" aria-hidden="true"></span>W10.01 · Choose a policy by data and path</h2>
+<p>Sổ Tay serves three kinds of resource: HTML that points to the current code, CSS/JS files whose URLs contain a content hash, and the personal notes API. Classify who may store each one before you choose freshness. HTML changes its links after each release, so it can be stored and revalidated. Files whose URL carries a content hash can use a long freshness lifetime, provided each URL always maps to exactly one content. For the private notes API, this lesson chooses <code>Cache-Control: no-store</code> so that HTTP caches do not deliberately store the response. The IndexedDB store for offline mode is a separate application policy and needs <a href="05-ghi-khi-mat-mang.html">scoping and logout handling</a>. <a href="https://www.rfc-editor.org/rfc/rfc9111.html">RFC 9111 on HTTP caching</a></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Resource</th>
+<th>Assumed response</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public HTML page</td>
+<td><code>Cache-Control: no-cache</code> and <code>ETag</code></td>
+<td>Revalidate before using the stored copy</td>
+</tr>
+<tr>
+<td>Code with a hash in the path</td>
+<td><code>Cache-Control: public, max-age=31536000</code></td>
+<td>The publisher keeps content immutable per URL</td>
+</tr>
+<tr>
+<td>Personal notes</td>
+<td><code>Cache-Control: no-store</code></td>
+<td>Authenticate and authorise every request</td>
+</tr>
+<tr>
+<td>Low-sensitivity private page, if policy allows local storage</td>
+<td><code>Cache-Control: private, no-cache</code></td>
+<td>A private cache may store it but must revalidate before reuse</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>no-cache</code> allows storage under the relevant rules but requires successful validation before reuse for a later request. <code>private</code> without a list of field names stops shared caches from storing the response. <code>no-store</code> tells a compliant cache not to store the new response. The application still has to manage the service worker, in-page memory, its own storage and the user session. Adding this header after an incident does not by itself delete copies already stored in other layers.</p>
+<h2 id="muc-w10-02-trace-a-conditional-get"><span id="w10.02" class="heading-code" aria-hidden="true"></span>W10.02 · Trace a conditional GET</h2>
+<p>The first request returns <code>200 OK</code>, <code>ETag: &quot;home-v3&quot;</code>, <code>Cache-Control: no-cache</code> and the HTML. On a later request, the cache can send <code>If-None-Match: &quot;home-v3&quot;</code>. If the selected representation still matches, the server returns <code>304 Not Modified</code> with the relevant metadata and no body. The cache uses the stored body, updates the metadata and serves the request. If the content has changed to v4, the server returns 200 and the new body. The browser usually shows the merged result in DevTools or to the application, so application code does not need to infer content from an empty 304. <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2">RFC 9110, the If-None-Match field</a> · <a href="https://www.rfc-editor.org/rfc/rfc9111.html#section-4.3.4">RFC 9111, updating stored responses</a></p>
+<p>If a document has two languages under the same path and the server chooses by <code>Accept-Language</code>, check <code>Vary: Accept-Language</code> and the validator of each representation. Likewise, when compression produces different representations, check selection by <code>Accept-Encoding</code>. The list of headers in <code>Vary</code> describes how the response was selected. For personal data, set a clear cache policy before thinking about adding an identifier to the key.</p>
+<h2 id="muc-w10-03-rehearse-from-browser-to-server"><span id="w10.03" class="heading-code" aria-hidden="true"></span>W10.03 · Rehearse from browser to server</h2>
+<p>In the browser, open the Network panel and load the same page several times with the cache enabled. Record the URL, <code>Cache-Control</code>, <code>ETag</code>, <code>Age</code> if present, and the status code on the wire. If the request view only shows 200 after merging, use the server log to confirm the 304. After a release, test two groups: visitors who still have the old version open and visitors who open the new URL. Check that files with an old content hash still work for the published support period. Also run the case of switching accounts in the same browser and confirm that no content from A remains after B logs in.</p>
+<h3 id="muc-exercise-w10-e1-same-address-code-not-changed"><span id="w10-e1" class="heading-code" aria-hidden="true"></span>Exercise W10-E1 · Same address, code not changed</h3>
+<p>You overwrite the file <code>app.af12.js</code> with new code while planning a one-year freshness lifetime. State the consequence and how to release.</p>
+<details>
+<summary>Solution W10-E1</summary>
+<p>A browser that already holds the old, still-fresh copy can keep using it. Release the new code under a new content-based URL, for example <code>app.b31c.js</code>, then update the HTML to point to the new URL. Check that the HTML revalidates and test a session opened earlier. During the transition, keep serving the old path for sessions that are still valid.</p>
+</details>
+<h3 id="muc-exercise-w10-e2-a-valid-etag-for-a-user-who-has-logged-out"><span id="w10-e2" class="heading-code" aria-hidden="true"></span>Exercise W10-E2 · A valid ETag for a user who has logged out</h3>
+<p>A opened a note, then logged out. A new request carries the old validator. What is the correct order of checks?</p>
+<details>
+<summary>Solution W10-E2</summary>
+<p>Authenticate the session and check permission on the resource before evaluating the condition on the representation. For an expired session, return the authentication or permission status the contract specifies. A validator only describes a representation; it grants no access. Also check the UI snapshot, the local store and the service worker cache when switching accounts.</p>
+</details>
+<h3 id="muc-exercise-w10-e3-language-metadata"><span id="w10-e3" class="heading-code" aria-hidden="true"></span>Exercise W10-E3 · Language metadata</h3>
+<p>One URL returns Vietnamese or English based on a request header. DevTools shows an English request receiving the stored Vietnamese copy. Write a test case and what to check.</p>
+<details>
+<summary>Solution W10-E3</summary>
+<p>Send two requests to the same URL with different <code>Accept-Language</code> values. Check the selected content, <code>Vary</code> and the validator of each variant. Repeat through the real shared cache layer and check that revalidation uses the correct variant. If language is chosen through separate paths, write test cases for those paths and for the default redirect.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="09-phan-trang-va-con-tro.html">Previous · W09 · Pagination, cursors and changing lists</a><a href="11-dat-cho-dung-cho.html">Next · W11 · Concurrent booking and invariant checks</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

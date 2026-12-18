@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="M19 · Đếm người dùng duy nhất qua tuần và kênh · Marketing thực hành · Thư viện sách tiếng Việt">
+  <title>M19 · Đếm người dùng duy nhất qua tuần và kênh · Marketing thực hành</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Marketing thực hành</a></nav><a class="lang-switch" href="../en-practical-marketing/19-nguoi-dung-duy-nhat.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-dung-bang-tu-tung-luot-ghe">Dựng bảng từ từng lượt ghé</a></li><li class="h2"><a href="#muc-dat-ten-cot-theo-dung-don-vi-dem">Đặt tên cột theo đúng đơn vị đếm</a></li><li class="h3"><a href="#m19-e1">Bài M19-E1 · Quay lại tuần sau</a></li><li class="h3"><a href="#m19-e2">Bài M19-E2 · Tỷ lệ đăng ký theo kênh</a></li><li class="h3"><a href="#m19-e3">Bài M19-E3 · Chỉ còn bảng tuần</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XIII · Gộp, tách và làm tròn</p><h1>M19 · Đếm người dùng duy nhất qua tuần và kênh</h1></header>
+        <p>Báo cáo tuần ghi 4 người dùng ở tuần 1 và 4 người ở tuần 2. Bảng tổng hợp hai tuần ghi 8. Bảng kênh lại ghi email 4, mạng xã hội 5, tổng 9. Khi đối chiếu với danh sách mã người dùng, nhóm chỉ thấy 6 người. Số người dùng duy nhất không cộng được qua tuần hay qua kênh, vì một người có thể xuất hiện ở nhiều ô. Bài này dựng lại các số từ dữ liệu cấp người dùng. <a href="https://en.wikipedia.org/wiki/HyperLogLog">HyperLogLog, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-dung-bang-tu-tung-luot-ghe">Dựng bảng từ từng lượt ghé</h2>
+<p>Dữ liệu giả gồm sáu mã người dùng đã được ẩn danh. A ghé qua email ở cả hai tuần. B ghé qua mạng xã hội ở tuần 1. C ghé qua cả hai kênh ở tuần 1. D ghé qua mạng xã hội ở tuần 2. E ghé qua cả hai kênh ở tuần 2. F ghé qua mạng xã hội ở tuần 1 và qua email ở tuần 2.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Ô</th>
+<th>Mã người dùng</th>
+<th style="text-align:right">Đếm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tuần 1 · email</td>
+<td>A, C</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Tuần 1 · mạng xã hội</td>
+<td>B, C, F</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Tuần 2 · email</td>
+<td>A, E, F</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Tuần 2 · mạng xã hội</td>
+<td>D, E</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bốn ô cộng được 10. Đây là số cặp người–tuần–kênh khác nhau, không phải số người. Tuần 1 gồm A, B, C, F nên có 4 người, tuần 2 gồm A, D, E, F nên cũng có 4 người. Hai tuần có 6 người vì A và F xuất hiện ở cả hai. Kênh email có A, C, E, F, mạng xã hội có B, C, D, E, F. Ba người C, E, F dùng cả hai kênh, nên tổng là 4 + 5 − 3 = 6.</p>
+<h2 id="muc-dat-ten-cot-theo-dung-don-vi-dem">Đặt tên cột theo đúng đơn vị đếm</h2>
+<p>Mỗi cột cần ghi rõ đơn vị: lượt ghé, cặp người–tuần hay người dùng duy nhất trong khoảng nào. Dòng tổng của cột người dùng duy nhất phải đếm lại từ danh sách mã người dùng. Khi chỉ cần số gần đúng trên dữ liệu rất lớn, có thể lưu cấu trúc ước lượng gộp được như HyperLogLog cho từng ô. Báo cáo khi ấy ghi rõ sai số. Mã người dùng ẩn danh vẫn là dữ liệu cần thời hạn lưu giữ và quyền truy cập.</p>
+<h3 id="muc-bai-m19-e1-quay-lai-tuan-sau"><span id="m19-e1" class="heading-code" aria-hidden="true"></span>Bài M19-E1 · Quay lại tuần sau</h3>
+<p>Trong số người dùng tuần 1, bao nhiêu phần trăm quay lại ở tuần 2?</p>
+<details>
+<summary>Lời giải M19-E1</summary>
+<p>Tuần 1 có A, B, C, F. Người có mặt ở cả hai tuần là A và F. Tỷ lệ quay lại là 2/4 = 50%. Mẫu số là người dùng tuần 1, không phải 6 người của cả hai tuần.</p>
+</details>
+<h3 id="muc-bai-m19-e2-ty-le-dang-ky-theo-kenh"><span id="m19-e2" class="heading-code" aria-hidden="true"></span>Bài M19-E2 · Tỷ lệ đăng ký theo kênh</h3>
+<p>C và F đăng ký. Một bảng ghi “tỷ lệ đăng ký 2/9 = 22%” với 9 là tổng hai kênh. Sửa và nêu thêm một chỉ số theo kênh.</p>
+<details>
+<summary>Lời giải M19-E2</summary>
+<p>Tỷ lệ trên người dùng duy nhất là 2/6 ≈ 33%. Theo kênh, email có 2 trong 4 người đăng ký (C, F) và mạng xã hội có 2 trong 5. Hai dòng này cộng lại không bằng tổng, vì C và F nằm ở cả hai kênh. Ghi chú điều này ngay dưới bảng.</p>
+</details>
+<h3 id="muc-bai-m19-e3-chi-con-bang-tuan"><span id="m19-e3" class="heading-code" aria-hidden="true"></span>Bài M19-E3 · Chỉ còn bảng tuần</h3>
+<p>Hai tuần sau chỉ còn bảng tổng hợp: tuần 3 có 5 người, tuần 4 có 3 người, không còn mã người dùng. Số người dùng duy nhất của hai tuần này là bao nhiêu?</p>
+<details>
+<summary>Lời giải M19-E3</summary>
+<p>Không tính được chính xác. Số ấy ít nhất là 5, khi mọi người tuần 4 cũng có ở tuần 3, và nhiều nhất là 8, khi hai tuần không trùng ai. Báo cáo khoảng 5–8 và ghi nguyên nhân. Từ kỳ sau, lưu mã ẩn danh hoặc cấu trúc ước lượng theo tuần.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="18-cua-so-quy-ket.html">Đọc trước · M18 · Quy kết đăng ký theo thời điểm tiếp xúc</a><a href="20-gioi-han-tan-suat.html">Đọc tiếp · M20 · Giới hạn tần suất theo giá trị biên</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Marketing thực hành</footer>
+</body>
+</html>

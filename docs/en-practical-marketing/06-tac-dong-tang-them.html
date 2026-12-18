@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="M06 · Experiments, incremental lift and sample checks · Practical Marketing · Self-study library, English edition">
+  <title>M06 · Experiments, incremental lift and sample checks · Practical Marketing</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Practical Marketing</a></nav><a class="lang-switch" href="../marketing-thuc-hanh/06-tac-dong-tang-them.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#m06.01">M06.01 · Define who is counted</a></li><li class="h2"><a href="#m06.02">M06.02 · Check the assignment ratio before reading results</a></li><li class="h2"><a href="#m06.03">M06.03 · Calculate the lift and see its limits</a></li><li class="h3"><a href="#m06-e1">Exercise M06-E1 · Observed count and incremental count</a></li><li class="h3"><a href="#m06-e2">Exercise M06-E2 · A gap that appears only after filtering</a></li><li class="h3"><a href="#m06-e3">Exercise M06-E3 · Calculate the value threshold</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part III · Edition 2 · Measurement and diagnosis</p><h1>M06 · Experiments, incremental lift and sample checks</h1></header>
+        <p><strong>Output.</strong> Write an evaluation plan for “Showing reading time helps users open more pieces” and a table that separates observed results from incremental lift.</p>
+<h2 id="muc-m06-01-define-who-is-counted"><span id="m06.01" class="heading-code" aria-hidden="true"></span>M06.01 · Define who is counted</h2>
+<p>Reading Map randomises eligible people before showing the catalogue. One arm keeps the old interface; the other adds a reading-time label. The unit of assignment is the person, if there is a suitable way to identify them. The primary analysis keeps people in their assigned group, including those who leave before actually seeing the label. Analysing only people who saw the label can select groups that differ because of the intervention itself.</p>
+<p>Keep details from assignment to event logging: time, group, eligibility before the intervention, version, outcome within the window, measurement errors. Apply the same bot filtering and missing-record steps to both arms under rules set in advance. If one person can appear on two devices, record the reliability limit and check the level of cross-group contamination.</p>
+<h2 id="muc-m06-02-check-the-assignment-ratio-before-reading-results"><span id="m06.02" class="heading-code" aria-hidden="true"></span>M06.02 · Check the assignment ratio before reading results</h2>
+<p>The plan is 50/50. The result has 2,500 eligible people at the assignment step on each side, but the analysis table keeps only 2,000 in A and 1,400 in B. The sample mismatch could come from a faulty export, lost events or a filter that depends on the treatment. It is a signal to investigate step by step; it does not by itself point to the cause. Group by day and version, find when the mismatch began, then compare the assignment source with the event source. <a href="https://www.microsoft.com/en-us/research/publication/diagnosing-sample-ratio-mismatch-in-online-controlled-experiments-a-taxonomy-and-rules-of-thumb-for-practitioners/">Microsoft Research, diagnosing sample ratio mismatch</a></p>
+<h2 id="muc-m06-03-calculate-the-lift-and-see-its-limits"><span id="m06.03" class="heading-code" aria-hidden="true"></span>M06.03 · Calculate the lift and see its limits</h2>
+<p>In another, clean data set, each arm has 2,500 people. A has 250 people who open at least one piece; B has 300. The absolute difference is 12% − 10% = 2 percentage points; the relative difference is 20%. The estimate is that B adds 50 openers. With a test cost of 1.5 million VND and the convention of assigning the whole cost to the period's lift, the observed ratio is 30 thousand VND per incremental opener. When the difference is small or the uncertainty range includes 0, the ratio of cost to incremental result is unstable. Report both the cost and the range of the result.</p>
+<p>Incremental lift is estimated as the difference between the test group and a suitable control. The number of opens credited to a channel reflects an attribution rule. A person might open a piece on their own without seeing that channel's content. <a href="https://support.google.com/google-ads/answer/12005564">Google Ads, Conversion Lift studies and holdout groups</a></p>
+<h3 id="muc-exercise-m06-e1-observed-count-and-incremental-count"><span id="m06-e1" class="heading-code" aria-hidden="true"></span>Exercise M06-E1 · Observed count and incremental count</h3>
+<p>A has 200 of 2,000 people opening a piece. B has 360 of 3,000; the group sizes differ by a 40/60 assignment design. Estimate the lift in B.</p>
+<details>
+<summary>Solution M06-E1</summary>
+<p>A is 10%, B is 12%. The estimated lift in B is (0.12 − 0.10) × 3,000 = 60, if assignment and logging are valid. Taking 360 − 200 would also include the difference in group size.</p>
+</details>
+<h3 id="muc-exercise-m06-e2-a-gap-that-appears-only-after-filtering"><span id="m06-e2" class="heading-code" aria-hidden="true"></span>Exercise M06-E2 · A gap that appears only after filtering</h3>
+<p>The assignment log shows 1,000/1,000. The table that keeps people who opened the catalogue has 900/800. A developer proposes using 900/800 and publishing the conversion difference. What do you check first?</p>
+<details>
+<summary>Solution M06-E2</summary>
+<p>Check whether opening the catalogue could be affected by the interface itself, and whether events are missing by arm or by version. Compare the groups from the original log with the agreed measurement contract. If the goal is the effect on assigned people, keep the denominator of 1,000 per side when the outcome data for both arms are reliable enough. Report the limitation if the current version is missing substantial observations.</p>
+</details>
+<h3 id="muc-exercise-m06-e3-calculate-the-value-threshold"><span id="m06-e3" class="heading-code" aria-hidden="true"></span>Exercise M06-E3 · Calculate the value threshold</h3>
+<p>The estimated lift is 50 actions, each action brings 18 thousand VND of expected contribution margin, and the incremental spend is 1.5 million VND. Calculate the break-even threshold in number of actions.</p>
+<details>
+<summary>Solution M06-E3</summary>
+<p>1,500,000/18,000 = 83.33, so you need at least 84 actions under a linear assumption. At 50, the contribution is 0.9 million VND, a shortfall of 0.6 million VND. Check the 18 thousand VND value and the uncertainty range before using it for a decision.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="05-mau-va-bang-hoi.html">Previous · M05 · Sampling, asking questions and reading bias</a><a href="07-nhom-quay-lai.html">Next · M07 · User cohorts, retention and mix effects</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Practical Marketing</footer>
+</body>
+</html>

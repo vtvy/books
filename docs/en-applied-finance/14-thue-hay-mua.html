@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F14 · Lease or buy: present value and payment schedule · Applied Finance · Self-study library, English edition">
+  <title>F14 · Lease or buy: present value and payment schedule · Applied Finance</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Applied Finance</a></nav><a class="lang-switch" href="../tai-chinh-ung-dung/14-thue-hay-mua.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#f14.01">F14.01 · Making the two proposals equivalent in scope</a></li><li class="h2"><a href="#f14.02">F14.02 · Finding the point where the choice flips</a></li><li class="h2"><a href="#f14.03">F14.03 · Looking separately at cash on day 0 and on due dates</a></li><li class="h3"><a href="#f14-e1">Exercise F14-E1 · A fully refunded deposit</a></li><li class="h3"><a href="#f14-e2">Exercise F14-E2 · Maintenance split out</a></li><li class="h3"><a href="#f14-e3">Exercise F14-E3 · Unexpected financing appears</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part VIII · Process and practice</p><h1>F14 · Lease or buy: present value and payment schedule</h1></header>
+        <p><strong>Output.</strong> Compare two proposals that serve the same need for two years, calculate the threshold rental price and check on which dates you need enough cash. Figures are assumed, in million VND, the nominal rate is 10% per year, and cash flows occur at year end except items marked day 0. This exercise compares incremental cash, separate from the accounting treatment of the lease.</p>
+<h2 id="muc-f14-01-making-the-two-proposals-equivalent-in-scope"><span id="f14.01" class="heading-code" aria-hidden="true"></span>F14.01 · Making the two proposals equivalent in scope</h2>
+<p>The team needs a machine for exactly two years. The buy option pays 120 plus 5 for installation at day 0, spends 8 on maintenance at the end of each year and receives a net 40 from selling it at the end of year 2. The lease option pays 58 at the end of each year, including maintenance, and returns the machine at the end of the term. Assume equivalent quality, machine availability and demand. Ignore tax and amounts already spent in the past. Before calculating, read the terms on repairs, downtime, transport, deposit, recovery and residual value.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Costs positive, receipts negative</th>
+<th style="text-align:right">Day 0</th>
+<th style="text-align:right">End of year 1</th>
+<th style="text-align:right">End of year 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buy</td>
+<td style="text-align:right">125</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">−32</td>
+</tr>
+<tr>
+<td>Lease</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">58</td>
+<td style="text-align:right">58</td>
+</tr>
+</tbody>
+</table></div>
+<p>The present cost of buying is <code>125 + 8/1.10 − 32/1.10² ≈ 105.83</code>. The present cost of leasing is <code>58/1.10 + 58/1.10² ≈ 100.66</code>. For the same scope of benefit, leasing has a present cost about 5.17 lower. If the two machines have different output, add a line for the value or the cost of the service shortfall and recheck the scope. <a href="https://openstax.org/books/principles-finance-2e/pages/16-5-choosing-between-projects">OpenStax, comparing projects by present value</a></p>
+<h2 id="muc-f14-02-finding-the-point-where-the-choice-flips"><span id="f14.02" class="heading-code" aria-hidden="true"></span>F14.02 · Finding the point where the choice flips</h2>
+<p>If the year-end rent is the same amount <code>T</code>, the present cost of leasing equals <code>T × (1/1.10 + 1/1.10²)</code>. Setting it equal to 105.83 before rounding error gives about 60.98 per year. A rent below this level has the advantage in the base case. If the resale price of the purchased machine rises from 40 to 52, the present cost of buying falls by about <code>12/1.10² ≈ 9.92</code>, to 95.91. Then buying is cheaper than leasing at 58. Keep evidence from quotes for equivalent equipment, together with transfer fees, instead of using the list price for a new machine.</p>
+<h2 id="muc-f14-03-looking-separately-at-cash-on-day-0-and-on-due-dates"><span id="f14.03" class="heading-code" aria-hidden="true"></span>F14.03 · Looking separately at cash on day 0 and on due dates</h2>
+<p>NPV makes the dates comparable. The cash schedule still needs the actual payment amounts. If the fund has 90 available and must keep 20, only 70 is available for day 0. Buying exceeds this by 55 on day 0. Leasing has no day 0 payment in the base case, but needs enough cash at the end of each year. A refundable deposit still ties up cash during the term, has a present value and affects the buffer. <a href="05-von-luu-dong.html">F05, the daily cash schedule</a> · <a href="08-lab-quyet-dinh.html">F08, decisions by value and constraints</a></p>
+<h3 id="muc-exercise-f14-e1-a-fully-refunded-deposit"><span id="f14-e1" class="heading-code" aria-hidden="true"></span>Exercise F14-E1 · A fully refunded deposit</h3>
+<p>Add a deposit of 20 payable at day 0 and fully refunded at the end of year 2 for the lease. Calculate the new present cost.</p>
+<details>
+<summary>Solution F14-E1</summary>
+<p>The present cost of the deposit is <code>20 − 20/1.10² ≈ 3.47</code>. Leasing has a present cost of about 104.13. It is still lower than buying at 105.83 under the assumptions, but the gap is only about 1.69. The day 0 schedule must provide 20, and you must check the conditions for the deposit refund.</p>
+</details>
+<h3 id="muc-exercise-f14-e2-maintenance-split-out"><span id="f14-e2" class="heading-code" aria-hidden="true"></span>Exercise F14-E2 · Maintenance split out</h3>
+<p>The lease quote of 58 does not include 4 of maintenance per year, paid at year end. Compare present costs after the adjustment, with no deposit.</p>
+<details>
+<summary>Solution F14-E2</summary>
+<p>Replace 58 with 62 per year. The present cost of leasing becomes about 107.60, about 1.78 higher than buying. Check that the maintenance service in both proposals covers the same level of breakdowns and response time before using a small gap to decide.</p>
+</details>
+<h3 id="muc-exercise-f14-e3-unexpected-financing-appears"><span id="f14-e3" class="heading-code" aria-hidden="true"></span>Exercise F14-E3 · Unexpected financing appears</h3>
+<p>Buying has the lowest present cost under one scenario, but the fund has only 70 usable on day 0. What must you check to put buying in the feasible set?</p>
+<details>
+<summary>Solution F14-E3</summary>
+<p>You need an additional source of at least 55 exactly on day 0 if the purchase terms stay the same. Check its certainty, disbursement date and repayment schedule, then calculate the effect on the fund and on the option's value in one consistent model. If prices or lease or purchase terms change while you wait, update both options on the same scope.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="13-co-cau-va-nut-that.html">Previous · F13 · Product mix and the value of bottleneck time</a><a href="15-ngoai-te-va-lich-thanh-toan.html">Next · F15 · Foreign currency, offsetting receipts and the payment schedule</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Applied Finance</footer>
+</body>
+</html>

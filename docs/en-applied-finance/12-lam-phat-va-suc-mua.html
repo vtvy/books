@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F12 · Inflation, purchasing power and NPV consistency · Applied Finance · Self-study library, English edition">
+  <title>F12 · Inflation, purchasing power and NPV consistency · Applied Finance</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Applied Finance</a></nav><a class="lang-switch" href="../tai-chinh-ung-dung/12-lam-phat-va-suc-mua.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#f12.01">F12.01 · Choosing which day&#x27;s money to use</a></li><li class="h2"><a href="#f12.02">F12.02 · Running two columns and comparing results</a></li><li class="h2"><a href="#f12.03">F12.03 · Separating a cost line with its own price increase</a></li><li class="h3"><a href="#f12-e1">Exercise F12-E1 · Calculating in the right unit</a></li><li class="h3"><a href="#f12-e2">Exercise F12-E2 · The rate must be stated clearly</a></li><li class="h3"><a href="#f12-e3">Exercise F12-E3 · Keeping a budget in actual cash</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part VI · Verification and decision-making</p><h1>F12 · Inflation, purchasing power and NPV consistency</h1></header>
+        <p><strong>Output.</strong> Calculate the same NPV using nominal cash flows and real cash flows, spot unit errors and test a separate price change. All figures are in million VND, and each flow arrives at year end, except the investment at day 0.</p>
+<h2 id="muc-f12-01-choosing-which-day-s-money-to-use"><span id="f12.01" class="heading-code" aria-hidden="true"></span>F12.01 · Choosing which day's money to use</h2>
+<p>A nominal figure is the amount of money recorded at the time of receipt or payment. A real figure in this exercise is purchasing power expressed in day 0 prices. If inflation is a steady 4% per year, an item at 100 in day 0 prices corresponds to 104 after one year and 108.16 after two years under the assumed price index. The price of paper or hired labour alone may change at a different rate. Separate general inflation from relative price changes. <a href="https://openstax.org/books/principles-finance/pages/7-4-applications-of-tvm-in-finance">OpenStax on real and nominal rates</a></p>
+<p>If the real rate is 6% and assumed inflation is 4%, the consistent nominal rate satisfies <code>(1 + r_nominal) = (1 + r_real)(1 + inflation)</code>. This gives 1.06 × 1.04 − 1 = 10.24%. Adding 6% + 4% is an approximation that drops the 0.24-point cross term. Choose a rate with the same period and the same way of expressing money, then keep it as the model's contract.</p>
+<h2 id="muc-f12-02-running-two-columns-and-comparing-results"><span id="f12.02" class="heading-code" aria-hidden="true"></span>F12.02 · Running two columns and comparing results</h2>
+<p>The materials fund can spend 180 now to receive net 100 per year for two years, measured in day 0 purchasing power. Apply a fixed 4% inflation to both net receipts in the example.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align:right">Day 0</th>
+<th style="text-align:right">Year 1</th>
+<th style="text-align:right">Year 2</th>
+<th style="text-align:right">Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real cash</td>
+<td style="text-align:right">−180</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">6%</td>
+</tr>
+<tr>
+<td>Nominal cash</td>
+<td style="text-align:right">−180</td>
+<td style="text-align:right">104</td>
+<td style="text-align:right">108.16</td>
+<td style="text-align:right">10.24%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both methods give an NPV of about 3.34. The inflation factor in the numerator exactly offsets the rate conversion in the denominator. If you take 104 and 108.16 and use 6%, NPV wrongly rises to about 14.38. If you take 100 and 100 discounted at 10.24%, NPV wrongly falls to about −7.00. Record the price unit, base date and source of the assumption for each line.</p>
+<h2 id="muc-f12-03-separating-a-cost-line-with-its-own-price-increase"><span id="f12.03" class="heading-code" aria-hidden="true"></span>F12.03 · Separating a cost line with its own price increase</h2>
+<p>In year 1, an option has nominal receipts of 150, fixed by contract. The cost of materials at day 0 prices is 50 and rises by its own 8% in year 1. The nominal flow is 150 − 54 = 96. If the model's nominal rate is still 10.24%, the present value is 96/1.1024 ≈ 87.08. Converting 96 into real money by dividing by 1.04 and then discounting at 6% gives the same result. Put the fixed price terms in the correct line, and avoid inflating them again with the general index. The cash schedule still uses the nominal amount payable on the due date.</p>
+<h3 id="muc-exercise-f12-e1-calculating-in-the-right-unit"><span id="f12-e1" class="heading-code" aria-hidden="true"></span>Exercise F12-E1 · Calculating in the right unit</h3>
+<p>A service pays 121 at the end of year 2 under a nominal contract. Inflation is 10% per year. Calculate the day 0 purchasing power and the present value if the real rate is 5%.</p>
+<details>
+<summary>Solution F12-E1</summary>
+<p>The day 0 purchasing power of the amount on the receipt date is 121/1.1² = 100. The present value at the real rate is 100/1.05² ≈ 90.70. Using the nominal rate 1.1 × 1.05 − 1 = 15.5% to discount 121 gives the same result.</p>
+</details>
+<h3 id="muc-exercise-f12-e2-the-rate-must-be-stated-clearly"><span id="f12-e2" class="heading-code" aria-hidden="true"></span>Exercise F12-E2 · The rate must be stated clearly</h3>
+<p>A table says &quot;12% per year&quot; and records cash flows in day 0 prices, but does not say which kind of rate. Write the question to ask and a quick cross-check.</p>
+<details>
+<summary>Solution F12-E2</summary>
+<p>Ask whether 12% is a real or nominal rate, which criterion it was chosen from, what inflation it is compared with and what period it uses. Then create a conversion column and check one line both ways. If the inputs use a nominal rate with real cash, convert the flows or the rate to a consistent model before reading NPV.</p>
+</details>
+<h3 id="muc-exercise-f12-e3-keeping-a-budget-in-actual-cash"><span id="f12-e3" class="heading-code" aria-hidden="true"></span>Exercise F12-E3 · Keeping a budget in actual cash</h3>
+<p>Rent is 50 at current prices and rises 8% at the next payment. The budget for that period has only 53 million VND nominal. Calculate the shortfall.</p>
+<details>
+<summary>Solution F12-E3</summary>
+<p>The nominal payment needed is 50 × 1.08 = 54, a shortfall of 1. The daily cash flow forecast uses 54. Real value and present value are useful when comparing options, but a payment milestone needs the full nominal amount under the contract.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="11-dong-tien-khi-ra-mat.html">Previous · F11 · Three-day cash flow and the cost of keeping a buffer</a><a href="13-co-cau-va-nut-that.html">Next · F13 · Product mix and the value of bottleneck time</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Applied Finance</footer>
+</body>
+</html>

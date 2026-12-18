@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W07 · Release, data migration and recovery · Web and Apps in Practice · Self-study library, English edition">
+  <title>W07 · Release, data migration and recovery · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/07-phuc-hoi-phat-hanh.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#w07.01">W07.01 · Identify the versions that coexist</a></li><li class="h2"><a href="#w07.02">W07.02 · Split the recovery budget</a></li><li class="h2"><a href="#w07.03">W07.03 · Read the evidence after a deploy</a></li><li class="h3"><a href="#w07-e1">Exercise W07-E1 · An old tab still sends data</a></li><li class="h3"><a href="#w07-e2">Exercise W07-E2 · Two recovery targets</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part III · Edition 2 · Stateful systems</p><h1>W07 · Release, data migration and recovery</h1></header>
+        <p>After this chapter, you can split a data change into compatible steps and write a recovery drill with stop conditions. The example is Sổ Tay moving a <code>title</code> field to <code>display_title</code>. <a href="https://martinfowler.com/bliki/ParallelChange.html">Martin Fowler, Parallel Change</a></p>
+<h2 id="muc-w07-01-identify-the-versions-that-coexist"><span id="w07.01" class="heading-code" aria-hidden="true"></span>W07.01 · Identify the versions that coexist</h2>
+<p>A tab may still have yesterday's code open. A request from the queue may carry the old format. A new server version may run alongside the old one during a deploy. Draw a matrix of old and new code, old and new data, old and new browsers. After each step, ask which read and write tasks must keep working.</p>
+<p>The example uses a database where the new field can be added as nullable in the first stage. While both fields exist, fix one source of truth at each stage. When copying in parallel, put both updates in the same transaction and measure rows whose two values differ.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Read</th>
+<th>Write</th>
+<th>Condition to move on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expand the schema</td>
+<td><code>title</code></td>
+<td>Old code writes <code>title</code></td>
+<td>Every old code version can still read and write</td>
+</tr>
+<tr>
+<td>Ship compatible code</td>
+<td><code>title</code></td>
+<td>The new version writes both columns</td>
+<td>Every old writing process has gone</td>
+</tr>
+<tr>
+<td>Backfill data</td>
+<td><code>title</code></td>
+<td>Dual write</td>
+<td>No empty values left, both fields reconciled</td>
+</tr>
+<tr>
+<td>Switch the read source</td>
+<td><code>display_title</code></td>
+<td>Dual write</td>
+<td>The new version reads correctly and a way back still exists</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td><code>display_title</code></td>
+<td>New column</td>
+<td>Old code and the old API contract are out of support under the policy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do not conclude that the number of old processes is 0 from a single signal. Check request versions, background processes, queued operations and the support period. Keep a compatible API path when you rename things internally, so old devices keep sending correct data. Rolling back to a version that writes the old column during the dual-write stage can make the new column drift again; recheck before switching reads.</p>
+<h2 id="muc-w07-02-split-the-recovery-budget"><span id="w07.02" class="heading-code" aria-hidden="true"></span>W07.02 · Split the recovery budget</h2>
+<p>A recovery target has two axes. <strong>RPO</strong> expresses how much data loss, measured in time, the plan accepts. <strong>RTO</strong> is the target time to restore usability. For example, in the drill, the team sets an RPO of 15 minutes and an RTO of 45 minutes. A backup is taken at 10:00, the fault is detected at 10:12, and restore into an isolated environment finishes at 10:38. If the last good data in the backup really is at 10:00, the potential loss window is 12 minutes. The span to 10:38 is 26 minutes counted from 10:12. Add the time for checks and for switching traffic back before you conclude the RTO was met.</p>
+<p>Having a backup does not prove you can restore it. Check row counts and sample IDs, reconcile owners, try opening a note with Vietnamese diacritics, try an update after the restore, and compare the state of the operation log. Isolate notification sending and other external effects in the test environment. Record the app version, schema version and backup time in the log so the drill can be repeated next time.</p>
+<h2 id="muc-w07-03-read-the-evidence-after-a-deploy"><span id="w07.03" class="heading-code" aria-hidden="true"></span>W07.03 · Read the evidence after a deploy</h2>
+<p>Track the save error rate, the number of resent requests, sync time, the 412 rate by client version, and the number of rows that differ between the two columns. Each metric has a source, a window and a trial threshold. Do not write private note content to the log. Use the operation ID, version, status and time span to trace a request.</p>
+<p>During the trial stage, set example thresholds on simulated data: pause the rollout if more than 5 out of 500 save requests fail outside the expected conflict group, or if any mismatched row appears in the reconciliation sample after switching reads. Record who decides, when they decide, and which actions can be reversed. Keep fixing the application separate from fixing the data, so nobody assumes a redeploy automatically returns the data to its old state.</p>
+<h3 id="muc-exercise-w07-e1-an-old-tab-still-sends-data"><span id="w07-e1" class="heading-code" aria-hidden="true"></span>Exercise W07-E1 · An old tab still sends data</h3>
+<p>After the new column has data, an old worker still writes <code>title</code> every night. Choose the stage to hold at and the signal to watch.</p>
+<details>
+<summary>Solution W07-E1</summary>
+<p>Keep reading from the old column. Upgrade the worker to the dual-write contract or replace it with a compatible process, and check the version log and scheduled jobs. Then rerun the backfill from the source of truth and reconcile the number of mismatched rows. When no single-column writers remain, you can try switching the read source for a small group.</p>
+</details>
+<h3 id="muc-exercise-w07-e2-two-recovery-targets"><span id="w07-e2" class="heading-code" aria-hidden="true"></span>Exercise W07-E2 · Two recovery targets</h3>
+<p>The fault starts at 09:58. The latest clean backup is up to 09:45. From detection to restoring notes takes 30 minutes, checking data takes 12 minutes, and bringing the service back takes 7 minutes. Assess against an RPO of 15 minutes and an RTO of 45 minutes.</p>
+<details>
+<summary>Solution W07-E2</summary>
+<p>The RPO is met, assuming the clean data ends at 09:45, because the gap to the fault is 13 minutes. The full RTO is 30 + 12 + 7 = 49 minutes, so it exceeds the target by 4 minutes from the stated measurement start. The next step is to time each check and identify what can be automated while still covering checks of permissions, data and the ability to save.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="06-thao-tac-lap.html">Previous · W06 · Resent operations, versions and conflicts</a><a href="08-lab-dong-bo.html">Next · W08 · Lab: checking an interrupted sync round</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

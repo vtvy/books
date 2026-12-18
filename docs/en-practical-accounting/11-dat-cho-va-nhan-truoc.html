@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="K11 · Bookings, advance receipts and end-of-round reconciliation · Practical Accounting · Self-study library, English edition">
+  <title>K11 · Bookings, advance receipts and end-of-round reconciliation · Practical Accounting</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Practical Accounting</a></nav><a class="lang-switch" href="../ke-toan-thuc-hanh/11-dat-cho-va-nhan-truoc.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#k11.01">K11.01 · Booking status creates different kinds of figures</a></li><li class="h2"><a href="#k11.02">K11.02 · Bridge to the bank statement</a></li><li class="h3"><a href="#k11-e1">Exercise K11-E1 · Lock four figures</a></li><li class="h3"><a href="#k11-e2">Exercise K11-E2 · Refund completed after the cut-off date</a></li><li class="h3"><a href="#k11-e3">Exercise K11-E3 · Refunding a service not yet delivered</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part V · Cross-disciplinary cases</p><h1>K11 · Bookings, advance receipts and end-of-round reconciliation</h1></header>
+        <p><strong>Output.</strong> From the data of <a href="../lo-trinh.html#tinh-huong-chung">the booking round at the Mộc library</a>, build a bridge between revenue, obligations and cash through the gateway. The unit is <strong>thousand VND</strong>. This is a hypothetical management-books exercise. It ignores taxes and assumes each booking has one performance obligation completed within one time slot.</p>
+<h2 id="muc-k11-01-booking-status-creates-different-kinds-of-figures"><span id="k11.01" class="heading-code" aria-hidden="true"></span>K11.01 · Booking status creates different kinds of figures</h2>
+<p>There are 20 bookings, each paid 60. In the same round, 5 bookings were cancelled and fully refunded, 12 bookings were served and 3 slots have not yet come. Total collected is 1,200. When the gateway confirms collection first, the exercise records an increase in the amount receivable from the gateway and an increase in advance receipts from customers. When the 5 refunds are complete, reduce both the receivable and the matching obligation by 300. When the 12 bookings are delivered, move 720 from advance receipts to revenue. The remaining advance receipts of 180 have not gone through a delivery event.</p>
+<p>The recognition date follows the terms and how the service is performed. This example uses completion of the time slot as the event, for simplicity. For files applying IFRS, look at performance obligations, transfer of services and how to measure progress when recognising over time. In practice, you need the right regime and evidence for the entity. <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/">IFRS Foundation on the timing of service revenue recognition</a></p>
+<h2 id="muc-k11-02-bridge-to-the-bank-statement"><span id="k11.02" class="heading-code" aria-hidden="true"></span>K11.02 · Bridge to the bank statement</h2>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Gateway reconciliation line</th>
+<th style="text-align:right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confirmed bookings paid</td>
+<td style="text-align:right">1,200</td>
+</tr>
+<tr>
+<td>Less refunded bookings</td>
+<td style="text-align:right">−300</td>
+</tr>
+<tr>
+<td>Less fees</td>
+<td style="text-align:right">−24</td>
+</tr>
+<tr>
+<td>Less withheld amount</td>
+<td style="text-align:right">−60</td>
+</tr>
+<tr>
+<td>Net payout</td>
+<td style="text-align:right">816</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fee of 24 is an expense under the exercise assumptions. The 60 withheld is still a receivable if there is support for the right to collect, the due date and collectability. Move it from the payment clearing account to a withheld sub-account for tracking. The 816 arrives on day 3 under the assumptions. Before the bank credit date, reconcile the payout order status and handle the amount in transit under the policy in use. The detailed bridge template is in <a href="09-doi-soat-kenh-thanh-toan.html">K09</a>.</p>
+<p>Once everything has arrived, and ignoring other transactions, the related increase in assets is 816 in the bank + 60 still receivable = 876. The increase in obligations and the result is 180 advance receipts + 720 revenue − 24 fees = 876. This is a check, because net cash flow differs from revenue. <a href="../tai-chinh-ung-dung/11-dong-tien-khi-ra-mat.html">F11</a> continues from the actual bank schedule.</p>
+<h3 id="muc-exercise-k11-e1-lock-four-figures"><span id="k11-e1" class="heading-code" aria-hidden="true"></span>Exercise K11-E1 · Lock four figures</h3>
+<p>Calculate revenue, remaining advance receipts, fees and the cash reaching the bank when the batch is received. Reconcile the total on each side.</p>
+<details>
+<summary>Solution K11-E1</summary>
+<p>Revenue 720, advance receipts 180, fees 24 and bank 816. Add the 60 receivable and the related total assets are 876. The obligations and result side is also 180 + 720 − 24 = 876. Check three independent codes: booking, collection/refund transaction and payout batch.</p>
+</details>
+<h3 id="muc-exercise-k11-e2-refund-completed-after-the-cut-off-date"><span id="k11-e2" class="heading-code" aria-hidden="true"></span>Exercise K11-E2 · Refund completed after the cut-off date</h3>
+<p>Suppose one of the five cancellations was approved before the cut-off but not yet refunded through the gateway. Choose the two events you must distinguish and calculate the amount the gateway holds compared with the main exercise, before payouts.</p>
+<details>
+<summary>Solution K11-E2</summary>
+<p>Distinguish refund approval from the actual refund payment. The gateway has not yet transferred the 60 refund, so the pre-payout amount is 60 higher, with everything else unchanged. In the obligations ledger, this item may need to be presented as a refund payable rather than an advance receipt expected to be served, depending on the policy. Revenue for the 12 completed bookings is still 720. Do not reduce the clearing balance as if the refund were complete when there is no document.</p>
+</details>
+<h3 id="muc-exercise-k11-e3-refunding-a-service-not-yet-delivered"><span id="k11-e3" class="heading-code" aria-hidden="true"></span>Exercise K11-E3 · Refunding a service not yet delivered</h3>
+<p>After the stated point, one of the three remaining bookings is refunded the full 60, paid from the bank with no extra fee. Calculate the change.</p>
+<details>
+<summary>Solution K11-E3</summary>
+<p>Bank cash falls by 60 and the advance-receipt obligation falls by 60, leaving 120. Revenue does not change because this booking was not delivered. If in practice the gateway advances the cash and then offsets it in a later batch, replace the direct bank decrease with the payment clearing movement that matches the documents.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="10-tuoi-no-va-uoc-tinh.html">Previous · K10 · Ageing, receivables quality and loss estimates</a><a href="12-dieu-chinh-co-dau-vet.html">Next · K12 · Adjusting entries and the trail after closing</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Practical Accounting</footer>
+</body>
+</html>

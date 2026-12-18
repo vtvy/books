@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W23 · Bài tổng hợp: chia tiền, giới hạn lời mời và báo cáo sự cố · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W23 · Bài tổng hợp: chia tiền, giới hạn lời mời và báo cáo sự cố · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav><a class="lang-switch" href="../en-web-and-apps/23-lab-dat-nhom.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-ho-so-tinh-nang">Hồ sơ tính năng</a></li><li class="h2"><a href="#muc-cach-nop-bai">Cách nộp bài</a></li><li class="h3"><a href="#w23-e1">Bài W23-E1 · Chia và hoàn</a></li><li class="h3"><a href="#w23-e2">Bài W23-E2 · Gửi năm lời mời</a></li><li class="h3"><a href="#w23-e3">Bài W23-E3 · Ảnh hưởng của sự cố</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVII · Bài tổng hợp cuối sách</p><h1>W23 · Bài tổng hợp: chia tiền, giới hạn lời mời và báo cáo sự cố</h1></header>
+        <p>Bài tổng hợp này dùng lại các chương W19, W20, W22 và W06 trên một tính năng mới của Thư viện Mộc: đặt phòng theo nhóm. Một người trả 100.000 đồng cho ba chỗ, rồi mời hai người bạn. Hệ thống phải chia phần tiền của từng người để hoàn đúng khi có người hủy, giới hạn việc gửi lời mời và có báo cáo khi xảy ra sự cố. Tự làm từng phần trước khi mở lời giải. Mọi dữ liệu là giả lập. <a href="https://sre.google/sre-book/postmortem-culture/">Google SRE, văn hóa báo cáo sau sự cố</a></p>
+<h2 id="muc-ho-so-tinh-nang">Hồ sơ tính năng</h2>
+<p>Phần tiền chia đều cho ba người theo mã thành viên tăng dần, dùng hàm chia số nguyên với phần dư lớn nhất ở chương W19. Kết quả được lưu vào từng dòng thành viên ngay khi thanh toán xong. Điểm cuối gửi lời mời dùng thùng token ở chương W20, sức chứa 3, nạp 1 token mỗi 20 giây cho mỗi tài khoản. Mục tiêu độ tin cậy là 99,9% yêu cầu đặt nhóm thành công mỗi 30 ngày, lưu lượng trung bình 50 yêu cầu mỗi phút.</p>
+<p>Sau phát hành, một lỗi làm 8% yêu cầu đặt nhóm trong 20 phút bị trừ tiền hai lần rồi báo lỗi. Hệ thống đã ghi nhận đúng một lượt đặt cho mỗi yêu cầu, nhưng cổng thanh toán nhận hai lệnh trừ tiền.</p>
+<h2 id="muc-cach-nop-bai">Cách nộp bài</h2>
+<p>Nộp ba phần. Phần một là bảng chia tiền và số hoàn khi một người hủy. Phần hai là dòng thời gian của các lời mời và phản hồi HTTP. Phần ba là báo cáo sau sự cố theo khung chương W22, có ảnh hưởng tính bằng số và hai việc cần làm có người phụ trách. Người kiểm đối chiếu từng con số với lời giải dưới đây.</p>
+<h3 id="muc-bai-w23-e1-chia-va-hoan"><span id="w23-e1" class="heading-code" aria-hidden="true"></span>Bài W23-E1 · Chia và hoàn</h3>
+<p>Chia 100.000 đồng cho ba thành viên M1, M2, M3. M2 hủy. Hoàn cho M2 bao nhiêu, và phần đã lưu của M1, M3 có đổi không?</p>
+<details>
+<summary>Lời giải W23-E1</summary>
+<p>Phần nguyên là 33.333 cho mỗi người, tổng 99.999. Đồng còn lại đi vào M1, mã nhỏ nhất. Kết quả là 33.334, 33.333 và 33.333. M2 được hoàn 33.333 đồng theo số đã lưu. Phần của M1 và M3 giữ nguyên, không chia lại.</p>
+</details>
+<h3 id="muc-bai-w23-e2-gui-nam-loi-moi"><span id="w23-e2" class="heading-code" aria-hidden="true"></span>Bài W23-E2 · Gửi năm lời mời</h3>
+<p>Một tài khoản gửi năm lời mời ở giây 0, rồi thêm một lời mời ở giây 30. Mỗi lần nhận phản hồi gì?</p>
+<details>
+<summary>Lời giải W23-E2</summary>
+<p>Ba lời mời đầu thành công. Hai lời mời tiếp nhận 429 với <code>Retry-After: 20</code>, vì cần 20 giây để nạp một token. Ở giây 30, thùng có 1,5 token nên lời mời thứ sáu thành công và còn 0,5 token.</p>
+</details>
+<h3 id="muc-bai-w23-e3-anh-huong-cua-su-co"><span id="w23-e3" class="heading-code" aria-hidden="true"></span>Bài W23-E3 · Ảnh hưởng của sự cố</h3>
+<p>Tính số yêu cầu lỗi, phần ngân sách lỗi đã dùng và nêu vì sao con số ấy chưa đủ mô tả mức nghiêm trọng.</p>
+<details>
+<summary>Lời giải W23-E3</summary>
+<p>Trong 20 phút có 1.000 yêu cầu. 8% là 80 yêu cầu lỗi. Ngân sách 30 ngày là 0,1% × 2.160.000 = 2.160 yêu cầu, nên sự cố dùng khoảng 3,7%. Con số này nhỏ, nhưng 80 khách bị trừ tiền hai lần. Báo cáo phải có danh sách giao dịch cần hoàn, tổng tiền hoàn và hạn hoàn. Thêm việc cần làm: gửi lệnh trừ tiền kèm mã thao tác duy nhất và lưu kết quả theo mã ấy, như ở chương W06, kèm người phụ trách và hạn.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="22-bao-cao-sau-su-co.html">Đọc trước · W22 · Báo cáo sau sự cố: dòng thời gian, ảnh hưởng và việc cần làm</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>

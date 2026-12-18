@@ -103,6 +103,36 @@
       "title": "F18 · Đưa chuỗi khoản góp về cùng một ngày",
       "group": "Phần XII · Thứ tự và thời điểm",
       "answers": 3
+    },
+    {
+      "id": "19-lich-tra-gop-lam-tron",
+      "title": "F19 · Lịch trả góp có làm tròn và kỳ cuối điều chỉnh",
+      "group": "Phần XIII · Gộp, tách và làm tròn",
+      "answers": 3
+    },
+    {
+      "id": "20-han-muc-va-phi-cam-ket",
+      "title": "F20 · Hạn mức thấu chi, phí cam kết và mép hạn mức",
+      "group": "Phần XIV · Ngưỡng và giới hạn",
+      "answers": 3
+    },
+    {
+      "id": "21-ban-giao-mo-hinh",
+      "title": "F21 · Bàn giao mô hình và phép kiểm độc lập",
+      "group": "Phần XV · Bàn giao và ủy quyền",
+      "answers": 3
+    },
+    {
+      "id": "22-khuyen-nghi-mot-trang",
+      "title": "F22 · Hoàn vốn, NPV và khuyến nghị một trang",
+      "group": "Phần XVI · Trình bày kết quả cho người quyết định",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-mo-phong-thu-hai",
+      "title": "F23 · Bài tổng hợp: giá trị dự án, lịch nợ và hạn mức",
+      "group": "Phần XVII · Bài tổng hợp cuối sách",
+      "answers": 3
     }
   ]
 }

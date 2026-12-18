@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W23 · Lab: splitting money, limiting invitations and reporting an incident · Web and Apps in Practice · Self-study library, English edition">
+  <title>W23 · Lab: splitting money, limiting invitations and reporting an incident · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/23-lab-dat-nhom.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-feature-brief">Feature brief</a></li><li class="h2"><a href="#muc-how-to-submit">How to submit</a></li><li class="h3"><a href="#w23-e1">Exercise W23-E1 · Split and refund</a></li><li class="h3"><a href="#w23-e2">Exercise W23-E2 · Sending five invitations</a></li><li class="h3"><a href="#w23-e3">Exercise W23-E3 · Impact of the incident</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XVII · End-of-book capstone</p><h1>W23 · Lab: splitting money, limiting invitations and reporting an incident</h1></header>
+        <p>This capstone exercise reuses chapters W19, W20, W22 and W06 on a new feature of the Mộc Library: group room booking. One person pays 100,000 VND for three places, then invites two friends. The system must split each person's share of the money so it can refund correctly when someone cancels, limit invitation sending and produce a report when an incident happens. Do each part yourself before opening the solutions. All data is simulated. <a href="https://sre.google/sre-book/postmortem-culture/">Google SRE, postmortem culture</a></p>
+<h2 id="muc-feature-brief">Feature brief</h2>
+<p>The money is split evenly across three people in ascending order of member ID, using the integer largest-remainder split from chapter W19. The result is stored on each member row as soon as payment completes. The invitation endpoint uses the token bucket from chapter W20, with capacity 3 and a refill of 1 token every 20 seconds per account. The reliability target is 99.9% successful group bookings every 30 days, with average traffic of 50 requests per minute.</p>
+<p>After release, a bug caused 8% of group booking requests over 20 minutes to be charged twice and then report an error. The system recorded exactly one booking per request, but the payment gateway received two charge commands.</p>
+<h2 id="muc-how-to-submit">How to submit</h2>
+<p>Submit three parts. Part one is the split table and the refund amount when one person cancels. Part two is the timeline of invitations and HTTP responses. Part three is a post-incident report using the chapter W22 template, with the impact in numbers and two action items with owners. The reviewer checks each number against the solutions below.</p>
+<h3 id="muc-exercise-w23-e1-split-and-refund"><span id="w23-e1" class="heading-code" aria-hidden="true"></span>Exercise W23-E1 · Split and refund</h3>
+<p>Split 100,000 VND across three members M1, M2 and M3. M2 cancels. How much is refunded to M2, and do the stored shares of M1 and M3 change?</p>
+<details>
+<summary>Solution W23-E1</summary>
+<p>The integer part is 33,333 for each person, totalling 99,999. The remaining VND goes to M1, the lowest ID. The result is 33,334, 33,333 and 33,333. M2 is refunded 33,333 VND from the stored figure. The shares of M1 and M3 stay the same and are not split again.</p>
+</details>
+<h3 id="muc-exercise-w23-e2-sending-five-invitations"><span id="w23-e2" class="heading-code" aria-hidden="true"></span>Exercise W23-E2 · Sending five invitations</h3>
+<p>An account sends five invitations at second 0, then one more at second 30. What response does each one get?</p>
+<details>
+<summary>Solution W23-E2</summary>
+<p>The first three invitations succeed. The next two get 429 with <code>Retry-After: 20</code>, because it takes 20 seconds to refill one token. At second 30, the bucket has 1.5 tokens, so the sixth invitation succeeds and 0.5 tokens remain.</p>
+</details>
+<h3 id="muc-exercise-w23-e3-impact-of-the-incident"><span id="w23-e3" class="heading-code" aria-hidden="true"></span>Exercise W23-E3 · Impact of the incident</h3>
+<p>Calculate the number of failed requests and the share of the error budget used, and explain why that figure is not enough to describe the severity.</p>
+<details>
+<summary>Solution W23-E3</summary>
+<p>In 20 minutes there are 1,000 requests. 8% is 80 failed requests. The 30-day budget is 0.1% × 2,160,000 = 2,160 requests, so the incident used about 3.7%. This figure is small, but 80 customers were charged twice. The report must include the list of transactions to refund, the total refund amount and the refund deadline. Add an action item: send each charge command with a unique operation ID and store the result under that ID, as in chapter W06, with an owner and a deadline.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="22-bao-cao-sau-su-co.html">Previous · W22 · Post-incident reports: timeline, impact and action items</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

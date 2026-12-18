@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W19 · Chia tiền theo tỷ lệ mà tổng vẫn khớp · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W19 · Chia tiền theo tỷ lệ mà tổng vẫn khớp · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav><a class="lang-switch" href="../en-web-and-apps/19-chia-tien-va-lam-tron.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-vi-sao-lam-tron-tung-phan-khong-cong-lai-du">Vì sao làm tròn từng phần không cộng lại đủ</a></li><li class="h2"><a href="#muc-chia-bang-so-nguyen-va-phan-du-lon-nhat">Chia bằng số nguyên và phần dư lớn nhất</a></li><li class="h3"><a href="#w19-e1">Bài W19-E1 · Chia theo tỷ lệ</a></li><li class="h3"><a href="#w19-e2">Bài W19-E2 · Trả lại một dòng</a></li><li class="h3"><a href="#w19-e3">Bài W19-E3 · Thứ tự trên màn hình</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XIII · Gộp, tách và làm tròn</p><h1>W19 · Chia tiền theo tỷ lệ mà tổng vẫn khớp</h1></header>
+        <p>Một đơn gộp có ba dòng hàng cùng giá. Cửa hàng giảm 20.000 đồng cho cả đơn và cần ghi phần giảm của từng dòng để sau này hoàn tiền đúng. Chia đều được 6.666,67 đồng mỗi dòng. Làm tròn từng dòng thành 6.667 đồng thì tổng là 20.001 đồng, giảm thừa một đồng so với lời hứa trên hóa đơn. Bài này giữ tiền ở dạng số nguyên đồng và chia sao cho tổng các phần luôn bằng tổng ban đầu. <a href="https://en.wikipedia.org/wiki/Largest_remainder_method">Phương pháp phần dư lớn nhất, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-vi-sao-lam-tron-tung-phan-khong-cong-lai-du">Vì sao làm tròn từng phần không cộng lại đủ</h2>
+<p>Mỗi lần làm tròn lệch tối đa nửa đồng. Ba lần làm tròn có thể cộng dồn lệch tới một đồng rưỡi, nên tổng sau làm tròn có thể thừa hoặc thiếu. Số thực dấu phẩy động không giải quyết được việc này. Nó còn thêm sai số nhỏ khi cộng nhiều lần. Hãy lưu tiền bằng số nguyên của đơn vị nhỏ nhất. Với đồng Việt Nam, đó là đồng. Với tiền có xu, đó là xu.</p>
+<p>Quy tắc trong bài gồm ba bước. Lấy phần nguyên của mỗi phần chia. Tính số đồng còn thiếu so với tổng. Phát từng đồng thiếu cho các dòng có phần dư lớn nhất. Khi phần dư bằng nhau, ưu tiên mã dòng nhỏ hơn. Mỗi dòng nhận thêm nhiều nhất một đồng, nên không dòng nào lệch quá một đồng so với phần chia chính xác.</p>
+<h2 id="muc-chia-bang-so-nguyen-va-phan-du-lon-nhat">Chia bằng số nguyên và phần dư lớn nhất</h2>
+<pre><code class="language-js">function allocate(total, weights) {
+  const sum = weights.reduce((a, w) =&gt; a + w, 0);
+  const shares = weights.map((w) =&gt; Math.floor((total * w) / sum));
+  const order = weights
+    .map((w, i) =&gt; ({ i, rest: (total * w) % sum }))
+    .sort((a, b) =&gt; b.rest - a.rest || a.i - b.i);
+  let left = total - shares.reduce((a, s) =&gt; a + s, 0);
+  for (const { i } of order) {
+    if (left === 0) break;
+    shares[i] += 1;
+    left -= 1;
+  }
+  return shares;
+}
+</code></pre>
+<p>Hàm nhận tổng không âm và các trọng số nguyên dương đã sắp theo mã dòng. Trọng số có thể là giá dòng hoặc số lượng. <code>allocate(20000, [1, 1, 1])</code> trả <code>[6667, 6667, 6666]</code>. Ba phần dư bằng nhau, nên hai dòng đầu nhận thêm một đồng. Phép nhân <code>total * w</code> phải nằm dưới <code>Number.MAX_SAFE_INTEGER</code>. Với số lớn hơn, dùng <code>BigInt</code> hoặc kiểu decimal ở cơ sở dữ liệu.</p>
+<p>Viết hai kiểm thử cho mọi đầu vào ngẫu nhiên. Tổng các phần bằng <code>total</code>. Mỗi phần lệch so với <code>total * w / sum</code> ít hơn một đồng. Sau khi chia, lưu kết quả vào từng dòng đơn. Các thao tác sau như hoàn tiền dùng số đã lưu và không chia lại.</p>
+<h3 id="muc-bai-w19-e1-chia-theo-ty-le"><span id="w19-e1" class="heading-code" aria-hidden="true"></span>Bài W19-E1 · Chia theo tỷ lệ</h3>
+<p>Chia 10.000 đồng cho ba dòng có giá theo tỷ lệ 7 : 5 : 3. Kết quả là gì?</p>
+<details>
+<summary>Lời giải W19-E1</summary>
+<p>Tổng trọng số là 15. Phần nguyên là 4.666, 3.333 và 2.000, cộng được 9.999. Phần dư lần lượt là 10, 5 và 0 trên 15. Đồng còn lại đi vào dòng đầu. Kết quả là 4.667, 3.333 và 2.000, tổng đúng 10.000.</p>
+</details>
+<h3 id="muc-bai-w19-e2-tra-lai-mot-dong"><span id="w19-e2" class="heading-code" aria-hidden="true"></span>Bài W19-E2 · Trả lại một dòng</h3>
+<p>Đơn đầu bài đã lưu phần giảm 6.667, 6.667 và 6.666. Mỗi dòng giá 50.000 đồng. Khách trả lại dòng thứ ba. Hoàn bao nhiêu tiền?</p>
+<details>
+<summary>Lời giải W19-E2</summary>
+<p>Khách đã trả 50.000 − 6.666 = 43.334 đồng cho dòng ấy, nên hoàn 43.334 đồng. Nếu chạy lại hàm trên đơn chỉ còn hai dòng, mỗi dòng nhận 10.000 đồng tiền giảm. Phần giảm đã ghi trên hai dòng còn giữ sẽ bị đổi, dù hai dòng ấy không có giao dịch nào mới.</p>
+</details>
+<h3 id="muc-bai-w19-e3-thu-tu-tren-man-hinh"><span id="w19-e3" class="heading-code" aria-hidden="true"></span>Bài W19-E3 · Thứ tự trên màn hình</h3>
+<p>Một lập trình viên truyền các dòng theo thứ tự đang hiển thị, và người dùng có thể kéo đổi thứ tự. Lỗi gì có thể xảy ra?</p>
+<details>
+<summary>Lời giải W19-E3</summary>
+<p>Khi phần dư bằng nhau, đồng lẻ đi theo vị trí trên màn hình. Cùng một đơn có thể được chia khác nhau ở hai lần tính, như ở máy khách và máy chủ. Sắp theo khóa ổn định như mã dòng trước khi chia, chỉ tính ở một nơi và lưu kết quả.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="18-phan-trang-bang-con-tro.html">Đọc trước · W18 · Phân trang khi danh sách đang thay đổi</a><a href="20-gioi-han-toc-do.html">Đọc tiếp · W20 · Giới hạn tốc độ bằng thùng token</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>

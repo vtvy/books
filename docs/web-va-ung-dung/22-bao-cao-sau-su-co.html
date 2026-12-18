@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W22 · Báo cáo sau sự cố: dòng thời gian, ảnh hưởng và việc cần làm · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W22 · Báo cáo sau sự cố: dòng thời gian, ảnh hưởng và việc cần làm · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav><a class="lang-switch" href="../en-web-and-apps/22-bao-cao-sau-su-co.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-dong-thoi-gian-tu-nguon-co-dau-gio">Dòng thời gian từ nguồn có dấu giờ</a></li><li class="h2"><a href="#muc-anh-huong-tinh-bang-so">Ảnh hưởng tính bằng số</a></li><li class="h3"><a href="#w22-e1">Bài W22-E1 · Viết việc cần làm</a></li><li class="h3"><a href="#w22-e2">Bài W22-E2 · Phát hiện sớm hơn</a></li><li class="h3"><a href="#w22-e3">Bài W22-E3 · Câu đổ lỗi</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVI · Trình bày kết quả cho người quyết định</p><h1>W22 · Báo cáo sau sự cố: dòng thời gian, ảnh hưởng và việc cần làm</h1></header>
+        <p>Sáng thứ Ba, trang đăng ký lớp học trả lỗi cho một phần người dùng trong 45 phút. Sự cố đã được khắc phục. Trưởng nhóm cần một báo cáo sau sự cố để quyết định có hoãn tính năng mới hay không. Báo cáo không nhằm tìm người có lỗi. Nó mô tả điều đã xảy ra, ảnh hưởng đo được, nguyên nhân góp phần và các việc sẽ làm, mỗi việc có người phụ trách và hạn. <a href="https://sre.google/sre-book/postmortem-culture/">Google SRE, văn hóa báo cáo sau sự cố</a></p>
+<h2 id="muc-dong-thoi-gian-tu-nguon-co-dau-gio">Dòng thời gian từ nguồn có dấu giờ</h2>
+<p>Lấy mốc từ nhật ký triển khai, biểu đồ lỗi và tin nhắn trực ca, ghi cùng một múi giờ. Lúc 10:00, bản phát hành mới thay đổi cấu hình kết nối cơ sở dữ liệu. Lúc 10:02, tỷ lệ lỗi tăng từ mức nền 0,1% lên khoảng 12%. Lúc 10:15, cảnh báo gửi tới người trực. Lúc 10:40, người trực quyết định quay lại bản trước. Lúc 10:47, tỷ lệ lỗi trở về mức nền. Khoảng 10:02 đến 10:15 là thời gian phát hiện. Khoảng 10:15 đến 10:47 là thời gian khắc phục. Hai khoảng ấy cần các biện pháp khác nhau.</p>
+<h2 id="muc-anh-huong-tinh-bang-so">Ảnh hưởng tính bằng số</h2>
+<p>Lưu lượng trung bình là 400 yêu cầu mỗi phút. Trong 45 phút có 18.000 yêu cầu. Ở tỷ lệ 12% có 2.160 yêu cầu lỗi. Mức nền chỉ tạo khoảng 18 lỗi, nên sự cố gây thêm khoảng 2.142 lỗi. Với mục tiêu 99,9% yêu cầu tốt mỗi 30 ngày, ngân sách lỗi của tháng là 0,1% × 17.280.000 = 17.280 yêu cầu. Ngân sách tính mọi yêu cầu lỗi, nên 45 phút sự cố dùng 2.160 / 17.280 = 12,5% ngân sách. Nêu thêm số người dùng bị ảnh hưởng nếu đếm được từ nhật ký. Ghi rõ số yêu cầu lỗi không bằng số người dùng, vì một người có thể thử lại nhiều lần.</p>
+<h3 id="muc-bai-w22-e1-viet-viec-can-lam"><span id="w22-e1" class="heading-code" aria-hidden="true"></span>Bài W22-E1 · Viết việc cần làm</h3>
+<p>Một dòng hành động ghi “cẩn thận hơn khi đổi cấu hình”. Viết lại thành hai việc có thể kiểm.</p>
+<details>
+<summary>Lời giải W22-E1</summary>
+<p>Thêm bước kiểm kết nối cơ sở dữ liệu vào bài kiểm sau triển khai, người phụ trách là nhóm nền tảng, hạn thứ Sáu. Hạ ngưỡng cảnh báo để báo khi tỷ lệ lỗi vượt 2% trong 3 phút, người phụ trách là người trực tuần này, hạn thứ Năm. Mỗi việc có kết quả kiểm được và một người nhận.</p>
+</details>
+<h3 id="muc-bai-w22-e2-phat-hien-som-hon"><span id="w22-e2" class="heading-code" aria-hidden="true"></span>Bài W22-E2 · Phát hiện sớm hơn</h3>
+<p>Nếu cảnh báo đến lúc 10:05 và mọi bước sau diễn ra nhanh như cũ, sự cố tốn bao nhiêu ngân sách lỗi?</p>
+<details>
+<summary>Lời giải W22-E2</summary>
+<p>Từ cảnh báo đến khi trở về mức nền mất 32 phút. Với cảnh báo lúc 10:05, sự cố kết thúc lúc 10:37 và kéo dài 35 phút. Số lỗi là 35 × 400 × 12% = 1.680, tức khoảng 9,7% ngân sách. Phát hiện sớm 10 phút tiết kiệm 480 yêu cầu lỗi.</p>
+</details>
+<h3 id="muc-bai-w22-e3-cau-do-loi"><span id="w22-e3" class="heading-code" aria-hidden="true"></span>Bài W22-E3 · Câu đổ lỗi</h3>
+<p>Sửa câu “Bạn H. triển khai sai cấu hình nên hệ thống sập”.</p>
+<details>
+<summary>Lời giải W22-E3</summary>
+<p>Bản phát hành lúc 10:00 chứa cấu hình kết nối sai. Quy trình phát hành chưa có bước kiểm kết nối, nên lỗi không bị chặn trước khi tới người dùng. Câu mới mô tả điều kiện hệ thống cho phép lỗi lọt qua và dẫn thẳng tới việc cần sửa.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="21-ban-giao-khoa-truy-cap.html">Đọc trước · W21 · Đổi khóa truy cập khi người phụ trách rời dự án</a><a href="23-lab-dat-nhom.html">Đọc tiếp · W23 · Bài tổng hợp: chia tiền, giới hạn lời mời và báo cáo sự cố</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>

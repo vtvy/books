@@ -1,4 +1,4 @@
-Sau chương này, bạn có thể chia một thay đổi dữ liệu thành các bước tương thích và viết một bài diễn tập phục hồi có điều kiện dừng. Ví dụ là Sổ Tay chuyển một trường `title` sang `display_title`.
+Sau chương này, bạn có thể chia một thay đổi dữ liệu thành các bước tương thích và viết một bài diễn tập phục hồi có điều kiện dừng. Ví dụ là Sổ Tay chuyển một trường `title` sang `display_title`. [Martin Fowler, Parallel Change](https://martinfowler.com/bliki/ParallelChange.html)
 
 ## W07.01 · Xác định các phiên bản cùng tồn tại
 

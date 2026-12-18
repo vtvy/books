@@ -1,4 +1,4 @@
-**Đầu ra.** Dựng bảng cầu nối từ ba đơn đến một khoản tiền về ngân hàng, nhận ra số đang nằm ở cổng và sửa một giao dịch bị ghi trùng. Số liệu minh họa tính bằng triệu đồng. Sổ quản trị áp dụng giả định bỏ qua thuế của Kho giấy Mây.
+**Đầu ra.** Dựng bảng cầu nối từ ba đơn đến một khoản tiền về ngân hàng, nhận ra số đang nằm ở cổng và sửa một giao dịch bị ghi trùng. Số liệu minh họa tính bằng triệu đồng. Sổ quản trị áp dụng giả định bỏ qua thuế của Kho giấy Mây. [Đối chiếu ngân hàng, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/Bank_reconciliation)
 
 ## K09.01 · Mở ba nguồn cùng lúc
 

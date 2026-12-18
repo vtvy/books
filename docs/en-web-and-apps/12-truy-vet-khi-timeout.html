@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W12 · Tracing timed-out requests and business outcomes · Web and Apps in Practice · Self-study library, English edition">
+  <title>W12 · Tracing timed-out requests and business outcomes · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/12-truy-vet-khi-timeout.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#w12.01">W12.01 · Use the right ID to ask the right question</a></li><li class="h2"><a href="#w12.02">W12.02 · Follow the commit path and the response path</a></li><li class="h2"><a href="#w12.03">W12.03 · Separate network metrics from business metrics</a></li><li class="h3"><a href="#w12-e1">Exercise W12-E1 · A time window with no evidence</a></li><li class="h3"><a href="#w12-e2">Exercise W12-E2 · A missing line</a></li><li class="h3"><a href="#w12-e3">Exercise W12-E3 · Rates at two layers</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part VI · Verification and decision-making</p><h1>W12 · Tracing timed-out requests and business outcomes</h1></header>
+        <p><strong>Output.</strong> Build a timeline from the gateway, the service and the worker. From it, determine which request timed out, which booking was written and which evidence is still missing. This lesson continues <a href="11-dat-cho-dung-cho.html">W11</a>.</p>
+<h2 id="muc-w12-01-use-the-right-id-to-ask-the-right-question"><span id="w12.01" class="heading-code" aria-hidden="true"></span>W12.01 · Use the right ID to ask the right question</h2>
+<p>The HTTP attempt ID answers &quot;which network request?&quot;. The business operation ID answers &quot;what is the customer asking to write?&quot;. The booking ID answers &quot;which record was created?&quot;. One operation (P1) can pass through two attempts with different traces and still create exactly one B17. A trace consists of spans describing each part of the processing. Trace and span IDs help join the relevant logs along the same path. If a worker processes later through a queue, carry the job ID and a suitable causal link. For two independent traces, join them with a designed ID or span links instead of forcing a shared ID. <a href="https://opentelemetry.io/docs/specs/otel/trace/data-model/">OpenTelemetry, trace data model</a> · <a href="https://opentelemetry.io/docs/specs/otel/logs/data-model/">OpenTelemetry, log data model</a></p>
+<p>Keep event time separate from the time the system recorded it. In this lesson, all timestamps have been aligned to the same clock. In a distributed system, compare clock skew and use durations measured in the same process or a parent–child relationship before placing timestamps next to each other. Use fake IDs in this lesson. In production, choose the level of detail and retention period, and do not put request bodies, tokens or user data into logs unless diagnosis needs them.</p>
+<h2 id="muc-w12-02-follow-the-commit-path-and-the-response-path"><span id="w12.02" class="heading-code" aria-hidden="true"></span>W12.02 · Follow the commit path and the response path</h2>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Offset from 10:00:00</th>
+<th>Source</th>
+<th>Trace / operation</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td>Gateway</td>
+<td>T1 / P1</td>
+<td>Receives request, response deadline 300 ms</td>
+</tr>
+<tr>
+<td>20 ms</td>
+<td>Service</td>
+<td>T1 / P1</td>
+<td>Starts transaction</td>
+</tr>
+<tr>
+<td>140 ms</td>
+<td>Database</td>
+<td>T1 / P1</td>
+<td>Commits B17 and the confirmation send</td>
+</tr>
+<tr>
+<td>300 ms</td>
+<td>Gateway</td>
+<td>T1 / P1</td>
+<td>Times out waiting for the result, returns 504</td>
+</tr>
+<tr>
+<td>500 ms</td>
+<td>Gateway</td>
+<td>T2 / P1</td>
+<td>User retries with the same ID</td>
+</tr>
+<tr>
+<td>550 ms</td>
+<td>Service</td>
+<td>T2 / P1</td>
+<td>Reads B17 from the stored result, returns 200</td>
+</tr>
+<tr>
+<td>900 ms</td>
+<td>Worker</td>
+<td>Job J17 for B17</td>
+<td>Confirms first email send</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 504 says the gateway did not receive a response in time in the simulated system; the commit line says the effect was written. The 900 ms mark belongs to a background job and does not directly explain why the T1 response did not arrive after commit. Check the window from 140 to 300; sources may include response-send logs, further processing time or transport errors. Then review the conditions for <a href="06-thao-tac-lap.html">retrying with the same ID</a>.</p>
+<h2 id="muc-w12-03-separate-network-metrics-from-business-metrics"><span id="w12.03" class="heading-code" aria-hidden="true"></span>W12.03 · Separate network metrics from business metrics</h2>
+<p>The network table counts two requests, one 504 and one 200. The per-operation booking table counts one successful booking. Use the per-request timeout rate to detect poor experience; use the per-operation final-status rate to assess the business. State clearly when the final status is unknown because logs or the business ledger are missing. Keep a timing matrix: before commit, after commit but before the response, resend, background processing. For each case, define the outcome as seen from three sides: the customer, the business ledger and the jobs emitted.</p>
+<h3 id="muc-exercise-w12-e1-a-time-window-with-no-evidence"><span id="w12-e1" class="heading-code" aria-hidden="true"></span>Exercise W12-E1 · A time window with no evidence</h3>
+<p>Which window must you check to diagnose T1? Can you conclude from the table that a slow worker caused the 504?</p>
+<details>
+<summary>Solution W12-E1</summary>
+<p>Check the post-commit path around 140–300 ms, and look at the response-write timestamp, processing time in the application, the connection or the gateway configuration. The worker sends email at 900 ms on the background path. There is no evidence that it sits on the T1 response path, so keep that claim as a hypothesis in case the configuration later shows a dependency.</p>
+</details>
+<h3 id="muc-exercise-w12-e2-a-missing-line"><span id="w12-e2" class="heading-code" aria-hidden="true"></span>Exercise W12-E2 · A missing line</h3>
+<p>Suppose the commit line is lost and T2 also returns 504. Can you conclude that no booking was made?</p>
+<details>
+<summary>Solution W12-E2</summary>
+<p>Not enough. Two timeouts are network observations. Check the booking ledger and the operation log with suitable permissions, and find P1 and its recorded status. If the system cannot confirm yet, report that it is being checked instead of creating a new request with a different ID. The check also needs to establish why the log is missing and which source is reliable enough for a conclusion.</p>
+</details>
+<h3 id="muc-exercise-w12-e3-rates-at-two-layers"><span id="w12-e3" class="heading-code" aria-hidden="true"></span>Exercise W12-E3 · Rates at two layers</h3>
+<p>Out of 500 operations, there are 540 network requests and 45 timeouts. After reconciliation, 475 operations have a success record, 20 failed and 5 are unknown. Compute the two metrics and explain the 5 unknown ones.</p>
+<details>
+<summary>Solution W12-E3</summary>
+<p>The network timeout rate is 45/540 ≈ 8.33%. The confirmed success rate across all operations is 475/500 = 95%. Also report 1% unknown. Among known operations, 475/495 ≈ 95.96%, which answers a different question. Keep the 5 unknown ones in the report, open a reconciliation ticket and update when evidence arrives.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="11-dat-cho-dung-cho.html">Previous · W11 · Concurrent booking and invariant checks</a><a href="13-mui-gio-va-ranh-gioi.html">Next · W13 · Local dates, time zones and booking boundaries</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

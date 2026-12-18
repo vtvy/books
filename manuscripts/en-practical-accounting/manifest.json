@@ -1,0 +1,138 @@
+{
+  "chapters": [
+    {
+      "id": "01-chung-tu",
+      "title": "From source documents to transactions",
+      "group": "Part I · Recording"
+    },
+    {
+      "id": "02-but-toan",
+      "title": "Debits, credits and subsidiary ledgers",
+      "group": "Part I · Recording"
+    },
+    {
+      "id": "03-doi-chieu",
+      "title": "Reconciliation and period-end close",
+      "group": "Part II · Reporting"
+    },
+    {
+      "id": "04-bao-cao",
+      "title": "Reading three statements from the same figures",
+      "group": "Part II · Reporting"
+    },
+    {
+      "id": "05-cat-ky-va-tra-hang",
+      "title": "K05 · Cut-off, delivery and returns",
+      "group": "Part III · Edition 2 · Control and closing",
+      "answers": 3
+    },
+    {
+      "id": "06-gia-von-ton-kho",
+      "title": "K06 · Cost of goods sold, batches and stock count differences",
+      "group": "Part III · Edition 2 · Control and closing",
+      "answers": 3
+    },
+    {
+      "id": "07-ho-so-khoa-so",
+      "title": "K07 · The closing file, receivables and payables, and reconciling three statements",
+      "group": "Part III · Edition 2 · Control and closing",
+      "answers": 3
+    },
+    {
+      "id": "08-lab-doi-chieu",
+      "title": "K08 · Capstone: from draft figures to the period-close file",
+      "group": "Part III · Edition 2 · Control and closing",
+      "answers": 3
+    },
+    {
+      "id": "09-doi-soat-kenh-thanh-toan",
+      "title": "K09 · Reconciling orders, payment gateway and bank",
+      "group": "Part IV · In-depth reference",
+      "answers": 3
+    },
+    {
+      "id": "10-tuoi-no-va-uoc-tinh",
+      "title": "K10 · Ageing, receivables quality and loss estimates",
+      "group": "Part IV · In-depth reference",
+      "answers": 3
+    },
+    {
+      "id": "11-dat-cho-va-nhan-truoc",
+      "title": "K11 · Bookings, advance receipts and end-of-round reconciliation",
+      "group": "Part V · Cross-disciplinary cases",
+      "answers": 3
+    },
+    {
+      "id": "12-dieu-chinh-co-dau-vet",
+      "title": "K12 · Adjusting entries and the trail after closing",
+      "group": "Part VI · Verification and decision-making",
+      "answers": 3
+    },
+    {
+      "id": "13-ngan-sach-linh-hoat",
+      "title": "K13 · Flexible budgets and the variance bridge",
+      "group": "Part VII · Variances and how to handle them",
+      "answers": 3
+    },
+    {
+      "id": "14-tai-san-va-khau-hao",
+      "title": "K14 · Asset cost, depreciation and disposal",
+      "group": "Part VIII · Process and practice",
+      "answers": 3
+    },
+    {
+      "id": "15-tra-truoc-don-tich-va-dao",
+      "title": "K15 · Prepaid expenses, accruals and reversing entries",
+      "group": "Part IX · Handling changed conditions",
+      "answers": 3
+    },
+    {
+      "id": "16-phan-bo-chi-phi-theo-hoat-dong",
+      "title": "K16 · Allocating overheads by activity",
+      "group": "Part X · Reading data and testing options",
+      "answers": 3
+    },
+    {
+      "id": "17-phan-bo-doanh-thu-goi-dich-vu",
+      "title": "K17 · Allocating service package revenue by obligation",
+      "group": "Part XI · Service quality and the limits of measurement",
+      "answers": 3
+    },
+    {
+      "id": "18-the-kho-fifo",
+      "title": "K18 · Tracing each cost layer on a FIFO stock card",
+      "group": "Part XII · Sequence and timing",
+      "answers": 3
+    },
+    {
+      "id": "19-can-tru-khoan-thu",
+      "title": "K19 · Applying one receipt to several invoices",
+      "group": "Part XIII · Combining, splitting and rounding",
+      "answers": 3
+    },
+    {
+      "id": "20-gia-tri-thuan-ton-kho",
+      "title": "K20 · Net realisable value and the allowance for inventory write-down",
+      "group": "Part XIV · Thresholds and limits",
+      "answers": 3
+    },
+    {
+      "id": "21-ban-giao-va-luu-tru",
+      "title": "K21 · Handing over accounting records and retention periods",
+      "group": "Part XV · Handover and delegation",
+      "answers": 3
+    },
+    {
+      "id": "22-luu-chuyen-tien-gian-tiep",
+      "title": "K22 · Indirect cash flow: from profit to cash",
+      "group": "Part XVI · Presenting results to decision-makers",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-khoa-so-quy",
+      "title": "K23 · Capstone: offsetting, allowances and cash flow",
+      "group": "Part XVII · Final capstone exercise",
+      "answers": 3
+    }
+  ]
+}

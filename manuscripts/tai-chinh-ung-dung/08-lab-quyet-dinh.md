@@ -1,4 +1,4 @@
-**Đầu ra.** Trình một phương án có giá trị và khả năng chi đúng ngày, với điều kiện xét lại. Mọi số là triệu đồng. Dùng [lịch tiền](05-von-luu-dong.md), [độ nhạy](06-thu-do-nhay.md) và [giới hạn nguồn lực](07-rang-buoc-va-no.md).
+**Đầu ra.** Trình một phương án có giá trị và khả năng chi đúng ngày, với điều kiện xét lại. Mọi số là triệu đồng. Dùng [lịch tiền](05-von-luu-dong.md), [độ nhạy](06-thu-do-nhay.md) và [giới hạn nguồn lực](07-rang-buoc-va-no.md). [Giá trị hiện tại ròng, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/Net_present_value)
 
 ## F08.01 · Hai đề xuất dùng cùng ngân sách
 

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W20 · Giới hạn tốc độ bằng thùng token · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W20 · Giới hạn tốc độ bằng thùng token · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav><a class="lang-switch" href="../en-web-and-apps/20-gioi-han-toc-do.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-thung-token-tinh-luoi">Thùng token tính lười</a></li><li class="h2"><a href="#muc-tra-loi-bang-http">Trả lời bằng HTTP</a></li><li class="h3"><a href="#w20-e1">Bài W20-E1 · Nghỉ lâu rồi gửi dồn</a></li><li class="h3"><a href="#w20-e2">Bài W20-E2 · Ba máy chủ</a></li><li class="h3"><a href="#w20-e3">Bài W20-E3 · Tính cả yêu cầu bị từ chối?</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XIV · Ngưỡng và giới hạn</p><h1>W20 · Giới hạn tốc độ bằng thùng token</h1></header>
+        <p>Một ứng dụng ghi chép cho phép đăng nhập bằng mã gửi qua email. Một kịch bản lỗi bấm gửi mã liên tục và làm đầy hộp thư của người dùng. Giới hạn tốc độ quy định mỗi tài khoản được gửi bao nhiêu yêu cầu trong một khoảng thời gian. Nó cũng phải báo cho máy khách lúc nào được thử lại. Bài này dùng thùng token, một cách cho phép dồn một ít yêu cầu nhưng giữ đúng tốc độ trung bình.</p>
+<h2 id="muc-thung-token-tinh-luoi">Thùng token tính lười</h2>
+<p>Thùng chứa tối đa 4 token. Token được nạp lại 0,5 token mỗi giây, tức một token mỗi hai giây. Mỗi yêu cầu lấy một token. Hết token thì từ chối. Thay vì chạy bộ đếm nền, mã chỉ tính lượng token cần nạp khi có yêu cầu đến.</p>
+<pre><code class="language-js">class TokenBucket {
+  constructor(capacity, perSecond) {
+    this.capacity = capacity;
+    this.rate = perSecond;
+    this.tokens = capacity;
+    this.last = 0;
+  }
+  take(now) {
+    const refill = (now - this.last) * this.rate;
+    this.tokens = Math.min(this.capacity, this.tokens + refill);
+    this.last = now;
+    if (this.tokens &gt;= 1) {
+      this.tokens -= 1;
+      return { ok: true };
+    }
+    return { ok: false, retryAfter: Math.ceil((1 - this.tokens) / this.rate) };
+  }
+}
+</code></pre>
+<p><code>now</code> tính bằng giây, lấy từ đồng hồ đơn điệu của máy chủ. Đồng hồ hệ thống có thể bị chỉnh lùi. Sáu yêu cầu ở giây 0 cho bốn lần thành công và hai lần bị từ chối. Ở giây 3, thùng có 1,5 token nên cho qua một yêu cầu và còn 0,5. Ở giây 4, thùng vừa đủ 1 token và một yêu cầu đến lấy token ấy, còn 0. Hai yêu cầu ở giây 5 thấy 0,5 token nên đều bị từ chối, mỗi lần kèm thời gian chờ một giây.</p>
+<h2 id="muc-tra-loi-bang-http">Trả lời bằng HTTP</h2>
+<p>Khi từ chối, trả mã 429 Too Many Requests kèm header <code>Retry-After</code> tính bằng giây. Máy khách đọc header và chờ, không thử lại ngay. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429">MDN về mã 429</a> Chọn khóa giới hạn theo đối tượng cần bảo vệ. Ví dụ, gửi mã đăng nhập dùng khóa theo địa chỉ email, còn API đọc dùng khóa theo tài khoản. Ghi nhật ký số lần từ chối theo khóa để phát hiện cả lạm dụng lẫn giới hạn đặt quá chặt.</p>
+<h3 id="muc-bai-w20-e1-nghi-lau-roi-gui-don"><span id="w20-e1" class="heading-code" aria-hidden="true"></span>Bài W20-E1 · Nghỉ lâu rồi gửi dồn</h3>
+<p>Bắt đầu với thùng đầy. Bốn yêu cầu ở giây 0 dùng hết token. Ở giây 10 có năm yêu cầu liền nhau. Bao nhiêu yêu cầu thành công?</p>
+<details>
+<summary>Lời giải W20-E1</summary>
+<p>Mười giây nạp 5 token nhưng thùng chỉ chứa 4. Bốn yêu cầu đầu thành công. Yêu cầu thứ năm bị từ chối với <code>Retry-After: 2</code>. Sức chứa giới hạn số yêu cầu dồn, còn tốc độ nạp giới hạn số yêu cầu trung bình.</p>
+</details>
+<h3 id="muc-bai-w20-e2-ba-may-chu"><span id="w20-e2" class="heading-code" aria-hidden="true"></span>Bài W20-E2 · Ba máy chủ</h3>
+<p>Ứng dụng chạy ba bản sau bộ cân bằng tải. Mỗi bản giữ thùng riêng trong bộ nhớ với các tham số trên. Một tài khoản thực sự gửi được bao nhiêu yêu cầu dồn?</p>
+<details>
+<summary>Lời giải W20-E2</summary>
+<p>Có thể lên tới 12 nếu yêu cầu chia đều cho ba bản. Tốc độ trung bình cũng tăng gấp ba. Có thể lưu trạng thái thùng ở một kho chung và cập nhật bằng một thao tác nguyên tử, hoặc chia tham số cho số bản và chấp nhận sai lệch khi bộ cân bằng tải phân phối lệch.</p>
+</details>
+<h3 id="muc-bai-w20-e3-tinh-ca-yeu-cau-bi-tu-choi"><span id="w20-e3" class="heading-code" aria-hidden="true"></span>Bài W20-E3 · Tính cả yêu cầu bị từ chối?</h3>
+<p>Một bạn đề xuất trừ token cả khi yêu cầu bị từ chối, để phạt máy khách gửi quá nhanh. Có ảnh hưởng gì?</p>
+<details>
+<summary>Lời giải W20-E3</summary>
+<p>Máy khách gửi lại liên tục sẽ luôn giữ thùng ở mức âm hoặc bằng 0 và không bao giờ được phục vụ. Hành vi này có thể phù hợp với kẻ dò mật khẩu nhưng làm khó người dùng có ứng dụng lỗi. Nếu chọn cách ấy, đặt giới hạn dưới cho số token và ghi rõ trong tài liệu API.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="19-chia-tien-va-lam-tron.html">Đọc trước · W19 · Chia tiền theo tỷ lệ mà tổng vẫn khớp</a><a href="21-ban-giao-khoa-truy-cap.html">Đọc tiếp · W21 · Đổi khóa truy cập khi người phụ trách rời dự án</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>

@@ -7,3 +7,5 @@ Nếu cần ôn mô hình mạng, frontend, backend và SQL, dùng [Bách khoa l
 **Bài cuối.** Đưa bản web tĩnh lên một địa chỉ đọc được. Giao cho một người tạo, lọc và xóa ghi chú. Quan sát thao tác họ thực hiện, ghi một lỗi và bổ sung một ca kiểm thử cho lỗi đó.
 
 **Bản 2.** Sau khi bản một thiết bị chạy được, đọc [W05 về mất mạng](05-ghi-khi-mat-mang.md), [W06 về gửi lại và xung đột](06-thao-tac-lap.md) và [W07 về phát hành và phục hồi](07-phuc-hoi-phat-hanh.md). Mỗi chương có bộ trạng thái để kiểm và lời giải để đối chiếu.
+
+**Bản 3.** Các chương W09–W22 đi qua phân trang, bộ nhớ đệm, đặt chỗ đồng thời, múi giờ, phân quyền, outbox, chỉ mục, mục tiêu độ tin cậy, chia tiền, giới hạn tốc độ, bàn giao khóa truy cập và báo cáo sau sự cố. Kết thúc bằng [bài tổng hợp đặt nhóm](23-lab-dat-nhom.md). Với bài tổng hợp này, cuốn sách hoàn tất lộ trình đã đặt ra.

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F07 · Resource limits and debt service capacity · Applied Finance · Self-study library, English edition">
+  <title>F07 · Resource limits and debt service capacity · Applied Finance</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Applied Finance</a></nav><a class="lang-switch" href="../tai-chinh-ung-dung/07-rang-buoc-va-no.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#f07.01">F07.01 · The combination matters more than individual rank</a></li><li class="h2"><a href="#f07.02">F07.02 · Building the debt schedule from actual cash</a></li><li class="h2"><a href="#f07.03">F07.03 · Writing a conditional decision</a></li><li class="h3"><a href="#f07-e1">Exercise F07-E1 · The combination loses its advantage</a></li><li class="h3"><a href="#f07-e2">Exercise F07-E2 · A fee deducted on receipt</a></li><li class="h3"><a href="#f07-e3">Exercise F07-E3 · A small receipt arrives early</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part III · Edition 2 · Financial models</p><h1>F07 · Resource limits and debt service capacity</h1></header>
+        <p>After this chapter, you can choose a set of options within a budget, read a debt repayment schedule by period and present the conditions for review. All figures are assumed, in million VND. <a href="https://en.wikipedia.org/wiki/Debt_service_coverage_ratio">Debt service coverage ratio, English Wikipedia</a></p>
+<h2 id="muc-f07-01-the-combination-matters-more-than-individual-rank"><span id="f07.01" class="heading-code" aria-hidden="true"></span>F07.01 · The combination matters more than individual rank</h2>
+<p>There is an investment budget of 40. Three options are independent and cannot be split: A needs 25, NPV 8. B needs 20, NPV 7. C needs 20, NPV 6. Choosing mechanically by the largest single NPV takes A and then leaves no budget to add anything else. List the feasible sets: none, A, B, C, B+C. The NPV of B+C is 13, the largest in the set. This assumes cash flows add up when the options run together. If B and C compete for the same operating hours, you must recalculate the combination's cash flows and its feasibility.</p>
+<p>Besides capital, put limits on staff, capacity, reserve cash and time in the same table. A set with good expected value but without cash on the exact date the capital is needed may have to change scale or be phased. For mutually exclusive options, calculate on the same assumptions about time, residual value and relevant costs.</p>
+<h2 id="muc-f07-02-building-the-debt-schedule-from-actual-cash"><span id="f07.02" class="heading-code" aria-hidden="true"></span>F07.02 · Building the debt schedule from actual cash</h2>
+<p>An assumed loan of 18, interest 1% per month on the opening balance, equal principal repayments of 6 per month for three months. No fees in the base exercise.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Month</th>
+<th style="text-align:right">Opening balance</th>
+<th style="text-align:right">Principal</th>
+<th style="text-align:right">Interest</th>
+<th style="text-align:right">Total payment</th>
+<th style="text-align:right">Closing balance</th>
+<th style="text-align:right">Cash available for debt service</th>
+<th style="text-align:right">Coverage ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0.18</td>
+<td style="text-align:right">6.18</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">1.13</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0.12</td>
+<td style="text-align:right">6.12</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0.98</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0.06</td>
+<td style="text-align:right">6.06</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">1.49</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here the coverage ratio is cash available for debt service divided by principal and interest due in the same period. A contract may define the numerator, fees and measurement period differently. The three-month measure is 22 / 18.36 ≈ 1.20. Month 2 is still below 1, which shows you need to follow the cash schedule and the buffer. If you keep the surplus after month 1, the surplus of 0.82 can cover the 0.12 shortfall in month 2. That depends on the receipt schedule and on whether the cash is set aside for another item.</p>
+<h2 id="muc-f07-03-writing-a-conditional-decision"><span id="f07.03" class="heading-code" aria-hidden="true"></span>F07.03 · Writing a conditional decision</h2>
+<p>The decision memo fits on one page: the objective, options compared, dated assumptions, NPV, maximum cash requirement, constraints, the bad scenario and the conditions for review. For example, choose B+C from the table above when machine hours and weekly cash meet the requirements. Postpone if a supplier changes the payment schedule so that cash falls below the buffer. Review milestones must be observable, with an owner and an update rule.</p>
+<h3 id="muc-exercise-f07-e1-the-combination-loses-its-advantage"><span id="f07-e1" class="heading-code" aria-hidden="true"></span>Exercise F07-E1 · The combination loses its advantage</h3>
+<p>If B+C compete for shifts so that the combined NPV falls by 6, which set has the highest value?</p>
+<details>
+<summary>Solution F07-E1</summary>
+<p>B+C falls to 13 − 6 = 7. A has an NPV of 8, higher than B at 7 and C at 6. Choose A on the value criterion, provided A meets the cash and operating constraints. The B+C combination ties with A when the reduction equals 5.</p>
+</details>
+<h3 id="muc-exercise-f07-e2-a-fee-deducted-on-receipt"><span id="f07-e2" class="heading-code" aria-hidden="true"></span>Exercise F07-E2 · A fee deducted on receipt</h3>
+<p>Keep the given debt schedule; a fee of 0.36 is deducted at disbursement. Calculate the cash received and the total difference between payments and receipts.</p>
+<details>
+<summary>Solution F07-E2</summary>
+<p>Cash received is 17.64. Total payments are 18.36. The difference is 0.72, made up of 0.36 interest and 0.36 fee. To compare the effective rate, discount the three payments 6.18, 6.12, 6.06 back to exactly 17.64 at time 0, then convert the rate to the period you need to compare. Dividing 0.72 by the cash received gives only the ratio of the cash difference over the whole schedule, with principal repaid in instalments.</p>
+</details>
+<h3 id="muc-exercise-f07-e3-a-small-receipt-arrives-early"><span id="f07-e3" class="heading-code" aria-hidden="true"></span>Exercise F07-E3 · A small receipt arrives early</h3>
+<p>In month 1, cash available for debt service is 7, but only 5.5 arrives before the due date. Free cash at the start of the month is 0.4. Calculate the shortfall on the payment date.</p>
+<details>
+<summary>Solution F07-E3</summary>
+<p>There is 5.9 on the payment date, about 0.28 below the obligation of 6.18. The month end may be enough, but the obligation is assessed by date. The cash schedule needs to place the remaining 1.5 on its actual arrival date and test an option that adds at least 0.28 before the due date.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="06-thu-do-nhay.html">Previous · F06 · Incremental cash flows and sensitivity analysis</a><a href="08-lab-quyet-dinh.html">Next · F08 · Capstone: deciding by value and cash schedule</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Applied Finance</footer>
+</body>
+</html>

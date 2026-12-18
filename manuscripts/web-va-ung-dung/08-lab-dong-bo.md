@@ -1,4 +1,4 @@
-**Đầu ra.** Viết một bảng dấu vết đủ để một người khác lặp ca lỗi. Bắt đầu từ thiết kế trong [W05](05-ghi-khi-mat-mang.md), [W06](06-thao-tac-lap.md) và [W07](07-phuc-hoi-phat-hanh.md).
+**Đầu ra.** Viết một bảng dấu vết đủ để một người khác lặp ca lỗi. Bắt đầu từ thiết kế trong [W05](05-ghi-khi-mat-mang.md), [W06](06-thao-tac-lap.md) và [W07](07-phuc-hoi-phat-hanh.md). [MDN, IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
 
 ## W08.01 · Dữ liệu ban đầu và hợp đồng
 

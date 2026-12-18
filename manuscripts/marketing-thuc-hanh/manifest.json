@@ -103,6 +103,36 @@
       "title": "M18 · Quy kết đăng ký theo thời điểm tiếp xúc",
       "group": "Phần XII · Thứ tự và thời điểm",
       "answers": 3
+    },
+    {
+      "id": "19-nguoi-dung-duy-nhat",
+      "title": "M19 · Đếm người dùng duy nhất qua tuần và kênh",
+      "group": "Phần XIII · Gộp, tách và làm tròn",
+      "answers": 3
+    },
+    {
+      "id": "20-gioi-han-tan-suat",
+      "title": "M20 · Giới hạn tần suất theo giá trị biên",
+      "group": "Phần XIV · Ngưỡng và giới hạn",
+      "answers": 3
+    },
+    {
+      "id": "21-brief-va-nghiem-thu",
+      "title": "M21 · Brief sáng tạo và tiêu chí nghiệm thu đo được",
+      "group": "Phần XV · Bàn giao và ủy quyền",
+      "answers": 3
+    },
+    {
+      "id": "22-bao-cao-thu-nghiem-cho-lanh-dao",
+      "title": "M22 · Báo cáo thử nghiệm bằng ước lượng và khoảng",
+      "group": "Phần XVI · Trình bày kết quả cho người quyết định",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-bao-cao-chien-dich-quy",
+      "title": "M23 · Bài tổng hợp: báo cáo chiến dịch quý",
+      "group": "Phần XVII · Bài tổng hợp cuối sách",
+      "answers": 3
     }
   ]
 }

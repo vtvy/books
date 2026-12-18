@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interface, accessibility and forms · Web and Apps in Practice · Self-study library, English edition">
+  <title>Interface, accessibility and forms · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/01-giao-dien.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-start-from-the-reader-s-two-actions">Start from the reader&#x27;s two actions</a></li><li class="h3"><a href="#muc-create-the-html-skeleton">Create the HTML skeleton</a></li><li class="h3"><a href="#muc-check-yourself">Check yourself</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part I · The browser</p><h1>Interface, accessibility and forms</h1></header>
+        <h2 id="muc-start-from-the-reader-s-two-actions">Start from the reader's two actions</h2>
+<p>People open the app to remember a task and to find a task they wrote down. So the first page has a form at the top and a list below it. The save button works with a mouse, touch and the keyboard. Note titles still make sense when assistive technology reads the list aloud. Write two scenarios before you choose a UI library: &quot;Open the page, write Tưới cây (Water the plants) and save&quot; and &quot;Search for the word cây (plants), read the note again&quot;.</p>
+<h3 id="muc-create-the-html-skeleton">Create the HTML skeleton</h3>
+<p>Put the snippet below in <code>index.html</code>, and complete the HTML skeleton with <code>lang=&quot;vi&quot;</code>, UTF-8 and a viewport. The page title appears on the tab, and the <code>h1</code> names the screen.</p>
+<pre><code class="language-html">&lt;main&gt;
+  &lt;h1&gt;Sổ Tay&lt;/h1&gt;
+  &lt;form id=&quot;ghi-chu&quot;&gt;
+    &lt;label for=&quot;tieu-de&quot;&gt;Tiêu đề&lt;/label&gt;
+    &lt;input id=&quot;tieu-de&quot; name=&quot;title&quot; required maxlength=&quot;80&quot;&gt;
+    &lt;label for=&quot;noi-dung&quot;&gt;Nội dung&lt;/label&gt;
+    &lt;textarea id=&quot;noi-dung&quot; name=&quot;body&quot; maxlength=&quot;1000&quot;&gt;&lt;/textarea&gt;
+    &lt;button type=&quot;submit&quot;&gt;Lưu ghi chú&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p id=&quot;trang-thai&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;section aria-labelledby=&quot;danh-sach&quot;&gt;
+    &lt;h2 id=&quot;danh-sach&quot;&gt;Ghi chú của bạn&lt;/h2&gt;
+    &lt;ul id=&quot;ket-qua&quot;&gt;&lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;
+</code></pre>
+<p>The field names are for the data, and the labels are for the reader. Clicking the text &quot;Tiêu đề&quot; (Title) moves the cursor into the matching field. The browser blocks an empty title and reports the error at the field. When a save succeeds, a short message in the status region tells everyone, including screen reader users, that the action is complete.</p>
+<p>The CSS can start with <code>main { max-width: 42rem; margin-inline: auto; padding: 1rem; }</code> and <code>form { display: grid; gap: .6rem; }</code>. Open the page at a width of 320 px, zoom text to 200%, and Tab from the address bar into the form. If the focus indicator is hard to see, set <code>:focus-visible { outline: 3px solid currentColor; outline-offset: .2rem; }</code>.</p>
+<h3 id="muc-check-yourself">Check yourself</h3>
+<p>Try pressing Save with the title empty, Tab to the button, then go back with Shift + Tab. Click a label with the mouse to check the link between label and field. Record the focus order and any errors you hit. A pass means the order title field, body field, save button matches the reading order. The web has built-in input validation in the browser. The data chapter repeats these constraints on the server to keep the data consistent.</p>
+<p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms">MDN on HTML forms</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility">MDN on accessibility</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="02-trang-thai.html">Next · JavaScript, state and local data</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

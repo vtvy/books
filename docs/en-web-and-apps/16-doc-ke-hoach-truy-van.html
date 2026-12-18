@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W16 · Reading query plans and choosing indexes · Web and Apps in Practice · Self-study library, English edition">
+  <title>W16 · Reading query plans and choosing indexes · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/16-doc-ke-hoach-truy-van.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#w16.01">W16.01 · State the read path clearly</a></li><li class="h2"><a href="#w16.02">W16.02 · Compare plans against a sample with the same result</a></li><li class="h2"><a href="#w16.03">W16.03 · Measure instead of just seeing the word SEARCH</a></li><li class="h3"><a href="#w16-e1">Exercise W16-E1 · Omitting the secondary column</a></li><li class="h3"><a href="#w16-e2">Exercise W16-E2 · Adding a column to display</a></li><li class="h3"><a href="#w16-e3">Exercise W16-E3 · Check the end bound and the scope</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part X · Reading data and checking options</p><h1>W16 · Reading query plans and choosing indexes</h1></header>
+        <p><strong>Output.</strong> Run a query on simulated data, compare results before and after adding an index, then explain which cost changed. This lesson uses SQLite and the list screen from <a href="09-phan-trang-va-con-tro.html">W09</a>.</p>
+<h2 id="muc-w16-01-state-the-read-path-clearly"><span id="w16.01" class="heading-code" aria-hidden="true"></span>W16.01 · State the read path clearly</h2>
+<p>Branch A's list needs slots in a time range, sorted by start time and slot ID. The start bound is included and the end bound is excluded, as in <a href="13-mui-gio-va-ranh-gioi.html">W13</a>. Times in the database are instants normalised to integers. The branch ID in the query comes from the server's verified scope.</p>
+<pre><code class="language-sql">CREATE TABLE slot (
+    slot_id TEXT PRIMARY KEY NOT NULL,
+    branch_id TEXT NOT NULL,
+    starts_at INTEGER NOT NULL,
+    capacity INTEGER NOT NULL
+);
+
+SELECT slot_id, starts_at
+FROM slot
+WHERE branch_id = :branch
+  AND starts_at &gt;= :start
+  AND starts_at &lt; :end
+ORDER BY starts_at, slot_id
+LIMIT :page_size;
+</code></pre>
+<p>With larger data, project only the fields the list needs. If the page must open details, keep the permission decision and the returned content of the detail flow separate. Fewer columns let an index cover the read path, but you must measure both the real query and the writes.</p>
+<h2 id="muc-w16-02-compare-plans-against-a-sample-with-the-same-result"><span id="w16.02" class="heading-code" aria-hidden="true"></span>W16.02 · Compare plans against a sample with the same result</h2>
+<p>Put <code>EXPLAIN QUERY PLAN</code> before the SELECT. At first, with the simulated table lacking a suitable index, SQLite may report <code>SCAN slot</code> and a sort step using a temporary B-tree for ORDER BY. Then create an index:</p>
+<pre><code class="language-sql">CREATE INDEX slot_branch_start_id
+    ON slot (branch_id, starts_at, slot_id);
+</code></pre>
+<p>The first column matches the equality condition on branch. Within a branch, the order of the next two columns matches the time range and the query's sort order. With the two columns returned in this lesson, the plan can use a covering index and does not need to open table rows. How plans are described and chosen can change with version, statistics and data. Read the meaning; do not write an application that depends on a fixed description string. <a href="https://www.sqlite.org/eqp.html">SQLite on EXPLAIN QUERY PLAN</a> · <a href="https://www.sqlite.org/queryplanner.html">SQLite on multi-column indexes</a></p>
+<h2 id="muc-w16-03-measure-instead-of-just-seeing-the-word-search"><span id="w16.03" class="heading-code" aria-hidden="true"></span>W16.03 · Measure instead of just seeing the word SEARCH</h2>
+<p>Keep the same dataset and the inputs for the first page, the end of the range, and branches with few and many slots. Compare the ID lists, the timings and the write load. Run several times, because the first run may read from disk and later runs use the cache. Also check index size and data load time. A small table may in practice be faster to scan. Keep an index only if it helps a necessary read path at an acceptable operating cost.</p>
+<h3 id="muc-exercise-w16-e1-omitting-the-secondary-column"><span id="w16-e1" class="heading-code" aria-hidden="true"></span>Exercise W16-E1 · Omitting the secondary column</h3>
+<p>Within one branch, two slots are both at instant 150. The screen sorts only by instant. What must you fix so the result has a stable order?</p>
+<details>
+<summary>Solution W16-E1</summary>
+<p>Add the tie-breaker key <code>slot_id</code> to ORDER BY. When using a cursor, carry the pair <code>(starts_at, slot_id)</code> to continue. Test that two slots with the same time crossing the page boundary are neither skipped nor repeated.</p>
+</details>
+<h3 id="muc-exercise-w16-e2-adding-a-column-to-display"><span id="w16-e2" class="heading-code" aria-hidden="true"></span>Exercise W16-E2 · Adding a column to display</h3>
+<p>The page now also needs <code>capacity</code>, which is not in the index. Should you drop the index because it is no longer covering?</p>
+<details>
+<summary>Solution W16-E2</summary>
+<p>SQLite can still use the index to find and sort, then open the table to fetch <code>capacity</code>. Look at the plan and measure. You can try adding the column to the end of the index if the read path is heavy and the benefit significant; an extra column costs space and write work. Keep the permission constraints and the results identical in both versions.</p>
+</details>
+<h3 id="muc-exercise-w16-e3-check-the-end-bound-and-the-scope"><span id="w16-e3" class="heading-code" aria-hidden="true"></span>Exercise W16-E3 · Check the end bound and the scope</h3>
+<p>Branch A has slots at 100, 150 and 200; branch B has one slot at 150. Read A in <code>[100, 200)</code>. How many rows does the result have?</p>
+<details>
+<summary>Solution W16-E3</summary>
+<p>Two A rows, at 100 and 150. The A slot at 200 is excluded by the end bound, and B is excluded because it is out of scope. Run the same test set before and after the index. A faster query that adds the B row or takes 200 is still wrong for the business.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="15-gui-thong-bao-tu-outbox.html">Previous · W15 · Outbox, retries and handling overdue jobs</a><a href="17-slo-va-ngan-sach-loi.html">Next · W17 · Reliability targets and error budgets</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

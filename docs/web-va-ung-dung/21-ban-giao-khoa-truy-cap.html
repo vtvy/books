@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W21 · Đổi khóa truy cập khi người phụ trách rời dự án · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W21 · Đổi khóa truy cập khi người phụ trách rời dự án · Thực hành web và ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav><a class="lang-switch" href="../en-web-and-apps/21-ban-giao-khoa-truy-cap.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-lap-danh-muc-truoc-khi-doi">Lập danh mục trước khi đổi</a></li><li class="h2"><a href="#muc-thoi-gian-chong-lan">Thời gian chồng lấn</a></li><li class="h3"><a href="#w21-e1">Bài W21-E1 · Thu hồi sớm</a></li><li class="h3"><a href="#w21-e2">Bài W21-E2 · Người dùng thứ tư</a></li><li class="h3"><a href="#w21-e3">Bài W21-E3 · Token cá nhân trong CI</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XV · Bàn giao và ủy quyền</p><h1>W21 · Đổi khóa truy cập khi người phụ trách rời dự án</h1></header>
+        <p>Người phụ trách tích hợp email sắp rời dự án vào ngày 15. Khóa API của dịch vụ gửi email đang nằm trong ba thành phần: máy chủ web, tác vụ gửi thông báo và công cụ báo cáo. Nhóm cần đổi khóa trước ngày ấy mà không làm gián đoạn việc gửi thư. Đổi khóa an toàn cần một khoảng chồng lấn: khóa mới được dùng trước, khóa cũ chỉ bị thu hồi khi có bằng chứng không còn ai dùng. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP, quản lý bí mật</a></p>
+<h2 id="muc-lap-danh-muc-truoc-khi-doi">Lập danh mục trước khi đổi</h2>
+<p>Mỗi bí mật có một dòng trong danh mục: tên, nơi lưu, các thành phần dùng, người chịu trách nhiệm, quyền và ngày hết hạn. Người chịu trách nhiệm phải là một nhóm hoặc vai trò, không phải một cá nhân sắp nghỉ. Nếu nhà cung cấp cho phép, tạo khóa mới với quyền hẹp nhất đủ dùng, chẳng hạn chỉ gửi thư mà không quản lý tài khoản.</p>
+<p>Thứ tự gồm năm bước. Tạo khóa mới K2. Cập nhật K2 vào kho bí mật. Triển khai lại từng thành phần để đọc K2. Theo dõi nhật ký của nhà cung cấp cho đến khi K1 không còn được dùng trong một khoảng quan sát đã thống nhất. Thu hồi K1. Nếu nhà cung cấp ghi nhật ký theo khóa, truy vấn có thể như sau:</p>
+<pre><code class="language-sql">SELECT key_id, client_ip, user_agent, count(*) AS uses, max(used_at) AS last_used
+FROM provider_key_usage
+WHERE key_id = 'K1' AND used_at &gt;= now() - interval '24 hours'
+GROUP BY key_id, client_ip, user_agent
+ORDER BY last_used DESC
+</code></pre>
+<h2 id="muc-thoi-gian-chong-lan">Thời gian chồng lấn</h2>
+<p>Giả sử máy chủ web được triển khai lại lúc 09:00 ngày 12, tác vụ thông báo lúc 14:00 và công cụ báo cáo chỉ chạy một lần mỗi đêm lúc 02:00. Công cụ báo cáo chưa đọc K2 cho đến lần chạy 02:00 ngày 13. Khoảng quan sát 24 giờ bắt đầu sau lần chạy ấy và kết thúc lúc 02:00 ngày 14, sớm hơn ngày người phụ trách nghỉ. Nhóm vẫn còn một ngày dự phòng nếu phát hiện thêm nơi dùng K1.</p>
+<h3 id="muc-bai-w21-e1-thu-hoi-som"><span id="w21-e1" class="heading-code" aria-hidden="true"></span>Bài W21-E1 · Thu hồi sớm</h3>
+<p>Một bạn thu hồi K1 lúc 15:00 ngày 12 vì máy chủ web và tác vụ thông báo đã dùng K2. Chuyện gì xảy ra?</p>
+<details>
+<summary>Lời giải W21-E1</summary>
+<p>Lần chạy 02:00 ngày 13 của công cụ báo cáo vẫn dùng K1 và bị từ chối. Lỗi chỉ lộ ra vào ban đêm. Danh mục phải ghi lịch chạy của mọi thành phần, và khoảng quan sát phải bao trùm ít nhất một chu kỳ của thành phần chạy thưa nhất.</p>
+</details>
+<h3 id="muc-bai-w21-e2-nguoi-dung-thu-tu"><span id="w21-e2" class="heading-code" aria-hidden="true"></span>Bài W21-E2 · Người dùng thứ tư</h3>
+<p>Sau 02:00 ngày 13, nhật ký vẫn có 6 lần dùng K1 mỗi giờ từ một địa chỉ IP không có trong danh mục. Làm gì tiếp?</p>
+<details>
+<summary>Lời giải W21-E2</summary>
+<p>Chưa thu hồi K1. Tìm nguồn của địa chỉ IP và user agent: một môi trường thử, một máy cá nhân hay một bên lạ. Nếu đó là kẻ lạ dùng khóa bị lộ, thu hồi ngay và chấp nhận gián đoạn có kiểm soát. Nếu là thành phần nội bộ bị bỏ sót, bổ sung vào danh mục và chuyển nó sang K2.</p>
+</details>
+<h3 id="muc-bai-w21-e3-token-ca-nhan-trong-ci"><span id="w21-e3" class="heading-code" aria-hidden="true"></span>Bài W21-E3 · Token cá nhân trong CI</h3>
+<p>Pipeline CI đẩy bản phát hành bằng token cá nhân của người sắp nghỉ. Đổi thế nào?</p>
+<details>
+<summary>Lời giải W21-E3</summary>
+<p>Tạo một danh tính máy hoặc tài khoản dịch vụ thuộc nhóm, chỉ cấp quyền cần cho việc phát hành. Cập nhật CI, chạy thử một lần phát hành, rồi thu hồi token cá nhân. Nếu khóa tài khoản người nghỉ trước khi đổi, pipeline sẽ dừng ở lần phát hành kế tiếp.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="20-gioi-han-toc-do.html">Đọc trước · W20 · Giới hạn tốc độ bằng thùng token</a><a href="22-bao-cao-sau-su-co.html">Đọc tiếp · W22 · Báo cáo sau sự cố: dòng thời gian, ảnh hưởng và việc cần làm</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Thực hành web và ứng dụng</footer>
+</body>
+</html>

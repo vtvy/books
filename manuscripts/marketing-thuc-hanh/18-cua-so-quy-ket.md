@@ -1,4 +1,4 @@
-Một người đọc bản tin, sau đó nhấp một bài giới thiệu và đăng ký lớp. Báo cáo của hai kênh đều nhận công. Để làm một bảng tổng hợp có thể đối chiếu với sổ đăng ký, nhóm cần quy định đơn vị đếm, khoảng nhìn lại và cách chia công khi có nhiều lần tiếp xúc. Mỗi lựa chọn sẽ thay đổi ý nghĩa của cột kết quả.
+Một người đọc bản tin, sau đó nhấp một bài giới thiệu và đăng ký lớp. Báo cáo của hai kênh đều nhận công. Để làm một bảng tổng hợp có thể đối chiếu với sổ đăng ký, nhóm cần quy định đơn vị đếm, khoảng nhìn lại và cách chia công khi có nhiều lần tiếp xúc. Mỗi lựa chọn sẽ thay đổi ý nghĩa của cột kết quả. [Quy kết trong marketing, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/Attribution_(marketing))
 
 ## Tính tay từ bốn hồ sơ
 

@@ -1,4 +1,4 @@
-**Đầu ra.** Lập bảng tiền từng ngày cho [đợt đặt chỗ ở thư viện Mộc](../lo-trinh.html#tinh-huong-chung) và so hai cách giữ mức đệm. Số liệu giả định, đơn vị **nghìn đồng**. Bài dùng số dư ngân hàng sẵn chi, với mức đệm 200.
+**Đầu ra.** Lập bảng tiền từng ngày cho [đợt đặt chỗ ở thư viện Mộc](../lo-trinh.html#tinh-huong-chung) và so hai cách giữ mức đệm. Số liệu giả định, đơn vị **nghìn đồng**. Bài dùng số dư ngân hàng sẵn chi, với mức đệm 200. [Dự báo dòng tiền, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/Cash_flow_forecasting)
 
 ## F11.01 · Nhận đúng loại bằng chứng
 

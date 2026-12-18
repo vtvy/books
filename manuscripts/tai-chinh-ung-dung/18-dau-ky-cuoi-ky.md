@@ -1,4 +1,4 @@
-Một nhóm muốn có tiền thay thiết bị ở cuối quý thứ ba. Mỗi quý nhóm dành 10 triệu đồng. Hai lịch cùng góp 30 triệu nhưng số tiền có mặt lúc mua thiết bị phụ thuộc vào từng ngày góp. Dùng mô hình lãi kép 2% mỗi quý, giữ nguyên suốt bài, tiền lãi nhập gốc, bỏ qua phí và thuế. Đây là giả định để tập dựng lịch dòng tiền.
+Một nhóm muốn có tiền thay thiết bị ở cuối quý thứ ba. Mỗi quý nhóm dành 10 triệu đồng. Hai lịch cùng góp 30 triệu nhưng số tiền có mặt lúc mua thiết bị phụ thuộc vào từng ngày góp. Dùng mô hình lãi kép 2% mỗi quý, giữ nguyên suốt bài, tiền lãi nhập gốc, bỏ qua phí và thuế. Đây là giả định để tập dựng lịch dòng tiền. [Chuỗi tiền đều, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/Annuity)
 
 ## Vẽ trục trước khi dùng công thức
 

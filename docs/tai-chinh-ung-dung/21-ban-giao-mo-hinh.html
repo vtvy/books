@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F21 · Bàn giao mô hình và phép kiểm độc lập · Tài chính ứng dụng · Thư viện sách tiếng Việt">
+  <title>F21 · Bàn giao mô hình và phép kiểm độc lập · Tài chính ứng dụng</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Tài chính ứng dụng</a></nav><a class="lang-switch" href="../en-applied-finance/21-ban-giao-mo-hinh.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-phep-kiem-chung-nguon-khong-bat-duoc-loi">Phép kiểm chung nguồn không bắt được lỗi</a></li><li class="h2"><a href="#muc-goi-ban-giao">Gói bàn giao</a></li><li class="h3"><a href="#f21-e1">Bài F21-E1 · Kết quả mẫu</a></li><li class="h3"><a href="#f21-e2">Bài F21-E2 · Kiểm dấu</a></li><li class="h3"><a href="#f21-e3">Bài F21-E3 · Giả định không có nguồn</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XV · Bàn giao và ủy quyền</p><h1>F21 · Bàn giao mô hình và phép kiểm độc lập</h1></header>
+        <p>Một mô hình doanh thu ba tháng được bàn giao cho người mới. Mô hình có dòng kiểm “tổng theo tháng bằng tổng theo sản phẩm”, và dòng ấy đang báo khớp. Dù vậy, một con số đã bị nhập cứng đè lên công thức. Bài này lập các phép kiểm độc lập để người nhận tự tin dùng mô hình. Đơn vị là nghìn đồng. <a href="https://en.wikipedia.org/wiki/Financial_modeling">Mô hình tài chính, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-phep-kiem-chung-nguon-khong-bat-duoc-loi">Phép kiểm chung nguồn không bắt được lỗi</h2>
+<p>Sản phẩm P1 bán 100, 120 và 140 đơn vị, giá 50. Sản phẩm P2 bán 80, 80 và 90 đơn vị, giá 70. Doanh thu P1 là 5.000, 6.000 và 7.000. Doanh thu P2 là 5.600, 5.600 và 6.300. Tổng ba tháng là 35.500.</p>
+<p>Sau đó, số lượng P2 tháng 3 được sửa thành 100. Ô doanh thu tương ứng lẽ ra thành 7.000. Người lập trước đã gõ tay 6.300 vào ô ấy, nên nó không đổi. Dòng kiểm cộng theo hàng và theo cột vẫn khớp, vì cả hai cách đều cộng cùng những ô doanh thu. Một phép kiểm đi đường khác thì phát hiện được: tổng số lượng P2 là 260, nhân giá 70 được 18.200. Doanh thu P2 trên mô hình chỉ là 17.500. Chênh lệch 700 chỉ ra ô nhập cứng.</p>
+<h2 id="muc-goi-ban-giao">Gói bàn giao</h2>
+<p>Gói bàn giao gồm ba phần. Phần thứ nhất là trang giả định: mỗi giả định có nguồn, ngày cập nhật và người chịu trách nhiệm. Phần thứ hai là danh sách ô nhập cứng có chủ đích, ngoài danh sách ấy mọi ô tính toán phải là công thức. Phần thứ ba là các phép kiểm độc lập và một bộ kết quả mẫu. Người nhận đổi một giả định đã biết trước kết quả, chẳng hạn tăng giá P1 thêm 10%, rồi so với số dự kiến.</p>
+<h3 id="muc-bai-f21-e1-ket-qua-mau"><span id="f21-e1" class="heading-code" aria-hidden="true"></span>Bài F21-E1 · Kết quả mẫu</h3>
+<p>Sau khi sửa ô nhập cứng, tăng giá P1 lên 55. Tổng doanh thu ba tháng phải là bao nhiêu?</p>
+<details>
+<summary>Lời giải F21-E1</summary>
+<p>P1 có 360 đơn vị × 55 = 19.800. P2 có 260 đơn vị × 70 = 18.200. Tổng 38.000. Nếu mô hình cho số khác, tìm ô chưa đọc giá từ trang giả định.</p>
+</details>
+<h3 id="muc-bai-f21-e2-kiem-dau"><span id="f21-e2" class="heading-code" aria-hidden="true"></span>Bài F21-E2 · Kiểm dấu</h3>
+<p>Một phép kiểm khác yêu cầu doanh thu không giảm khi giá tăng và số lượng giữ nguyên. Vì sao phép kiểm này hữu ích dù không cho con số cụ thể?</p>
+<details>
+<summary>Lời giải F21-E2</summary>
+<p>Nó bắt được lỗi dấu hoặc tham chiếu sai mà không cần tính trước. Ví dụ, một công thức trừ nhầm giá sẽ làm doanh thu giảm khi giá tăng. Phép kiểm dấu bổ sung, không thay thế, cho kết quả mẫu.</p>
+</details>
+<h3 id="muc-bai-f21-e3-gia-dinh-khong-co-nguon"><span id="f21-e3" class="heading-code" aria-hidden="true"></span>Bài F21-E3 · Giả định không có nguồn</h3>
+<p>Trang giả định ghi “P2 tăng 12% mỗi tháng từ tháng 4”, không có nguồn. Người nhận nên làm gì trước khi dùng mô hình cho kế hoạch quý sau?</p>
+<details>
+<summary>Lời giải F21-E3</summary>
+<p>Đánh dấu giả định chưa có nguồn, hỏi người lập trước về căn cứ và tính độ nhạy: với 0%, 6% và 12%, doanh thu quý sau thay đổi bao nhiêu. Nếu quyết định không đổi trong khoảng ấy, giả định ít quan trọng. Nếu quyết định đổi, cần nguồn trước khi trình.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="20-han-muc-va-phi-cam-ket.html">Đọc trước · F20 · Hạn mức thấu chi, phí cam kết và mép hạn mức</a><a href="22-khuyen-nghi-mot-trang.html">Đọc tiếp · F22 · Hoàn vốn, NPV và khuyến nghị một trang</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Tài chính ứng dụng</footer>
+</body>
+</html>

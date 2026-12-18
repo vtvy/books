@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F15 · Foreign currency, offsetting receipts and the payment schedule · Applied Finance · Self-study library, English edition">
+  <title>F15 · Foreign currency, offsetting receipts and the payment schedule · Applied Finance</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Applied Finance</a></nav><a class="lang-switch" href="../tai-chinh-ung-dung/15-ngoai-te-va-lich-thanh-toan.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#f15.01">F15.01 · Offsetting foreign currency flows when both the currency and the timing match</a></li><li class="h2"><a href="#f15.02">F15.02 · Running three scenarios with the same assumptions</a></li><li class="h2"><a href="#f15.03">F15.03 · When the receipt is late or the invoice changes</a></li><li class="h3"><a href="#f15-e1">Exercise F15-E1 · Finding the break-even exchange rate</a></li><li class="h3"><a href="#f15-e2">Exercise F15-E2 · Receiving one day late</a></li><li class="h3"><a href="#f15-e3">Exercise F15-E3 · A higher fee</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IX · Handling changed conditions</p><h1>F15 · Foreign currency, offsetting receipts and the payment schedule</h1></header>
+        <p><strong>Output.</strong> Build a schedule by currency, calculate three conversion scenarios and show the remaining risk when the exchange rate is partly fixed. All exchange rates, fees and schedules below are assumed for the exercise. The exercise compares cash flows, separate from the accounting treatment of exchange rates and real transaction terms.</p>
+<h2 id="muc-f15-01-offsetting-foreign-currency-flows-when-both-the-currency-and-the-timing-match"><span id="f15.01" class="heading-code" aria-hidden="true"></span>F15.01 · Offsetting foreign currency flows when both the currency and the timing match</h2>
+<p>The workshop must pay 4,000 USD; on the same day it expects to receive a certain 1,500 USD before the payment time and may use this amount. The amount still to buy is 2,500 USD. The schedule must keep both gross amounts and the net amount, to show what happens if the receipt is late, restricted or arrives after the cut-off time. A receipt can offset price risk in many cases, but it does not by itself cover the liquidity need on the day. See <a href="05-von-luu-dong.html">F05 on the working capital schedule</a>.</p>
+<h2 id="muc-f15-02-running-three-scenarios-with-the-same-assumptions"><span id="f15.02" class="heading-code" aria-hidden="true"></span>F15.02 · Running three scenarios with the same assumptions</h2>
+<p>Compare buying the full 2,500 USD at the rate on the payment date with an assumed option that has locked in 1,000 USD forward at 25,300 VND/USD, with the remaining 1,500 bought at the rate on the payment date. A fixed fee of 0.15 million applies on the settlement date. Ignore other spreads and assume the contract is delivered in full and on time. A forward contract is a commitment under its terms, so check delivery obligations, fees, collateral, and the ability to cancel or change the date before putting it in a real model. <a href="https://data.bis.org/help/glossary?item=Outright+forwards">BIS, definition of an outright forward foreign exchange contract</a></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Assumed rate on payment date, VND/USD</th>
+<th style="text-align:right">Buy all on payment date, million VND</th>
+<th style="text-align:right">Partly fixed plus fee, million VND</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24,500</td>
+<td style="text-align:right">61.25</td>
+<td style="text-align:right">62.20</td>
+</tr>
+<tr>
+<td>25,000</td>
+<td style="text-align:right">62.50</td>
+<td style="text-align:right">62.95</td>
+</tr>
+<tr>
+<td>26,500</td>
+<td style="text-align:right">66.25</td>
+<td style="text-align:right">65.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>The partly fixed option narrows the gap between the two ends of the scenarios from 5.00 to 3.00 million. In the low-rate scenario it costs more. The two options are equal when the spot rate is 25,450 VND/USD under this assumption. Compare risk tolerance and daily cash flows; the break-even rate is only a threshold calculated from the two cost structures.</p>
+<h2 id="muc-f15-03-when-the-receipt-is-late-or-the-invoice-changes"><span id="f15.03" class="heading-code" aria-hidden="true"></span>F15.03 · When the receipt is late or the invoice changes</h2>
+<p>If the 1,500 USD arrives the next day, the payment date still needs the full 4,000 USD. Even with 1,000 fixed, the amount not yet available that day is 3,000, instead of 1,500 in the base schedule. Plan a cash reserve and the date you can buy. If the invoice is cancelled, check whether the locked commitment must still be performed and how to handle the resulting foreign currency. Put the milestones in one table by currency, timing and certainty, then test scenarios as in <a href="10-gia-tri-ky-vong-va-rui-ro.html">F10</a>.</p>
+<h3 id="muc-exercise-f15-e1-finding-the-break-even-exchange-rate"><span id="f15-e1" class="heading-code" aria-hidden="true"></span>Exercise F15-E1 · Finding the break-even exchange rate</h3>
+<p>Let the rate on the payment date be <code>s</code>. Write the break-even equation between the two options, including exactly the assumed fee.</p>
+<details>
+<summary>Solution F15-E1</summary>
+<p>In Vietnamese dong, <code>2,500s = 1,000×25,300 + 1,500s + 150,000</code>. So <code>1,000s = 25,450,000</code>, which is 25,450 VND/USD. If the fee falls on a different date, you must also consider timing or present value, depending on the question.</p>
+</details>
+<h3 id="muc-exercise-f15-e2-receiving-one-day-late"><span id="f15-e2" class="heading-code" aria-hidden="true"></span>Exercise F15-E2 · Receiving one day late</h3>
+<p>The rate on the payment date is 26,500. 1,000 is fixed and the 1,500 receipt has not arrived. Calculate the cash to arrange on the payment date under the fee assumption in the exercise.</p>
+<details>
+<summary>Solution F15-E2</summary>
+<p>You must buy 3,000 at the payment-date rate: 79.50 million. Add 25.30 for the fixed portion and 0.15 for the fee, a total of 104.95 million on the day. The 1,500 USD arriving the next day is a separate flow. If you will sell that currency back, record a transaction at the rate on the receipt date; do not subtract it at the previous day's rate.</p>
+</details>
+<h3 id="muc-exercise-f15-e3-a-higher-fee"><span id="f15-e3" class="heading-code" aria-hidden="true"></span>Exercise F15-E3 · A higher fee</h3>
+<p>If the fee changes to 0.30 million and the 25,300 rate for 1,000 USD stays, what is the new break-even rate?</p>
+<details>
+<summary>Solution F15-E3</summary>
+<p>Add 300,000 to 25,300,000 and divide by 1,000 to get 25,600 VND/USD. The high-rate scenario still reduces sensitivity on the fixed portion, but you must remove the old fee when updating the model and record the fee payment date exactly as in the contract.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="14-thue-hay-mua.html">Previous · F14 · Lease or buy: present value and payment schedule</a><a href="16-chiet-khau-thanh-toan-som.html">Next · F16 · Early payment discounts and the price of paying late</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Applied Finance</footer>
+</body>
+</html>

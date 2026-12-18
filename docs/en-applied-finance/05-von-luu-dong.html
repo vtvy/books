@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F05 · Working capital and the rolling cash schedule · Applied Finance · Self-study library, English edition">
+  <title>F05 · Working capital and the rolling cash schedule · Applied Finance</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Applied Finance</a></nav><a class="lang-switch" href="../tai-chinh-ung-dung/05-von-luu-dong.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#f05.01">F05.01 · Where cash gets held up</a></li><li class="h2"><a href="#f05.02">F05.02 · Building the schedule item by item</a></li><li class="h2"><a href="#f05.03">F05.03 · Checking the low point within the week</a></li><li class="h3"><a href="#f05-e1">Exercise F05-E1 · A delayed collection schedule</a></li><li class="h3"><a href="#f05-e2">Exercise F05-E2 · How much faster collection is worth</a></li><li class="h3"><a href="#f05-e3">Exercise F05-E3 · Restricted cash</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part III · Edition 2 · Financial models</p><h1>F05 · Working capital and the rolling cash schedule</h1></header>
+        <p>After this chapter, you can explain why a change in the collection period drains cash even when sales stay the same, and build a 13-week cash schedule with a stated basis. The notebook-binding workshop uses million VND and made-up data.</p>
+<h2 id="muc-f05-01-where-cash-gets-held-up"><span id="f05.01" class="heading-code" aria-hidden="true"></span>F05.01 · Where cash gets held up</h2>
+<p>Paper is bought before production. Finished goods wait for delivery. After delivery, the customer may still have a payment term. Supplier credit extends the time before cash goes out. The cash conversion cycle is usually estimated as days inventory plus days receivables minus days payables.</p>
+<p>With a 365-day year, use average inventory / annual cost of goods sold to estimate days inventory. Use average receivables / credit sales to estimate days receivables. Use average trade payables / credit purchases to estimate days payables; if you use cost of goods sold instead because credit purchases are missing, mark it as an approximation. The numerator and denominator must have the same scope. For seasonal data, use several averaging points or read each batch and each debt directly. <a href="https://openstax.org/books/principles-finance-2e/pages/19-1-what-is-working-capital">OpenStax, working capital and the cash conversion cycle</a></p>
+<p>An example scaled to be easy to read: inventory 15, cost of goods sold 365; receivables 12, credit sales 438; payables 8, credit purchases 292. The three estimates are 15, 10 and 10 days. The cycle is about 15 days. This series helps you ask whether to check inventory or debts first. The detailed schedule still needs actual payment dates, because several large items can fall due on the same day.</p>
+<h2 id="muc-f05-02-building-the-schedule-item-by-item"><span id="f05.02" class="heading-code" aria-hidden="true"></span>F05.02 · Building the schedule item by item</h2>
+<p>The source table contains the document code, expected week, amount, direction (in/out), probability or committed status, and the source of the explanation. The summary table takes each week's opening figure from the previous week. Run the forecast before financing, then add a line for financing and debt service costs. Keep cash usable only for a designated purpose separate.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Line</th>
+<th style="text-align:right">Week 1</th>
+<th style="text-align:right">Week 2</th>
+<th style="text-align:right">Week 3</th>
+<th style="text-align:right">Week 4</th>
+<th style="text-align:right">Week 5</th>
+<th style="text-align:right">Week 6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening cash</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td>Cash in</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Cash out</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>Closing cash</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The buffer is 4. Week 2 falls one million below the buffer; week 6 just touches it. Extend weeks 7–13 from the order schedule, fixed fees and known payment schedule. For weeks further out, record assumptions by group and separate less certain items. On Monday, replace the first week with actuals, reconcile each code, add a new week at the end, then recalculate the lowest cash point. When the collection schedule changes, move the exact item instead of counting it twice.</p>
+<h2 id="muc-f05-03-checking-the-low-point-within-the-week"><span id="f05.03" class="heading-code" aria-hidden="true"></span>F05.03 · Checking the low point within the week</h2>
+<p>Week 2 opens at 8. If you must pay 9 on Tuesday and receive 4 on Friday, the low point before the receipt is −1, even though the week closes at 3. To keep 4 all week, you need to cover or defer at least 5 before Tuesday in this example. Calculate by day, or by hour if there are obligations due within the day. A proposal to defer a payment must check whether that payment can be deferred and its effect in the week when it must be paid.</p>
+<h3 id="muc-exercise-f05-e1-a-delayed-collection-schedule"><span id="f05-e1" class="heading-code" aria-hidden="true"></span>Exercise F05-E1 · A delayed collection schedule</h3>
+<p>Three million moves from week 2 to week 3. Calculate closing cash for each week and the largest shortfall against the buffer on the closing-balance measure.</p>
+<details>
+<summary>Solution F05-E1</summary>
+<p>Closing cash is 8, 0, 7, 5, 7 and 4. The largest shortfall is 4 in week 2. Week 3 returns to the base schedule because it collects the deferred amount. The intra-week low point can be deeper if payments come before receipts.</p>
+</details>
+<h3 id="muc-exercise-f05-e2-how-much-faster-collection-is-worth"><span id="f05-e2" class="heading-code" aria-hidden="true"></span>Exercise F05-E2 · How much faster collection is worth</h3>
+<p>Credit sales of 438 million per year are spread evenly. Days receivables fall by 2, with other factors unchanged. Estimate the effect on receivables.</p>
+<details>
+<summary>Solution F05-E2</summary>
+<p>Credit sales per day are 438/365 = 1.2 million. Two fewer days correspond to about 2.4 million of average receivables. This is an estimate of scale; the daily cash schedule changes according to the amounts actually collected.</p>
+</details>
+<h3 id="muc-exercise-f05-e3-restricted-cash"><span id="f05-e3" class="heading-code" aria-hidden="true"></span>Exercise F05-E3 · Restricted cash</h3>
+<p>The books show 8 at the start of week 2, but 2 is set aside for another purpose. The remaining six million is available. After paying 9 before the receipt, how much must you cover to keep 4 available?</p>
+<details>
+<summary>Solution F05-E3</summary>
+<p>The available low point is 6 − 9 = −3. To keep 4, you need to cover or defer at least 7 at the time of payment. Record the cover by date and check the repayment schedule to see which week the pressure moves to.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="04-kich-ban.html">Previous · Net present value and scenario analysis</a><a href="06-thu-do-nhay.html">Next · F06 · Incremental cash flows and sensitivity analysis</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Applied Finance</footer>
+</body>
+</html>

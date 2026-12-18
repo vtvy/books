@@ -93,25 +93,55 @@
     {
       "id": "17-speaking-part-3-giai-thich",
       "title": "E17 · Speaking Part 3: giải thích, so sánh và nêu ngoại lệ",
-      "group": "Phần IX · Xử lý khi điều kiện thay đổi",
+      "group": "Phần X · Xử lý khi điều kiện thay đổi",
       "answers": 3
     },
     {
       "id": "18-reading-dien-tom-tat",
       "title": "E18 · Reading: điền tóm tắt và kiểm giới hạn từ",
-      "group": "Phần X · Đọc dữ liệu và kiểm phương án",
+      "group": "Phần XI · Đọc dữ liệu và kiểm phương án",
       "answers": 3
     },
     {
       "id": "19-listening-ghi-chu-bai-noi",
       "title": "E19 · Listening: ghi chú bài nói và theo dõi điều kiện",
-      "group": "Phần XI · Chất lượng dịch vụ và giới hạn đo lường",
+      "group": "Phần XII · Chất lượng dịch vụ và giới hạn đo lường",
       "answers": 3
     },
     {
       "id": "20-writing-so-do-quy-trinh",
       "title": "E20 · Viết Task 1 cho quy trình có vòng lặp",
-      "group": "Phần XII · Thứ tự và thời điểm",
+      "group": "Phần XIII · Thứ tự và thời điểm",
+      "answers": 3
+    },
+    {
+      "id": "21-gop-va-tach-cau",
+      "title": "E21 · Gộp và tách câu: mệnh đề quan hệ, phân từ và comma splice",
+      "group": "Phần XIV · Gộp, tách và làm tròn",
+      "answers": 3
+    },
+    {
+      "id": "22-writing-so-gan-dung",
+      "title": "E22 · Writing Task 1: số gần đúng và hướng lệch",
+      "group": "Phần XV · Ngưỡng và giới hạn",
+      "answers": 3
+    },
+    {
+      "id": "23-email-ban-giao",
+      "title": "E23 · Email bàn giao công việc bằng tiếng Anh",
+      "group": "Phần XVI · Bàn giao và ủy quyền",
+      "answers": 3
+    },
+    {
+      "id": "24-viet-khuyen-nghi",
+      "title": "E24 · Viết khuyến nghị: recommend, suggest và mức chắc chắn",
+      "group": "Phần XVII · Trình bày kết quả cho người quyết định",
+      "answers": 3
+    },
+    {
+      "id": "25-lab-bo-bai-viet",
+      "title": "E25 · Bài tổng hợp: ba văn bản cho ba người đọc",
+      "group": "Phần XVIII · Bài tổng hợp cuối sách",
       "answers": 3
     }
   ],

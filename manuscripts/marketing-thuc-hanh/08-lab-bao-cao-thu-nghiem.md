@@ -1,4 +1,4 @@
-**Đầu ra.** Viết một báo cáo ngắn tách khâu đo, suy luận tác động và đề xuất. Bản đồ Đọc thử cho người đọc thấy nhãn “6 phút” cạnh tên bài.
+**Đầu ra.** Viết một báo cáo ngắn tách khâu đo, suy luận tác động và đề xuất. Bản đồ Đọc thử cho người đọc thấy nhãn “6 phút” cạnh tên bài. [Thử nghiệm A/B, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/A/B_testing)
 
 ## M08.01 · Bảng hai nguồn
 

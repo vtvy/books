@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F10 · Expected value, the bad scenario and the cash buffer · Applied Finance · Self-study library, English edition">
+  <title>F10 · Expected value, the bad scenario and the cash buffer · Applied Finance</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Applied Finance</a></nav><a class="lang-switch" href="../tai-chinh-ung-dung/10-gia-tri-ky-vong-va-rui-ro.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#f10.01">F10.01 · Putting probability on the right question</a></li><li class="h2"><a href="#f10.02">F10.02 · Reading two tables, making one decision</a></li><li class="h2"><a href="#f10.03">F10.03 · Testing a threshold that changes the ranking</a></li><li class="h3"><a href="#f10-e1">Exercise F10-E1 · The margin instead of the average</a></li><li class="h3"><a href="#f10-e2">Exercise F10-E2 · The bad case has a 50% probability</a></li><li class="h3"><a href="#f10-e3">Exercise F10-E3 · The cost of keeping an option open</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · In-depth reference</p><h1>F10 · Expected value, the bad scenario and the cash buffer</h1></header>
+        <p><strong>Output.</strong> Calculate the expected value of a decision, check whether there is enough cash in each scenario and find the threshold that changes the choice. All amounts are in million VND. Probabilities are assumptions for practice, taken from three scenarios that cover the problem.</p>
+<h2 id="muc-f10-01-putting-probability-on-the-right-question"><span id="f10.01" class="heading-code" aria-hidden="true"></span>F10.01 · Putting probability on the right question</h2>
+<p>Changing one cell to see sensitivity is different from putting probabilities on possible worlds. A scenario should link plausible changes, for example slow-paying customers and late installation in the bad case. Choose a set of scenarios that are mutually exclusive, cover the scope of the problem and have probabilities totalling 100%. The source of a probability can be historical data or a reasoned judgement. Record the date and the conditions for updating. Expected value is the probability-weighted average; it can fall between outcomes and need not be any outcome that actually occurs. <a href="https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation">OpenStax, expected value</a></p>
+<h2 id="muc-f10-02-reading-two-tables-making-one-decision"><span id="f10.02" class="heading-code" aria-hidden="true"></span>F10.02 · Reading two tables, making one decision</h2>
+<p>Mây compares buying equipment A with renting per use B. All NPVs use the same day 0 and the comparison rate in the example. The lowest-cash table is calculated separately from the weekly cash schedule after committed items. The buffer to keep is 4.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align:right">Probability</th>
+<th style="text-align:right">NPV A</th>
+<th style="text-align:right">Lowest cash A</th>
+<th style="text-align:right">NPV B</th>
+<th style="text-align:right">Lowest cash B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slow collection and few orders</td>
+<td style="text-align:right">25%</td>
+<td style="text-align:right">−6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">−2</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Base</td>
+<td style="text-align:right">50%</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>Many orders, on-time collection</td>
+<td style="text-align:right">25%</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Expected NPV of A equals −1.5 + 2 + 3 = <strong>3.5</strong>. For B it equals −0.5 + 1 + 1.5 = <strong>2.0</strong>. In the model, A has a 25% probability of falling below the buffer, with a shortfall of 3 in that scenario. B keeps the buffer in all three scenarios and touches exactly 4 in the bad case. B meets the buffer condition in every scenario considered. If there is a way to raise A's buffer, check its timing, cost, certainty and repayment schedule.</p>
+<h2 id="muc-f10-03-testing-a-threshold-that-changes-the-ranking"><span id="f10.03" class="heading-code" aria-hidden="true"></span>F10.03 · Testing a threshold that changes the ranking</h2>
+<p>Let <code>q</code> be the probability of the bad case. The remainder keeps the base and good cases in a 2:1 ratio. Then the NPV difference A minus B is −4 in the bad case, +2 in the base case and +6 in the good case. The expected difference equals <code>−4q + (1−q)(2×2/3 + 6×1/3)</code>, or <code>10/3 − (22/3)q</code>. The two options have equal expected value when <code>q = 5/11 ≈ 45.45%</code>. At that point, the cash constraint may still rule out A. Each threshold must state its criterion and which variables are held constant. <a href="05-von-luu-dong.html">Read more on the weekly cash flow model</a></p>
+<h3 id="muc-exercise-f10-e1-the-margin-instead-of-the-average"><span id="f10-e1" class="heading-code" aria-hidden="true"></span>Exercise F10-E1 · The margin instead of the average</h3>
+<p>Calculate the expected cash shortfall below 4 for A and B. Use <code>max(4 − lowest cash, 0)</code> for each scenario.</p>
+<details>
+<summary>Solution F10-E1</summary>
+<p>A is short by 3 only in the bad case. The weighted average is 0.25 × 3 = 0.75. B is 0 in the model. To prevent the shortfall in the bad case, you still need to secure 3 at the right time. The figure 0.75 describes the average shortfall, while 3 is the need in the specific bad case.</p>
+</details>
+<h3 id="muc-exercise-f10-e2-the-bad-case-has-a-50-probability"><span id="f10-e2" class="heading-code" aria-hidden="true"></span>Exercise F10-E2 · The bad case has a 50% probability</h3>
+<p>Keep the remaining cases in a 2:1 ratio. Compare the expected NPV of A and B using the difference formula.</p>
+<details>
+<summary>Solution F10-E2</summary>
+<p>The difference is 10/3 − (22/3) × 0.5 = −1/3 million. B ranks ahead on expected value under the new assumption. Then rerun the cash schedule if the scenario or terms change. Changing only the probability will not fix the lowest cash of each scenario.</p>
+</details>
+<h3 id="muc-exercise-f10-e3-the-cost-of-keeping-an-option-open"><span id="f10-e3" class="heading-code" aria-hidden="true"></span>Exercise F10-E3 · The cost of keeping an option open</h3>
+<p>You can secure an additional 3 before A's shortfall point in the bad case. A certain fee paid now is 0.4; assume the fee covers all incremental payments in the model and the 3 has a repayment schedule that causes no shortfall in later weeks. Calculate the new expected NPV. State one check to make before choosing A.</p>
+<details>
+<summary>Solution F10-E3</summary>
+<p>A's expected NPV falls to 3.1, still 1.1 above B. If the 0.4 fee is drawn from the same fund before the shortfall point, the lowest point in the bad case after adding 3 is only 3.6. You must find a source for the fee or increase the secured amount at the right point. Rebuild the schedule with the fee payment date, the date the 3 is received and the date the capital is repaid under the contract, then check every case. A relative improvement in expected value does not by itself satisfy the cash constraint.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="09-irr-va-gia-tri-hang-nam.html">Previous · F09 · NPV, IRR and equivalent annual value</a><a href="11-dong-tien-khi-ra-mat.html">Next · F11 · Three-day cash flow and the cost of keeping a buffer</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Applied Finance</footer>
+</body>
+</html>

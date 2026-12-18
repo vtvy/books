@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F09 · NPV, IRR and equivalent annual value · Applied Finance · Self-study library, English edition">
+  <title>F09 · NPV, IRR and equivalent annual value · Applied Finance</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Applied Finance</a></nav><a class="lang-switch" href="../tai-chinh-ung-dung/09-irr-va-gia-tri-hang-nam.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#f09.01">F09.01 · Two questions, two units</a></li><li class="h2"><a href="#f09.02">F09.02 · When there are two solutions</a></li><li class="h2"><a href="#f09.03">F09.03 · Putting different lives on the same annual basis</a></li><li class="h3"><a href="#f09-e1">Exercise F09-E1 · The budget changes the feasible ranking</a></li><li class="h3"><a href="#f09-e2">Exercise F09-E2 · Reading both sides of the sign change</a></li><li class="h3"><a href="#f09-e3">Exercise F09-E3 · Resetting the repetition condition</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · In-depth reference</p><h1>F09 · NPV, IRR and equivalent annual value</h1></header>
+        <p><strong>Output.</strong> Explain when the rate and the value give different rankings, find the rate at which the ranking changes, and compare two options with different lives. All amounts are in million VND, and each period's cash flow arrives at the end of the period.</p>
+<h2 id="muc-f09-01-two-questions-two-units"><span id="f09.01" class="heading-code" aria-hidden="true"></span>F09.01 · Two questions, two units</h2>
+<p>Net present value (NPV) gives the amount of value added at day 0 after discounting at a chosen rate. The internal rate of return (IRR) is the solution of the equation NPV equals 0. For conventional cash flows with an initial outlay followed only by receipts, NPV falls as the discount rate rises, and a positive IRR, if one exists, usually gives an easy-to-read threshold. Choose a comparison rate on a sound basis and check the cash schedule, capacity and budget before deciding. <a href="https://openstax.org/books/principles-finance-2e/pages/16-3-internal-rate-of-return-irr-method">OpenStax, the IRR method</a></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Option</th>
+<th style="text-align:right">Outlay at day 0</th>
+<th style="text-align:right">Receipt at end of year 1</th>
+<th style="text-align:right">IRR</th>
+<th style="text-align:right">NPV at 10%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">40%</td>
+<td style="text-align:right">2.73</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">26.67%</td>
+<td style="text-align:right">4.55</td>
+</tr>
+</tbody>
+</table></div>
+<p>Assume the two options are mutually exclusive, carry the same risk and B meets the constraints. At 10%, B creates about 1.82 more present value. The incremental flow of B over A is −20 at day 0 and +24 at year end. The rate at which the two NPVs are equal is 24/20 − 1 = 20%. Above 20%, A ranks ahead of B by NPV. If no option is positive at the chosen rate, consider the status quo.</p>
+<h2 id="muc-f09-02-when-there-are-two-solutions"><span id="f09.02" class="heading-code" aria-hidden="true"></span>F09.02 · When there are two solutions</h2>
+<p>A cash flow series can change sign several times. For example, pay 100 now, receive 230 at the end of year 1, then pay 132 at the end of year 2 to restore the site. The equation NPV equals 0 is <code>−100 + 230/(1+r) − 132/(1+r)^2 = 0</code>. Set <code>x = 1+r</code>, multiply by <code>x²</code> and solve <code>100x² − 230x + 132 = 0</code>. The two solutions for <code>x</code> are 1.10 and 1.20, corresponding to IRRs of 10% and 20%.</p>
+<p>Calculate NPV directly at the relevant rates instead of accepting one solution by default in a spreadsheet. For example, at 15%, NPV is about 0.19. At 0%, NPV equals −2. To check, add up all signed cash flows when the rate is 0. For cash flows recorded on actual dates, choose daily discounting or the period convention set by the contract, and state the convention clearly. Results using even periods can differ from results by date.</p>
+<h2 id="muc-f09-03-putting-different-lives-on-the-same-annual-basis"><span id="f09.03" class="heading-code" aria-hidden="true"></span>F09.03 · Putting different lives on the same annual basis</h2>
+<p>Assume a 2-year machine has an NPV of 4 and a 3-year machine has an NPV of 5. Both meet the same need, a similar machine can be bought at the end of each life, and the economic conditions repeat as assumed. At 10%, the equivalent annual value equals NPV divided by the sum of the discount factors for the year-end amounts. The results are about 2.30 per year and 2.01 per year.</p>
+<p>If the need lasts only three years, or the 2-year machine cannot be bought again on the old terms, build the cash flows over the real decision horizon. Put the missing time, replacement cost, short-term rental terms and residual value in the correct periods. Comparing annual values is useful when the repetition assumption has a sound basis. <a href="https://openstax.org/books/principles-finance-2e/pages/16-5-choosing-between-projects">OpenStax, choosing between projects of different length and scale</a></p>
+<h3 id="muc-exercise-f09-e1-the-budget-changes-the-feasible-ranking"><span id="f09-e1" class="heading-code" aria-hidden="true"></span>Exercise F09-E1 · The budget changes the feasible ranking</h3>
+<p>At 10%, the budget allows at most 22 to be spent at day 0, and there is no financing commitment yet. Choose among A, B and the status quo.</p>
+<details>
+<summary>Solution F09-E1</summary>
+<p>B is outside the budget. A has an NPV of about 2.73 and is the highest-value choice in the feasible set, given the data. Report separately why B has a higher NPV but is excluded by the initial outlay constraint. If financing appears, recheck its cost and the date the cash actually arrives before adding B to the feasible set.</p>
+</details>
+<h3 id="muc-exercise-f09-e2-reading-both-sides-of-the-sign-change"><span id="f09-e2" class="heading-code" aria-hidden="true"></span>Exercise F09-E2 · Reading both sides of the sign change</h3>
+<p>Calculate the NPV of the series −100, +230, −132 at 5% and 25%. Why is knowing only &quot;IRR above 5%&quot; not enough?</p>
+<details>
+<summary>Solution F09-E2</summary>
+<p>At 5% NPV is about −0.68, at 25% about −0.48. At both rates NPV is negative, even though the example has IRR solutions above 5%. Cash flows that change sign twice give the NPV curve two crossing points. Use NPV at a rate with a sound basis and a range of rates to see the sensitivity.</p>
+</details>
+<h3 id="muc-exercise-f09-e3-resetting-the-repetition-condition"><span id="f09-e3" class="heading-code" aria-hidden="true"></span>Exercise F09-E3 · Resetting the repetition condition</h3>
+<p>If the service must last exactly three years, machine A runs only two years and the rental cost for the final year is unknown, which lines must you add?</p>
+<details>
+<summary>Solution F09-E3</summary>
+<p>Lay out A's two-year cash flows, the recovery value at the end of year 2 if any, rental and operating costs in year 3, and any change in timing and service quality. Compare with B over the same three-year horizon. Record the pending rental price range and find the price at which the two NPVs are equal, so you know how precise a quote you need to collect.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="08-lab-quyet-dinh.html">Previous · F08 · Capstone: deciding by value and cash schedule</a><a href="10-gia-tri-ky-vong-va-rui-ro.html">Next · F10 · Expected value, the bad scenario and the cash buffer</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Applied Finance</footer>
+</body>
+</html>

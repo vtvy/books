@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W14 · Authorization by action and record · Web and Apps in Practice · Self-study library, English edition">
+  <title>W14 · Authorization by action and record · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/14-phan-quyen-theo-ho-so.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#w14.01">W14.01 · Separate identity, action and scope</a></li><li class="h2"><a href="#w14.02">W14.02 · Check on the real data path</a></li><li class="h2"><a href="#w14.03">W14.03 · Build test cases from the permission matrix</a></li><li class="h3"><a href="#w14-e1">Exercise W14-E1 · Right role, wrong branch</a></li><li class="h3"><a href="#w14-e2">Exercise W14-E2 · One account with two roles</a></li><li class="h3"><a href="#w14-e3">Exercise W14-E3 · Report download and an old session</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part VIII · Process and practice</p><h1>W14 · Authorization by action and record</h1></header>
+        <p><strong>Output.</strong> Build a table of who may perform which action on Mộc library records, then use fake data to test each decision on the server. This lesson connects to the <a href="11-dat-cho-dung-cho.html">W11</a> records and the data retention table in <a href="../doc-phap-luat-viet-nam/13-luu-giu-va-xoa-du-lieu.html">L13</a>.</p>
+<h2 id="muc-w14-01-separate-identity-action-and-scope"><span id="w14.01" class="heading-code" aria-hidden="true"></span>W14.01 · Separate identity, action and scope</h2>
+<p>Logging in tells the server who the user is. Authorisation checks whether that person may do a specific thing on the selected record. A customer can view their own bookings. A coordinator can change the time of an active booking at the branch they are assigned to. A finance officer sees enough information to process refunds within their job scope. Permission to change times does not automatically grant permission to approve refunds. Use roles to express responsibilities, then add attributes of the subject, the resource and the context to limit the scope correctly. <a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final">NIST SP 800-162, attribute-based access control</a> · <a href="https://csrc.nist.gov/projects/cybersecurity-framework/filters">NIST CSF, least privilege and separation of duties</a></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Action</th>
+<th>Who may perform it in the classroom model</th>
+<th>Extra conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>View personal booking</td>
+<td>The customer who owns the booking</td>
+<td>Return only the fields the customer needs</td>
+</tr>
+<tr>
+<td>Change a booking's time</td>
+<td>A coordinator at the same branch</td>
+<td>Booking not closed and the new time has space</td>
+</tr>
+<tr>
+<td>Request a refund</td>
+<td>A coordinator at the same branch</td>
+<td>A linked transaction and a reason exist</td>
+</tr>
+<tr>
+<td>Approve a refund</td>
+<td>The finance officer responsible for the branch</td>
+<td>Approver differs from requester</td>
+</tr>
+<tr>
+<td>View summary reports</td>
+<td>People with a reporting duty</td>
+<td>Only the granted aggregate level</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="muc-w14-02-check-on-the-real-data-path"><span id="w14.02" class="heading-code" aria-hidden="true"></span>W14.02 · Check on the real data path</h2>
+<p>Permissions must be decided on the server. From the session, take the identity and the scope currently in effect. Look up the record within the permitted scope, check the business state, then apply exactly that action. When a rule requires separating request and approval, read the requester from the task actually stored. Role or branch codes coming from a form only help choose the UI. Use state within the same transaction when concurrency could change the result, for example two people handling the same refund request.</p>
+<p>PDF downloads, report exports, bulk actions and background jobs must follow the same principle. Check each object in a batch, and state clearly whether the transaction is all-or-nothing or returns a result per row. Record who acted, the action, the record ID, the decision and a sufficient reason; keep sensitive data out of ordinary logs. Some fields are only needed at the payment step, so limit the fields returned too, not just the permission to see the page.</p>
+<p>The example below covers only the approval decision. <code>session</code> comes from the permission data currently in effect; <code>request</code> is read by the server from the refund ledger. After permission is granted, the update must still keep its state condition and apply its effect once.</p>
+<pre><code class="language-python">def can_approve_refund(session, request):
+    if not session or not request:
+        return False
+    branch = request[&quot;branch_id&quot;]
+    return (
+        branch in session[&quot;finance_branch_ids&quot;]
+        and session[&quot;account_id&quot;] != request[&quot;proposed_by&quot;]
+        and request[&quot;status&quot;] == &quot;pending_approval&quot;
+    )
+</code></pre>
+<p>Approval rules may also need an amount threshold and a second-level approval according to policy. Write each requirement as a condition with a source of facts, and test the failure cases before integrating.</p>
+<h2 id="muc-w14-03-build-test-cases-from-the-permission-matrix"><span id="w14.03" class="heading-code" aria-hidden="true"></span>W14.03 · Build test cases from the permission matrix</h2>
+<p>Use branches A and B, two customers, one coordinator at each branch and one account with two roles. Each action has at least one allowed case, one out-of-scope case and one wrong-state case. If permissions change between the first request and a resend, enforce the current policy before returning data. See <a href="06-thao-tac-lap.html">W06 on resend results</a>. Separately test document download permission and the result when a session expires.</p>
+<h3 id="muc-exercise-w14-e1-right-role-wrong-branch"><span id="w14-e1" class="heading-code" aria-hidden="true"></span>Exercise W14-E1 · Right role, wrong branch</h3>
+<p>Coordinator A changes the time of a booking belonging to branch B. The UI shows a change-time button. What should the business outcome be?</p>
+<details>
+<summary>Solution W14-E1</summary>
+<p>The server rejects the update because the scope does not match. No schedule change or new hold is written. Log the decision according to the logging rules. Then test a user from the correct branch with a booking in the same state to get a matching allowed case.</p>
+</details>
+<h3 id="muc-exercise-w14-e2-one-account-with-two-roles"><span id="w14-e2" class="heading-code" aria-hidden="true"></span>Exercise W14-E2 · One account with two roles</h3>
+<p>One person has both the coordinator role and finance responsibility and has created a refund request. That person clicks approve. What do you check?</p>
+<details>
+<summary>Solution W14-E2</summary>
+<p>Compare the approver's identity with the requester recorded in the file. Reject, even though the account holds both roles. Only a different finance officer with the right scope can act, if the other conditions are met. Check that nothing has taken effect in the refund ledger after the rejection.</p>
+</details>
+<h3 id="muc-exercise-w14-e3-report-download-and-an-old-session"><span id="w14-e3" class="heading-code" aria-hidden="true"></span>Exercise W14-E3 · Report download and an old session</h3>
+<p>A person has moved out of the reporting group but still has the old tab and download link. Write two test cases to run.</p>
+<details>
+<summary>Solution W14-E3</summary>
+<p>Try to download with the revoked permission and confirm the server does not send the report. Try an account that still has permission and check it receives only the granted aggregate level. Also review locally stored data or cached responses as in <a href="10-bo-nho-dem-http.html">W10</a>. An already open tab grants no new permission.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="13-mui-gio-va-ranh-gioi.html">Previous · W13 · Local dates, time zones and booking boundaries</a><a href="15-gui-thong-bao-tu-outbox.html">Next · W15 · Outbox, retries and handling overdue jobs</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

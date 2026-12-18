@@ -1,4 +1,4 @@
-Hai hộp giấy in trông giống nhau, nhưng mua ở hai mức giá. Khi một hộp được dùng, kế toán cần xác định bao nhiêu giá trị rời khỏi kho và bao nhiêu còn lại. Bài này dùng FIFO trong hệ thống theo dõi liên tục. Mỗi lần xuất dùng giá của lớp nhập sớm nhất còn số dư. Đơn vị tiền trong bài là nghìn đồng, các hộp cùng quy cách, mọi giá đã gồm chi phí mua được tính vào kho theo giả định.
+Hai hộp giấy in trông giống nhau, nhưng mua ở hai mức giá. Khi một hộp được dùng, kế toán cần xác định bao nhiêu giá trị rời khỏi kho và bao nhiêu còn lại. Bài này dùng FIFO trong hệ thống theo dõi liên tục. Mỗi lần xuất dùng giá của lớp nhập sớm nhất còn số dư. Đơn vị tiền trong bài là nghìn đồng, các hộp cùng quy cách, mọi giá đã gồm chi phí mua được tính vào kho theo giả định. [FIFO và LIFO, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/FIFO_and_LIFO_accounting)
 
 ## Dựng lại thẻ kho
 

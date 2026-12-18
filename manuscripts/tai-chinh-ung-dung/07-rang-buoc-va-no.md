@@ -1,4 +1,4 @@
-Sau chương này, bạn có thể chọn một tập phương án theo ngân sách, đọc lịch trả nợ theo kỳ và trình bày điều kiện xem xét lại. Mọi con số là triệu đồng giả định.
+Sau chương này, bạn có thể chọn một tập phương án theo ngân sách, đọc lịch trả nợ theo kỳ và trình bày điều kiện xem xét lại. Mọi con số là triệu đồng giả định. [Hệ số khả năng trả nợ, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/Debt_service_coverage_ratio)
 
 ## F07.01 · Tổ hợp quan trọng hơn thứ hạng đơn lẻ
 

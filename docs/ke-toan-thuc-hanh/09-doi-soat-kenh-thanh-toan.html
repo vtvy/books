@@ -9,11 +9,11 @@
 </head>
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
-  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Kế toán thực hành</a></nav></header>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Kế toán thực hành</a></nav><a class="lang-switch" href="../en-practical-accounting/09-doi-soat-kenh-thanh-toan.html" lang="en" aria-label="Read this page in English">English</a></header>
   <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#k09.01">K09.01 · Mở ba nguồn cùng lúc</a></li><li class="h2"><a href="#k09.02">K09.02 · Đi từ gross đến net</a></li><li class="h2"><a href="#k09.03">K09.03 · Dùng khóa khác nhau cho đơn và lô trả</a></li><li class="h3"><a href="#k09-e1">Bài K09-E1 · Lấy tiền về làm doanh thu</a></li><li class="h3"><a href="#k09-e2">Bài K09-E2 · Khoản trả về tháng sau</a></li><li class="h3"><a href="#k09-e3">Bài K09-E3 · Webhook hoàn gửi lại</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
         <p class="eyebrow">Phần IV · Tra cứu chuyên sâu</p><h1>K09 · Đối soát đơn hàng, cổng thanh toán và ngân hàng</h1></header>
-        <p><strong>Đầu ra.</strong> Dựng bảng cầu nối từ ba đơn đến một khoản tiền về ngân hàng, nhận ra số đang nằm ở cổng và sửa một giao dịch bị ghi trùng. Số liệu minh họa tính bằng triệu đồng. Sổ quản trị áp dụng giả định bỏ qua thuế của Kho giấy Mây.</p>
+        <p><strong>Đầu ra.</strong> Dựng bảng cầu nối từ ba đơn đến một khoản tiền về ngân hàng, nhận ra số đang nằm ở cổng và sửa một giao dịch bị ghi trùng. Số liệu minh họa tính bằng triệu đồng. Sổ quản trị áp dụng giả định bỏ qua thuế của Kho giấy Mây. <a href="https://en.wikipedia.org/wiki/Bank_reconciliation">Đối chiếu ngân hàng, Wikipedia tiếng Anh</a></p>
 <h2 id="muc-k09-01-mo-ba-nguon-cung-luc"><span id="k09.01" class="heading-code" aria-hidden="true"></span>K09.01 · Mở ba nguồn cùng lúc</h2>
 <p>Sổ đơn cho biết hàng nào đã giao và bên mua còn phải trả gì. Báo cáo cổng cho biết tiền đã thu, phí, khoản hoàn, số giữ lại và lịch trả. Sao kê ngân hàng cho biết khoản nào thực sự vào tài khoản. Mỗi nguồn trả lời một câu khác nhau. Một khoản tiền về ngân hàng có thể gộp nhiều đơn và chênh ngày so với doanh thu.</p>
 <div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">

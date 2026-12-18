@@ -1,4 +1,4 @@
-**Đầu ra.** Dựng bảng điều chỉnh và giải thích vì sao tổng Nợ bằng tổng Có vẫn có thể che nhiều lỗi. Dùng tháng 2 của Kho giấy Mây. Các số theo triệu đồng và giả định bỏ qua thuế.
+**Đầu ra.** Dựng bảng điều chỉnh và giải thích vì sao tổng Nợ bằng tổng Có vẫn có thể che nhiều lỗi. Dùng tháng 2 của Kho giấy Mây. Các số theo triệu đồng và giả định bỏ qua thuế. [Bảng cân đối thử, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/Trial_balance)
 
 ## K08.01 · Nhận bản nháp và tìm nguồn độc lập
 

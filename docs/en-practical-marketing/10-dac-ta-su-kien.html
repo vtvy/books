@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="M10 · Event specifications, funnels and measurement data checks · Practical Marketing · Self-study library, English edition">
+  <title>M10 · Event specifications, funnels and measurement data checks · Practical Marketing</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Practical Marketing</a></nav><a class="lang-switch" href="../marketing-thuc-hanh/10-dac-ta-su-kien.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#m10.01">M10.01 · From question to data contract</a></li><li class="h2"><a href="#m10.02">M10.02 · Count from one anchor and in one unit</a></li><li class="h2"><a href="#m10.03">M10.03 · Check the numbers with cases whose results are known</a></li><li class="h3"><a href="#m10-e1">Exercise M10-E1 · Received time versus open time</a></li><li class="h3"><a href="#m10-e2">Exercise M10-E2 · Same ID and different ID</a></li><li class="h3"><a href="#m10-e3">Exercise M10-E3 · Check before comparing versions</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · In-depth reference</p><h1>M10 · Event specifications, funnels and measurement data checks</h1></header>
+        <p><strong>Output.</strong> Write a specification complete enough that two people compute the same rate from the logs. Reading Map uses the metric “assigned experiment users who opened at least one piece within 30 minutes”.</p>
+<h2 id="muc-m10-01-from-question-to-data-contract"><span id="m10.01" class="heading-code" aria-hidden="true"></span>M10.01 · From question to data contract</h2>
+<p>Distinguish a button click, a successful navigation and content that actually displays. If the question is “could they open the piece?”, choose an event that fires when the content is ready by the app's criteria, not at the moment of the click. A specification records the name, firing condition, timing, owning system, required properties, version and deduplication rule. For example, <code>article_opened</code> stores <code>event_id</code>, <code>article_id</code>, the time of occurrence, the version and the user ID within the permitted measurement scope. Note IDs, private article content, email and phone numbers are not needed for this metric.</p>
+<p>Check the legal basis and the scope of logging before connecting data. The conversion catalogue should record the source, retention period and who has access. On platforms with standard events, consider using the recommended contract when the meaning matches, then check the version and environment before viewing reports. <a href="https://support.google.com/analytics/answer/9267735">Google Analytics, events and parameters</a> · <a href="https://support.google.com/analytics/answer/7201382">Google Analytics, DebugView</a></p>
+<h2 id="muc-m10-02-count-from-one-anchor-and-in-one-unit"><span id="m10.02" class="heading-code" aria-hidden="true"></span>M10.02 · Count from one anchor and in one unit</h2>
+<p>The test table has four people, all eligible and with data under the stated assumptions. Each person belongs to only one official assignment group. Use the agreed time of occurrence, then count each person at most once. In this lesson, the window runs from assignment to the end of minute 30, inclusive at both ends.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Person</th>
+<th>Assignment time</th>
+<th>Behaviour log</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>08:00</td>
+<td>Opened 08:02, event resent with the same ID</td>
+<td>Qualifies, count once</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>09:00</td>
+<td>Opened 08:59, no open after assignment</td>
+<td>Outside window</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>10:00</td>
+<td>Clicked 10:01, page load error</td>
+<td>Not opened</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>23:55</td>
+<td>Opened 00:05 the next day</td>
+<td>Qualifies, 10 minutes later</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rate is 2/4 = 50%. If you split the window by calendar day, U4 may be dropped. If you switch the event to clicks, U3 may be counted wrongly. If one valid open also sends two different IDs because two code snippets run at once, deduplicating by <code>event_id</code> only removes resends that share an ID. Check the person-level rate and the action-level event firing error rate side by side.</p>
+<h2 id="muc-m10-03-check-the-numbers-with-cases-whose-results-are-known"><span id="m10.03" class="heading-code" aria-hidden="true"></span>M10.03 · Check the numbers with cases whose results are known</h2>
+<p>Create fake test users. Click once, fail a load once, cut the connection then resend, open the same piece twice, change the date and check another device. Compare the browser signal, the ingestion log and the report table after the logging delay. Read the order with three fields where applicable: event time, received time and processed time. In some cases a log arrives late but still falls within the behaviour window. Always define the report close time so you know when the numbers may still update.</p>
+<p>If arm B leads because of a different log delivery rate, check the <a href="06-tac-dong-tang-them.html">sample ratio</a> and compare with an independent source first. The experiment denominator must keep the group of assigned people under the chosen definition. For groups that cannot be observed because of the legal basis or the measurement tool, record the scope and analyse the missing data before drawing a conclusion.</p>
+<h3 id="muc-exercise-m10-e1-received-time-versus-open-time"><span id="m10-e1" class="heading-code" aria-hidden="true"></span>Exercise M10-E1 · Received time versus open time</h3>
+<p>U5 is assigned at 12:00. The app opens the piece at 12:20, and the device resends at 12:45. Under the definition above, is it counted?</p>
+<details>
+<summary>Solution M10-E1</summary>
+<p>If the event time is reliable and the system receives it within the set late-data limit, count it, because 12:20 is within the window. Keep 12:45 to track latency, and record the rule for correcting device clocks. If you cannot yet verify 12:20, flag the data for checking.</p>
+</details>
+<h3 id="muc-exercise-m10-e2-same-id-and-different-id"><span id="m10-e2" class="heading-code" aria-hidden="true"></span>Exercise M10-E2 · Same ID and different ID</h3>
+<p>A person genuinely opens a piece twice. The first event is resent with the same ID. Calculate the number of opens and the number of openers.</p>
+<details>
+<summary>Solution M10-E2</summary>
+<p>There are three raw rows. After removing the resent row by ID, two opens remain. The openers metric counts one person if there is at least one open in the window. The report must name the unit correctly so that 2 is not read as two people.</p>
+</details>
+<h3 id="muc-exercise-m10-e3-check-before-comparing-versions"><span id="m10-e3" class="heading-code" aria-hidden="true"></span>Exercise M10-E3 · Check before comparing versions</h3>
+<p>After the logger changes, arm B's opens rise 6% while successful page loads in an independent source stay flat. Write two reconciliation steps.</p>
+<details>
+<summary>Solution M10-E3</summary>
+<p>Split by version, then run one action with a test account to see how many events a single display generates and whether they share an ID. Next, join a sample to the successful-load log by time, test user and article ID where sufficient, and check the gap by arm. Read the effect only after explaining the part of the gap caused by the tool change.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="09-co-mau-va-quy-tac-dung.html">Previous · M09 · Sample size, usefulness thresholds and stopping rules</a><a href="11-doc-lai-thu-nghiem-dat-cho.html">Next · M11 · Rereading a booking experiment after a logging error</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Practical Marketing</footer>
+</body>
+</html>

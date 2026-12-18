@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="M16 · Coding open-ended feedback and checking agreement · Practical Marketing · Self-study library, English edition">
+  <title>M16 · Coding open-ended feedback and checking agreement · Practical Marketing</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Practical Marketing</a></nav><a class="lang-switch" href="../marketing-thuc-hanh/16-ma-hoa-phan-hoi-khach-hang.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#m16.01">M16.01 · Define the counting unit before labelling</a></li><li class="h2"><a href="#m16.02">M16.02 · Separate agreement from agreement by chance</a></li><li class="h2"><a href="#m16.03">M16.03 · Choose the next step from the evidence</a></li><li class="h3"><a href="#m16-e1">Exercise M16-E1 · Count three groups</a></li><li class="h3"><a href="#m16-e2">Exercise M16-E2 · Recheck the disagreements</a></li><li class="h3"><a href="#m16-e3">Exercise M16-E3 · A small sample with one serious report</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part X · Reading data and testing options</p><h1>M16 · Coding open-ended feedback and checking agreement</h1></header>
+        <p><strong>Output.</strong> Write labelling rules, count feedback that covers several topics and check whether two people are reading the data the same way. The simulated case is feedback on booking at the Mộc library.</p>
+<h2 id="muc-m16-01-define-the-counting-unit-before-labelling"><span id="m16.01" class="heading-code" aria-hidden="true"></span>M16.01 · Define the counting unit before labelling</h2>
+<p>The round has 50 voluntary responses, 12 of which report problems. Of these 12, 8 mention waiting time, 5 mention screen errors and 3 mention both. So 8 + 5 − 3 = 10 responses mention at least one of the two topics, and 2 are about something else. The total number of labels can exceed the number of people because one person can have several problems. Record whether the denominator is people who sent feedback, people who reported a problem or invited bookings, depending on the question. Do not use 8/50 as a frequency across all bookings if respondents self-selected.</p>
+<p>A label definition includes inclusion conditions, exclusion conditions, hard examples and how to handle missing information. For example, “I waited but eventually got in” is labelled waiting time; “the schedule opens on Monday” does not by itself imply waiting. Have a small batch coded independently, then revise the rules, and keep a different sample for rechecking. <a href="https://www.pewresearch.org/global/2024/03/13/appendix-a-coding-methodology-democracy/">Pew Research Center on building coding rules for open-ended responses</a></p>
+<h2 id="muc-m16-02-separate-agreement-from-agreement-by-chance"><span id="m16.02" class="heading-code" aria-hidden="true"></span>M16.02 · Separate agreement from agreement by chance</h2>
+<p>Two people independently code 40 responses for the “waiting time” label. This sample is reserved for checking the rules.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">B labels</th>
+<th style="text-align:right">B does not label</th>
+<th style="text-align:right">Total A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A labels</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>A does not label</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">28</td>
+</tr>
+<tr>
+<td>Total B</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Observed agreement is (9 + 22)/40 = 77.5%. Using each coder's labelled and unlabelled shares from the row and column totals, expected agreement under Cohen's marginal model is <code>(12×15 + 28×25)/40² = 55%</code>. Then <code>κ = (0.775 − 0.55)/(1 − 0.55) = 0.50</code>. Use the number to decide whether a review is needed, then read the 9 disagreements. Simple agreement and kappa can shift sharply with rare labels or skewed margins. Keep the table and examples rather than recording a single score. <a href="https://www.pewresearch.org/religion/2018/11/20/where-americans-find-meaning-methodology/">Pew Research Center, an example using Cohen’s kappa to check coding</a></p>
+<h2 id="muc-m16-03-choose-the-next-step-from-the-evidence"><span id="m16.03" class="heading-code" aria-hidden="true"></span>M16.03 · Choose the next step from the evidence</h2>
+<p>If waiting happens mostly when a session opens, compare the times in operational records and observe on site. Separate feedback about slow email confirmation from slowness at the desk. Choose one small change, define how to measure it and record conditions that could change the result. Keep the original feedback under access controls; summary reports should avoid content that lets readers identify the sender.</p>
+<h3 id="muc-exercise-m16-e1-count-three-groups"><span id="m16-e1" class="heading-code" aria-hidden="true"></span>Exercise M16-E1 · Count three groups</h3>
+<p>From 8 mentions of waiting, 5 mentions of the screen and 3 mentions of both, calculate the number mentioning only waiting, only the screen and at least one.</p>
+<details>
+<summary>Solution M16-E1</summary>
+<p>Waiting only: 8 − 3 = 5. Screen only: 5 − 3 = 2. At least one: 5 + 2 + 3 = 10. If you report a rate within the 12 problem reports, write 10/12 ≈ 83.3% with exactly that denominator.</p>
+</details>
+<h3 id="muc-exercise-m16-e2-recheck-the-disagreements"><span id="m16-e2" class="heading-code" aria-hidden="true"></span>Exercise M16-E2 · Recheck the disagreements</h3>
+<p>In the table of 40, how many responses did A and B label differently? Which group should you review first?</p>
+<details>
+<summary>Solution M16-E2</summary>
+<p>There are 3 + 6 = 9, or 22.5%. Review both disagreement cells, especially examples that easily confuse “waiting for email” and “waiting on site”, then clarify the definition. After revising, test on a new batch and keep the before and after results.</p>
+</details>
+<h3 id="muc-exercise-m16-e3-a-small-sample-with-one-serious-report"><span id="m16-e3" class="heading-code" aria-hidden="true"></span>Exercise M16-E3 · A small sample with one serious report</h3>
+<p>One response shows signs of a large impact, but that label appears rarely. Describe how to prioritise.</p>
+<details>
+<summary>Solution M16-E3</summary>
+<p>Use frequency to understand prevalence in the sample and a separate track to verify the impact of the serious report. Record the owner and the evidence to check. In the summary, present it as one response that needs review instead of generalising from a single case, and do not ignore it just because it is rare.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="15-gia-va-do-co-gian.html">Previous · M15 · Price, elasticity and contribution after variable costs</a><a href="17-thu-nghiem-theo-chi-nhanh.html">Next · M17 · Branch-level experiments and spillover</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Practical Marketing</footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="W13 · Local dates, time zones and booking boundaries · Web and Apps in Practice · Self-study library, English edition">
+  <title>W13 · Local dates, time zones and booking boundaries · Web and Apps in Practice</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/13-mui-gio-va-ranh-gioi.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#w13.01">W13.01 · Store instants, keep local rules</a></li><li class="h2"><a href="#w13.02">W13.02 · Set rules for repeated and missing times</a></li><li class="h2"><a href="#w13.03">W13.03 · Choose half-open intervals</a></li><li class="h3"><a href="#w13-e1">Exercise W13-E1 · Which day for the library?</a></li><li class="h3"><a href="#w13-e2">Exercise W13-E2 · The same time printed on a ticket</a></li><li class="h3"><a href="#w13-e3">Exercise W13-E3 · Is there time to clean between adjacent slots?</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part VII · Discrepancies and how to handle them</p><h1>W13 · Local dates, time zones and booking boundaries</h1></header>
+        <p><strong>Output.</strong> From one booking request, separate the time the user sees from the instant the server compares, then test cases near midnight and on clock-change days. This lesson connects to <a href="11-dat-cho-dung-cho.html">W11 on booking invariants</a> and <a href="12-truy-vet-khi-timeout.html">W12 on timestamps in logs</a>.</p>
+<h2 id="muc-w13-01-store-instants-keep-local-rules"><span id="w13.01" class="heading-code" aria-hidden="true"></span>W13.01 · Store instants, keep local rules</h2>
+<p>An instant is a point on the UTC timeline. Local time is how that point appears on a calendar. The offset <code>+07:00</code> states the difference from UTC at one instant. The zone name <code>Asia/Ho_Chi_Minh</code> supplies the set of rules for interpreting many different days, including calendar boundaries. For a booked slot, store both ends as UTC instants and keep the zone name of the location. For a recurring schedule such as &quot;every Thursday at 9&quot; or an intent to book directly in local time, keep the rule, the date/time and the zone to interpret it in. These two meanings need different data fields and different handling when the rules change. <a href="https://www.rfc-editor.org/rfc/rfc9557.html">RFC 9557 on instants, offsets and zones</a></p>
+<p>Example: a slot opens on Thursday, 3 December 2026, from 01:30 to 02:30 in Vietnam. With offset +07:00, the two UTC instants are 18:30 and 19:30 on 2 December. A library report of &quot;bookings for 3 December&quot; must use the date in the location's zone. Separate &quot;date the request was created&quot; from &quot;date the slot takes place&quot;. Use the range from the start of the local day to the start of the next day, then convert both ends to instants for the query. This works even for days longer or shorter than 24 hours.</p>
+<h2 id="muc-w13-02-set-rules-for-repeated-and-missing-times"><span id="w13.02" class="heading-code" aria-hidden="true"></span>W13.02 · Set rules for repeated and missing times</h2>
+<p>In a zone with daylight saving time, a local time can fall into a gap or occur twice. For example, in Berlin on 29 March 2026, 02:30 local time does not exist under the rules used in this lesson. On 25 October 2026, 02:30 maps to two instants: 00:30 UTC with offset +02:00, or 01:30 UTC with +01:00. When accepting a slot outside library hours, the rule can reject a missing time or ask the user to choose the earlier or later instance of a repeated time. When a schedule must move automatically, notify the change according to the product contract. Do not silently force a missing time to another time and then show the old confirmation.</p>
+<p>In the API, send and receive formats with an explicit offset. If you receive both a zone name and an offset, check that they agree at that instant under the rules in use. Store the time zone database version when you need to reproduce long-term scheduling decisions. In the UI, show library time as the primary time and label the zone or offset if the customer is viewing from another zone. <a href="https://www.rfc-editor.org/info/rfc3339/">RFC 3339 on date and time on the internet</a></p>
+<h2 id="muc-w13-03-choose-half-open-intervals"><span id="w13.03" class="heading-code" aria-hidden="true"></span>W13.03 · Choose half-open intervals</h2>
+<p>Use the interval <code>[start, end)</code>: it includes the start and excludes the end. Two bookings overlap only when <code>A.start &lt; B.end</code> and <code>B.start &lt; A.end</code>. So a 09:00–10:00 slot and a 10:00–11:00 slot can sit back to back. If the room needs 15 minutes of cleaning, model the buffer explicitly and compare the intervals the room is actually occupied. Use a separate constraint to reject an end time that is not after the start. Keeping two instants also lets you test slots that cross midnight.</p>
+<h3 id="muc-exercise-w13-e1-which-day-for-the-library"><span id="w13-e1" class="heading-code" aria-hidden="true"></span>Exercise W13-E1 · Which day for the library?</h3>
+<p>A request has a slot starting at <code>2026-12-02T18:30:00Z</code> at a library in Vietnam. Settle the local date and the query range for that date.</p>
+<details>
+<summary>Solution W13-E1</summary>
+<p>It shows as 01:30 on 3 December with offset +07:00. The local date 3 December covers <code>2026-12-02T17:00:00Z</code> up to but not including <code>2026-12-03T17:00:00Z</code>. If the report counts every slot touching the day, including ones that start the day before, use an overlap condition instead of only taking start times within the range.</p>
+</details>
+<h3 id="muc-exercise-w13-e2-the-same-time-printed-on-a-ticket"><span id="w13-e2" class="heading-code" aria-hidden="true"></span>Exercise W13-E2 · The same time printed on a ticket</h3>
+<p>Two Berlin tickets show 02:30 on 25 October 2026; the first has +02:00, the second +01:00. Are the instants the same?</p>
+<details>
+<summary>Solution W13-E2</summary>
+<p>The first is 00:30 UTC, the second 01:30 UTC, one hour apart. Test confirming both on screen, in the outgoing calendar and in the log. Compare by instant; keep the zone name or offset in notifications so the two tickets can be told apart.</p>
+</details>
+<h3 id="muc-exercise-w13-e3-is-there-time-to-clean-between-adjacent-slots"><span id="w13-e3" class="heading-code" aria-hidden="true"></span>Exercise W13-E3 · Is there time to clean between adjacent slots?</h3>
+<p>Slot A is 09:00–10:00, B is 10:00–11:00. The room needs 15 minutes of cleaning after A. Work out the earliest start for B.</p>
+<details>
+<summary>Solution W13-E3</summary>
+<p>If you only consider the customer's usage time, the two half-open intervals do not overlap. If A occupies the room 15 more minutes for cleaning, occupancy runs until 10:15. B can start at 10:15 at the earliest if there are no other conditions. Keep the customer's booked time, the room's busy time and the cleaning in appropriate fields.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="12-truy-vet-khi-timeout.html">Previous · W12 · Tracing timed-out requests and business outcomes</a><a href="14-phan-quyen-theo-ho-so.html">Next · W14 · Authorization by action and record</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Web and Apps in Practice</footer>
+</body>
+</html>

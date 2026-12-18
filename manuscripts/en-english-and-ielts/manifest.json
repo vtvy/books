@@ -1,0 +1,155 @@
+{
+  "chapters": [
+    {
+      "id": "01-cau-va-cum",
+      "title": "Foundations: sentences, phrases and pronunciation",
+      "group": "Part I · Building the foundation"
+    },
+    {
+      "id": "02-listening",
+      "title": "Listening · listen to record information correctly",
+      "group": "Part II · The four skills"
+    },
+    {
+      "id": "03-reading",
+      "title": "Reading · find the exact evidence",
+      "group": "Part II · The four skills"
+    },
+    {
+      "id": "04-writing",
+      "title": "Writing · organise facts and arguments",
+      "group": "Part II · The four skills"
+    },
+    {
+      "id": "05-speaking",
+      "title": "Speaking · say enough and be easy to understand",
+      "group": "Part II · The four skills"
+    },
+    {
+      "id": "06-ke-hoach-luyen",
+      "title": "Diagnose and practise by error",
+      "group": "Part III · Self-study"
+    },
+    {
+      "id": "07-cum-tu-va-mach-y",
+      "title": "E07 · Phrases, key information and flow of ideas",
+      "group": "Part IV · Edition 2 · Integrated skills",
+      "answers": 3
+    },
+    {
+      "id": "08-nghe-doc-chuyen-tiep",
+      "title": "E08 · Listening, reading and passing on information",
+      "group": "Part IV · Edition 2 · Integrated skills",
+      "answers": 3
+    },
+    {
+      "id": "09-phan-tich-ban-sua",
+      "title": "E09 · Diagnosing and revising Writing and Speaking against criteria",
+      "group": "Part IV · Edition 2 · Integrated skills",
+      "answers": 3
+    },
+    {
+      "id": "10-lab-tom-tat-va-phan-hoi",
+      "title": "E10 · Integrated task: summary, response and self-correction",
+      "group": "Part IV · Edition 2 · Integrated skills",
+      "answers": 3
+    },
+    {
+      "id": "11-reading-matching-headings",
+      "title": "E11 · Reading: headings, views and evidence",
+      "group": "Part V · In-depth reference",
+      "answers": 3
+    },
+    {
+      "id": "12-listening-phuong-an-nhieu",
+      "title": "E12 · Listening: hearing corrections and ruling out distractors",
+      "group": "Part V · In-depth reference",
+      "answers": 3
+    },
+    {
+      "id": "13-thong-bao-thay-doi-dat-cho",
+      "title": "E13 · Announcing changes, confirming and promising an update",
+      "group": "Part VI · Cross-subject scenarios",
+      "answers": 3
+    },
+    {
+      "id": "14-writing-so-lieu-va-overview",
+      "title": "E14 · Writing Task 1: counts, rates and the overview",
+      "group": "Part VII · Verification and decision-making",
+      "answers": 3
+    },
+    {
+      "id": "15-writing-lap-luan-va-nhuong-bo",
+      "title": "E15 · Writing Task 2: conditional arguments and concession",
+      "group": "Part VIII · Deviations and how to handle them",
+      "answers": 3
+    },
+    {
+      "id": "16-speaking-part-2-ke-mot-su-kien",
+      "title": "E16 · Speaking Part 2: telling an event as it unfolds",
+      "group": "Part IX · Procedures and practice",
+      "answers": 3
+    },
+    {
+      "id": "17-speaking-part-3-giai-thich",
+      "title": "E17 · Speaking Part 3: explaining, comparing and giving exceptions",
+      "group": "Part X · Handling changed conditions",
+      "answers": 3
+    },
+    {
+      "id": "18-reading-dien-tom-tat",
+      "title": "E18 · Reading: summary completion and checking word limits",
+      "group": "Part XI · Reading data and checking options",
+      "answers": 3
+    },
+    {
+      "id": "19-listening-ghi-chu-bai-noi",
+      "title": "E19 · Listening: taking notes on a talk and tracking conditions",
+      "group": "Part XII · Service quality and the limits of measurement",
+      "answers": 3
+    },
+    {
+      "id": "20-writing-so-do-quy-trinh",
+      "title": "E20 · Writing Task 1 for a process with a loop",
+      "group": "Part XIII · Sequence and timing",
+      "answers": 3
+    },
+    {
+      "id": "21-gop-va-tach-cau",
+      "title": "E21 · Combining and splitting sentences: relative clauses, participles and comma splices",
+      "group": "Part XIV · Combining, splitting and rounding",
+      "answers": 3
+    },
+    {
+      "id": "22-writing-so-gan-dung",
+      "title": "E22 · Writing Task 1: approximate figures and direction of difference",
+      "group": "Part XV · Thresholds and limits",
+      "answers": 3
+    },
+    {
+      "id": "23-email-ban-giao",
+      "title": "E23 · Writing a handover email in English",
+      "group": "Part XVI · Handover and delegation",
+      "answers": 3
+    },
+    {
+      "id": "24-viet-khuyen-nghi",
+      "title": "E24 · Writing recommendations: recommend, suggest and degree of certainty",
+      "group": "Part XVII · Presenting results to decision-makers",
+      "answers": 3
+    },
+    {
+      "id": "25-lab-bo-bai-viet",
+      "title": "E25 · Capstone task: three texts for three readers",
+      "group": "Part XVIII · Final capstone task",
+      "answers": 3
+    }
+  ],
+  "assets": [
+    "audio/thu-vien-01.wav",
+    "audio/cap-nhat-lich.wav",
+    "audio/dat-lich-in-ap-phich.wav",
+    "audio/speaking-giai-quyet-su-co.wav",
+    "audio/thu-nghiem-sua-do.wav"
+  ]
+}

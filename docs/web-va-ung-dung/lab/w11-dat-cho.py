@@ -1,12 +1,11 @@
 """Reproduce the booking cases in W11 with real SQLite transactions."""
 
+import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
-import sqlite3
 from tempfile import TemporaryDirectory
 from threading import Barrier
-
 
 SCHEMA = """
 CREATE TABLE slot (

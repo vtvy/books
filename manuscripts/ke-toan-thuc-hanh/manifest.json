@@ -103,6 +103,36 @@
       "title": "K18 · Lần theo từng lớp giá trên thẻ kho FIFO",
       "group": "Phần XII · Thứ tự và thời điểm",
       "answers": 3
+    },
+    {
+      "id": "19-can-tru-khoan-thu",
+      "title": "K19 · Cấn trừ một khoản thu cho nhiều hóa đơn",
+      "group": "Phần XIII · Gộp, tách và làm tròn",
+      "answers": 3
+    },
+    {
+      "id": "20-gia-tri-thuan-ton-kho",
+      "title": "K20 · Giá trị thuần có thể thực hiện được và dự phòng tồn kho",
+      "group": "Phần XIV · Ngưỡng và giới hạn",
+      "answers": 3
+    },
+    {
+      "id": "21-ban-giao-va-luu-tru",
+      "title": "K21 · Bàn giao hồ sơ kế toán và thời hạn lưu trữ",
+      "group": "Phần XV · Bàn giao và ủy quyền",
+      "answers": 3
+    },
+    {
+      "id": "22-luu-chuyen-tien-gian-tiep",
+      "title": "K22 · Lưu chuyển tiền gián tiếp: từ lợi nhuận đến tiền",
+      "group": "Phần XVI · Trình bày kết quả cho người quyết định",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-khoa-so-quy",
+      "title": "K23 · Bài tổng hợp: cấn trừ, dự phòng và lưu chuyển tiền",
+      "group": "Phần XVII · Bài tổng hợp cuối sách",
+      "answers": 3
     }
   ]
 }
