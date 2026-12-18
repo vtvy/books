@@ -4,4 +4,4 @@ Cuốn này đi qua vật lý, hóa học, sinh học và khoa học Trái Đấ
 
 Các thí nghiệm trong sách dùng dụng cụ thông thường: thước, đồng hồ bấm giờ, cân nhà bếp, ấm điện. Khi làm thí nghiệm có nước nóng, điện hay hóa chất, cần có người lớn hướng dẫn và làm theo hướng dẫn an toàn của dụng cụ. Các hằng số và số liệu lịch sử được dẫn nguồn ở từng chương.
 
-Kết thúc bằng [bài tổng hợp viết báo cáo thí nghiệm](11-lab-bao-cao-thi-nghiem.md). Mỗi bài tập có lời giải đặt sau đề. Tự làm và ghi cả đơn vị trước khi mở lời giải.
+Sách có hai bài tổng hợp. [Bài thứ nhất](11-lab-bao-cao-thi-nghiem.md) viết báo cáo cho phép đo con lắc. [Bài thứ hai](23-lab-ngay-hoi-khoa-hoc.md) phản biện ba báo cáo dùng các phép đo ở S19, S20 và S22. Mỗi bài tập có lời giải đặt sau đề. Tự làm và ghi cả đơn vị trước khi mở lời giải.

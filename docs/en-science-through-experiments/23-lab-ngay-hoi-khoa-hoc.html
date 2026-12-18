@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="S23 · Capstone: reviewing three reports from a science day · Science Through Experiments and Measurement · Self-study library, English edition">
+  <title>S23 · Capstone: reviewing three reports from a science day · Science Through Experiments and Measurement</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Science Through Experiments and Measurement</a></nav><a class="lang-switch" href="../khoa-hoc-qua-thi-nghiem/23-lab-ngay-hoi-khoa-hoc.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-three-reports">Three reports</a></li><li class="h2"><a href="#muc-how-to-read-a-report">How to read a report</a></li><li class="h3"><a href="#s23-e1">Exercise S23-E1 · Which distance?</a></li><li class="h3"><a href="#s23-e2">Exercise S23-E2 · Snails that had not mixed in</a></li><li class="h3"><a href="#s23-e3">Exercise S23-E3 · A source that is not a point</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part VI · Scientific Method</p><h1>S23 · Capstone: reviewing three reports from a science day</h1></header>
+        <p>This capstone reads three reports from a school science day. Each report has real measurements and a wrong conclusion. Your job is to recalculate, identify the assumption that was broken and suggest how to measure again. It reuses experiment design from S10, uncertainty from S02 and the three measurements in S19, S20 and S22. Work through all three exercises before opening the solutions, then note which chapter to reread for each mistake. <a href="https://en.wikipedia.org/wiki/Scientific_method">Scientific method, English Wikipedia</a></p>
+<h2 id="muc-three-reports">Three reports</h2>
+<p>Group A repeated Eratosthenes’ measurement with a school in Vinh. The stick was 1.000 m tall, the shortest shadow was 0.384 m in Hanoi and 0.338 m in Vinh. The group took the driving distance between the two places from a map, 290 km, and concluded: “The Earth’s circumference is about 44,800 km, so the textbook is wrong.”</p>
+<p>Group B estimated the number of snails in a vegetable bed. The group caught 40 snails, marked them with varnish and released them straight back in the middle of the bed. Ten minutes later it caught 40 snails in the same spot and found 20 marked. Conclusion: “The bed holds about 80 snails.”</p>
+<p>Group C tested the inverse-square law with a ceiling LED panel 60 cm wide. After subtracting the background, the illuminance was 900 lx at 0.30 m, 420 lx at 0.60 m and 160 lx at 1.20 m. Conclusion: “Illuminance does not fall with the square of the distance, so the law is wrong.”</p>
+<h2 id="muc-how-to-read-a-report">How to read a report</h2>
+<p>For each report, ask four questions. Which measurements can be used? Is the calculation right? Which assumptions does the model or formula rest on, and did the experiment keep them? If not, in which direction is the result wrong? A good conclusion states its scope, “under these conditions the measurements do or do not agree with the model”, rather than “the law is wrong” or “the book is wrong”.</p>
+<h3 id="muc-exercise-s23-e1-which-distance"><span id="s23-e1" class="heading-code" aria-hidden="true"></span>Exercise S23-E1 · Which distance?</h3>
+<p>Recalculate Group A’s result and find the mistake. What is the correct result?</p>
+<details>
+<summary>Solution S23-E1</summary>
+<p>The angle difference is arctan(0.384) − arctan(0.338) ≈ 21.01° − 18.68° = 2.33°. With 290 km, C ≈ 360 / 2.33 × 290 ≈ 44,800 km, so the arithmetic is right. The mistake is the distance. The formula needs the north–south distance along the meridian, about 259 km, not a winding road. With 259 km, C ≈ 40,000 km. Reread S19. The group should also state its uncertainty: as S19-E2 showed, just 5 mm of shadow shifts the result by more than 12%.</p>
+</details>
+<h3 id="muc-exercise-s23-e2-snails-that-had-not-mixed-in"><span id="s23-e2" class="heading-code" aria-hidden="true"></span>Exercise S23-E2 · Snails that had not mixed in</h3>
+<p>Calculate Group B’s estimate with Lincoln–Petersen and Chapman. Which assumption was broken, and in which direction is the estimate wrong?</p>
+<details>
+<summary>Solution S23-E2</summary>
+<p>Lincoln–Petersen: 40 × 40 / 20 = 80 snails. Chapman: 41 × 41 / 21 − 1 ≈ 79.0, so 79 snails. The arithmetic is right, but the even-mixing assumption was broken. After 10 minutes the marked snails were still near where they were released, so the second catch in the same spot found too many marked snails. A k that is too large makes N too small. Wait a night or two and catch across the whole bed. Reread S20.</p>
+</details>
+<h3 id="muc-exercise-s23-e3-a-source-that-is-not-a-point"><span id="s23-e3" class="heading-code" aria-hidden="true"></span>Exercise S23-E3 · A source that is not a point</h3>
+<p>Calculate E × d² for Group C’s three readings. Why do the readings not follow the law, and how should the group measure again?</p>
+<details>
+<summary>Solution S23-E3</summary>
+<p>The three products are 900 × 0.30² = 81, 420 × 0.60² ≈ 151 and 160 × 1.20² ≈ 230 lx·m². The products rise steeply, so the illuminance falls more slowly than 1/d². The law holds only for a point source. The panel is 60 cm wide, so by the one-fifth rule the group must measure from about 3 m or more. Up close, the sensor receives light from the whole broad panel, so the illuminance falls more slowly as it moves back. The correct conclusion is: “Between 0.3 and 1.2 m, the panel does not behave like a point source.” Measure again from 3 m or more, or use a small bulb as in S22. Following S10, repeat each distance a few times as well.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="11-lab-bao-cao-thi-nghiem.html">Previous · S11 · Capstone: writing a pendulum lab report</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Science Through Experiments and Measurement</footer>
+</body>
+</html>

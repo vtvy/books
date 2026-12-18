@@ -103,8 +103,38 @@
       "answers": 3
     },
     {
+      "id": "19-chu-vi-trai-dat",
+      "title": "S19 · Measuring the Earth’s circumference with a noon shadow",
+      "group": "Part V · Earth and Sky",
+      "answers": 3
+    },
+    {
+      "id": "20-bat-tha-bat-lai",
+      "title": "S20 · Mark and recapture: estimating the snails in a garden",
+      "group": "Part IV · Biology",
+      "answers": 3
+    },
+    {
+      "id": "21-toc-do-phan-ung",
+      "title": "S21 · Reaction rate and temperature: effervescent tablets and Q10",
+      "group": "Part III · Chemistry",
+      "answers": 3
+    },
+    {
+      "id": "22-nghich-dao-binh-phuong",
+      "title": "S22 · The inverse-square law: measuring illuminance with a phone",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
       "id": "11-lab-bao-cao-thi-nghiem",
       "title": "S11 · Capstone: writing a pendulum lab report",
+      "group": "Part VI · Scientific Method",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-ngay-hoi-khoa-hoc",
+      "title": "S23 · Capstone: reviewing three reports from a science day",
       "group": "Part VI · Scientific Method",
       "answers": 3
     }

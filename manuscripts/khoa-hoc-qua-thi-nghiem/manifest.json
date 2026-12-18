@@ -103,8 +103,38 @@
       "answers": 3
     },
     {
+      "id": "19-chu-vi-trai-dat",
+      "title": "S19 · Đo chu vi Trái Đất bằng bóng nắng",
+      "group": "Phần V · Trái Đất và bầu trời",
+      "answers": 3
+    },
+    {
+      "id": "20-bat-tha-bat-lai",
+      "title": "S20 · Bắt, đánh dấu, bắt lại: ước lượng số ốc sên trong vườn",
+      "group": "Phần IV · Sinh học",
+      "answers": 3
+    },
+    {
+      "id": "21-toc-do-phan-ung",
+      "title": "S21 · Tốc độ phản ứng theo nhiệt độ: viên sủi và hệ số Q10",
+      "group": "Phần III · Hóa học",
+      "answers": 3
+    },
+    {
+      "id": "22-nghich-dao-binh-phuong",
+      "title": "S22 · Định luật nghịch đảo bình phương: đo độ rọi bằng điện thoại",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
       "id": "11-lab-bao-cao-thi-nghiem",
       "title": "S11 · Bài tổng hợp: viết báo cáo thí nghiệm con lắc",
+      "group": "Phần VI · Phương pháp khoa học",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-ngay-hoi-khoa-hoc",
+      "title": "S23 · Bài tổng hợp: phản biện ba báo cáo của ngày hội khoa học",
       "group": "Phần VI · Phương pháp khoa học",
       "answers": 3
     }

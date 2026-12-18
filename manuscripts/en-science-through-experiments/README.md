@@ -4,4 +4,4 @@ This book covers physics, chemistry, biology and Earth science through measureme
 
 The experiments in the book use ordinary tools: a ruler, a stopwatch, a kitchen scale, an electric kettle. When an experiment involves hot water, electricity or chemicals, an adult must supervise, and you must follow the safety instructions for the equipment. Constants and historical data are cited in each chapter.
 
-The book ends with [the capstone exercise on writing a lab report](11-lab-bao-cao-thi-nghiem.md). Every exercise has a solution placed after the problem. Work it out yourself and write the units before you open the solution.
+The book has two capstones. [The first](11-lab-bao-cao-thi-nghiem.md) writes a report for the pendulum measurement. [The second](23-lab-ngay-hoi-khoa-hoc.md) reviews three reports that use the measurements in S19, S20 and S22. Every exercise has a solution placed after the problem. Work it out yourself and write the units before you open the solution.

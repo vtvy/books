@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="S20 · Mark and recapture: estimating the snails in a garden · Science Through Experiments and Measurement · Self-study library, English edition">
+  <title>S20 · Mark and recapture: estimating the snails in a garden · Science Through Experiments and Measurement</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Science Through Experiments and Measurement</a></nav><a class="lang-switch" href="../khoa-hoc-qua-thi-nghiem/20-bat-tha-bat-lai.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-the-share-in-the-sample-equals-the-share-in-the-population">The share in the sample equals the share in the population</a></li><li class="h2"><a href="#muc-a-jar-of-beans-and-a-garden-of-snails">A jar of beans and a garden of snails</a></li><li class="h3"><a href="#s20-e1">Exercise S20-E1 · The real jar</a></li><li class="h3"><a href="#s20-e2">Exercise S20-E2 · Rain washes off the varnish</a></li><li class="h3"><a href="#s20-e3">Exercise S20-E3 · Too small a sample</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · Biology</p><h1>S20 · Mark and recapture: estimating the snails in a garden</h1></header>
+        <p>Nobody can count every snail in a garden. Ecologists estimate the number of animals by catching a group, marking them, releasing them and then catching again. The share of marked animals in the second catch tells you how large the whole population is. This chapter tries the method on a jar of beans, where the true answer can be checked, and then applies it to snails. <a href="https://en.wikipedia.org/wiki/Mark_and_recapture">Mark and recapture, English Wikipedia</a></p>
+<h2 id="muc-the-share-in-the-sample-equals-the-share-in-the-population">The share in the sample equals the share in the population</h2>
+<p>On the first visit, catch and mark n animals, then release them. On the second visit, catch K animals, of which k carry a mark. If the marked animals have mixed evenly, the share k / K in the sample is close to the share n / N in the whole population. That gives the Lincoln–Petersen estimate: N ≈ n × K / k.</p>
+<p>When k is small, this formula tends to give results that are too large. The Chapman estimate, N ≈ (n + 1)(K + 1) / (k + 1) − 1, is less biased for small samples. Keep the whole-number part of the result, without rounding up. Both formulas rest on the same assumptions. The population is closed: no animals are born, die, arrive or leave between the two visits. Marks are not lost. Marked and unmarked animals are equally likely to be caught.</p>
+<h2 id="muc-a-jar-of-beans-and-a-garden-of-snails">A jar of beans and a garden of snails</h2>
+<p>A jar holds white beans. Take out 50 beans, mark them with a pen, put them back and shake well. On the second draw, take 60 beans and find 10 with marks. The Lincoln–Petersen estimate is 50 × 60 / 10 = 300 beans. Tipping the jar out and counting shows how far off the estimate is. Repeat a few times and you will see k change from draw to draw. With the same n and K, k = 8 gives 375 beans and k = 12 gives 250 beans.</p>
+<p>In a garden, a group catches 60 snails after an evening rain, dabs nail varnish on their shells and releases them where they were found. Two nights later the group catches 45 snails, 9 of them marked. Lincoln–Petersen gives 60 × 45 / 9 = 300 snails. Chapman gives 61 × 46 / 10 − 1 = 279.6, so about 279 snails. The group should report “about 280–300 snails” along with the assumptions, not a figure precise to a single snail.</p>
+<h3 id="muc-exercise-s20-e1-the-real-jar"><span id="s20-e1" class="heading-code" aria-hidden="true"></span>Exercise S20-E1 · The real jar</h3>
+<p>Tipping the jar out gives 312 beans. For the draw with k = 10, by what percentage do the Lincoln–Petersen and Chapman estimates differ from the true count?</p>
+<details>
+<summary>Solution S20-E1</summary>
+<p>Lincoln–Petersen gives 300 beans, off by (300 − 312) / 312 ≈ −3.8%. Chapman gives (51 × 61) / 11 − 1 ≈ 281.8, whole-number part 281 beans, off by about −9.9%. One draw is not enough to say which formula is better. You need many repeats and the average of each method.</p>
+</details>
+<h3 id="muc-exercise-s20-e2-rain-washes-off-the-varnish"><span id="s20-e2" class="heading-code" aria-hidden="true"></span>Exercise S20-E2 · Rain washes off the varnish</h3>
+<p>Heavy rain falls between the two visits and some of the varnish washes off. The second catch shows only 6 marked snails instead of 9. How does the estimate change, and in which direction is it wrong?</p>
+<details>
+<summary>Solution S20-E2</summary>
+<p>N ≈ 60 × 45 / 6 = 450 snails, more than 300. Lost marks make k smaller, so the estimate is too large. You can test how long the marks last on a few snails kept separately, or use two different kinds of mark to check how many are lost.</p>
+</details>
+<h3 id="muc-exercise-s20-e3-too-small-a-sample"><span id="s20-e3" class="heading-code" aria-hidden="true"></span>Exercise S20-E3 · Too small a sample</h3>
+<p>Another group marks 20 snails and catches 15 on the second visit. Calculate the Lincoln–Petersen estimate for k = 2 and for k = 3. What does this say about sample size?</p>
+<details>
+<summary>Solution S20-E3</summary>
+<p>k = 2 gives 20 × 15 / 2 = 150 snails. k = 3 gives 20 × 15 / 3 = 100 snails. A single snail changes the estimate by 50%. When k is only a few animals, the result is almost useless. Mark more animals or catch more on the second visit, so that k reaches a few dozen.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="19-chu-vi-trai-dat.html">Previous · S19 · Measuring the Earth’s circumference with a noon shadow</a><a href="21-toc-do-phan-ung.html">Next · S21 · Reaction rate and temperature: effervescent tablets and Q10</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Science Through Experiments and Measurement</footer>
+</body>
+</html>
