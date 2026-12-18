@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T26 · Long context: FlashAttention, sliding windows and state space models · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T26 · Long context: FlashAttention, sliding windows and state space models · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/26-ngu-canh-dai-va-ssm.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-full-attention-and-sliding-windows">Full attention and sliding windows</a></li><li class="h2"><a href="#muc-state-space-models">State space models</a></li><li class="h3"><a href="#t26-e1">Exercise T26-E1 · Window and depth</a></li><li class="h3"><a href="#t26-e2">Exercise T26-E2 · The state with a = 0.5</a></li><li class="h3"><a href="#t26-e3">Exercise T26-E3 · A needle in a haystack</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part VIII · Efficiency at Scale</p><h1>T26 · Long context: FlashAttention, sliding windows and state space models</h1></header>
+        <p>T16 showed that the cost of attention grows with the square of the context length. To let a model read a whole book or a whole codebase, there are three main approaches. The first is to compute full attention but handle memory more cleverly. The second is to let each token look only at a nearby window. The third is to replace attention with a state of fixed size, as in a state space model. This chapter works out the cost of each approach and its limits. <a href="https://arxiv.org/abs/2205.14135">FlashAttention paper</a></p>
+<h2 id="muc-full-attention-and-sliding-windows">Full attention and sliding windows</h2>
+<p>FlashAttention does not change the result of attention. It splits the computation into blocks that fit in the fast memory on the chip, so it never has to write the whole n × n matrix out to slow memory. The number of operations still grows with n², but the number of memory reads and writes drops sharply. The authors reported a speedup of about 3 times when training GPT-2 with a context of 1,000 tokens.</p>
+<p>Sliding-window attention lets each token look only at the nearest w tokens. The cost drops to about n × w instead of n². With n = 100,000 and w = 4,096, full attention needs 10¹⁰ pairs, while a sliding window needs about 4.1 × 10⁸, about 24 times fewer. The price is that a token cannot directly see anything farther away than w. Information has to pass through many layers to get there, and it can be lost on the way.</p>
+<h2 id="muc-state-space-models">State space models</h2>
+<p>A state space model reads a sequence like a recurrent network: it keeps a state h and updates h_t = a × h_(t−1) + b × x_t at each step. The state has a fixed size, so the cost grows linearly with n, and the memory used during generation does not swell the way the KV cache does. Mamba, by Gu and Dao in 2023, lets a and b change with the input, so the model chooses for itself what to remember and what to forget. <a href="https://arxiv.org/abs/2312.00752">Mamba paper</a></p>
+<p>Take a = 0.9, b = 1 and the input sequence 1, 0, 0, 2. The states are 1, 0.9, 0.81 and 0.81 × 0.9 + 2 = 2.729 in turn. The influence of the first input shrinks as 0.9ᵏ. After 50 steps only about 0.5% of it is left. With a = 0.99, about 60% is left after 50 steps. A fixed state cannot keep everything it has read word for word. So these models are usually worse than attention at copying an exact detail from far back. Many new models combine the two: most layers are state or window layers, with a few full attention layers mixed in.</p>
+<p><img src="hinh/t26-tri-nho-trang-thai.svg" alt="Three curves of aᵏ by number of steps k from 0 to 200, with a = 0.999, 0.99 and 0.9. The 0.9 curve is almost at 0 after 50 steps, and the 0.99 curve still has 60% at step 50." /></p>
+<h3 id="muc-exercise-t26-e1-window-and-depth"><span id="t26-e1" class="heading-code" aria-hidden="true"></span>Exercise T26-E1 · Window and depth</h3>
+<p>A model uses only sliding-window attention with w = 4,096, over 32 layers. At most how many tokens can information travel? Why is this figure optimistic?</p>
+<details>
+<summary>Solution T26-E1</summary>
+<p>Each layer lets information travel at most w more tokens, so over 32 layers it is about 32 × 4,096 ≈ 131,000 tokens. The figure is optimistic, because at each hand-off the information is mixed with many other things and can be diluted. A model that can see far in theory does not necessarily make good use of distant information.</p>
+</details>
+<h3 id="muc-exercise-t26-e2-the-state-with-a-0-5"><span id="t26-e2" class="heading-code" aria-hidden="true"></span>Exercise T26-E2 · The state with a = 0.5</h3>
+<p>With a = 0.5, b = 1 and the inputs 4, 0, 0, 0, 1, calculate the state after each step. After how many steps is the influence of the 4 less than 1% of its starting value?</p>
+<details>
+<summary>Solution T26-E2</summary>
+<p>States: 4, 2, 1, 0.5, 0.5 × 0.5 + 1 = 1.25. The influence of the 4 after k steps is 4 × 0.5ᵏ. We need 0.5ᵏ &lt; 0.01, so k &gt; log 0.01 / log 0.5 ≈ 6.6, which means after 7 steps. A state with a small a forgets very quickly. Mamba sets a close to 1 when it meets something worth remembering and small when it meets something that can be dropped.</p>
+</details>
+<h3 id="muc-exercise-t26-e3-a-needle-in-a-haystack"><span id="t26-e3" class="heading-code" aria-hidden="true"></span>Exercise T26-E3 · A needle in a haystack</h3>
+<p>A test hides a sentence such as “the safe code is 4719” in the middle of a text of 100,000 tokens, then asks for the code at the end. Which has the advantage: a full attention model, a one-layer sliding-window model with w = 4,096, or a pure state model with a fixed a = 0.99? What does this test measure, and what does it not measure?</p>
+<details>
+<summary>Solution T26-E3</summary>
+<p>Full attention can see the hidden sentence directly, so it has the biggest advantage. A one-layer window cannot see a sentence 50,000 tokens away. A state with a fixed a = 0.99 keeps about 0.99⁵⁰⁰⁰⁰ of it, almost 0. The test measures the ability to find one detail again. It does not measure the ability to combine many scattered details or to understand the whole text. A model that passes this test may still use long context poorly in real work.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="25-luong-tu-hoa-va-giai-ma.html">Previous · T25 · Quantization and speculative decoding</a><a href="27-tinh-toan-luc-suy-luan.html">Next · T27 · Reasoning models: voting, pass@k and reinforcement learning</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

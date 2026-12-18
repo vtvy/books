@@ -67,7 +67,7 @@
   {
     "slug": "ai-qua-thi-nghiem",
     "title": "AI qua thí nghiệm và phép tính",
-    "description": "Từ hồi quy và đánh giá mô hình đến transformer, RLHF, RAG và agent như ChatGPT và Claude, qua những phép tính làm tay được và biểu đồ."
+    "description": "Từ hồi quy đến transformer, ChatGPT và Claude, agent, rồi tới biên hiện tại của công nghệ và lý thuyết AI, qua phép tính làm tay được và biểu đồ."
   },
   {
     "slug": "en-web-and-apps",
@@ -142,7 +142,7 @@
   {
     "slug": "en-ai-through-experiments",
     "title": "AI Through Experiments and Calculation",
-    "description": "From regression and model evaluation to transformers, RLHF, RAG and agents like ChatGPT and Claude, through calculations you can do by hand and charts.",
+    "description": "From regression to transformers, ChatGPT and Claude, agents, and on to the current frontier of AI technology and theory, through calculations you can do by hand and charts.",
     "lang": "en",
     "translation_of": "ai-qua-thi-nghiem"
   },

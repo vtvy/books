@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Xác suất bộ giám sát chuỗi suy nghĩ bắt được ít nhất một lần khi hành vi xấu xảy ra n lần</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Bắt được nếu lặp lại nhiều lần, dễ lọt nếu chỉ một lần</text>
+<line x1="72.0" y1="312.0" x2="520.0" y2="312.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="316.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0%</text>
+<line x1="72.0" y1="255.0" x2="520.0" y2="255.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="259.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">25%</text>
+<line x1="72.0" y1="198.0" x2="520.0" y2="198.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="202.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">50%</text>
+<line x1="72.0" y1="141.0" x2="520.0" y2="141.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="145.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">75%</text>
+<line x1="72.0" y1="84.0" x2="520.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">100%</text>
+<line x1="72.0" y1="312.0" x2="72.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">1</text>
+<line x1="178.9" y1="312.0" x2="178.9" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="178.9" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">3</text>
+<line x1="296.0" y1="312.0" x2="296.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="296.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10</text>
+<line x1="402.9" y1="312.0" x2="402.9" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="402.9" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">30</text>
+<line x1="520.0" y1="312.0" x2="520.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="520.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">100</text>
+<line x1="72.0" y1="312.0" x2="520.0" y2="312.0" stroke="#524e63" stroke-width="1"/>
+<text x="296.0" y="356.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">số lần hành vi xảy ra, thang log</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">xác suất bắt được ít nhất một lần</text>
+<path d="M72.0,260.7 L77.6,258.1 L83.2,255.3 L88.8,252.4 L94.4,249.4 L100.0,246.3 L105.6,243.1 L111.2,239.7 L116.8,236.2 L122.4,232.6 L128.0,228.9 L133.6,225.1 L139.2,221.1 L144.8,217.0 L150.4,212.9 L156.0,208.6 L161.6,204.2 L167.2,199.7 L172.8,195.2 L178.4,190.5 L184.0,185.8 L189.6,181.1 L195.2,176.3 L200.8,171.5 L206.4,166.6 L212.0,161.8 L217.6,157.0 L223.2,152.3 L228.8,147.6 L234.4,142.9 L240.0,138.4 L245.6,134.0 L251.2,129.7 L256.8,125.5 L262.4,121.5 L268.0,117.7 L273.6,114.1 L279.2,110.7 L284.8,107.5 L290.4,104.6 L296.0,101.8 L301.6,99.3 L307.2,97.1 L312.8,95.0 L318.4,93.2 L324.0,91.6 L329.6,90.2 L335.2,89.0 L340.8,88.0 L346.4,87.2 L352.0,86.5 L357.6,85.9 L363.2,85.4 L368.8,85.0 L374.4,84.8 L380.0,84.5 L385.6,84.4 L391.2,84.3 L396.8,84.2 L402.4,84.1 L408.0,84.1 L413.6,84.0 L419.2,84.0 L424.8,84.0 L430.4,84.0 L436.0,84.0 L441.6,84.0 L447.2,84.0 L452.8,84.0 L458.4,84.0 L464.0,84.0 L469.6,84.0 L475.2,84.0 L480.8,84.0 L486.4,84.0 L492.0,84.0 L497.6,84.0 L503.2,84.0 L508.8,84.0 L514.4,84.0 L520.0,84.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72.0,300.6 L77.6,299.9 L83.2,299.2 L88.8,298.5 L94.4,297.7 L100.0,296.9 L105.6,296.1 L111.2,295.2 L116.8,294.2 L122.4,293.2 L128.0,292.1 L133.6,291.0 L139.2,289.8 L144.8,288.6 L150.4,287.3 L156.0,285.9 L161.6,284.4 L167.2,282.9 L172.8,281.3 L178.4,279.6 L184.0,277.9 L189.6,276.0 L195.2,274.1 L200.8,272.0 L206.4,269.9 L212.0,267.7 L217.6,265.3 L223.2,262.9 L228.8,260.3 L234.4,257.6 L240.0,254.9 L245.6,252.0 L251.2,249.0 L256.8,245.8 L262.4,242.6 L268.0,239.2 L273.6,235.7 L279.2,232.1 L284.8,228.3 L290.4,224.5 L296.0,220.5 L301.6,216.4 L307.2,212.2 L312.8,207.9 L318.4,203.5 L324.0,199.0 L329.6,194.5 L335.2,189.8 L340.8,185.1 L346.4,180.4 L352.0,175.6 L357.6,170.8 L363.2,165.9 L368.8,161.1 L374.4,156.3 L380.0,151.6 L385.6,146.9 L391.2,142.2 L396.8,137.7 L402.4,133.3 L408.0,129.0 L413.6,124.9 L419.2,120.9 L424.8,117.2 L430.4,113.6 L436.0,110.2 L441.6,107.1 L447.2,104.1 L452.8,101.4 L458.4,99.0 L464.0,96.7 L469.6,94.7 L475.2,93.0 L480.8,91.4 L486.4,90.0 L492.0,88.9 L497.6,87.9 L503.2,87.0 L508.8,86.4 L514.4,85.8 L520.0,85.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142.7" y="170.6" font-size="13" fill="#24233a" text-anchor="end" font-weight="400">mỗi lần bắt 22,5%</text>
+<text x="338.7" y="216.2" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">mỗi lần bắt 5%</text>
+<circle cx="72.0" cy="260.7" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="80.0" y="276.7" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">22,5%</text>
+<circle cx="296.0" cy="101.8" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="304.0" y="93.8" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">92%</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">22,5% = 25% chuỗi suy nghĩ nói ra × 90% bộ giám sát nhận ra, giả định độc lập. Tỷ lệ 25% theo Chen và cộng sự (2025).</text>
+</svg>

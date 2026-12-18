@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T34 · Dữ liệu, tính toán và năng lượng: còn tăng được bao lâu · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T34 · Dữ liệu, tính toán và năng lượng: còn tăng được bao lâu · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/34-du-lieu-tinh-toan-nang-luong.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-tinh-toan-va-du-lieu">Tính toán và dữ liệu</a></li><li class="h2"><a href="#muc-nang-luong">Năng lượng</a></li><li class="h3"><a href="#t34-e1">Bài T34-E1 · Kiểm năm 2028</a></li><li class="h3"><a href="#t34-e2">Bài T34-E2 · Tính toán gặp dữ liệu</a></li><li class="h3"><a href="#t34-e3">Bài T34-E3 · Điện cho một câu trả lời</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XI · Biên của công nghệ</p><h1>T34 · Dữ liệu, tính toán và năng lượng: còn tăng được bao lâu</h1></header>
+        <p>Luật co giãn ở T17 nói rằng muốn mô hình tốt hơn thì cần thêm tính toán và thêm dữ liệu. Phần cuối của sách hỏi: còn tăng được bao lâu nữa? Bài này tính tốc độ tăng của tính toán, thời điểm tập huấn luyện đuổi kịp kho văn bản công khai, và lượng điện của một lần huấn luyện lớn. Các con số dự báo đều có khoảng bất định rộng. <a href="https://epoch.ai/trends">Xu hướng AI, Epoch AI</a></p>
+<h2 id="muc-tinh-toan-va-du-lieu">Tính toán và dữ liệu</h2>
+<p>Theo Epoch AI, lượng tính toán dùng để huấn luyện các mô hình ngôn ngữ ở biên tăng khoảng 5 lần mỗi năm kể từ năm 2020. Thời gian tăng gấp đôi là ln 2 / ln 5 năm ≈ 0,43 năm, khoảng 5,2 tháng. Bốn năm như vậy là gấp 5⁴ = 625 lần.</p>
+<p>Dữ liệu tăng chậm hơn. Villalobos và cộng sự ước lượng kho văn bản công khai do người viết, sau khi điều chỉnh chất lượng và việc dùng lặp, tương đương khoảng 4 × 10¹⁴ token. Kích thước tập huấn luyện của các mô hình nổi bật tăng khoảng 2,4 lần mỗi năm. Theo số trung vị, tập huấn luyện sẽ chạm kho này khoảng năm 2028, trong khoảng 2026 tới 2032. Các mô hình năm 2024 học trên khoảng 1,5 × 10¹³ token, như Llama 3 với khoảng 15 nghìn tỷ token. <a href="https://arxiv.org/abs/2211.04325">Bài báo của Villalobos và cộng sự</a> · <a href="https://arxiv.org/abs/2407.21783">Bài báo Llama 3</a></p>
+<p><img src="hinh/t34-buc-tuong-du-lieu.svg" alt="Đường kích thước tập huấn luyện tăng 2,4 lần mỗi năm trên thang log, từ 1,5 × 10¹³ token năm 2024, cắt đường nét đứt kho hiệu dụng 4 × 10¹⁴ token khoảng năm 2028." /></p>
+<p>Chạm kho không có nghĩa là tiến bộ dừng lại. Các hướng đang được thử gồm học lặp nhiều lượt trên cùng dữ liệu, dữ liệu tổng hợp do mô hình tạo ra, dữ liệu ảnh và video, và học tăng cường với bộ kiểm như ở T27. Mỗi hướng có giới hạn riêng. Ví dụ, dữ liệu tổng hợp có thể khuếch đại lỗi của chính mô hình tạo ra nó.</p>
+<h2 id="muc-nang-luong">Năng lượng</h2>
+<p>Giả sử một lần huấn luyện dùng 100.000 bộ tăng tốc, mỗi bộ tiêu thụ khoảng 700 W, và hệ thống làm mát cùng phần phụ trợ cộng thêm 30%. Công suất là 100.000 × 700 × 1,3 ≈ 91 MW. Chạy 90 ngày, tức 2.160 giờ, tiêu thụ khoảng 91 × 2.160 ≈ 196.600 MWh, tức gần 197 GWh. Nếu một hộ gia đình dùng 2.400 kWh mỗi năm, lượng điện này bằng điện của khoảng 82.000 hộ trong một năm. Các con số ở đoạn này là giả định để tính. Epoch AI ước lượng một trung tâm dữ liệu cỡ gigawatt có thể xây trong khoảng 2 năm. Điện, chip và vốn đều có thể trở thành giới hạn trước dữ liệu.</p>
+<h3 id="muc-bai-t34-e1-kiem-nam-2028"><span id="t34-e1" class="heading-code" aria-hidden="true"></span>Bài T34-E1 · Kiểm năm 2028</h3>
+<p>Từ 1,5 × 10¹³ token năm 2024, tăng 2,4 lần mỗi năm, bao lâu thì tới 4 × 10¹⁴ token? Nếu tốc độ chỉ là 2 lần mỗi năm thì sao?</p>
+<details>
+<summary>Lời giải T34-E1</summary>
+<p>Cần 2,4ⁿ = 4 × 10¹⁴ / 1,5 × 10¹³ ≈ 26,7, tức n = ln 26,7 / ln 2,4 ≈ 3,3 / 0,875 ≈ 3,75 năm, khoảng năm 2028. Với 2 lần mỗi năm: n = ln 26,7 / ln 2 ≈ 4,7 năm, khoảng cuối 2028 hoặc 2029. Dự báo khá nhạy với tốc độ tăng, và còn nhạy hơn với ước lượng kích thước kho.</p>
+</details>
+<h3 id="muc-bai-t34-e2-tinh-toan-gap-du-lieu"><span id="t34-e2" class="heading-code" aria-hidden="true"></span>Bài T34-E2 · Tính toán gặp dữ liệu</h3>
+<p>Theo T17, mô hình tối ưu tính toán học khoảng 20 token mỗi tham số và cần C ≈ 6ND. Nếu D = 4 × 10¹⁴ token, N bằng bao nhiêu và C bằng bao nhiêu? So với Chinchilla ở T17.</p>
+<details>
+<summary>Lời giải T34-E2</summary>
+<p>N = D / 20 = 2 × 10¹³ tham số, tức 20 nghìn tỷ. C ≈ 6 × 2 × 10¹³ × 4 × 10¹⁴ = 4,8 × 10²⁸ FLOP. Con số này khớp với cỡ 5 × 10²⁸ FLOP mà Villalobos và cộng sự nêu. Nó gấp khoảng 80.000 lần Chinchilla với khoảng 5,9 × 10²³ FLOP. Ở tốc độ tăng 5 lần mỗi năm, khoảng cách đó là 7 năm, tính từ năm 2022.</p>
+</details>
+<h3 id="muc-bai-t34-e3-dien-cho-mot-cau-tra-loi"><span id="t34-e3" class="heading-code" aria-hidden="true"></span>Bài T34-E3 · Điện cho một câu trả lời</h3>
+<p>Giả sử một câu trả lời tốn khoảng 0,3 Wh điện. Mỗi ngày có 1 tỷ câu trả lời. Tính điện mỗi năm. So với lần huấn luyện giả định trong bài.</p>
+<details>
+<summary>Lời giải T34-E3</summary>
+<p>Mỗi ngày: 10⁹ × 0,3 Wh = 3 × 10⁸ Wh = 300 MWh. Mỗi năm: khoảng 109.500 MWh, tức khoảng 110 GWh, hơn một nửa lần huấn luyện 197 GWh. Với các mô hình được dùng rộng rãi, điện cho phục vụ người dùng có thể ngang hoặc vượt điện huấn luyện. Con số 0,3 Wh là giả định, vì điện mỗi câu trả lời thay đổi nhiều theo mô hình, độ dài và phần cứng.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="33-dien-giai-mo-hinh.html">Đọc trước · T33 · Diễn giải mô hình: chồng chập và bộ tự mã hóa thưa</a><a href="35-danh-gia-o-bien.html">Đọc tiếp · T35 · Đánh giá ở biên: nhiễm dữ liệu và độ dài nhiệm vụ</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

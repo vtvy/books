@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 406 447" width="406" height="447" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Quyết định trả lời khi có ngưỡng t. Mô hình nhận câu hỏi và ước lượng xác suất p rằng câu trả lời của nó đúng. Nếu p lớn hơn t, nó trả lời. Nếu không, nó nói không biết và được 0 điểm thay vì có thể bị trừ t chia 1 trừ t điểm.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="406" height="447" fill="#fffefa"/>
+<path d="M202.9,70.0 L202.9,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M202.9,192.0 L202.9,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M179.3,305.0 L96.7,377.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M217.2,310.5 L253.9,377.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="125.3" y="331.0" width="25.4" height="20" rx="4" fill="#fffefa"/>
+<text x="138.0" y="345.0" font-size="12" fill="#524e63" text-anchor="middle">có</text>
+<rect x="212.7" y="333.8" width="45.6" height="20" rx="4" fill="#fffefa"/>
+<text x="235.5" y="347.8" font-size="12" fill="#524e63" text-anchor="middle">không</text>
+<rect x="158.3" y="28.0" width="89.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="202.9" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Câu hỏi</text>
+<rect x="135.9" y="128.0" width="133.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="202.9" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Ước lượng p,</text>
+<text x="202.9" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">xác suất đúng</text>
+<polygon points="202.9,250.0 261.2,284.5 202.9,319.0 144.5,284.5" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="202.9" y="289.5" font-size="14" fill="#24233a" text-anchor="middle">p &gt; t?</text>
+<rect x="28.0" y="377.0" width="89.1" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="72.6" y="403.0" font-size="14" fill="#24233a" text-anchor="middle">Trả lời</text>
+<rect x="153.1" y="377.0" width="224.6" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="265.4" y="403.0" font-size="14" fill="#24233a" text-anchor="middle">Nói “không biết”, 0 điểm</text>
+</svg>

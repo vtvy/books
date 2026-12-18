@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Bản đồ giới hạn của AI hiện nay chia làm ba nhóm: đã chứng minh với giả định, đo được trong thí nghiệm, và còn mở</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="760" height="430" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Ba loại giới hạn, ba mức chắc chắn</text>
+<rect x="24.0" y="56.0" width="228.0" height="40.0" rx="6" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="138.0" y="81.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">Đã chứng minh, với giả định</text>
+<rect x="24.0" y="112.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="24.0" y="112.0" width="5.0" height="58.0" rx="2" fill="#257de0"/>
+<text x="40.0" y="137.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Ảo giác tối thiểu ở mô hình</text>
+<text x="40.0" y="156.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">hiệu chuẩn (T39)</text>
+<rect x="24.0" y="184.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="24.0" y="184.0" width="5.0" height="58.0" rx="2" fill="#257de0"/>
+<text x="40.0" y="209.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Trả lời ngay có độ sâu</text>
+<text x="40.0" y="228.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">tuần tự cố định (T38)</text>
+<rect x="24.0" y="256.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="24.0" y="256.0" width="5.0" height="58.0" rx="2" fill="#257de0"/>
+<text x="40.0" y="281.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Thước đo nhiễu bị tối ưu</text>
+<text x="40.0" y="300.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">quá mức (T36)</text>
+<rect x="270.0" y="56.0" width="228.0" height="40.0" rx="6" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="384.0" y="81.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">Đo được trong thí nghiệm</text>
+<rect x="270.0" y="112.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="270.0" y="112.0" width="5.0" height="58.0" rx="2" fill="#f47230"/>
+<text x="286.0" y="137.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Lời nguyền đảo chiều</text>
+<text x="286.0" y="156.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">(T38)</text>
+<rect x="270.0" y="184.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="270.0" y="184.0" width="5.0" height="58.0" rx="2" fill="#f47230"/>
+<text x="286.0" y="209.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Sụp đổ khi thay dữ liệu</text>
+<text x="286.0" y="228.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">bằng dữ liệu tổng hợp (T40)</text>
+<rect x="270.0" y="256.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="270.0" y="256.0" width="5.0" height="58.0" rx="2" fill="#f47230"/>
+<text x="286.0" y="281.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Trích xuất dữ liệu</text>
+<text x="286.0" y="300.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">huấn luyện (T41)</text>
+<rect x="270.0" y="328.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="270.0" y="328.0" width="5.0" height="58.0" rx="2" fill="#f47230"/>
+<text x="286.0" y="353.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Cửa hậu khó xóa,</text>
+<text x="286.0" y="372.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">giả vờ căn chỉnh (T36)</text>
+<rect x="516.0" y="56.0" width="228.0" height="40.0" rx="6" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="630.0" y="81.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">Còn mở</text>
+<rect x="516.0" y="112.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="516.0" y="112.0" width="5.0" height="58.0" rx="2" fill="#00b894"/>
+<text x="532.0" y="137.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Vì sao mạng lớn</text>
+<text x="532.0" y="156.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">khái quát được (T31)</text>
+<rect x="516.0" y="184.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="516.0" y="184.0" width="5.0" height="58.0" rx="2" fill="#00b894"/>
+<text x="532.0" y="209.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Dự báo kỹ năng của</text>
+<text x="532.0" y="228.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">mô hình sau (T32)</text>
+<rect x="516.0" y="256.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="516.0" y="256.0" width="5.0" height="58.0" rx="2" fill="#00b894"/>
+<text x="532.0" y="281.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Đọc hết những gì xảy ra</text>
+<text x="532.0" y="300.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">bên trong (T33)</text>
+<rect x="516.0" y="328.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="516.0" y="328.0" width="5.0" height="58.0" rx="2" fill="#00b894"/>
+<text x="532.0" y="353.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Giám sát AI giỏi</text>
+<text x="532.0" y="372.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">hơn người (T36)</text>
+<text x="24.0" y="420.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Sơ đồ phân loại theo nội dung các chương. Một kết quả “đã chứng minh” chỉ đúng khi các giả định của nó đúng.</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>A map of current AI limits in three groups: proven under assumptions, measured in experiments, and still open</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="760" height="430" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Three kinds of limit, three levels of certainty</text>
+<rect x="24.0" y="56.0" width="228.0" height="40.0" rx="6" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="138.0" y="81.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">Proven, under assumptions</text>
+<rect x="24.0" y="112.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="24.0" y="112.0" width="5.0" height="58.0" rx="2" fill="#257de0"/>
+<text x="40.0" y="137.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Minimum hallucination in</text>
+<text x="40.0" y="156.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">calibrated models (T39)</text>
+<rect x="24.0" y="184.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="24.0" y="184.0" width="5.0" height="58.0" rx="2" fill="#257de0"/>
+<text x="40.0" y="209.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Answering at once has</text>
+<text x="40.0" y="228.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">fixed serial depth (T38)</text>
+<rect x="24.0" y="256.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="24.0" y="256.0" width="5.0" height="58.0" rx="2" fill="#257de0"/>
+<text x="40.0" y="281.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Noisy proxies get</text>
+<text x="40.0" y="300.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">over-optimized (T36)</text>
+<rect x="270.0" y="56.0" width="228.0" height="40.0" rx="6" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="384.0" y="81.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">Measured in experiments</text>
+<rect x="270.0" y="112.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="270.0" y="112.0" width="5.0" height="58.0" rx="2" fill="#f47230"/>
+<text x="286.0" y="137.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">The reversal curse</text>
+<text x="286.0" y="156.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">(T38)</text>
+<rect x="270.0" y="184.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="270.0" y="184.0" width="5.0" height="58.0" rx="2" fill="#f47230"/>
+<text x="286.0" y="209.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Collapse when data is</text>
+<text x="286.0" y="228.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">replaced by synthetic (T40)</text>
+<rect x="270.0" y="256.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="270.0" y="256.0" width="5.0" height="58.0" rx="2" fill="#f47230"/>
+<text x="286.0" y="281.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Extracting training</text>
+<text x="286.0" y="300.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">data (T41)</text>
+<rect x="270.0" y="328.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="270.0" y="328.0" width="5.0" height="58.0" rx="2" fill="#f47230"/>
+<text x="286.0" y="353.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Hard-to-remove backdoors,</text>
+<text x="286.0" y="372.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">alignment faking (T36)</text>
+<rect x="516.0" y="56.0" width="228.0" height="40.0" rx="6" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="630.0" y="81.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">Still open</text>
+<rect x="516.0" y="112.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="516.0" y="112.0" width="5.0" height="58.0" rx="2" fill="#00b894"/>
+<text x="532.0" y="137.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Why large networks</text>
+<text x="532.0" y="156.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">generalize (T31)</text>
+<rect x="516.0" y="184.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="516.0" y="184.0" width="5.0" height="58.0" rx="2" fill="#00b894"/>
+<text x="532.0" y="209.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Forecasting the next</text>
+<text x="532.0" y="228.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">model's skills (T32)</text>
+<rect x="516.0" y="256.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="516.0" y="256.0" width="5.0" height="58.0" rx="2" fill="#00b894"/>
+<text x="532.0" y="281.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Reading all that happens</text>
+<text x="532.0" y="300.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">inside (T33)</text>
+<rect x="516.0" y="328.0" width="228.0" height="58.0" rx="6" fill="#fbf9f6" stroke="#ded8d1" stroke-width="1.5"/>
+<rect x="516.0" y="328.0" width="5.0" height="58.0" rx="2" fill="#00b894"/>
+<text x="532.0" y="353.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Overseeing AI better</text>
+<text x="532.0" y="372.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">than us (T36)</text>
+<text x="24.0" y="420.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Grouped by the chapters' content. A “proven” result holds only when its assumptions hold.</text>
+</svg>

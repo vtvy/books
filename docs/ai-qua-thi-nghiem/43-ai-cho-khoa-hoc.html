@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T43 · AI cho khoa học: AlphaFold và bài toán gấp protein · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T43 · AI cho khoa học: AlphaFold và bài toán gấp protein · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/43-ai-cho-khoa-hoc.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-vi-sao-khong-the-thu-het">Vì sao không thể thử hết</a></li><li class="h2"><a href="#muc-sai-so-tinh-bang-angstrom">Sai số tính bằng ångström</a></li><li class="h3"><a href="#t43-e1">Bài T43-E1 · Nghịch lý Levinthal</a></li><li class="h3"><a href="#t43-e2">Bài T43-E2 · Tính RMSD</a></li><li class="h3"><a href="#t43-e3">Bài T43-E3 · Dùng cấu trúc dự đoán</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XIII · Biên đang chuyển động</p><h1>T43 · AI cho khoa học: AlphaFold và bài toán gấp protein</h1></header>
+        <p>Phần cuối của sách nhìn vào những mảng biên đang chuyển động nhanh nhất. Đầu tiên là AI trong khoa học. Năm 2024, giải Nobel Hóa học được trao một nửa cho Demis Hassabis và John Jumper của Google DeepMind “vì dự đoán cấu trúc protein” bằng AlphaFold, nửa còn lại cho David Baker vì thiết kế protein bằng máy tính. Bài này tính tay vì sao bài toán gấp protein khó, và sai số của AlphaFold nhỏ cỡ nào. <a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/">Thông cáo giải Nobel Hóa học 2024</a></p>
+<h2 id="muc-vi-sao-khong-the-thu-het">Vì sao không thể thử hết</h2>
+<p>Protein là một chuỗi axit amin gấp lại thành một hình dạng ba chiều, và hình dạng đó quyết định chức năng. Năm 1969, Cyrus Levinthal chỉ ra một nghịch lý. Giả sử mỗi axit amin chỉ có 3 tư thế, một protein 100 axit amin có 3¹⁰⁰ ≈ 5 × 10⁴⁷ cách gấp. Thử 10¹³ cách mỗi giây vẫn cần khoảng 5 × 10³⁴ giây, gấp khoảng 10¹⁷ lần tuổi vũ trụ là 4,4 × 10¹⁷ giây. Thế mà protein thật gấp xong trong vài phần nghìn giây. Vậy tự nhiên không thử hết, và một phương pháp dự đoán cũng không thể làm vậy. <a href="https://en.wikipedia.org/wiki/Levinthal%27s_paradox">Nghịch lý Levinthal, Wikipedia tiếng Anh</a></p>
+<p>AlphaFold học từ các cấu trúc đã được đo bằng thí nghiệm, cùng thông tin về các chuỗi protein họ hàng trong tự nhiên. Từ đó nó dự đoán trực tiếp vị trí của các nguyên tử, không tìm kiếm qua mọi cách gấp. Theo Ủy ban Nobel, AlphaFold2 đã dự đoán cấu trúc của gần như toàn bộ 200 triệu protein mà các nhà nghiên cứu đã xác định, và được hơn hai triệu người ở 190 nước sử dụng.</p>
+<h2 id="muc-sai-so-tinh-bang-angstrom">Sai số tính bằng ångström</h2>
+<p>Độ chính xác của một cấu trúc dự đoán được đo bằng độ lệch căn quân phương, viết tắt RMSD. Sau khi chồng cấu trúc dự đoán lên cấu trúc thật, lấy khoảng cách giữa từng cặp nguyên tử tương ứng, bình phương, lấy trung bình, rồi khai căn. Ở cuộc thi CASP14 năm 2020, cấu trúc của AlphaFold có RMSD khung xương trung vị 0,96 Å, còn phương pháp tốt thứ hai là 2,8 Å. Một ångström là 10⁻¹⁰ mét. Một liên kết giữa hai nguyên tử carbon dài khoảng 1,54 Å. <a href="https://www.nature.com/articles/s41586-021-03819-2">Bài báo AlphaFold trên Nature</a></p>
+<p><img src="hinh/t43-alphafold.svg" alt="Biểu đồ thanh. AlphaFold có sai số trung vị 0,96 Å, phương pháp tốt thứ hai 2,80 Å. Đường nét đứt đánh dấu độ dài liên kết C–C khoảng 1,54 Å, nằm giữa hai thanh." /></p>
+<p>Đây là một bước tiến thật, nhưng không phải lời giải cho mọi câu hỏi về protein. AlphaFold dự đoán một cấu trúc tĩnh, trong khi nhiều protein thay đổi hình dạng khi hoạt động. Các nhà khoa học vẫn cần thí nghiệm để kiểm tra, nhất là trước khi dùng cấu trúc dự đoán để thiết kế thuốc.</p>
+<h3 id="muc-bai-t43-e1-nghich-ly-levinthal"><span id="t43-e1" class="heading-code" aria-hidden="true"></span>Bài T43-E1 · Nghịch lý Levinthal</h3>
+<p>Một protein nhỏ có 50 axit amin, mỗi axit amin có 3 tư thế. Có bao nhiêu cách gấp? Thử 10¹³ cách mỗi giây thì mất bao lâu? So với một năm, khoảng 3,2 × 10⁷ giây.</p>
+<details>
+<summary>Lời giải T43-E1</summary>
+<p>3⁵⁰ ≈ 7,2 × 10²³ cách. Chia cho 10¹³ được khoảng 7,2 × 10¹⁰ giây, tức khoảng 2.300 năm. Chỉ một protein nhỏ đã cần hàng nghìn năm nếu thử hết. Với 100 axit amin, con số vượt xa tuổi vũ trụ. Số cách tăng theo cấp số nhân với độ dài chuỗi.</p>
+</details>
+<h3 id="muc-bai-t43-e2-tinh-rmsd"><span id="t43-e2" class="heading-code" aria-hidden="true"></span>Bài T43-E2 · Tính RMSD</h3>
+<p>Sau khi chồng hai cấu trúc, bốn nguyên tử lệch nhau lần lượt 0,5; 1,0; 0,8 và 1,5 Å. Tính RMSD. Nguyên tử nào đóng góp nhiều nhất?</p>
+<details>
+<summary>Lời giải T43-E2</summary>
+<p>Bình phương: 0,25; 1; 0,64; 2,25, tổng 4,14. Trung bình 1,035, khai căn được RMSD ≈ 1,02 Å. Nguyên tử lệch 1,5 Å đóng góp 2,25 trên 4,14, hơn một nửa tổng. Vì bình phương, RMSD nhạy với những chỗ lệch lớn, giống sai số bình phương trung bình ở T02.</p>
+</details>
+<h3 id="muc-bai-t43-e3-dung-cau-truc-du-doan"><span id="t43-e3" class="heading-code" aria-hidden="true"></span>Bài T43-E3 · Dùng cấu trúc dự đoán</h3>
+<p>Một nhóm muốn dùng cấu trúc do AlphaFold dự đoán để tìm phân tử thuốc gắn vào một protein. Dựa vào bài, nêu hai việc cần làm trước khi tin kết quả.</p>
+<details>
+<summary>Lời giải T43-E3</summary>
+<p>Một: kiểm tra độ tin cậy của dự đoán ở đúng vùng thuốc sẽ gắn vào, vì sai số trung vị nhỏ không có nghĩa mọi vùng đều chính xác. Hai: xác nhận bằng thí nghiệm, như đo cấu trúc thật hoặc thử khả năng gắn của phân tử, vì protein có thể đổi hình dạng khi gắn với thuốc mà cấu trúc tĩnh không cho thấy.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="42-lab-ban-do-gioi-han.html">Đọc trước · T42 · Bài tổng hợp: bản đồ giới hạn của AI hiện nay</a><a href="44-agent-lam-viec-that.html">Đọc tiếp · T44 · Agent làm việc thật: SWE-bench và OSWorld</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

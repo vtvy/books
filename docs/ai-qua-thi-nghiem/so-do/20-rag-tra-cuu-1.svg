@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 676" width="284" height="676" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Luồng RAG. Tài liệu được chia đoạn và nhúng thành vectơ để lưu. Câu hỏi cũng được nhúng, hệ thống tính cosine với mọi đoạn và lấy k đoạn cao nhất. Các đoạn đó được ghép vào prompt, rồi mô hình viết câu trả lời có ghi nguồn.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="284" height="676" fill="#fffefa"/>
+<path d="M79.5,70.0 L80.1,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M90.4,192.0 L108.4,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M209.1,70.0 L211.1,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M212.2,192.0 L212.2,277.0 L161.1,362.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M122.6,304.0 L135.0,362.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M141.8,426.0 L141.8,484.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M141.8,526.0 L141.8,584.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="30.8" y="28.0" width="97.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="79.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Tài liệu</text>
+<rect x="28.0" y="128.0" width="104.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="80.4" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Chia đoạn</text>
+<text x="80.4" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">và nhúng</text>
+<path d="M64.4,257.0 L64.4,297.0 A52.4,7 0 0 0 169.2,297.0 L169.2,257.0 A52.4,7 0 0 0 64.4,257.0 Z" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<path d="M64.4,257.0 A52.4,7 0 0 0 169.2,257.0" fill="none" stroke="#257de0" stroke-width="1.5"/>
+<text x="116.8" y="282.0" font-size="14" fill="#24233a" text-anchor="middle">Kho vectơ</text>
+<rect x="163.8" y="28.0" width="89.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="208.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Câu hỏi</text>
+<rect x="168.8" y="128.0" width="86.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="212.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Nhúng</text>
+<text x="212.2" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">câu hỏi</text>
+<rect x="67.0" y="362.0" width="149.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="141.8" y="388.0" font-size="14" fill="#24233a" text-anchor="middle">Lấy k đoạn</text>
+<text x="141.8" y="410.0" font-size="14" fill="#24233a" text-anchor="middle">cosine cao nhất</text>
+<rect x="64.8" y="484.0" width="154.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="141.8" y="510.0" font-size="14" fill="#24233a" text-anchor="middle">Ghép vào prompt</text>
+<rect x="78.8" y="584.0" width="126.1" height="64.0" rx="32.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="141.8" y="610.0" font-size="14" fill="#24233a" text-anchor="middle">Câu trả lời</text>
+<text x="141.8" y="632.0" font-size="14" fill="#24233a" text-anchor="middle">có ghi nguồn</text>
+</svg>

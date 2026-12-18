@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 341 702" width="341" height="702" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Vòng chấm điểm bằng cách chạy thử. Bộ đánh giá dựng sẵn trạng thái ban đầu và đưa mô tả nhiệm vụ cho agent. Agent quan sát, hành động, rồi quan sát lại cho tới khi xong. Sau đó kịch bản kiểm tra chạy trên trạng thái cuối và cho kết quả đạt hoặc không đạt.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="341" height="702" fill="#fffefa"/>
+<path d="M147.6,70.0 L147.6,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M147.6,170.0 L147.6,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M147.6,292.0 L147.6,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M227.4,382.0 C301.2,382.0 301.2,260.0 230.5,260.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M147.6,414.0 L147.6,472.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M125.2,564.4 L88.6,632.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M165.6,566.3 L192.9,632.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="254.9" y="311.0" width="72.5" height="20" rx="4" fill="#fffefa"/>
+<text x="291.2" y="325.0" font-size="12" fill="#524e63" text-anchor="middle">chưa xong</text>
+<rect x="128.1" y="433.0" width="38.9" height="20" rx="4" fill="#fffefa"/>
+<text x="147.6" y="447.0" font-size="12" fill="#524e63" text-anchor="middle">xong</text>
+<rect x="87.4" y="588.2" width="38.9" height="20" rx="4" fill="#fffefa"/>
+<text x="106.9" y="602.2" font-size="12" fill="#524e63" text-anchor="middle">đúng</text>
+<rect x="163.1" y="589.2" width="32.2" height="20" rx="4" fill="#fffefa"/>
+<text x="179.2" y="603.2" font-size="12" fill="#524e63" text-anchor="middle">sai</text>
+<rect x="40.3" y="28.0" width="214.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="147.6" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Dựng trạng thái ban đầu</text>
+<rect x="74.5" y="128.0" width="146.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="147.6" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Mô tả nhiệm vụ</text>
+<rect x="66.6" y="228.0" width="161.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="147.6" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Agent quan sát</text>
+<text x="147.6" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">màn hình hoặc mã</text>
+<rect x="67.7" y="350.0" width="159.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="147.6" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Agent hành động:</text>
+<text x="147.6" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">bấm, gõ, sửa tệp</text>
+<polygon points="147.6,472.0 267.2,523.0 147.6,574.0 28.0,523.0" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="147.6" y="517.0" font-size="14" fill="#24233a" text-anchor="middle">Kịch bản kiểm tra</text>
+<text x="147.6" y="539.0" font-size="14" fill="#24233a" text-anchor="middle">trạng thái cuối</text>
+<rect x="41.2" y="632.0" width="72.0" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="77.2" y="658.0" font-size="14" fill="#24233a" text-anchor="middle">Đạt</text>
+<rect x="149.2" y="632.0" width="104.8" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="201.6" y="658.0" font-size="14" fill="#24233a" text-anchor="middle">Không đạt</text>
+</svg>

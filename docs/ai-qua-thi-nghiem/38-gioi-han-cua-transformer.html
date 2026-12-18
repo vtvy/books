@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T38 · Giới hạn của transformer: độ sâu tuần tự và lời nguyền đảo chiều · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T38 · Giới hạn của transformer: độ sâu tuần tự và lời nguyền đảo chiều · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/38-gioi-han-cua-transformer.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-do-sau-tuan-tu-co-dinh">Độ sâu tuần tự cố định</a></li><li class="h2"><a href="#muc-loi-nguyen-dao-chieu">Lời nguyền đảo chiều</a></li><li class="h3"><a href="#t38-e1">Bài T38-E1 · Chuyền bóng</a></li><li class="h3"><a href="#t38-e2">Bài T38-E2 · Một mô hình đơn giản của lời nguyền</a></li><li class="h3"><a href="#t38-e3">Bài T38-E3 · Thiết kế một bot tra cứu</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XII · Những giới hạn đã chứng minh</p><h1>T38 · Giới hạn của transformer: độ sâu tuần tự và lời nguyền đảo chiều</h1></header>
+        <p>Phần cuối của sách đi từ những gì ngành chưa biết sang những giới hạn đã được chứng minh hoặc đo được. Bài đầu tiên hỏi: một transformer trả lời ngay, không viết bước trung gian, làm được những bài toán nào? Lý thuyết cho thấy có những bài toán đơn giản mà nó không làm được với mọi độ dài đầu vào, và chuỗi suy nghĩ ở T27 mở rộng đúng phần đó. Bài này cũng xem một giới hạn đo được trong thí nghiệm: lời nguyền đảo chiều. <a href="https://arxiv.org/abs/2310.07923">Bài báo của Merrill và Sabharwal</a></p>
+<h2 id="muc-do-sau-tuan-tu-co-dinh">Độ sâu tuần tự cố định</h2>
+<p>Trong transformer, mỗi lớp xử lý mọi vị trí cùng lúc. Một mô hình 96 lớp trả lời ngay chỉ có 96 bước tính nối tiếp nhau, dù đầu vào dài bao nhiêu. Nhiều bài toán lại cần số bước nối tiếp tăng theo độ dài đầu vào. Ví dụ: theo dõi xem ai cầm bóng sau 1.000 lượt chuyền, mỗi lượt phụ thuộc lượt trước. Các kết quả lý thuyết cho thấy, dưới những giả thuyết chuẩn của lý thuyết độ phức tạp tính toán, có những bài như kiểm tra hai đỉnh của đồ thị có nối với nhau không, hay mô phỏng một máy trạng thái hữu hạn, mà transformer trả lời ngay không giải được với mọi độ dài đầu vào.</p>
+<p>Khi viết chuỗi suy nghĩ, mỗi token mới lại đi qua cả 96 lớp và đọc được các token trước đó. 1.000 token suy nghĩ cho tối đa 96.000 bước nối tiếp. Merrill và Sabharwal năm 2023 chứng minh rằng mức tăng phụ thuộc vào số token. Số bước tăng theo logarit của độ dài đầu vào chỉ giúp rất ít. Số bước tăng tuyến tính đủ để nhận biết mọi ngôn ngữ chính quy. Số bước đa thức, với một biến thể chuẩn hóa, cho đúng lớp bài toán giải được trong thời gian đa thức. Đây là kết quả về khả năng biểu diễn: một bộ trọng số như vậy tồn tại. Nó không bảo đảm rằng huấn luyện sẽ tìm ra bộ trọng số đó.</p>
+<p><img src="hinh/t38-do-sau-tuan-tu.svg" alt="Hai lưới 4 lớp. Bên trái, trả lời ngay: đường tính đi thẳng qua 4 lớp của cột cuối, độ sâu tuần tự 4. Bên phải, có chuỗi suy nghĩ: token sinh ở đỉnh mỗi cột trở thành đầu vào của cột kế tiếp, đường tính đi qua 6 cột, độ sâu 4 × 6 = 24." /></p>
+<h2 id="muc-loi-nguyen-dao-chieu">Lời nguyền đảo chiều</h2>
+<p>Berglund và cộng sự năm 2023 tinh chỉnh mô hình trên những câu bịa như “Uriah Hawthorne là người soạn Abyssal Melodies”. Mô hình trả lời được câu “Uriah Hawthorne là ai?”, nhưng với câu “Ai soạn Abyssal Melodies?” thì xác suất của tên đúng không cao hơn một tên ngẫu nhiên. Với người nổi tiếng thật, GPT-4 trả lời đúng câu hỏi mẹ của một ngôi sao là ai 79% số lần, nhưng chỉ đúng 33% khi hỏi ngược con của người mẹ đó là ai. <a href="https://arxiv.org/abs/2309.12288">Bài báo Reversal Curse</a></p>
+<p>Mô hình học dự đoán token tiếp theo theo một chiều, nên “A là B” trong dữ liệu không tự động dạy “B là A”. Nhưng khi câu “A là B” nằm ngay trong ngữ cảnh, mô hình suy ngược được. Đây là thêm một lý do để dùng RAG như ở T20: đưa sự thật vào ngữ cảnh thay vì trông vào trí nhớ trong trọng số.</p>
+<h3 id="muc-bai-t38-e1-chuyen-bong"><span id="t38-e1" class="heading-code" aria-hidden="true"></span>Bài T38-E1 · Chuyền bóng</h3>
+<p>Giả định đơn giản: mỗi lớp xử lý được tối đa một lượt chuyền. Một mô hình 48 lớp trả lời ngay theo dõi được tối đa bao nhiêu lượt? Nếu mỗi token suy nghĩ ghi lại người cầm bóng sau một lượt, cần bao nhiêu token cho 1.000 lượt, và độ sâu tuần tự tối đa là bao nhiêu?</p>
+<details>
+<summary>Lời giải T38-E1</summary>
+<p>Trả lời ngay: tối đa 48 lượt. Có chuỗi suy nghĩ: khoảng 1.000 token, mỗi token một lượt. Độ sâu tuần tự tối đa là 48 × 1.000 = 48.000 bước. Chuỗi suy nghĩ đổi token lấy độ sâu: bài cần nhiều bước nối tiếp thì phải trả bằng nhiều token. Giả định một lớp một lượt chỉ để minh họa. Mô hình thật có thể làm nhiều hơn hoặc ít hơn mỗi lớp.</p>
+</details>
+<h3 id="muc-bai-t38-e2-mot-mo-hinh-don-gian-cua-loi-nguyen"><span id="t38-e2" class="heading-code" aria-hidden="true"></span>Bài T38-E2 · Một mô hình đơn giản của lời nguyền</h3>
+<p>Một tập dữ liệu có 10.000 sự thật dạng “A là B”. Chỉ 30% trong đó cũng xuất hiện ở dạng ngược “B là A”. Giả sử mô hình trả lời đúng 90% những câu hỏi theo chiều nó đã thấy, và gần như 0% theo chiều chưa thấy. Ước lượng độ đúng khi hỏi xuôi và khi hỏi ngược.</p>
+<details>
+<summary>Lời giải T38-E2</summary>
+<p>Hỏi xuôi: mọi sự thật đều có chiều xuôi, nên khoảng 90%. Hỏi ngược: 0,3 × 0,9 + 0,7 × 0 = 27%. Khoảng chênh giống kết quả 79% và 33% của GPT-4. Mô hình này đơn giản hóa nhiều, nhưng giải thích được vì sao sự thật nổi tiếng, vốn được viết theo cả hai chiều, ít bị ảnh hưởng hơn.</p>
+</details>
+<h3 id="muc-bai-t38-e3-thiet-ke-mot-bot-tra-cuu"><span id="t38-e3" class="heading-code" aria-hidden="true"></span>Bài T38-E3 · Thiết kế một bot tra cứu</h3>
+<p>Một thư viện muốn bot trả lời cả “Sách X do ai viết?” và “Tác giả Y viết những sách nào?”. Dựa vào bài, đề xuất cách làm để tránh lời nguyền đảo chiều.</p>
+<details>
+<summary>Lời giải T38-E3</summary>
+<p>Không trông vào trí nhớ trong trọng số. Lưu dữ liệu sách trong một cơ sở dữ liệu có chỉ mục theo cả tên sách lẫn tên tác giả, rồi tra cứu như một công cụ ở T21 hoặc đưa đoạn tìm được vào ngữ cảnh như RAG ở T20. Khi “Sách X do Y viết” nằm trong ngữ cảnh, mô hình trả lời được cả hai chiều. Nếu vẫn muốn tinh chỉnh, cần viết dữ liệu theo cả hai chiều.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="37-lab-doc-the-mo-hinh.html">Đọc trước · T37 · Bài tổng hợp: đọc thông báo ra mắt một mô hình ở biên</a><a href="39-ao-giac-tat-yeu.html">Đọc tiếp · T39 · Ảo giác có tất yếu không: Good-Turing và cách chấm điểm</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

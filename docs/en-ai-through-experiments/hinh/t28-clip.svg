@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Image-caption matching probabilities in a CLIP batch of three pairs</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="430" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Each image must find its own caption</text>
+<text x="350.0" y="76.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">caption</text>
+<text x="250.0" y="412.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">“a cat”</text>
+<text x="350.0" y="412.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">“a dog”</text>
+<text x="450.0" y="412.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">“a car”</text>
+<text x="188.0" y="145.0" font-size="13" fill="#24233a" text-anchor="end" font-weight="650">cat photo</text>
+<rect x="201.0" y="91.0" width="98.0" height="98.0" rx="4" fill="#0e3d7e"/>
+<text x="250.0" y="147.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="650">0.954</text>
+<rect x="301.0" y="91.0" width="98.0" height="98.0" rx="4" fill="#cce3fd"/>
+<text x="350.0" y="147.0" font-size="16" fill="#24233a" text-anchor="middle" font-weight="650">0.017</text>
+<rect x="401.0" y="91.0" width="98.0" height="98.0" rx="4" fill="#cce3fd"/>
+<text x="450.0" y="147.0" font-size="16" fill="#24233a" text-anchor="middle" font-weight="650">0.029</text>
+<text x="188.0" y="245.0" font-size="13" fill="#24233a" text-anchor="end" font-weight="650">dog photo</text>
+<rect x="201.0" y="191.0" width="98.0" height="98.0" rx="4" fill="#cce3fd"/>
+<text x="250.0" y="247.0" font-size="16" fill="#24233a" text-anchor="middle" font-weight="650">0.074</text>
+<rect x="301.0" y="191.0" width="98.0" height="98.0" rx="4" fill="#0e3d7e"/>
+<text x="350.0" y="247.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="650">0.899</text>
+<rect x="401.0" y="191.0" width="98.0" height="98.0" rx="4" fill="#cce3fd"/>
+<text x="450.0" y="247.0" font-size="16" fill="#24233a" text-anchor="middle" font-weight="650">0.027</text>
+<text x="188.0" y="345.0" font-size="13" fill="#24233a" text-anchor="end" font-weight="650">car photo</text>
+<rect x="201.0" y="291.0" width="98.0" height="98.0" rx="4" fill="#cce3fd"/>
+<text x="250.0" y="347.0" font-size="16" fill="#24233a" text-anchor="middle" font-weight="650">0.063</text>
+<rect x="301.0" y="291.0" width="98.0" height="98.0" rx="4" fill="#9dc8f7"/>
+<text x="350.0" y="347.0" font-size="16" fill="#24233a" text-anchor="middle" font-weight="650">0.171</text>
+<rect x="401.0" y="291.0" width="98.0" height="98.0" rx="4" fill="#1757ac"/>
+<text x="450.0" y="347.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="650">0.766</text>
+<text x="530.0" y="106.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Softmax along each row.</text>
+<text x="530.0" y="130.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Training pushes the diagonal</text>
+<text x="530.0" y="148.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">towards 1.</text>
+<text x="530.0" y="180.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Simulated data.</text>
+</svg>

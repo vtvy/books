@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367 676" width="367" height="676" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The RAG flow. Documents are split into chunks and embedded as vectors for storage. The question is embedded too, the system computes cosine with every chunk and takes the top k. Those chunks go into the prompt, and the model writes an answer that cites its sources.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="367" height="676" fill="#fffefa"/>
+<path d="M115.8,70.0 L113.2,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M124.5,192.0 L147.5,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M260.5,70.0 L276.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M279.7,192.0 L265.4,277.0 L205.8,362.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M164.0,304.0 L176.4,362.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M183.3,426.0 L183.3,484.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M183.3,526.0 L183.3,584.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="63.3" y="28.0" width="107.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="116.8" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Documents</text>
+<rect x="28.0" y="128.0" width="167.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="111.8" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Split into chunks</text>
+<text x="111.8" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">and embed</text>
+<path d="M94.1,257.0 L94.1,297.0 A64.2,7 0 0 0 222.4,297.0 L222.4,257.0 A64.2,7 0 0 0 94.1,257.0 Z" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<path d="M94.1,257.0 A64.2,7 0 0 0 222.4,257.0" fill="none" stroke="#257de0" stroke-width="1.5"/>
+<text x="158.3" y="282.0" font-size="14" fill="#24233a" text-anchor="middle">Vector store</text>
+<rect x="206.3" y="28.0" width="97.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="254.8" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Question</text>
+<rect x="231.5" y="128.0" width="107.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="285.0" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Embed the</text>
+<text x="285.0" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">question</text>
+<rect x="127.0" y="362.0" width="112.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="183.3" y="388.0" font-size="14" fill="#24233a" text-anchor="middle">Take top k</text>
+<text x="183.3" y="410.0" font-size="14" fill="#24233a" text-anchor="middle">by cosine</text>
+<rect x="90.6" y="484.0" width="185.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="183.3" y="510.0" font-size="14" fill="#24233a" text-anchor="middle">Put into the prompt</text>
+<rect x="116.3" y="584.0" width="133.9" height="64.0" rx="32.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="183.3" y="610.0" font-size="14" fill="#24233a" text-anchor="middle">Answer that</text>
+<text x="183.3" y="632.0" font-size="14" fill="#24233a" text-anchor="middle">cites sources</text>
+</svg>

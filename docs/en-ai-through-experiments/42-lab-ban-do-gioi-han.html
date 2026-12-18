@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T42 · Capstone: a map of AI&#x27;s current limits · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T42 · Capstone: a map of AI&#x27;s current limits · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/42-lab-ban-do-gioi-han.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-the-map">The map</a></li><li class="h2"><a href="#muc-how-to-work">How to work</a></li><li class="h3"><a href="#t42-e1">Exercise T42-E1 · Putting claims in boxes</a></li><li class="h3"><a href="#t42-e2">Exercise T42-E2 · Fixing a news headline</a></li><li class="h3"><a href="#t42-e3">Exercise T42-E3 · Evaluating a question-answering bot</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XII · Proven Limits</p><h1>T42 · Capstone: a map of AI&#x27;s current limits</h1></header>
+        <p>The final capstone redraws the map of what the book has covered at the frontier. The limits of today’s AI are not all of one kind. Some limits are proven mathematically, but hold only under certain assumptions. Some limits are measured in experiments, but may change as techniques change. And there are questions the field cannot yet answer. The first International AI Safety Report, published in 2025 with contributions from 100 experts, is an effort to bring together the current evidence on the capabilities, risks and safety of advanced AI. Its advisory panel includes representatives nominated by 30 countries, the UN, the OECD and the EU. This chapter practises placing a claim in the right box, then uses the book’s calculations to evaluate a system. <a href="https://arxiv.org/abs/2501.17805">International AI Safety Report</a></p>
+<h2 id="muc-the-map">The map</h2>
+<p><img src="hinh/t42-ban-do-gioi-han.svg" alt="A three-column diagram. Proven, under assumptions: minimum hallucination in calibrated models, fixed serial depth when answering at once, noisy proxies that get over-optimized. Measured in experiments: the reversal curse, collapse when data is replaced, extracting training data, hard-to-remove backdoors and alignment faking. Still open: why large networks generalize, forecasting the next model’s skills, reading all that happens inside, overseeing AI better than us." /></p>
+<h2 id="muc-how-to-work">How to work</h2>
+<p>For each claim, ask three questions. Is it based on a proof, an experiment or a prediction? If it is a proof, what are the assumptions, and does the real system satisfy them? If it is an experiment, which models were tested, on how many samples, and could the result change when new models come out? Then use the calculations you have learned: confidence intervals in T10, the rule of three in T36, penalty grading in T39, and correcting scores for data contamination in T35.</p>
+<h3 id="muc-exercise-t42-e1-putting-claims-in-boxes"><span id="t42-e1" class="heading-code" aria-hidden="true"></span>Exercise T42-E1 · Putting claims in boxes</h3>
+<p>Place each claim in one of three groups: proven under assumptions, measured in experiments, still open. (a) GPT-4 answers reverse questions worse than forward questions. (b) A calibrated model must make things up at a minimum rate on facts that appear only once. (c) Next year’s models will be able to do scientific research on their own. (d) Training that replaces data with synthetic data makes the distribution shrink. (e) A transformer that answers at once has fixed serial depth.</p>
+<details>
+<summary>Solution T42-E1</summary>
+<p>(a) Measured in experiments, with 79% versus 33% in T38. (b) Proven, under the assumptions of a calibrated model and arbitrary facts, in T39. (c) Still open: this is a prediction, not a result, and according to T32 and T35 skills are very hard to forecast. (d) Measured in experiments, with some theory on simple models, in T40. It also depends on the assumption of replacing or accumulating data. (e) Proven, since this is a property of the architecture. But the claim that this leaves some problems unsolvable rests on hypotheses from complexity theory, in T38.</p>
+</details>
+<h3 id="muc-exercise-t42-e2-fixing-a-news-headline"><span id="t42-e2" class="heading-code" aria-hidden="true"></span>Exercise T42-E2 · Fixing a news headline</h3>
+<p>A headline reads: “Mathematics proves AI will make things up forever.” Based on T39, rewrite it accurately.</p>
+<details>
+<summary>Solution T42-E2</summary>
+<p>“A proof shows that a well-calibrated language model, after pretraining, will make things up at a minimum rate on rare facts, such as the birthdays of people who are seldom mentioned. Further training, looking up sources and teaching the model to say ‘I don’t know’ can lower this rate.” The new version states the assumption, the kind of fact affected, and how to reduce the rate.</p>
+</details>
+<h3 id="muc-exercise-t42-e3-evaluating-a-question-answering-bot"><span id="t42-e3" class="heading-code" aria-hidden="true"></span>Exercise T42-E3 · Evaluating a question-answering bot</h3>
+<p>A bot is tested on 400 questions. It answers 300, with 270 right and 30 wrong, and says “I don’t know” to 100. Calculate the score under right-or-wrong grading and under penalty grading with t = 0.75. Calculate the accuracy on the questions answered and an approximate 95% confidence interval. If 20% of the questions are already online, what else should be done?</p>
+<details>
+<summary>Solution T42-E3</summary>
+<p>Right or wrong: 270 / 400 = 67.5%. With a penalty of 3 points: (270 − 3 × 30) / 400 = 180 / 400 = 0.45. Accuracy on the questions answered: 270 / 300 = 90%. The standard error is √(0.9 × 0.1 / 300) ≈ 0.017, so the 95% confidence interval is about 90% ± 3.4 points. With 20% of the questions possibly contaminated, report the score on the clean part separately as in T35, and if possible write new questions that the bot cannot have seen.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="41-ghi-nho-va-watermark.html">Previous · T41 · Memorization and watermarks</a><a href="43-ai-cho-khoa-hoc.html">Next · T43 · AI for science: AlphaFold and protein folding</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

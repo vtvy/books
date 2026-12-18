@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 319 708" width="319" height="708" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Ba bước sau tiền huấn luyện. Mô hình nền được tinh chỉnh có giám sát. Mô hình viết hai câu trả lời, người chấm chọn câu tốt hơn, và mô hình điểm thưởng học từ các lựa chọn. Sau đó mô hình trợ lý được tối ưu theo điểm thưởng, có ràng buộc không đi quá xa mô hình ban đầu, rồi lặp lại.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="319" height="708" fill="#fffefa"/>
+<path d="M136.4,70.0 L136.4,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M136.4,192.0 L136.4,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M136.4,314.0 L136.4,372.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M136.4,436.0 L136.4,494.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M136.4,558.0 L136.4,616.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M244.8,648.0 C278.8,648.0 278.8,282.0 197.5,282.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="235.9" y="455.0" width="65.8" height="20" rx="4" fill="#fffefa"/>
+<text x="268.8" y="469.0" font-size="12" fill="#524e63" text-anchor="middle">vòng sau</text>
+<rect x="76.2" y="28.0" width="120.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="136.4" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Mô hình nền</text>
+<rect x="76.2" y="128.0" width="120.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="136.4" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Tinh chỉnh</text>
+<text x="136.4" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">có giám sát</text>
+<rect x="77.3" y="250.0" width="118.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="136.4" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Viết hai</text>
+<text x="136.4" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">câu trả lời</text>
+<rect x="57.7" y="372.0" width="157.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="136.4" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">Người chấm</text>
+<text x="136.4" y="420.0" font-size="14" fill="#24233a" text-anchor="middle">chọn câu tốt hơn</text>
+<rect x="76.2" y="494.0" width="120.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="136.4" y="520.0" font-size="14" fill="#24233a" text-anchor="middle">Mô hình</text>
+<text x="136.4" y="542.0" font-size="14" fill="#24233a" text-anchor="middle">điểm thưởng</text>
+<rect x="28.0" y="616.0" width="216.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="136.4" y="642.0" font-size="14" fill="#24233a" text-anchor="middle">Tối ưu theo điểm thưởng</text>
+<text x="136.4" y="664.0" font-size="14" fill="#24233a" text-anchor="middle">không đi quá xa</text>
+</svg>

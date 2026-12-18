@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Accuracy of majority voting by number of samples</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Voting helps only if each sample is right over half the time</text>
+<line x1="72.0" y1="336.0" x2="610.0" y2="336.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="340.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0%</text>
+<line x1="72.0" y1="273.0" x2="610.0" y2="273.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="277.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">25%</text>
+<line x1="72.0" y1="210.0" x2="610.0" y2="210.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="214.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">50%</text>
+<line x1="72.0" y1="147.0" x2="610.0" y2="147.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="151.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">75%</text>
+<line x1="72.0" y1="84.0" x2="610.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">100%</text>
+<line x1="72.0" y1="336.0" x2="72.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">1</text>
+<line x1="143.7" y1="336.0" x2="143.7" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="143.7" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">5</text>
+<line x1="251.3" y1="336.0" x2="251.3" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="251.3" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">11</text>
+<line x1="323.1" y1="336.0" x2="323.1" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="323.1" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">15</text>
+<line x1="430.7" y1="336.0" x2="430.7" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="430.7" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">21</text>
+<line x1="610.0" y1="336.0" x2="610.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="610.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">31</text>
+<line x1="72.0" y1="336.0" x2="610.0" y2="336.0" stroke="#524e63" stroke-width="1"/>
+<text x="341.0" y="380.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">number of samples (odd)</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">P(majority right)</text>
+<path d="M72.0,184.8 L107.9,172.7 L143.7,164.0 L179.6,157.0 L215.5,151.2 L251.3,146.1 L287.2,141.7 L323.1,137.7 L358.9,134.1 L394.8,130.9 L430.7,127.9 L466.5,125.2 L502.4,122.7 L538.3,120.5 L574.1,118.3 L610.0,116.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="620.0" y="120.4" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">p = 0.6</text>
+<circle cx="143.7" cy="164.0" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="149.7" y="155.0" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">68%</text>
+<circle cx="323.1" cy="137.7" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="329.1" y="128.7" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">79%</text>
+<path d="M72.0,210.0 L107.9,210.0 L143.7,210.0 L179.6,210.0 L215.5,210.0 L251.3,210.0 L287.2,210.0 L323.1,210.0 L358.9,210.0 L394.8,210.0 L430.7,210.0 L466.5,210.0 L502.4,210.0 L538.3,210.0 L574.1,210.0 L610.0,210.0" fill="none" stroke="#524e63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="620.0" y="214.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">p = 0.5</text>
+<circle cx="143.7" cy="210.0" r="4.5" fill="#524e63" stroke="#fffefa" stroke-width="2"/>
+<text x="149.7" y="201.0" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">50%</text>
+<circle cx="323.1" cy="210.0" r="4.5" fill="#524e63" stroke="#fffefa" stroke-width="2"/>
+<text x="329.1" y="201.0" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">50%</text>
+<path d="M72.0,235.2 L107.9,247.3 L143.7,256.0 L179.6,263.0 L215.5,268.8 L251.3,273.9 L287.2,278.3 L323.1,282.3 L358.9,285.9 L394.8,289.1 L430.7,292.1 L466.5,294.8 L502.4,297.3 L538.3,299.5 L574.1,301.7 L610.0,303.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="620.0" y="307.6" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">p = 0.4</text>
+<circle cx="143.7" cy="256.0" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="149.7" y="247.0" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">32%</text>
+<circle cx="323.1" cy="282.3" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="329.1" y="273.3" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">21%</text>
+</svg>

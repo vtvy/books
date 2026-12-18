@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 314 702" width="314" height="702" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The loop of grading by running. The benchmark sets up the starting state and gives the task description to the agent. The agent observes, acts, then observes again until it is done. Then the check script runs on the final state and gives a result of pass or fail.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="314" height="702" fill="#fffefa"/>
+<path d="M134.2,70.0 L134.2,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M134.2,170.0 L134.2,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M134.2,292.0 L134.2,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M240.3,382.0 C274.3,382.0 274.3,260.0 208.2,260.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M134.2,414.0 L134.2,472.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M116.7,565.1 L88.9,632.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M151.7,565.1 L179.4,632.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="231.4" y="311.0" width="65.8" height="20" rx="4" fill="#fffefa"/>
+<text x="264.3" y="325.0" font-size="12" fill="#524e63" text-anchor="middle">not done</text>
+<rect x="114.7" y="433.0" width="38.9" height="20" rx="4" fill="#fffefa"/>
+<text x="134.2" y="447.0" font-size="12" fill="#524e63" text-anchor="middle">done</text>
+<rect x="80.0" y="588.6" width="45.6" height="20" rx="4" fill="#fffefa"/>
+<text x="102.8" y="602.6" font-size="12" fill="#524e63" text-anchor="middle">right</text>
+<rect x="141.8" y="588.6" width="47.5" height="20" rx="4" fill="#fffefa"/>
+<text x="165.5" y="602.6" font-size="12" fill="#524e63" text-anchor="middle">wrong</text>
+<rect x="34.7" y="28.0" width="198.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="134.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Set up starting state</text>
+<rect x="54.3" y="128.0" width="159.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="134.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Task description</text>
+<rect x="62.2" y="228.0" width="144.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="134.2" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Agent observes</text>
+<text x="134.2" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">screen or code</text>
+<rect x="28.0" y="350.0" width="212.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="134.2" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Agent acts:</text>
+<text x="134.2" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">click, type, edit files</text>
+<polygon points="134.2,472.0 234.8,523.0 134.2,574.0 33.5,523.0" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="134.2" y="517.0" font-size="14" fill="#24233a" text-anchor="middle">Check script</text>
+<text x="134.2" y="539.0" font-size="14" fill="#24233a" text-anchor="middle">on final state</text>
+<rect x="44.2" y="632.0" width="72.0" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="80.2" y="658.0" font-size="14" fill="#24233a" text-anchor="middle">Pass</text>
+<rect x="152.2" y="632.0" width="72.0" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="188.2" y="658.0" font-size="14" fill="#24233a" text-anchor="middle">Fail</text>
+</svg>

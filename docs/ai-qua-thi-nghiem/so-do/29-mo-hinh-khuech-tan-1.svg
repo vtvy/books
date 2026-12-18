@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 620" width="460" height="620" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Tạo ảnh bằng mô hình khuếch tán. Câu mô tả đi qua bộ mã hóa chữ thành vectơ. Bắt đầu từ nhiễu thuần ở bước 1.000, mô hình đoán nhiễu hai lần, có và không có câu mô tả, kết hợp bằng hệ số hướng dẫn w, bớt một phần nhiễu, rồi lặp lại cho tới bước 0 thì được ảnh.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="460" height="620" fill="#fffefa"/>
+<path d="M102.6,70.0 L160.7,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M281.6,70.0 L294.0,149.0 L231.9,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M186.5,170.0 L199.6,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M206.8,292.0 L206.8,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M206.8,392.0 L206.8,450.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M295.6,471.0 C419.6,471.0 419.6,260.0 296.5,260.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M206.8,492.0 L206.8,550.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="353.2" y="355.5" width="112.8" height="20" rx="4" fill="#fffefa"/>
+<text x="409.6" y="369.5" font-size="12" fill="#524e63" text-anchor="middle">chưa tới bước 0</text>
+<rect x="28.0" y="28.0" width="107.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="81.5" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Câu mô tả</text>
+<rect x="112.6" y="128.0" width="138.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="181.8" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Bộ mã hóa chữ</text>
+<rect x="171.0" y="28.0" width="214.6" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="278.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Nhiễu thuần, bước 1.000</text>
+<rect x="119.1" y="228.0" width="175.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="206.8" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Đoán nhiễu có và</text>
+<text x="206.8" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">không có câu mô tả</text>
+<rect x="114.1" y="350.0" width="185.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="206.8" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Kết hợp với hệ số w</text>
+<rect x="118.0" y="450.0" width="177.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="206.8" y="476.0" font-size="14" fill="#24233a" text-anchor="middle">Bớt một phần nhiễu</text>
+<rect x="146.6" y="550.0" width="120.5" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="206.8" y="576.0" font-size="14" fill="#24233a" text-anchor="middle">Ảnh, bước 0</text>
+</svg>

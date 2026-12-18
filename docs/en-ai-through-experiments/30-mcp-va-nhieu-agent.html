@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T30 · MCP and multi-agent systems · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T30 · MCP and multi-agent systems · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/30-mcp-va-nhieu-agent.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-a-common-protocol-for-tools">A common protocol for tools</a></li><li class="h2"><a href="#muc-multi-agent-systems">Multi-agent systems</a></li><li class="h3"><a href="#t30-e1">Exercise T30-E1 · Amdahl&#x27;s law</a></li><li class="h3"><a href="#t30-e2">Exercise T30-E2 · The cost of many agents</a></li><li class="h3"><a href="#t30-e3">Exercise T30-E3 · Installing an MCP server</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IX · Reasoning, Images and Agents</p><h1>T30 · MCP and multi-agent systems</h1></header>
+        <p>T21 was about one agent with a few tools. At real scale, dozens of AI applications want to connect to hundreds of data sources and tools, and many tasks are so large that one agent cannot handle them. This chapter looks at two answers now in use: a common protocol for connecting agents to tools, and multi-agent systems that divide the work among themselves. <a href="https://modelcontextprotocol.io/introduction">Model Context Protocol</a></p>
+<h2 id="muc-a-common-protocol-for-tools">A common protocol for tools</h2>
+<p>Model Context Protocol (MCP) is an open standard released by Anthropic at the end of 2024. Its introduction page compares MCP to a USB-C port for AI applications: an MCP server describes tools, data and prompt templates in a common format, and every application that supports MCP can use it. For example, an MCP server for a company's database can be used from Claude, from a coding assistant, or from an agent you write yourself.</p>
+<p>The benefit is easy to calculate. With M applications and N tools, if each pair needs its own connector, then M × N connectors must be written. With a common protocol, each application implements one client and each tool writes one server, M + N in total. With 5 applications and 20 tools, that is 25 pieces instead of 100. The downside is that each extra MCP server you install adds one more source of text entering the agent's context, which means one more path for the prompt injection of T22. Install servers only from trusted sources and grant them the minimum permissions.</p>
+<h2 id="muc-multi-agent-systems">Multi-agent systems</h2>
+<p>In a multi-agent system, a lead agent splits a large task into small parts and hands them to subagents that run in parallel. Each subagent has its own context, does its own searching and reading, then sends back a summary. Anthropic reported in 2025 that a research system with Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents did 90.2% better than a single Claude Opus 4 agent on their internal research evaluation. According to the same report, agents use about 4 times as many tokens as ordinary chat, and multi-agent systems about 15 times as many. Token usage alone explained 80% of the difference in results on a web browsing benchmark. <a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic's post on multi-agent systems</a></p>
+<p><img src="hinh/t30-da-agent.svg" alt="Diagram of a lead agent handing work to three subagents. Each subagent uses one MCP server: search, files and database." /></p>
+<p>Running in parallel does not make everything correspondingly faster. By Amdahl's law, if only a fraction f of the work can be split, then with k agents the maximum speedup is 1 / ((1 − f) + f / k). The planning and merging done by the lead agent still run one after another. Multi-agent systems suit tasks that can be split into many independent directions, such as broad searching. They suit tasks whose parts depend closely on each other less well, such as editing the same code file.</p>
+<figure class="diagram"><img src="so-do/30-mcp-va-nhieu-agent-1.svg" alt="One shared protocol. Three AI applications, Claude, a coding assistant and a home-made agent, all talk through MCP. On the other side, three MCP servers provide a database, files and search. Each side implements MCP only once." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h3 id="muc-exercise-t30-e1-amdahl-s-law"><span id="t30-e1" class="heading-code" aria-hidden="true"></span>Exercise T30-E1 · Amdahl's law</h3>
+<p>70% of the work can be split among 5 subagents. Calculate the maximum speedup. What about with 50 subagents? What is the limit when the number of agents is very large?</p>
+<details>
+<summary>Solution T30-E1</summary>
+<p>5 agents: 1 / (0.3 + 0.7 / 5) = 1 / 0.44 ≈ 2.27 times. 50 agents: 1 / (0.3 + 0.014) ≈ 3.18 times. When the number of agents is very large: 1 / 0.3 ≈ 3.33 times. The sequential 30% sets a ceiling on the speedup, no matter how many agents are added.</p>
+</details>
+<h3 id="muc-exercise-t30-e2-the-cost-of-many-agents"><span id="t30-e2" class="heading-code" aria-hidden="true"></span>Exercise T30-E2 · The cost of many agents</h3>
+<p>A question through ordinary chat costs 5,000 tokens. Using the ratios in the chapter, about how much do a single agent and a multi-agent system cost? At an assumed average price of $6 per million tokens, how much does each question cost? When is a multi-agent system worth using?</p>
+<details>
+<summary>Solution T30-E2</summary>
+<p>Single agent: 20,000 tokens, about $0.12. Multi-agent: 75,000 tokens, about $0.45. Ordinary chat: $0.03. A multi-agent system is worth using only when the value of a better answer is much greater than a few dozen cents, for example a research report that replaces many hours of human work. For simple questions, it is wasteful.</p>
+</details>
+<h3 id="muc-exercise-t30-e3-installing-an-mcp-server"><span id="t30-e3" class="heading-code" aria-hidden="true"></span>Exercise T30-E3 · Installing an MCP server</h3>
+<p>An employee wants to install an unknown MCP server found online, which promises to “read every email and reply automatically”. Give three questions that need answers before installing it.</p>
+<details>
+<summary>Solution T30-E3</summary>
+<p>One: who wrote this server, and is its source code public and reviewed? The server runs with the user's permissions, so malicious code could read or send data. Two: what permissions does it need, and can it be limited to read-only? “Replying automatically” needs permission to send, which, according to T22, should be confirmed by a person. Three: the content of emails sent by strangers will go into the agent's context, so what stops prompt injection? If all three cannot be answered, do not install it.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="29-mo-hinh-khuech-tan.html">Previous · T29 · Diffusion models: adding and removing noise</a><a href="31-khai-quat-hoa.html">Next · T31 · Why large networks generalize: double descent and grokking</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

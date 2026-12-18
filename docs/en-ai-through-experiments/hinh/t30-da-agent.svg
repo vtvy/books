@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>A multi-agent system: a lead agent hands work to subagents, which use tools through MCP servers</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="760" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Lead agent, subagents and MCP servers</text>
+<rect x="280.0" y="60.0" width="200.0" height="62.0" rx="6" fill="#f6f2ee" stroke="#257de0" stroke-width="1.5"/>
+<text x="380.0" y="86.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="650">Lead agent</text>
+<text x="380.0" y="106.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">splits work, merges results</text>
+<rect x="40.0" y="180.0" width="180.0" height="50.0" rx="6" fill="#f6f2ee" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="130.0" y="210.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">Subagent 1</text>
+<line x1="380.0" y1="124.0" x2="130.0" y2="177.0" stroke="#257de0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<rect x="40.0" y="290.0" width="180.0" height="50.0" rx="6" fill="#eef4fc" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="130.0" y="320.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">MCP: search</text>
+<line x1="130.0" y1="232.0" x2="130.0" y2="287.0" stroke="#f47230" stroke-width="2" marker-end="url(#arrow-orange)"/>
+<rect x="290.0" y="180.0" width="180.0" height="50.0" rx="6" fill="#f6f2ee" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="380.0" y="210.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">Subagent 2</text>
+<line x1="380.0" y1="124.0" x2="380.0" y2="177.0" stroke="#257de0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<rect x="290.0" y="290.0" width="180.0" height="50.0" rx="6" fill="#eef4fc" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="380.0" y="320.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">MCP: files</text>
+<line x1="380.0" y1="232.0" x2="380.0" y2="287.0" stroke="#f47230" stroke-width="2" marker-end="url(#arrow-orange)"/>
+<rect x="540.0" y="180.0" width="180.0" height="50.0" rx="6" fill="#f6f2ee" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="630.0" y="210.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">Subagent 3</text>
+<line x1="380.0" y1="124.0" x2="630.0" y2="177.0" stroke="#257de0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<rect x="540.0" y="290.0" width="180.0" height="50.0" rx="6" fill="#eef4fc" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="630.0" y="320.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">MCP: database</text>
+<line x1="630.0" y1="232.0" x2="630.0" y2="287.0" stroke="#f47230" stroke-width="2" marker-end="url(#arrow-orange)"/>
+<text x="24.0" y="380.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400">Each subagent has its own context and runs in parallel. In return, total token use multiplies.</text>
+</svg>

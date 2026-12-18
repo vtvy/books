@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T26 · Ngữ cảnh dài: FlashAttention, cửa sổ trượt và mô hình trạng thái · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T26 · Ngữ cảnh dài: FlashAttention, cửa sổ trượt và mô hình trạng thái · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/26-ngu-canh-dai-va-ssm.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-attention-day-du-va-cua-so-truot">Attention đầy đủ và cửa sổ trượt</a></li><li class="h2"><a href="#muc-mo-hinh-khong-gian-trang-thai">Mô hình không gian trạng thái</a></li><li class="h3"><a href="#t26-e1">Bài T26-E1 · Cửa sổ và độ sâu</a></li><li class="h3"><a href="#t26-e2">Bài T26-E2 · Trạng thái với a = 0,5</a></li><li class="h3"><a href="#t26-e3">Bài T26-E3 · Kim trong đống rơm</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần VIII · Hiệu quả ở quy mô lớn</p><h1>T26 · Ngữ cảnh dài: FlashAttention, cửa sổ trượt và mô hình trạng thái</h1></header>
+        <p>T16 cho thấy attention tốn theo bình phương độ dài ngữ cảnh. Muốn mô hình đọc cả cuốn sách hay cả kho mã, có ba hướng chính. Một là tính attention đầy đủ nhưng khéo hơn với bộ nhớ. Hai là chỉ cho mỗi token nhìn một cửa sổ gần. Ba là thay attention bằng một trạng thái có kích thước cố định, như mô hình không gian trạng thái. Bài này tính chi phí của từng hướng và giới hạn của chúng. <a href="https://arxiv.org/abs/2205.14135">Bài báo FlashAttention</a></p>
+<h2 id="muc-attention-day-du-va-cua-so-truot">Attention đầy đủ và cửa sổ trượt</h2>
+<p>FlashAttention không thay đổi kết quả attention. Nó chia phép tính thành từng khối vừa với bộ nhớ nhanh trên chip, để khỏi ghi cả ma trận n × n ra bộ nhớ chậm. Số phép tính vẫn tăng theo n², nhưng số lần đọc ghi bộ nhớ giảm mạnh. Các tác giả báo cáo tăng tốc khoảng 3 lần khi huấn luyện GPT-2 với ngữ cảnh 1.000 token.</p>
+<p>Attention cửa sổ trượt cho mỗi token chỉ nhìn w token gần nhất. Chi phí còn khoảng n × w thay vì n². Với n = 100.000 và w = 4.096, attention đầy đủ cần 10¹⁰ cặp, cửa sổ trượt cần khoảng 4,1 × 10⁸, ít hơn khoảng 24 lần. Cái giá là token không nhìn trực tiếp được những gì ở xa hơn w. Thông tin phải đi qua nhiều lớp mới tới được, và có thể bị mất.</p>
+<h2 id="muc-mo-hinh-khong-gian-trang-thai">Mô hình không gian trạng thái</h2>
+<p>Một mô hình không gian trạng thái đọc chuỗi như một mạng hồi quy: giữ một trạng thái h và cập nhật h_t = a × h_(t−1) + b × x_t ở mỗi bước. Trạng thái có kích thước cố định, nên chi phí tăng tuyến tính theo n, và bộ nhớ khi sinh không phình ra như KV cache. Mamba của Gu và Dao năm 2023 cho a và b thay đổi theo đầu vào, để mô hình tự chọn nhớ gì và quên gì. <a href="https://arxiv.org/abs/2312.00752">Bài báo Mamba</a></p>
+<p>Lấy a = 0,9, b = 1 và chuỗi đầu vào 1, 0, 0, 2. Trạng thái lần lượt là 1; 0,9; 0,81 và 0,81 × 0,9 + 2 = 2,729. Ảnh hưởng của đầu vào đầu tiên giảm theo 0,9ᵏ. Sau 50 bước chỉ còn khoảng 0,5%. Với a = 0,99, sau 50 bước còn khoảng 60%. Một trạng thái cố định không thể giữ nguyên văn mọi thứ đã đọc. Vì vậy các mô hình này thường kém attention ở việc chép lại chính xác một chi tiết xa. Nhiều mô hình mới ghép cả hai: phần lớn lớp là trạng thái hoặc cửa sổ, xen vài lớp attention đầy đủ.</p>
+<p><img src="hinh/t26-tri-nho-trang-thai.svg" alt="Ba đường aᵏ theo số bước k từ 0 đến 200, với a = 0,999; 0,99 và 0,9. Đường 0,9 gần như về 0 sau 50 bước, đường 0,99 còn 60% ở bước 50." /></p>
+<h3 id="muc-bai-t26-e1-cua-so-va-do-sau"><span id="t26-e1" class="heading-code" aria-hidden="true"></span>Bài T26-E1 · Cửa sổ và độ sâu</h3>
+<p>Một mô hình chỉ dùng attention cửa sổ trượt với w = 4.096, qua 32 lớp. Thông tin có thể đi xa tối đa bao nhiêu token? Vì sao con số này lạc quan?</p>
+<details>
+<summary>Lời giải T26-E1</summary>
+<p>Mỗi lớp cho thông tin đi thêm tối đa w token, nên qua 32 lớp là khoảng 32 × 4.096 ≈ 131.000 token. Con số này lạc quan, vì mỗi lần chuyển tiếp, thông tin bị trộn với nhiều thứ khác và có thể bị loãng. Mô hình nhìn được xa về lý thuyết không có nghĩa là dùng tốt được thông tin ở xa.</p>
+</details>
+<h3 id="muc-bai-t26-e2-trang-thai-voi-a-0-5"><span id="t26-e2" class="heading-code" aria-hidden="true"></span>Bài T26-E2 · Trạng thái với a = 0,5</h3>
+<p>Với a = 0,5, b = 1 và đầu vào 4, 0, 0, 0, 1, tính trạng thái sau mỗi bước. Sau bao nhiêu bước ảnh hưởng của số 4 nhỏ hơn 1% giá trị ban đầu?</p>
+<details>
+<summary>Lời giải T26-E2</summary>
+<p>Trạng thái: 4; 2; 1; 0,5; 0,5 × 0,5 + 1 = 1,25. Ảnh hưởng của số 4 sau k bước là 4 × 0,5ᵏ. Cần 0,5ᵏ &lt; 0,01, tức k &gt; log 0,01 / log 0,5 ≈ 6,6, vậy sau 7 bước. Trạng thái với a nhỏ quên rất nhanh. Mamba cho a gần 1 khi gặp điều cần nhớ và nhỏ khi gặp điều có thể bỏ.</p>
+</details>
+<h3 id="muc-bai-t26-e3-kim-trong-dong-rom"><span id="t26-e3" class="heading-code" aria-hidden="true"></span>Bài T26-E3 · Kim trong đống rơm</h3>
+<p>Một bài kiểm tra giấu một câu như “mã mở két là 4719” ở giữa một văn bản 100.000 token, rồi hỏi mã ở cuối. Mô hình attention đầy đủ, mô hình cửa sổ trượt w = 4.096 một lớp, và mô hình trạng thái thuần với a = 0,99 cố định, mô hình nào có lợi thế? Bài kiểm tra này đo được gì và không đo được gì?</p>
+<details>
+<summary>Lời giải T26-E3</summary>
+<p>Attention đầy đủ nhìn trực tiếp được câu giấu, nên có lợi thế nhất. Cửa sổ một lớp không nhìn tới câu cách xa 50.000 token. Trạng thái với a = 0,99 cố định giữ lại khoảng 0,99⁵⁰⁰⁰⁰, gần như bằng 0. Bài kiểm tra đo khả năng tìm lại một chi tiết. Nó không đo khả năng tổng hợp nhiều chi tiết rải rác hay hiểu cả văn bản. Một mô hình qua bài này vẫn có thể dùng ngữ cảnh dài kém trong việc thật.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="25-luong-tu-hoa-va-giai-ma.html">Đọc trước · T25 · Lượng tử hóa và giải mã suy đoán</a><a href="27-tinh-toan-luc-suy-luan.html">Đọc tiếp · T27 · Mô hình suy luận: bỏ phiếu, pass@k và học tăng cường</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

@@ -6,6 +6,15 @@ Tài liệu được chia thành các đoạn, mỗi đoạn vài trăm token. M
 
 Câu hỏi “Mua hàng rồi được đổi trả trong bao lâu?” có vectơ tự đặt q = (0,9; 0,1; 0,3). Bốn đoạn có vectơ: A “Chính sách đổi trả chung: 30 ngày” (0,8; 0,2; 0,4), B “Phí vận chuyển” (0,2; 0,9; 0,1), C “Đổi hàng lỗi: 7 ngày, miễn phí” (0,7; 0,1; 0,6) và D “Giờ mở cửa” (0,1; 0,3; 0,9). |q| ≈ 0,954. q · A = 0,72 + 0,02 + 0,12 = 0,86 và |A| ≈ 0,917, nên cos ≈ 0,984. Tương tự, cos với C ≈ 0,927, với D ≈ 0,429, với B ≈ 0,339. Với k = 2, hệ thống lấy A và C. Hai đoạn nói hai thời hạn khác nhau, nên mô hình phải đọc kỹ xem câu hỏi thuộc trường hợp nào, và nên hỏi lại nếu chưa rõ.
 
+```mermaid
+%% alt: Luồng RAG. Tài liệu được chia đoạn và nhúng thành vectơ để lưu. Câu hỏi cũng được nhúng, hệ thống tính cosine với mọi đoạn và lấy k đoạn cao nhất. Các đoạn đó được ghép vào prompt, rồi mô hình viết câu trả lời có ghi nguồn.
+flowchart TD
+  T[Tài liệu] --> C[Chia đoạn<br>và nhúng] --> V[(Kho vectơ)]
+  Q[Câu hỏi] --> E[Nhúng<br>câu hỏi] --> K[Lấy k đoạn<br>cosine cao nhất]
+  V --> K
+  K ==> P[Ghép vào prompt] --> A([Câu trả lời<br>có ghi nguồn])
+```
+
 ## Đo bộ truy xuất
 
 Câu trả lời không thể tốt hơn tài liệu được truy xuất. Để đo, lập một bộ câu hỏi thử mà ta biết đoạn đúng. Recall@k là tỷ lệ câu hỏi có đoạn đúng nằm trong k đoạn lấy về. Trên 20 câu hỏi thử giả lập, đoạn đúng đứng đầu ở 11 câu, nằm trong top 2 ở 14 câu, top 3 ở 16, top 4 ở 17 và top 5 ở 18. Recall@1 = 55%, recall@3 = 80%, recall@5 = 90%.

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T32 · Emergent abilities or a mirage of the metric · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T32 · Emergent abilities or a mirage of the metric · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/32-kha-nang-dot-sinh.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-in-context-learning">In-context learning</a></li><li class="h2"><a href="#muc-emergence-or-a-mirage-of-the-metric">Emergence or a mirage of the metric</a></li><li class="h3"><a href="#t32-e1">Exercise T32-E1 · Longer answers</a></li><li class="h3"><a href="#t32-e2">Exercise T32-E2 · Two metrics</a></li><li class="h3"><a href="#t32-e3">Exercise T32-E3 · Forecasting a skill</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part X · The Limits of Theory</p><h1>T32 · Emergent abilities or a mirage of the metric</h1></header>
+        <p>When GPT-3 came out in 2020, people saw that it could do new tasks from just a few examples in the prompt, with no extra training. After that, many reports described “emergent” abilities: a skill that is close to 0 in small models and then switches on in large models. If that is true, it is hard to predict what the next model will be able to do. This chapter works out by hand why some of those jumps may come from the way answers are scored. <a href="https://arxiv.org/abs/2005.14165">GPT-3 paper</a></p>
+<h2 id="muc-in-context-learning">In-context learning</h2>
+<p>The GPT-3 paper is titled “Language Models are Few-Shot Learners”, meaning language models can learn from a few examples. In the prompt, you write a few pairs such as “cat → chat, dog → chien”, then “house →”, and the model fills in “maison”. No weight changes. The model uses attention from T15 to spot the pattern in the context and continue it. This is called in-context learning, and it gets clearly stronger with model size. The mechanism inside is still being studied.</p>
+<h2 id="muc-emergence-or-a-mirage-of-the-metric">Emergence or a mirage of the metric</h2>
+<p>Schaeffer et al. in 2023 offered another explanation for the jumps. Many tests use exact match scoring: an answer scores only if it is completely right. Suppose an answer is 10 tokens long and the model gets each token right with probability p, independently. The probability of getting the whole answer right is p¹⁰. As p rises steadily from 0.5 to 0.99 with model size, p¹⁰ goes from 0.001 to 0.904. On a chart, p¹⁰ stays near 0 for a long time and then shoots up, while p rises smoothly. <a href="https://arxiv.org/abs/2304.15004">Schaeffer et al.’s paper</a></p>
+<p><img src="hinh/t32-dot-sinh.svg" alt="Two curves against illustrative model size, from 10⁸ to 10¹³ parameters. Per-token accuracy rises steadily: 50%, 70%, 80%, 90%, 95%, 99%. Accuracy on all 10 tokens stays near 0, then rises to 34.9% and 90%." /></p>
+<p>The authors showed that when you switch to a continuous metric, such as per-token score or log probability, many jumps turn into smooth curves. This does not mean every ability is predictable. End users often care exactly about the complete answer. Some jumps are still debated. The practical lesson: when you read that “the model can suddenly do X”, ask which metric X was scored with.</p>
+<h3 id="muc-exercise-t32-e1-longer-answers"><span id="t32-e1" class="heading-code" aria-hidden="true"></span>Exercise T32-E1 · Longer answers</h3>
+<p>With p = 0.9, calculate the probability of a completely right answer for answers 1, 10 and 30 tokens long. To be right 50% of the time on a 30-token answer, what does p need to be?</p>
+<details>
+<summary>Solution T32-E1</summary>
+<p>0.9, 0.9¹⁰ ≈ 0.349, 0.9³⁰ ≈ 0.042. You need p³⁰ = 0.5, so p = 0.5^(1/30) ≈ 0.977. The longer the answer, the steeper and later the jump in the exact match metric.</p>
+</details>
+<h3 id="muc-exercise-t32-e2-two-metrics"><span id="t32-e2" class="heading-code" aria-hidden="true"></span>Exercise T32-E2 · Two metrics</h3>
+<p>Two models answer 4 questions, each answer 10 tokens long. The small model gets 6, 7, 8 and 9 tokens right. The large model gets 9, 9, 10 and 10 tokens right. For each model, calculate the exact match rate and the average share of tokens right.</p>
+<details>
+<summary>Solution T32-E2</summary>
+<p>Small model: exact match 0 / 4 = 0%, tokens right (6 + 7 + 8 + 9) / 40 = 75%. Large model: exact match 2 / 4 = 50%, tokens right 38 / 40 = 95%. By exact match, the ability “switches on” from 0 to 50%. By tokens, it rises from 75% to 95%. Both are true, but they tell two different stories.</p>
+</details>
+<h3 id="muc-exercise-t32-e3-forecasting-a-skill"><span id="t32-e3" class="heading-code" aria-hidden="true"></span>Exercise T32-E3 · Forecasting a skill</h3>
+<p>A team wants to know whether the next model, 10 times larger, will be able to solve a multi-step problem. The current exact match rate is 2%. What extra measure should they track to forecast better?</p>
+<details>
+<summary>Solution T32-E3</summary>
+<p>Track a continuous metric alongside it: the probability the model gives to the right answer, the share of correct steps in the solution, or partial credit. If these metrics rise steadily across many sizes, you can extrapolate and then convert back to an exact match rate. For example, if the problem needs 10 steps and each step is right with probability 0.68, then 0.68¹⁰ ≈ 0.02. If each step rises to 0.85, the exact match rate will be about 0.85¹⁰ ≈ 0.20. The forecast can still be wrong if the trend breaks.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="31-khai-quat-hoa.html">Previous · T31 · Why large networks generalize: double descent and grokking</a><a href="33-dien-giai-mo-hinh.html">Next · T33 · Interpretability: superposition and sparse autoencoders</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Per-token accuracy rises smoothly while exact match on ten tokens shoots up</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">One model family, two metrics, two stories</text>
+<line x1="72.0" y1="336.0" x2="550.0" y2="336.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="340.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0%</text>
+<line x1="72.0" y1="273.0" x2="550.0" y2="273.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="277.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">25%</text>
+<line x1="72.0" y1="210.0" x2="550.0" y2="210.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="214.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">50%</text>
+<line x1="72.0" y1="147.0" x2="550.0" y2="147.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="151.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">75%</text>
+<line x1="72.0" y1="84.0" x2="550.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">100%</text>
+<line x1="72.0" y1="336.0" x2="72.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10⁸</text>
+<line x1="167.6" y1="336.0" x2="167.6" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="167.6" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10⁹</text>
+<line x1="263.2" y1="336.0" x2="263.2" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="263.2" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10¹⁰</text>
+<line x1="358.8" y1="336.0" x2="358.8" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="358.8" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10¹¹</text>
+<line x1="454.4" y1="336.0" x2="454.4" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="454.4" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10¹²</text>
+<line x1="550.0" y1="336.0" x2="550.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="550.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10¹³</text>
+<line x1="72.0" y1="336.0" x2="550.0" y2="336.0" stroke="#524e63" stroke-width="1"/>
+<text x="311.0" y="380.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">parameters (illustrative)</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">accuracy</text>
+<path d="M72.0,210.0 L167.6,159.6 L263.2,134.4 L358.8,109.2 L454.4,96.6 L550.0,86.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="560.0" y="90.5" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">per-token p</text>
+<path d="M72.0,335.8 L167.6,328.9 L263.2,308.9 L358.8,248.1 L454.4,185.1 L550.0,108.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="560.0" y="112.1" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">all 10 tokens p¹⁰</text>
+<circle cx="72.0" cy="210.0" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="167.6" cy="159.6" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="263.2" cy="134.4" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="358.8" cy="109.2" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="454.4" cy="96.6" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="550.0" cy="86.5" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="72.0" cy="335.8" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="167.6" cy="328.9" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="263.2" cy="308.9" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="358.8" cy="248.1" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="454.4" cy="185.1" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="550.0" cy="108.1" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="366.8" y="264.1" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">34.9%</text>
+<text x="366.8" y="99.2" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">90%</text>
+</svg>

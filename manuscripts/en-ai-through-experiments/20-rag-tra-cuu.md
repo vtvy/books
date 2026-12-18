@@ -6,6 +6,15 @@ Documents are split into chunks of a few hundred tokens each. Each chunk is turn
 
 The question “How long do I have to return an item after buying it?” has the made-up vector q = (0.9, 0.1, 0.3). Four chunks have vectors: A “General returns policy: 30 days” (0.8, 0.2, 0.4), B “Shipping fees” (0.2, 0.9, 0.1), C “Exchanging faulty items: 7 days, free of charge” (0.7, 0.1, 0.6) and D “Opening hours” (0.1, 0.3, 0.9). |q| ≈ 0.954. q · A = 0.72 + 0.02 + 0.12 = 0.86 and |A| ≈ 0.917, so cos ≈ 0.984. In the same way, the cosine with C ≈ 0.927, with D ≈ 0.429 and with B ≈ 0.339. With k = 2, the system takes A and C. The two chunks give two different time limits, so the model has to read carefully to see which case the question falls under, and should ask back if it is not clear.
 
+```mermaid
+%% alt: The RAG flow. Documents are split into chunks and embedded as vectors for storage. The question is embedded too, the system computes cosine with every chunk and takes the top k. Those chunks go into the prompt, and the model writes an answer that cites its sources.
+flowchart TD
+  T[Documents] --> C[Split into chunks<br>and embed] --> V[(Vector store)]
+  Q[Question] --> E[Embed the<br>question] --> K[Take top k<br>by cosine]
+  V --> K
+  K ==> P[Put into the prompt] --> A([Answer that<br>cites sources])
+```
+
 ## Measuring the retriever
 
 An answer cannot be better than the documents retrieved. To measure this, build a set of test questions for which we know the right chunk. Recall@k is the share of questions whose right chunk is among the k chunks retrieved. On 20 simulated test questions, the right chunk comes first for 11 questions, is in the top 2 for 14, the top 3 for 16, the top 4 for 17 and the top 5 for 18. Recall@1 = 55%, recall@3 = 80%, recall@5 = 90%.

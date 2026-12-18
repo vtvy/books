@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T33 · Interpretability: superposition and sparse autoencoders · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T33 · Interpretability: superposition and sparse autoencoders · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/33-dien-giai-mo-hinh.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-superposition">Superposition</a></li><li class="h2"><a href="#muc-sparse-autoencoders">Sparse autoencoders</a></li><li class="h3"><a href="#t33-e1">Exercise T33-E1 · All three concepts on</a></li><li class="h3"><a href="#t33-e2">Exercise T33-E2 · How many colliding pairs</a></li><li class="h3"><a href="#t33-e3">Exercise T33-E3 · Reading a claim</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part X · The Limits of Theory</p><h1>T33 · Interpretability: superposition and sparse autoencoders</h1></header>
+        <p>We know every calculation inside a language model, but we do not clearly understand what the model is doing. The field of mechanistic interpretability tries to read the vectors inside a model as concepts that people can understand. This chapter works out superposition by hand, the reason one neuron often does not match exactly one concept, then looks at how sparse autoencoders pull the concepts apart. <a href="https://arxiv.org/abs/2209.10652">Toy Models of Superposition paper</a></p>
+<h2 id="muc-superposition">Superposition</h2>
+<p>If each concept has its own dimension, a d-dimensional model can represent only d concepts. Elhage et al. in 2022 showed that a model can pack in more concepts than it has dimensions, by giving them directions that are nearly, but not quite, perpendicular. They called this superposition. The smallest example: three concepts in a two-dimensional space, as three unit vectors 120° apart. The dot product of any two of them is cos 120° = −0.5.</p>
+<p>When only the “cat” concept is on, projecting onto the “weather” direction gives −0.5. Through ReLU, the negative value becomes 0, so the reading is right: no weather. When “cat” and “weather” are on together, projecting onto the “cat” direction gives 1 − 0.5 = 0.5 instead of 1, and projecting onto the “Python code” direction gives −1, which ReLU filters out. The model misreads how strongly “cat” is present. Superposition only pays off when concepts are sparse, that is, rarely on at the same time. If each concept is on with probability 5%, independently, two particular concepts are on together with probability only 0.25%.</p>
+<p><img src="hinh/t33-chong-chap.svg" alt="Three vectors in a plane, 120° apart, labelled cat, weather and Python code. Note: the dot product of any two directions is −0.5. When only one feature is on, ReLU turns the overlap into 0. When two features are on at once, there is an error." /></p>
+<h2 id="muc-sparse-autoencoders">Sparse autoencoders</h2>
+<p>If concepts lie on top of each other, looking at single neurons shows a mixture. A sparse autoencoder is trained to rewrite each vector inside the model as a combination of very few directions, taken from a dictionary much larger than the number of dimensions. In 2024, Anthropic trained sparse autoencoders with up to about 34 million features on Claude 3 Sonnet. Many features are easy to read, such as a feature that fires on every mention of the Golden Gate Bridge, in many languages and even in images. When that feature was amplified, the model talked about the bridge in every answer. <a href="https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html">Scaling Monosemanticity, Anthropic</a></p>
+<p>This is only a first step. The autoencoder does not fully rebuild the original vector, and the remaining error is not yet explained. Not every feature is easy to name. Understanding one feature is also not the same as understanding how many features work together to form a chain of reasoning. The field hopes one day to check a model from the inside, for example to see whether it is lying, instead of only looking at its output.</p>
+<h3 id="muc-exercise-t33-e1-all-three-concepts-on"><span id="t33-e1" class="heading-code" aria-hidden="true"></span>Exercise T33-E1 · All three concepts on</h3>
+<p>All three concepts are on with strength 1. Calculate the sum vector and the projection onto each direction. What does the model read?</p>
+<details>
+<summary>Solution T33-E1</summary>
+<p>Three unit vectors 120° apart add up to the zero vector. The projection onto every direction is 1 − 0.5 − 0.5 = 0. The model reads it as if no concept were present. This is the worst case of superposition, and the reason it only works when concepts rarely appear together.</p>
+</details>
+<h3 id="muc-exercise-t33-e2-how-many-colliding-pairs"><span id="t33-e2" class="heading-code" aria-hidden="true"></span>Exercise T33-E2 · How many colliding pairs</h3>
+<p>A model packs in 1,000 concepts, each on with probability 1% per token, independently. On average, how many concepts are on per token? About how many pairs of concepts are on together?</p>
+<details>
+<summary>Solution T33-E2</summary>
+<p>On average 1,000 × 0.01 = 10 concepts are on. The number of pairs among 1,000 concepts is 1,000 × 999 / 2 = 499,500. Each pair is on together with probability 0.0001, so on average about 50 pairs per token. Each pair causes a little noise if the two directions are not perpendicular. The model has to trade off packing in more concepts against putting up with more noise.</p>
+</details>
+<h3 id="muc-exercise-t33-e3-reading-a-claim"><span id="t33-e3" class="heading-code" aria-hidden="true"></span>Exercise T33-E3 · Reading a claim</h3>
+<p>A news article says: “Researchers have read the thoughts of an AI.” Based on this chapter, rewrite the sentence to be more accurate.</p>
+<details>
+<summary>Solution T33-E3</summary>
+<p>“Researchers have extracted millions of features inside a model. Many features match concepts that are easy to understand, and amplifying them changes the model’s behaviour. The method does not yet explain everything that happens inside, and cannot yet read the whole reasoning process.” The new version states both the result and its limits.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="32-kha-nang-dot-sinh.html">Previous · T32 · Emergent abilities or a mirage of the metric</a><a href="34-du-lieu-tinh-toan-nang-luong.html">Next · T34 · Data, compute and energy: how long can growth last</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

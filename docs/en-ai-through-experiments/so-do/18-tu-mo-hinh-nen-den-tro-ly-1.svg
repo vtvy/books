@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 293 708" width="293" height="708" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Three steps after pretraining. The base model gets supervised fine-tuning. The model writes two answers, a rater picks the better one, and a reward model learns from the choices. Then the assistant is optimized for reward, with a constraint not to drift too far from the original model, and the loop repeats.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="293" height="708" fill="#fffefa"/>
+<path d="M123.5,70.0 L123.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M123.5,192.0 L123.5,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M123.5,314.0 L123.5,372.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M123.5,436.0 L123.5,494.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M123.5,558.0 L123.5,616.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M219.0,648.0 C253.0,648.0 253.0,282.0 179.0,282.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="203.4" y="455.0" width="79.2" height="20" rx="4" fill="#fffefa"/>
+<text x="243.0" y="469.0" font-size="12" fill="#524e63" text-anchor="middle">next round</text>
+<rect x="66.1" y="28.0" width="114.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="123.5" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Base model</text>
+<rect x="64.4" y="128.0" width="118.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="123.5" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Supervised</text>
+<text x="123.5" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">fine-tuning</text>
+<rect x="70.0" y="250.0" width="107.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="123.5" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Write two</text>
+<text x="123.5" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">answers</text>
+<rect x="52.6" y="372.0" width="141.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="123.5" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">Rater picks</text>
+<text x="123.5" y="420.0" font-size="14" fill="#24233a" text-anchor="middle">the better one</text>
+<rect x="81.8" y="494.0" width="83.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="123.5" y="520.0" font-size="14" fill="#24233a" text-anchor="middle">Reward</text>
+<text x="123.5" y="542.0" font-size="14" fill="#24233a" text-anchor="middle">model</text>
+<rect x="28.0" y="616.0" width="191.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="123.5" y="642.0" font-size="14" fill="#24233a" text-anchor="middle">Optimize for reward</text>
+<text x="123.5" y="664.0" font-size="14" fill="#24233a" text-anchor="middle">without drifting far</text>
+</svg>

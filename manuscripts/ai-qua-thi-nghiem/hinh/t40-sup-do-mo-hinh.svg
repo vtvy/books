@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Mô phỏng sụp đổ mô hình: độ lệch chuẩn ước lượng qua các thế hệ khi thay dữ liệu và khi tích lũy dữ liệu</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Học lại từ chính mình, phân phối co dần</text>
+<text x="696.0" y="30.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400" font-style="italic">Số liệu giả lập</text>
+<line x1="72.0" y1="312.0" x2="550.0" y2="312.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="316.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,0</text>
+<line x1="72.0" y1="236.0" x2="550.0" y2="236.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="240.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,4</text>
+<line x1="72.0" y1="160.0" x2="550.0" y2="160.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="164.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,8</text>
+<line x1="72.0" y1="84.0" x2="550.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1,2</text>
+<line x1="72.0" y1="312.0" x2="72.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">0</text>
+<line x1="167.6" y1="312.0" x2="167.6" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="167.6" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">20</text>
+<line x1="263.2" y1="312.0" x2="263.2" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="263.2" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">40</text>
+<line x1="358.8" y1="312.0" x2="358.8" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="358.8" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">60</text>
+<line x1="454.4" y1="312.0" x2="454.4" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="454.4" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">80</text>
+<line x1="550.0" y1="312.0" x2="550.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="550.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">100</text>
+<line x1="72.0" y1="312.0" x2="550.0" y2="312.0" stroke="#524e63" stroke-width="1"/>
+<text x="311.0" y="356.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">thế hệ mô hình</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">độ lệch chuẩn ước lượng (trung vị)</text>
+<line x1="72.0" y1="122.0" x2="550.0" y2="122.0" stroke="#524e63" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="78.0" y="116.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400">phân phối gốc</text>
+<path d="M72.0,130.2 L76.8,134.6 L81.6,138.0 L86.3,137.0 L91.1,137.4 L95.9,136.2 L100.7,136.1 L105.5,135.9 L110.2,136.8 L115.0,137.2 L119.8,136.9 L124.6,137.4 L129.4,138.0 L134.1,138.7 L138.9,138.5 L143.7,139.3 L148.5,140.1 L153.3,139.5 L158.0,138.9 L162.8,138.5 L167.6,138.6 L172.4,138.4 L177.2,138.3 L181.9,138.8 L186.7,139.2 L191.5,138.5 L196.3,138.7 L201.1,139.2 L205.8,139.4 L210.6,139.6 L215.4,140.2 L220.2,139.9 L225.0,140.1 L229.7,139.8 L234.5,139.9 L239.3,139.8 L244.1,139.7 L248.9,139.4 L253.6,139.2 L258.4,139.1 L263.2,139.0 L268.0,138.9 L272.8,139.4 L277.5,139.1 L282.3,139.1 L287.1,139.6 L291.9,139.4 L296.7,139.7 L301.4,139.6 L306.2,139.6 L311.0,139.7 L315.8,139.5 L320.6,139.3 L325.3,139.6 L330.1,139.6 L334.9,139.6 L339.7,139.8 L344.5,139.7 L349.2,139.6 L354.0,139.9 L358.8,139.8 L363.6,140.0 L368.4,139.9 L373.1,140.3 L377.9,139.8 L382.7,139.8 L387.5,139.8 L392.3,140.0 L397.0,140.0 L401.8,139.5 L406.6,139.5 L411.4,139.8 L416.2,139.5 L420.9,139.4 L425.7,139.6 L430.5,139.7 L435.3,139.6 L440.1,139.5 L444.8,139.5 L449.6,139.7 L454.4,139.6 L459.2,139.9 L464.0,140.0 L468.7,139.8 L473.5,140.0 L478.3,139.8 L483.1,139.7 L487.9,139.6 L492.6,139.7 L497.4,139.9 L502.2,139.9 L507.0,139.8 L511.8,139.7 L516.5,139.6 L521.3,139.5 L526.1,139.3 L530.9,139.3 L535.7,139.4 L540.4,139.4 L545.2,139.2 L550.0,139.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="560.0" y="143.2" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">tích lũy dữ liệu</text>
+<path d="M72.0,128.9 L76.8,137.1 L81.6,148.2 L86.3,155.8 L91.1,169.7 L95.9,172.5 L100.7,179.5 L105.5,189.1 L110.2,192.5 L115.0,200.6 L119.8,204.2 L124.6,208.0 L129.4,213.2 L134.1,215.5 L138.9,221.4 L143.7,227.8 L148.5,230.0 L153.3,234.8 L158.0,239.1 L162.8,243.3 L167.6,246.7 L172.4,250.8 L177.2,254.7 L181.9,258.0 L186.7,259.5 L191.5,262.9 L196.3,264.9 L201.1,267.2 L205.8,269.4 L210.6,272.0 L215.4,272.7 L220.2,276.0 L225.0,278.1 L229.7,280.9 L234.5,281.1 L239.3,282.7 L244.1,283.2 L248.9,284.1 L253.6,287.1 L258.4,287.2 L263.2,288.3 L268.0,290.0 L272.8,291.8 L277.5,292.5 L282.3,294.9 L287.1,294.7 L291.9,295.3 L296.7,296.5 L301.4,297.8 L306.2,298.1 L311.0,299.3 L315.8,299.9 L320.6,300.6 L325.3,301.5 L330.1,301.9 L334.9,302.7 L339.7,303.1 L344.5,303.7 L349.2,304.2 L354.0,304.8 L358.8,305.0 L363.6,305.5 L368.4,305.7 L373.1,306.0 L377.9,306.3 L382.7,306.5 L387.5,306.9 L392.3,307.3 L397.0,306.8 L401.8,307.3 L406.6,307.7 L411.4,308.0 L416.2,308.2 L420.9,308.5 L425.7,308.6 L430.5,308.7 L435.3,309.0 L440.1,309.0 L444.8,309.2 L449.6,309.4 L454.4,309.4 L459.2,309.5 L464.0,309.8 L468.7,309.9 L473.5,310.0 L478.3,310.1 L483.1,310.2 L487.9,310.3 L492.6,310.3 L497.4,310.4 L502.2,310.6 L507.0,310.6 L511.8,310.7 L516.5,310.8 L521.3,310.9 L526.1,310.9 L530.9,310.9 L535.7,310.9 L540.4,311.0 L545.2,311.1 L550.0,311.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="560.0" y="315.1" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">thay dữ liệu</text>
+<circle cx="119.8" cy="204.2" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="127.8" y="196.2" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">0,57</text>
+<circle cx="311.0" cy="299.3" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="319.0" y="291.3" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">0,07</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Mỗi thế hệ ước lượng phân phối chuẩn từ 20 mẫu, rồi sinh 20 mẫu mới cho thế hệ sau. Trung vị của 400 lần chạy.</text>
+</svg>

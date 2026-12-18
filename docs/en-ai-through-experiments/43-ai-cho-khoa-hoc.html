@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T43 · AI for science: AlphaFold and protein folding · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T43 · AI for science: AlphaFold and protein folding · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/43-ai-cho-khoa-hoc.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-why-you-cannot-try-every-option">Why you cannot try every option</a></li><li class="h2"><a href="#muc-errors-measured-in-angstroms">Errors measured in ångströms</a></li><li class="h3"><a href="#t43-e1">Exercise T43-E1 · Levinthal’s paradox</a></li><li class="h3"><a href="#t43-e2">Exercise T43-E2 · Calculating RMSD</a></li><li class="h3"><a href="#t43-e3">Exercise T43-E3 · Using a predicted structure</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XIII · The Moving Frontier</p><h1>T43 · AI for science: AlphaFold and protein folding</h1></header>
+        <p>The last part of the book looks at the frontier areas that are moving fastest. The first is AI in science. In 2024, one half of the Nobel Prize in Chemistry went to Demis Hassabis and John Jumper of Google DeepMind “for protein structure prediction” with AlphaFold, and the other half to David Baker for computational protein design. This chapter works out by hand why protein folding is a hard problem, and how small AlphaFold’s error is. <a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/">Nobel Prize in Chemistry 2024 press release</a></p>
+<h2 id="muc-why-you-cannot-try-every-option">Why you cannot try every option</h2>
+<p>A protein is a chain of amino acids that folds into a three-dimensional shape, and that shape determines what it does. In 1969, Cyrus Levinthal pointed out a paradox. Suppose each amino acid has only 3 conformations. A protein of 100 amino acids then has 3¹⁰⁰ ≈ 5 × 10⁴⁷ ways to fold. Trying 10¹³ ways per second would still take about 5 × 10³⁴ seconds, about 10¹⁷ times the age of the universe, which is 4.4 × 10¹⁷ seconds. Yet real proteins finish folding in a few thousandths of a second. So nature does not try every way, and a prediction method cannot do that either. <a href="https://en.wikipedia.org/wiki/Levinthal%27s_paradox">Levinthal’s paradox, English Wikipedia</a></p>
+<p>AlphaFold learns from structures that have been measured by experiment, together with information about related protein sequences in nature. From this it predicts the positions of the atoms directly, without searching through every way of folding. According to the Nobel Committee, AlphaFold2 has predicted the structure of virtually all of the 200 million proteins that researchers have identified, and it has been used by more than two million people in 190 countries.</p>
+<h2 id="muc-errors-measured-in-angstroms">Errors measured in ångströms</h2>
+<p>The accuracy of a predicted structure is measured by the root-mean-square deviation, or RMSD. After the predicted structure is superimposed on the real one, take the distance between each pair of matching atoms, square it, take the mean, then take the square root. At the CASP14 competition in 2020, AlphaFold’s structures had a median backbone RMSD of 0.96 Å, while the next best method had 2.8 Å. One ångström is 10⁻¹⁰ metres. A bond between two carbon atoms is about 1.54 Å long. <a href="https://www.nature.com/articles/s41586-021-03819-2">AlphaFold paper in Nature</a></p>
+<p><img src="hinh/t43-alphafold.svg" alt="Bar chart. AlphaFold has a median error of 0.96 Å, and the “next best method” 2.80 Å. A dashed line marks “C–C bond ≈ 1.54 Å”, which lies between the two bars." /></p>
+<p>This is a real step forward, but not an answer to every question about proteins. AlphaFold predicts a static structure, while many proteins change shape as they work. Scientists still need experiments to check, especially before using a predicted structure to design drugs.</p>
+<h3 id="muc-exercise-t43-e1-levinthal-s-paradox"><span id="t43-e1" class="heading-code" aria-hidden="true"></span>Exercise T43-E1 · Levinthal’s paradox</h3>
+<p>A small protein has 50 amino acids, and each amino acid has 3 conformations. How many ways can it fold? At 10¹³ ways per second, how long would it take to try them all? Compare this with one year, about 3.2 × 10⁷ seconds.</p>
+<details>
+<summary>Solution T43-E1</summary>
+<p>3⁵⁰ ≈ 7.2 × 10²³ ways. Dividing by 10¹³ gives about 7.2 × 10¹⁰ seconds, or about 2,300 years. Even a small protein would need thousands of years if every way were tried. With 100 amino acids, the number goes far beyond the age of the universe. The number of ways grows exponentially with the length of the chain.</p>
+</details>
+<h3 id="muc-exercise-t43-e2-calculating-rmsd"><span id="t43-e2" class="heading-code" aria-hidden="true"></span>Exercise T43-E2 · Calculating RMSD</h3>
+<p>After two structures are superimposed, four atoms are off by 0.5, 1.0, 0.8 and 1.5 Å respectively. Calculate the RMSD. Which atom contributes the most?</p>
+<details>
+<summary>Solution T43-E2</summary>
+<p>Squares: 0.25, 1, 0.64 and 2.25, with a sum of 4.14. The mean is 1.035, and its square root gives RMSD ≈ 1.02 Å. The atom that is off by 1.5 Å contributes 2.25 out of 4.14, more than half the total. Because of the squaring, RMSD is sensitive to large deviations, like the mean squared error in T02.</p>
+</details>
+<h3 id="muc-exercise-t43-e3-using-a-predicted-structure"><span id="t43-e3" class="heading-code" aria-hidden="true"></span>Exercise T43-E3 · Using a predicted structure</h3>
+<p>A team wants to use a structure predicted by AlphaFold to find drug molecules that bind to a protein. Based on this chapter, give two things they need to do before trusting the result.</p>
+<details>
+<summary>Solution T43-E3</summary>
+<p>One: check how confident the prediction is in the exact region where the drug will bind, because a small median error does not mean that every region is accurate. Two: confirm by experiment, such as measuring the real structure or testing whether the molecule binds, because the protein may change shape when it binds to the drug, and a static structure does not show this.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="42-lab-ban-do-gioi-han.html">Previous · T42 · Capstone: a map of AI&#x27;s current limits</a><a href="44-agent-lam-viec-that.html">Next · T44 · Agents at real work: SWE-bench and OSWorld</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

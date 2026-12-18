@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T46 · Co giãn lúc suy luận: nghĩ lâu hay mô hình lớn · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T46 · Co giãn lúc suy luận: nghĩ lâu hay mô hình lớn · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/46-co-gian-luc-suy-luan.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-mo-hinh-nho-nghi-lau-hay-mo-hinh-lon-nghi-mot-lan">Mô hình nhỏ nghĩ lâu, hay mô hình lớn nghĩ một lần</a></li><li class="h2"><a href="#muc-huan-luyen-mot-lan-tra-loi-nhieu-lan">Huấn luyện một lần, trả lời nhiều lần</a></li><li class="h3"><a href="#t46-e1">Bài T46-E1 · Cùng FLOP</a></li><li class="h3"><a href="#t46-e2">Bài T46-E2 · Không có bộ kiểm</a></li><li class="h3"><a href="#t46-e3">Bài T46-E3 · Khi nào suy luận đắt hơn huấn luyện</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XIII · Biên đang chuyển động</p><h1>T46 · Co giãn lúc suy luận: nghĩ lâu hay mô hình lớn</h1></header>
+        <p>Luật co giãn ở T17 nói về tính toán lúc huấn luyện. Từ năm 2024, câu hỏi mới là: nếu dùng thêm tính toán lúc trả lời, có thay được một phần việc làm mô hình lớn hơn không? Snell và cộng sự năm 2024 đo điều này trên bài toán, và kết luận rằng câu trả lời phụ thuộc vào độ khó của từng câu hỏi. Bài này tính tay vì sao. <a href="https://arxiv.org/abs/2408.03314">Bài báo của Snell và cộng sự</a></p>
+<h2 id="muc-mo-hinh-nho-nghi-lau-hay-mo-hinh-lon-nghi-mot-lan">Mô hình nhỏ nghĩ lâu, hay mô hình lớn nghĩ một lần</h2>
+<p>Chạy một mô hình N tham số tốn khoảng 2N FLOP cho mỗi token. Một câu trả lời 500 token của mô hình 98 tỷ tham số tốn 2 × 9,8 × 10¹⁰ × 500 ≈ 9,8 × 10¹³ FLOP. Mô hình 7 tỷ tham số, nhỏ hơn 14 lần, viết được 14 câu trả lời với cùng lượng tính toán. Nếu có bộ kiểm tốt và mỗi câu của mô hình nhỏ đúng với xác suất 0,15, xác suất có ít nhất một câu đúng là 1 − 0,85¹⁴ ≈ 0,90. Nếu mô hình lớn chỉ đúng 50% một lần, mô hình nhỏ thắng. Nhưng với bài rất khó, khi mô hình nhỏ chỉ đúng 1%, 14 lần thử chỉ cho khoảng 13%, và mô hình lớn có thể thắng.</p>
+<p><img src="hinh/t46-tinh-toan-suy-luan.svg" alt="Ba đường xác suất có ít nhất một mẫu đúng theo số mẫu k, từ 1 đến 32. Đường nét đứt ở k = 14 đánh dấu cùng FLOPs với mô hình lớn gấp 14 lần. Ở đó bài vừa sức với p = 0,15 đạt 90%, bài khó với p = 0,05 khoảng 51%, bài rất khó với p = 0,01 chỉ 13%." /></p>
+<p>Snell và cộng sự tìm thấy đúng mẫu hình này. Khi phân bổ tính toán lúc suy luận theo độ khó của từng câu hỏi, họ đạt hiệu quả cao hơn hơn 4 lần so với cách lấy N mẫu rồi chọn câu tốt nhất. Trong một so sánh cùng số FLOP, ở những bài mà mô hình nhỏ có tỷ lệ thành công đáng kể, tính toán lúc suy luận giúp nó vượt một mô hình lớn hơn 14 lần. Với bài quá khó, tăng kích thước mô hình vẫn hiệu quả hơn.</p>
+<h2 id="muc-huan-luyen-mot-lan-tra-loi-nhieu-lan">Huấn luyện một lần, trả lời nhiều lần</h2>
+<p>Tính toán lúc suy luận được trả mỗi lần có người hỏi. Mô hình 7 tỷ tham số học trên 2 nghìn tỷ token tốn khoảng 6 × 7 × 10⁹ × 2 × 10¹² = 8,4 × 10²² FLOP để huấn luyện. Nếu nó trả lời 1 tỷ câu hỏi, mỗi câu 14 mẫu dài 500 token, tính toán lúc suy luận là 10⁹ × 14 × 500 × 2 × 7 × 10⁹ ≈ 9,8 × 10²² FLOP, ngang với huấn luyện. Vì vậy các nhóm phát triển phải cân giữa ba thứ: kích thước mô hình, lượng dữ liệu huấn luyện, và lượng tính toán dành cho mỗi câu trả lời. Đây là một vùng nghiên cứu còn rất mới, và luật co giãn cho cả ba thứ cùng lúc chưa được xác lập chắc chắn.</p>
+<h3 id="muc-bai-t46-e1-cung-flop"><span id="t46-e1" class="heading-code" aria-hidden="true"></span>Bài T46-E1 · Cùng FLOP</h3>
+<p>Một mô hình lớn gấp 8 lần mô hình nhỏ. Với cùng lượng tính toán, mô hình nhỏ lấy được bao nhiêu mẫu? Nếu mỗi mẫu đúng với xác suất 0,2 và bộ kiểm hoàn hảo, xác suất có ít nhất một mẫu đúng là bao nhiêu?</p>
+<details>
+<summary>Lời giải T46-E1</summary>
+<p>8 mẫu, vì mỗi token của mô hình lớn tốn gấp 8 lần. 1 − 0,8⁸ ≈ 1 − 0,168 = 0,832. Nếu mô hình lớn đúng dưới 83% với một lần trả lời, mô hình nhỏ cùng bộ kiểm có lợi hơn.</p>
+</details>
+<h3 id="muc-bai-t46-e2-khong-co-bo-kiem"><span id="t46-e2" class="heading-code" aria-hidden="true"></span>Bài T46-E2 · Không có bộ kiểm</h3>
+<p>Không có bộ kiểm, mô hình nhỏ phải bỏ phiếu đa số như ở T27. Với 15 mẫu và mỗi mẫu đúng với xác suất 0,6, độ đúng của bỏ phiếu khoảng 0,787. Với p = 0,4 thì khoảng 0,213. So với trường hợp có bộ kiểm hoàn hảo cùng 15 mẫu.</p>
+<details>
+<summary>Lời giải T46-E2</summary>
+<p>Có bộ kiểm: p = 0,6 cho 1 − 0,4¹⁵ ≈ 1,000, còn p = 0,4 cho 1 − 0,6¹⁵ ≈ 0,9995. Không có bộ kiểm: 0,787 và 0,213. Bộ kiểm quyết định rất nhiều. Đó là lý do tính toán lúc suy luận hiệu quả nhất ở toán và lập trình, nơi đáp án kiểm được.</p>
+</details>
+<h3 id="muc-bai-t46-e3-khi-nao-suy-luan-dat-hon-huan-luyen"><span id="t46-e3" class="heading-code" aria-hidden="true"></span>Bài T46-E3 · Khi nào suy luận đắt hơn huấn luyện</h3>
+<p>Với mô hình trong bài, mỗi câu hỏi dùng 14 mẫu 500 token. Phải trả lời bao nhiêu câu hỏi thì tổng tính toán lúc suy luận gấp đôi tính toán huấn luyện? Nếu chỉ dùng 1 mẫu cho mỗi câu thì sao?</p>
+<details>
+<summary>Lời giải T46-E3</summary>
+<p>Mỗi câu hỏi tốn 14 × 500 × 2 × 7 × 10⁹ = 9,8 × 10¹³ FLOP. Gấp đôi huấn luyện là 1,68 × 10²³ FLOP, tức khoảng 1,7 tỷ câu hỏi. Với 1 mẫu, mỗi câu tốn 7 × 10¹² FLOP, cần khoảng 24 tỷ câu hỏi. Với mô hình được dùng rộng rãi, chi phí trả lời có thể vượt chi phí huấn luyện, như bài điện năng ở T34.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="45-suy-nghi-co-trung-thuc.html">Đọc trước · T45 · Chuỗi suy nghĩ có nói thật không</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

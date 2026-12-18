@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Điểm kỳ vọng khi trả lời theo độ tự tin, với cách chấm đúng sai và cách chấm có phạt</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Chấm có phạt làm “không biết” trở thành lựa chọn tốt</text>
+<line x1="72.0" y1="312.0" x2="530.0" y2="312.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="316.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">-3</text>
+<line x1="72.0" y1="255.0" x2="530.0" y2="255.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="259.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">-2</text>
+<line x1="72.0" y1="198.0" x2="530.0" y2="198.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="202.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">-1</text>
+<line x1="72.0" y1="141.0" x2="530.0" y2="141.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="145.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0</text>
+<line x1="72.0" y1="84.0" x2="530.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1</text>
+<line x1="72.0" y1="312.0" x2="72.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">0,00</text>
+<line x1="186.5" y1="312.0" x2="186.5" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="186.5" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">0,25</text>
+<line x1="301.0" y1="312.0" x2="301.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="301.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">0,50</text>
+<line x1="415.5" y1="312.0" x2="415.5" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="415.5" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">0,75</text>
+<line x1="530.0" y1="312.0" x2="530.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="530.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">1,00</text>
+<line x1="72.0" y1="312.0" x2="530.0" y2="312.0" stroke="#524e63" stroke-width="1"/>
+<text x="301.0" y="356.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">độ tự tin p, tức xác suất câu trả lời đúng</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">điểm kỳ vọng nếu trả lời</text>
+<line x1="72.0" y1="141.0" x2="530.0" y2="141.0" stroke="#524e63" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="540.0" y="145.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">“không biết” = 0</text>
+<path d="M72.0,141.0 L530.0,84.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72.0,312.0 L530.0,84.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="209.4" y="105.7" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">chấm đúng/sai: đoán luôn có lợi</text>
+<text x="223.4" y="249.6" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">phạt 3 điểm khi sai, t = 0,75</text>
+<circle cx="415.5" cy="141.0" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="425.5" y="163.0" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">hòa vốn ở p = t</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Cách chấm có phạt theo đề xuất của Kalai và cộng sự (2025): đúng +1, sai −t/(1 − t), không biết 0.</text>
+</svg>

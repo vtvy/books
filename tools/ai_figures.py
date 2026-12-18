@@ -387,6 +387,539 @@ def fig_funnel(lang):
     return s
 
 
+def lines_chart(svg, plot, series, label_at_end=True):
+    for points, color, label in series:
+        pts = [(plot.px(x), plot.py(y)) for x, y in points]
+        svg.path(pts, color)
+        if label_at_end and label:
+            svg.text(plot.right + 10, pts[-1][1] + 4, label, 13, INK)
+
+
+def fig_moe(lang):
+    vi = lang == "vi"
+    s = Svg("Tổng số tham số và số tham số hoạt động cho mỗi token của hai mô hình mixture of experts" if vi
+            else "Total and active parameters per token for two mixture-of-experts models", W, 300)
+    header(s, "Giữ nhiều tham số, mỗi token chỉ dùng một phần" if vi else "Many parameters stored, a few used per token")
+    rows = [("Mixtral 8x7B", 47, 13), ("DeepSeek-V3", 671, 37)]
+    left, right, y, top = 150, 620, 80, 700
+    for name, total, active in rows:
+        s.text(left - 12, y + 30, name, 14, INK, "end", 650)
+        s.rect(left, y + 6, (right - left) * total / top, 22, "#cce3fd", 4)
+        s.text(left + (right - left) * total / top + 8, y + 22, (f"tổng {total} tỷ" if vi else f"{total}B total"), 12, INK)
+        s.rect(left, y + 32, max(3, (right - left) * active / top), 22, S1, 4)
+        s.text(left + (right - left) * active / top + 8, y + 48,
+               (f"hoạt động {active} tỷ ({num(active / total * 100, lang, 1)}%)" if vi else f"{active}B active ({num(active / total * 100, lang, 1)}%)"), 12, INK)
+        y += 90
+    s.text(24, s.height - 20, "Xanh nhạt: tham số phải nạp vào bộ nhớ. Xanh đậm: tham số tính cho mỗi token." if vi
+           else "Light blue: parameters held in memory. Dark blue: parameters computed for each token.", 12, MUTED)
+    return s
+
+
+def fig_speculative(lang):
+    vi = lang == "vi"
+    s = Svg("Số token kỳ vọng mỗi lần kiểm của giải mã suy đoán theo tỷ lệ chấp nhận" if vi
+            else "Expected tokens per verification step in speculative decoding, by acceptance rate")
+    header(s, "Mô hình nháp càng hay đoán trúng, càng nhanh" if vi else "The better the draft guesses, the bigger the gain")
+    p = Plot(s, 0, 0.95, 1, 7, right=110)
+    p.axes([(a, num(a, lang, 1)) for a in (0, 0.2, 0.4, 0.6, 0.8)], [(v, num(v, lang, 0)) for v in range(1, 8)],
+           "tỷ lệ chấp nhận α của token nháp" if vi else "acceptance rate α of draft tokens",
+           "token mỗi lần mô hình lớn chạy" if vi else "tokens per run of the large model")
+    f = lambda a, g: (1 - a ** (g + 1)) / (1 - a)
+    for g, color in [(8, S1), (4, S2), (2, S3)]:
+        pts = [(a / 100, f(a / 100, g)) for a in range(0, 96)]
+        lines_chart(s, p, [(pts, color, f"γ = {g}")])
+    s.dot(p.px(0.8), p.py(f(0.8, 4)), S2)
+    s.line(p.px(0.55), p.py(5.3), p.px(0.8) - 4, p.py(f(0.8, 4)) - 4, MUTED, 1)
+    s.text(p.px(0.55) - 4, p.py(5.3) - 6, "α = " + num(0.8, lang, 1) + ", γ = 4 → " + num(3.36, lang, 2), 12, INK, "end")
+    return s
+
+
+def fig_decay(lang):
+    vi = lang == "vi"
+    s = Svg("Trọng số còn lại của một đầu vào sau k bước trong mô hình hồi quy trạng thái" if vi
+            else "Weight left on an input after k steps in a recurrent state model")
+    header(s, "Trạng thái cố định thì ký ức cũ mờ dần" if vi else "A fixed-size state lets old memories fade")
+    p = Plot(s, 0, 200, 0, 1, right=110)
+    p.axes([(k, str(k)) for k in (0, 50, 100, 150, 200)], [(v, num(v * 100, lang, 0) + "%") for v in (0, 0.25, 0.5, 0.75, 1)],
+           "số bước k từ lúc đọc đầu vào" if vi else "steps k since the input was read", "trọng số còn lại aᵏ" if vi else "weight left aᵏ")
+    for a, color in [(0.999, S1), (0.99, S2), (0.9, S3)]:
+        lines_chart(s, p, [([(k, a ** k) for k in range(0, 201)], color, "a = " + num(a, lang, 3 if a > 0.99 else 2))])
+    s.dot(p.px(50), p.py(0.99 ** 50), S2)
+    s.text(p.px(50) + 8, p.py(0.99 ** 50) - 10, num(0.605 * 100, lang, 0) + "%", 12, INK)
+    return s
+
+
+def fig_vote(lang):
+    vi = lang == "vi"
+    s = Svg("Độ đúng của bỏ phiếu đa số theo số lần lấy mẫu" if vi else "Accuracy of majority voting by number of samples")
+    header(s, "Bỏ phiếu chỉ giúp khi mỗi lần đúng quá nửa" if vi else "Voting helps only if each sample is right over half the time")
+    p = Plot(s, 1, 31, 0, 1, right=110)
+    p.axes([(n, str(n)) for n in (1, 5, 11, 15, 21, 31)], [(v, num(v * 100, lang, 0) + "%") for v in (0, 0.25, 0.5, 0.75, 1)],
+           "số lần lấy mẫu (lẻ)" if vi else "number of samples (odd)", "P(đa số đúng)" if vi else "P(majority right)")
+    from math import comb
+    maj = lambda q, n: sum(comb(n, k) * q ** k * (1 - q) ** (n - k) for k in range(n // 2 + 1, n + 1))
+    ns = list(range(1, 32, 2))
+    for q, color in [(0.6, S1), (0.5, MUTED), (0.4, S2)]:
+        pts = [(n, maj(q, n)) for n in ns]
+        lines_chart(s, p, [(pts, color, "p = " + num(q, lang, 1))])
+        for n, v in pts:
+            if n in (5, 15):
+                s.dot(p.px(n), p.py(v), color)
+                s.text(p.px(n) + 6, p.py(v) - 9, num(v * 100, lang, 0) + "%", 12, INK)
+    return s
+
+
+def fig_clip(lang):
+    vi = lang == "vi"
+    imgs = ["ảnh mèo", "ảnh chó", "ảnh xe"] if vi else ["cat photo", "dog photo", "car photo"]
+    caps = ["“một con mèo”", "“một con chó”", "“một chiếc xe”"] if vi else ["“a cat”", "“a dog”", "“a car”"]
+    probs = [[0.954, 0.017, 0.029], [0.074, 0.899, 0.027], [0.063, 0.171, 0.766]]
+    s = Svg("Xác suất ghép ảnh với chú thích trong một lô ba cặp của CLIP" if vi else "Image-caption matching probabilities in a CLIP batch of three pairs", W, 430)
+    header(s, "Mỗi ảnh phải tìm đúng chú thích của nó" if vi else "Each image must find its own caption")
+    cell, x0, y0 = 100, 200, 90
+    s.text(x0 + 1.5 * cell, y0 - 14, "chú thích" if vi else "caption", 13, MUTED, "middle")
+    for j, c in enumerate(caps):
+        s.text(x0 + j * cell + cell / 2, y0 + 3 * cell + 22, c, 13, INK, "middle", 650)
+    for i, im in enumerate(imgs):
+        s.text(x0 - 12, y0 + i * cell + cell / 2 + 5, im, 13, INK, "end", 650)
+        for j in range(3):
+            w = probs[i][j]
+            x, y = x0 + j * cell + 1, y0 + i * cell + 1
+            s.rect(x, y, cell - 2, cell - 2, BLUES[min(6, int(w * 6.99))], 4)
+            s.text(x + cell / 2 - 1, y + cell / 2 + 6, num(w, lang, 3), 16, "#ffffff" if w > 0.45 else INK, "middle", 650)
+    lx = x0 + 3 * cell + 30
+    s.text(lx, y0 + 16, "Softmax theo từng hàng." if vi else "Softmax along each row.", 13, INK)
+    s.text(lx, y0 + 40, "Huấn luyện đẩy đường chéo" if vi else "Training pushes the diagonal", 13, INK)
+    s.text(lx, y0 + 58, "lên gần 1." if vi else "towards 1.", 13, INK)
+    s.text(lx, y0 + 90, "Số liệu giả lập." if vi else "Simulated data.", 12, MUTED, italic=True)
+    return s
+
+
+def fig_diffusion(lang):
+    vi = lang == "vi"
+    s = Svg("Phần tín hiệu và phần nhiễu theo bước t trong lịch trình nhiễu tuyến tính của DDPM" if vi
+            else "Signal and noise shares by step t in the linear DDPM noise schedule")
+    header(s, "Ảnh chìm dần vào nhiễu qua 1.000 bước" if vi else "The image sinks into noise over 1,000 steps")
+    p = Plot(s, 0, 1000, 0, 1, right=130)
+    p.axes([(t_, num(t_, lang, 0)) for t_ in (0, 250, 500, 750, 1000)], [(v, num(v, lang, 2)) for v in (0, 0.25, 0.5, 0.75, 1)],
+           "bước t" if vi else "step t", "hệ số" if vi else "coefficient")
+    from math import sqrt
+    ab, c = [], 1.0
+    for i in range(1000):
+        c *= 1 - (1e-4 + (0.02 - 1e-4) * i / 999)
+        ab.append(c)
+    ts = list(range(0, 1001, 5))
+    sig = [(t_, sqrt(ab[t_ - 1]) if t_ else 1.0) for t_ in ts]
+    noi = [(t_, sqrt(1 - ab[t_ - 1]) if t_ else 0.0) for t_ in ts]
+    lines_chart(s, p, [(sig, S1, "tín hiệu √ᾱ" if vi else "signal √ᾱ"), (noi, S2, "nhiễu √(1 − ᾱ)" if vi else "noise √(1 − ᾱ)")])
+    s.dot(p.px(259), p.py(sqrt(0.5)), MUTED)
+    s.text(p.px(259) + 16, p.py(sqrt(0.5)) + 4, ("t ≈ 259: ᾱ = " + num(0.5, lang, 1)), 12, INK)
+    return s
+
+
+def fig_multi_agent(lang):
+    vi = lang == "vi"
+    s = Svg("Hệ nhiều agent: agent điều phối giao việc cho agent con, các agent dùng công cụ qua máy chủ MCP" if vi
+            else "A multi-agent system: a lead agent hands work to subagents, which use tools through MCP servers", 760, 400)
+    header(s, "Agent điều phối, agent con và máy chủ MCP" if vi else "Lead agent, subagents and MCP servers")
+    s.rect(280, 60, 200, 62, "#f6f2ee", 6, S1)
+    s.text(380, 86, "Agent điều phối" if vi else "Lead agent", 14, INK, "middle", 650)
+    s.text(380, 106, "chia việc, gộp kết quả" if vi else "splits work, merges results", 12, MUTED, "middle")
+    subs = ["Agent con 1" if vi else "Subagent 1", "Agent con 2" if vi else "Subagent 2", "Agent con 3" if vi else "Subagent 3"]
+    servers = [("MCP: tìm kiếm" if vi else "MCP: search"), ("MCP: tệp" if vi else "MCP: files"), ("MCP: cơ sở dữ liệu" if vi else "MCP: database")]
+    for i, (sub, srv) in enumerate(zip(subs, servers)):
+        x = 40 + i * 250
+        s.rect(x, 180, 180, 50, "#f6f2ee", 6, GRID)
+        s.text(x + 90, 210, sub, 13, INK, "middle", 650)
+        s.line(380, 124, x + 90, 177, S1, 2, marker="arrow-blue")
+        s.rect(x, 290, 180, 50, "#eef4fc", 6, GRID)
+        s.text(x + 90, 320, srv, 13, INK, "middle")
+        s.line(x + 90, 232, x + 90, 287, S2, 2, marker="arrow-orange")
+    s.text(24, 380, "Mỗi agent con có ngữ cảnh riêng và chạy song song. Đổi lại, tổng số token tăng nhiều lần." if vi
+           else "Each subagent has its own context and runs in parallel. In return, total token use multiplies.", 12, MUTED)
+    return s
+
+
+def fig_double_descent(lang):
+    vi = lang == "vi"
+    s = Svg("Đường minh họa hiện tượng giảm kép: lỗi kiểm tra tăng gần ngưỡng nội suy rồi giảm lại" if vi
+            else "Illustrative double descent: test error rises near the interpolation threshold, then falls again")
+    header(s, "Giảm, tăng, rồi giảm lần nữa" if vi else "Down, up, then down again")
+    p = Plot(s, 0.1, 30, 0, 0.7, xlog=True, right=120, bottom=88)
+    p.axes([(v, num(v, lang, 1 if v < 1 else 0)) for v in (0.1, 0.3, 1, 3, 10, 30)], [(v, num(v, lang, 1)) for v in (0, 0.2, 0.4, 0.6)],
+           "số tham số chia số mẫu huấn luyện (thang log)" if vi else "parameters divided by training examples (log scale)", "lỗi" if vi else "error")
+    from math import log10, exp
+    xs = [10 ** (-1 + i / 100) for i in range(0, 249)]
+    test = [(x, 0.25 - 0.06 * log10(x) + 0.4 * exp(-(log10(x) / 0.15) ** 2)) for x in xs]
+    train = [(x, max(0.0, -0.3 * log10(x))) for x in xs]
+    lines_chart(s, p, [(test, S1, "lỗi kiểm tra" if vi else "test error"), (train, S2, "lỗi huấn luyện" if vi else "training error")])
+    s.line(p.px(1), p.top, p.px(1), p.bottom, MUTED, 1, "5 4")
+    s.text(p.px(1) + 6, p.top + 12, "ngưỡng nội suy" if vi else "interpolation threshold", 12, MUTED)
+    s.text(24, s.height - 12, T["illus"][lang], 12, MUTED, italic=True)
+    return s
+
+
+def fig_emergence(lang):
+    vi = lang == "vi"
+    s = Svg("Độ đúng từng token tăng đều, độ đúng cả câu mười token tăng vọt" if vi
+            else "Per-token accuracy rises smoothly while exact match on ten tokens shoots up")
+    header(s, "Cùng một mô hình, hai thước đo, hai câu chuyện" if vi else "One model family, two metrics, two stories")
+    p = Plot(s, 1, 6, 0, 1, right=170)
+    sizes = ["10⁸", "10⁹", "10¹⁰", "10¹¹", "10¹²", "10¹³"]
+    p.axes([(i + 1, sz) for i, sz in enumerate(sizes)], [(v, num(v * 100, lang, 0) + "%") for v in (0, 0.25, 0.5, 0.75, 1)],
+           "số tham số (minh họa)" if vi else "parameters (illustrative)", "độ đúng" if vi else "accuracy")
+    ps = [0.5, 0.7, 0.8, 0.9, 0.95, 0.99]
+    tok = [(i + 1, v) for i, v in enumerate(ps)]
+    em = [(i + 1, v ** 10) for i, v in enumerate(ps)]
+    lines_chart(s, p, [(tok, S1, "đúng từng token p" if vi else "per-token p"), (em, S2, "đúng cả 10 token p¹⁰" if vi else "all 10 tokens p¹⁰")])
+    for series, color in [(tok, S1), (em, S2)]:
+        for x, y in series:
+            s.dot(p.px(x), p.py(y), color)
+    s.text(p.px(4) + 8, p.py(0.9 ** 10) + 16, num(34.9, lang, 1) + "%", 12, INK)
+    s.text(p.px(4) + 8, p.py(0.9) - 10, "90%", 12, INK)
+    return s
+
+
+def fig_superposition(lang):
+    vi = lang == "vi"
+    s = Svg("Ba đặc trưng xếp trong không gian hai chiều, cách nhau 120 độ" if vi else "Three features packed into two dimensions, 120 degrees apart", W, 380)
+    header(s, "Ba đặc trưng, hai chiều: chồng chập" if vi else "Three features, two dimensions: superposition")
+    from math import cos, sin, radians
+    cx, cy, r = 250, 210, 120
+    s.line(cx - 150, cy, cx + 150, cy, GRID)
+    s.line(cx, cy - 150, cx, cy + 150, GRID)
+    names = (["mèo", "thời tiết", "mã Python"] if vi else ["cat", "weather", "Python code"])
+    for ang, color, name in zip((90, 210, 330), (S1, S2, S3), names):
+        x, y = cx + r * cos(radians(ang)), cy - r * sin(radians(ang))
+        s.line(cx, cy, x, y, color, 3)
+        s.dot(x, y, color, 6)
+        dx = 12 if ang == 330 else (-12 if ang == 210 else 10)
+        s.text(x + dx, y + (-8 if ang == 90 else 20), name, 14, INK, "end" if ang == 210 else "start", 650)
+    s.add(f'<path d="M{cx},{cy - 40} A40,40 0 0,0 {cx + 40 * cos(radians(210)):.1f},{cy - 40 * sin(radians(210)):.1f}" fill="none" stroke="{MUTED}" stroke-width="1.5"/>')
+    s.text(cx - 46, cy - 30, "120°", 12, MUTED, "end")
+    lx = 470
+    lines = (["Tích của hai hướng bất kỳ:", "cos 120° = −0,5.", "", "Chỉ một đặc trưng bật: đọc", "các đặc trưng khác ra −0,5,", "ReLU lọc về 0.", "", "Hai đặc trưng cùng bật: lỗi."]
+             if vi else ["Dot product of any two:", "cos 120° = −0.5.", "", "One feature on: the others", "read −0.5, which ReLU", "turns into 0.", "", "Two features on at once: error."])
+    for i, line in enumerate(lines):
+        s.text(lx, 110 + i * 20, line, 13, INK)
+    return s
+
+
+def fig_data_wall(lang):
+    vi = lang == "vi"
+    s = Svg("Ước lượng đơn giản: kích thước tập huấn luyện tăng 2,4 lần mỗi năm chạm kho văn bản công khai khoảng năm 2028" if vi
+            else "Simple estimate: training sets growing 2.4× a year reach the public text stock around 2028")
+    header(s, "Tập huấn luyện đuổi kịp kho văn bản" if vi else "Training sets catch up with the text stock")
+    p = Plot(s, 2020, 2030, 1e11, 1e16, ylog=True, right=180, bottom=88)
+    p.axes([(y_, str(y_)) for y_ in range(2020, 2031, 2)], [(10 ** e, "10" + str(e).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹"))) for e in range(11, 17)],
+           "năm" if vi else "year", "số token (thang log)" if vi else "tokens (log scale)")
+    pts = [(y_ / 10, 1.5e13 * 2.4 ** (y_ / 10 - 2024)) for y_ in range(20200, 20301, 5)]
+    lines_chart(s, p, [(pts, S1, "tập huấn luyện ×2,4/năm" if vi else "training set ×2.4/yr")])
+    s.line(p.left, p.py(4e14), p.right, p.py(4e14), S2, 2, "6 4")
+    s.text(p.right + 10, p.py(4e14) + 4, "kho hiệu dụng ≈ 4 × 10¹⁴" if vi else "effective stock ≈ 4 × 10¹⁴", 13, INK)
+    s.dot(p.px(2024), p.py(1.5e13), S1)
+    s.text(p.px(2024) + 8, p.py(1.5e13) + 16, "2024: 1,5 × 10¹³" if vi else "2024: 1.5 × 10¹³", 12, INK)
+    s.dot(p.px(2027.75), p.py(4e14), S2)
+    s.text(p.px(2027.75) - 8, p.py(4e14) - 12, "≈ 2028", 12, INK, "end")
+    s.text(24, s.height - 12, ("Theo số trung vị của Villalobos và cộng sự; khoảng bất định rất rộng." if vi
+                               else "Based on the median figures of Villalobos et al.; the uncertainty is wide."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_horizon(lang):
+    vi = lang == "vi"
+    s = Svg("Ngoại suy độ dài nhiệm vụ AI làm được với ba giả định về thời gian tăng gấp đôi" if vi
+            else "Extrapolating the task length AI can complete under three doubling-time assumptions")
+    header(s, "Thời gian tăng gấp đôi quyết định tất cả" if vi else "The doubling time decides everything")
+    p = Plot(s, 0, 60, 50, 2e6, ylog=True, right=150, bottom=88)
+    p.axes([(m, str(m)) for m in (0, 12, 24, 36, 48, 60)], [(v, lab) for v, lab in [(60, "1 h"), (480, "8 h"), (10000, "≈ 167 h"), (1e5, "≈ 1.667 h" if vi else "≈ 1,667 h")]],
+           "số tháng sau mốc 50 phút (đầu 2025)" if vi else "months after the 50-minute mark (early 2025)", "độ dài nhiệm vụ, thang log" if vi else "task length, log scale")
+    for dm, color in [(4, S2), (7, S1), (10, S3)]:
+        pts = [(m, 50 * 2 ** (m / dm)) for m in range(0, 61)]
+        lines_chart(s, p, [(pts, color, ("gấp đôi mỗi " if vi else "doubling every ") + str(dm) + (" tháng" if vi else " months"))])
+    s.line(p.left, p.py(10000), p.right, p.py(10000), MUTED, 1, "5 4")
+    s.text(p.left + 6, p.py(10000) - 6, "≈ một tháng làm việc" if vi else "≈ one working month", 12, MUTED)
+    s.text(24, s.height - 12, ("Mốc 50 phút và nhịp 7 tháng theo METR (2025). Đường kéo dài là ngoại suy, không phải dự báo chắc chắn." if vi
+                               else "The 50-minute mark and 7-month pace are from METR (2025). The extended lines are extrapolation, not a firm forecast."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_goodhart(lang):
+    vi = lang == "vi"
+    s = Svg("Chất lượng thật kỳ vọng theo điểm của thước đo thay thế khi thước đo có nhiễu" if vi
+            else "Expected true quality given a proxy score when the proxy is noisy")
+    header(s, "Chọn theo điểm cao nhất, nhận về ít hơn" if vi else "Pick the top score, get less than it promises")
+    p = Plot(s, 0, 4, 0, 4, right=170)
+    p.axes([(v, num(v, lang, 0)) for v in range(0, 5)], [(v, num(v, lang, 0)) for v in range(0, 5)],
+           "điểm thước đo thay thế P (độ lệch chuẩn)" if vi else "proxy score P (standard deviations)", "chất lượng thật kỳ vọng" if vi else "expected true quality")
+    s.line(p.px(0), p.py(0), p.px(4), p.py(4), MUTED, 1.5, "6 4")
+    s.text(p.right + 10, p.py(4) + 4, "nếu thước đo hoàn hảo" if vi else "if the proxy were perfect", 13, INK)
+    lines_chart(s, p, [([(0, 0), (4, 3.2)], S1, ("nhiễu σ² = " if vi else "noise σ² = ") + num(0.25, lang, 2)), ([(0, 0), (4, 2)], S2, "nhiễu σ² = 1" if vi else "noise σ² = 1")])
+    for slope, color in [(0.8, S1), (0.5, S2)]:
+        s.dot(p.px(3), p.py(3 * slope), color)
+        s.text(p.px(3) + 8, p.py(3 * slope) + 16, num(3 * slope, lang, 1), 12, INK)
+    return s
+
+
+def fig_depth(lang):
+    vi = lang == "vi"
+    s = Svg("So sánh độ sâu tuần tự khi transformer trả lời ngay và khi viết chuỗi suy nghĩ" if vi
+            else "Serial depth when a transformer answers at once versus when it writes a chain of thought", 760, 420)
+    header(s, "Mỗi token suy nghĩ là thêm một lượt qua mọi lớp" if vi else "Each thought token is one more pass through every layer")
+    layers, size, gap = 4, 26, 10
+
+    def grid(x0, cols, kinds):
+        cells = {}
+        for c in range(cols):
+            for r in range(layers):
+                x, y = x0 + c * (size + gap), 300 - r * (size + gap)
+                s.rect(x, y, size, size, "#eef4fc" if kinds[c] == "in" else "#fdeee4", 3, GRID)
+                cells[(c, r)] = (x + size / 2, y + size / 2)
+            s.text(x0 + c * (size + gap) + size / 2, 350, kinds[c] == "in" and ("vào" if vi else "in") or ("nghĩ" if vi else "thought"), 11, MUTED, "middle")
+        return cells
+
+    left = grid(40, 5, ["in"] * 5)
+    s.text(40, 82, "Trả lời ngay" if vi else "Answer at once", 14, INK, weight=650)
+    top = left[(4, layers - 1)]
+    s.path([left[(4, 0)], top], S2, 3)
+    s.line(top[0], top[1] - 14, top[0], 120, S2, 2, marker="arrow-orange")
+    s.text(top[0], 112, "đáp án" if vi else "answer", 12, INK, "middle")
+    s.text(40, 388, "độ sâu tuần tự: 4 lớp" if vi else "serial depth: 4 layers", 13, INK)
+
+    kinds = ["in"] * 3 + ["out"] * 5
+    right = grid(330, 8, kinds)
+    s.text(330, 82, "Có chuỗi suy nghĩ" if vi else "With a chain of thought", 14, INK, weight=650)
+    pts = []
+    for c in range(2, 8):
+        pts += [right[(c, 0)], right[(c, layers - 1)]]
+        if c < 7:
+            nx, ny = right[(c + 1, 0)]
+            x1, y1 = right[(c, layers - 1)]
+            x2 = right[(c + 1, layers - 1)][0]
+            s.add(f'<path d="M{x1:.1f},{y1 - 16:.1f} Q{(x1 + x2) / 2:.1f},{y1 - 52:.1f} {x2 - 3:.1f},{y1 - 20:.1f}" '
+                  f'fill="none" stroke="{S2}" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-orange)"/>')
+    for i in range(0, len(pts), 2):
+        s.path(pts[i:i + 2], S2, 3)
+    end = right[(7, layers - 1)]
+    s.line(end[0], end[1] - 14, end[0], 120, S2, 2, marker="arrow-orange")
+    s.text(end[0], 112, "đáp án" if vi else "answer", 12, INK, "middle")
+    s.text(330, 388, "độ sâu tuần tự: 4 lớp × 6 lượt = 24" if vi else "serial depth: 4 layers × 6 passes = 24", 13, INK)
+    s.text(24, 410, "Minh họa với 4 lớp. Mũi tên đứt: token vừa sinh ở đỉnh một cột trở thành đầu vào của cột kế tiếp." if vi
+           else "Illustration with 4 layers. Dashed arrows: the token made at the top of one column becomes the input of the next.", 12, MUTED, italic=True)
+    return s
+
+
+def fig_scoring(lang):
+    vi = lang == "vi"
+    s = Svg("Điểm kỳ vọng khi trả lời theo độ tự tin, với cách chấm đúng sai và cách chấm có phạt" if vi
+            else "Expected score of answering by confidence, under right-or-wrong grading and penalty grading")
+    header(s, "Chấm có phạt làm “không biết” trở thành lựa chọn tốt" if vi else "A penalty makes “I don’t know” a good choice")
+    p = Plot(s, 0, 1, -3, 1, right=190, bottom=88)
+    p.axes([(v / 4, num(v / 4, lang, 2)) for v in range(5)], [(v, num(v, lang, 0)) for v in (-3, -2, -1, 0, 1)],
+           "độ tự tin p, tức xác suất câu trả lời đúng" if vi else "confidence p, the chance the answer is right",
+           "điểm kỳ vọng nếu trả lời" if vi else "expected score if answering")
+    s.line(p.left, p.py(0), p.right, p.py(0), MUTED, 1.5, "6 4")
+    s.text(p.right + 10, p.py(0) + 4, "“không biết” = 0" if vi else "“I don’t know” = 0", 13, INK)
+    lines_chart(s, p, [([(0, 0), (1, 1)], S1, None), ([(0, -3), (1, 1)], S2, None)], label_at_end=False)
+    s.text(p.px(0.3), p.py(0.62), "chấm đúng/sai: đoán luôn có lợi" if vi else "right/wrong only: guessing always pays", 13, INK, "middle")
+    s.text(p.px(0.3) + 14, p.py(-1.8) + 6, ("phạt 3 điểm khi sai, t = " if vi else "penalty 3 when wrong, t = ") + num(0.75, lang, 2), 13, INK)
+    s.dot(p.px(0.75), p.py(0), S2)
+    s.text(p.px(0.75) + 10, p.py(0) + 22, "hòa vốn ở p = t" if vi else "break-even at p = t", 12, INK)
+    s.text(24, s.height - 12, "Cách chấm có phạt theo đề xuất của Kalai và cộng sự (2025): đúng +1, sai −t/(1 − t), không biết 0." if vi
+           else "Penalty grading as proposed by Kalai et al. (2025): right +1, wrong −t/(1 − t), I don’t know 0.", 12, MUTED, italic=True)
+    return s
+
+
+_COLLAPSE = {}
+
+
+def collapse_runs(runs=400, n=20, generations=100):
+    if _COLLAPSE:
+        return _COLLAPSE
+    import random
+    from math import sqrt
+    from statistics import median
+    rng = random.Random(7)
+    out = {"replace": [], "accumulate": []}
+    for mode in out:
+        for _ in range(runs):
+            data = [rng.gauss(0, 1) for _ in range(n)]
+            total, squares, count = sum(data), sum(x * x for x in data), n
+            stds = []
+            for _ in range(generations + 1):
+                if mode == "replace":
+                    total, squares, count = sum(data), sum(x * x for x in data), n
+                mean = total / count
+                std = sqrt(max(squares / count - mean * mean, 0))
+                stds.append(std)
+                data = [rng.gauss(mean, std) for _ in range(n)]
+                if mode == "accumulate":
+                    total += sum(data); squares += sum(x * x for x in data); count += n
+            out[mode].append(stds)
+        _COLLAPSE[mode] = [median(run[g] for run in out[mode]) for g in range(generations + 1)]
+    return _COLLAPSE
+
+
+def fig_collapse(lang):
+    vi = lang == "vi"
+    s = Svg("Mô phỏng sụp đổ mô hình: độ lệch chuẩn ước lượng qua các thế hệ khi thay dữ liệu và khi tích lũy dữ liệu" if vi
+            else "Simulated model collapse: the fitted standard deviation over generations when data is replaced or accumulated")
+    header(s, "Học lại từ chính mình, phân phối co dần" if vi else "Learning from itself, the distribution shrinks", T["sim"][lang])
+    medians = collapse_runs()
+    p = Plot(s, 0, 100, 0, 1.2, right=170, bottom=88)
+    p.axes([(g, str(g)) for g in range(0, 101, 20)], [(v, num(v, lang, 1)) for v in (0, 0.4, 0.8, 1.2)],
+           "thế hệ mô hình" if vi else "model generation", "độ lệch chuẩn ước lượng (trung vị)" if vi else "fitted standard deviation (median)")
+    s.line(p.left, p.py(1), p.right, p.py(1), MUTED, 1, "5 4")
+    s.text(p.left + 6, p.py(1) - 6, "phân phối gốc" if vi else "original distribution", 12, MUTED)
+    lines_chart(s, p, [([(g, v) for g, v in enumerate(medians["accumulate"])], S1, "tích lũy dữ liệu" if vi else "accumulate data"),
+                       ([(g, v) for g, v in enumerate(medians["replace"])], S2, "thay dữ liệu" if vi else "replace data")])
+    for g in (10, 50):
+        v = medians["replace"][g]
+        s.dot(p.px(g), p.py(v), S2)
+        s.text(p.px(g) + 8, p.py(v) - 8, num(v, lang, 2), 12, INK)
+    s.text(24, s.height - 12, ("Mỗi thế hệ ước lượng phân phối chuẩn từ 20 mẫu, rồi sinh 20 mẫu mới cho thế hệ sau. Trung vị của 400 lần chạy." if vi
+                               else "Each generation fits a normal distribution to 20 samples, then draws 20 new samples for the next. Median of 400 runs."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_watermark(lang):
+    vi = lang == "vi"
+    s = Svg("Điểm z của phép kiểm watermark theo số token, với các tỷ lệ token xanh khác nhau" if vi
+            else "Watermark test z-score by number of tokens, for different green-token fractions")
+    header(s, "Văn bản càng dài, watermark càng dễ thấy" if vi else "The longer the text, the clearer the watermark")
+    from math import sqrt
+    p = Plot(s, 0, 300, -1, 11, right=200, bottom=88)
+    p.axes([(t, str(t)) for t in range(0, 301, 50)], [(v, num(v, lang, 0)) for v in (0, 2, 4, 6, 8, 10)],
+           "số token T" if vi else "number of tokens T", "điểm z" if vi else "z-score")
+    s.line(p.left, p.py(4), p.right, p.py(4), MUTED, 1.5, "6 4")
+    s.text(p.right + 10, p.py(4) + 4, "ngưỡng z = 4" if vi else "threshold z = 4", 13, INK)
+    series = []
+    for share, color, label in [(0.5, S1, "có watermark, 50% xanh" if vi else "watermarked, 50% green"),
+                                (0.4, S2, "bị viết lại, 40% xanh" if vi else "paraphrased, 40% green"),
+                                (0.25, S3, "người viết, 25% xanh" if vi else "human text, 25% green")]:
+        series.append(([(t, (share - 0.25) * sqrt(t) / sqrt(0.1875)) for t in range(0, 301, 5)], color, label))
+    lines_chart(s, p, series)
+    for t, color in [(48, S1), (133, S2)]:
+        s.dot(p.px(t), p.py(4), color)
+        s.text(p.px(t) + 12, p.py(4) + 24, f"T ≈ {t}", 12, INK)
+    s.text(24, s.height - 12, ("γ = 0,25: khi không có watermark, trung bình 25% token rơi vào danh sách xanh. Theo Kirchenbauer và cộng sự (2023)." if vi
+                               else "γ = 0.25: without a watermark, 25% of tokens fall in the green list on average. After Kirchenbauer et al. (2023)."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_limits_map(lang):
+    vi = lang == "vi"
+    s = Svg("Bản đồ giới hạn của AI hiện nay chia làm ba nhóm: đã chứng minh với giả định, đo được trong thí nghiệm, và còn mở" if vi
+            else "A map of current AI limits in three groups: proven under assumptions, measured in experiments, and still open", 760, 430)
+    header(s, "Ba loại giới hạn, ba mức chắc chắn" if vi else "Three kinds of limit, three levels of certainty")
+    columns = [
+        ("Đã chứng minh, với giả định" if vi else "Proven, under assumptions", S1, "#eef4fc",
+         [("Ảo giác tối thiểu ở mô hình", "hiệu chuẩn (T39)") if vi else ("Minimum hallucination in", "calibrated models (T39)"),
+          ("Trả lời ngay có độ sâu", "tuần tự cố định (T38)") if vi else ("Answering at once has", "fixed serial depth (T38)"),
+          ("Thước đo nhiễu bị tối ưu", "quá mức (T36)") if vi else ("Noisy proxies get", "over-optimized (T36)")]),
+        ("Đo được trong thí nghiệm" if vi else "Measured in experiments", S2, "#fdeee4",
+         [("Lời nguyền đảo chiều", "(T38)") if vi else ("The reversal curse", "(T38)"),
+          ("Sụp đổ khi thay dữ liệu", "bằng dữ liệu tổng hợp (T40)") if vi else ("Collapse when data is", "replaced by synthetic (T40)"),
+          ("Trích xuất dữ liệu", "huấn luyện (T41)") if vi else ("Extracting training", "data (T41)"),
+          ("Cửa hậu khó xóa,", "giả vờ căn chỉnh (T36)") if vi else ("Hard-to-remove backdoors,", "alignment faking (T36)")]),
+        ("Còn mở" if vi else "Still open", S3, "#e3f6f1",
+         [("Vì sao mạng lớn", "khái quát được (T31)") if vi else ("Why large networks", "generalize (T31)"),
+          ("Dự báo kỹ năng của", "mô hình sau (T32)") if vi else ("Forecasting the next", "model's skills (T32)"),
+          ("Đọc hết những gì xảy ra", "bên trong (T33)") if vi else ("Reading all that happens", "inside (T33)"),
+          ("Giám sát AI giỏi", "hơn người (T36)") if vi else ("Overseeing AI better", "than us (T36)")]),
+    ]
+    for i, (title, color, fill, items) in enumerate(columns):
+        x = 24 + i * 246
+        s.rect(x, 56, 228, 40, fill, 6, color)
+        s.text(x + 114, 81, title, 13, INK, "middle", 650)
+        for j, (a, b) in enumerate(items):
+            y = 112 + j * 72
+            s.rect(x, y, 228, 58, "#fbf9f6", 6, GRID)
+            s.rect(x, y, 5, 58, color, 2)
+            s.text(x + 16, y + 25, a, 13, INK)
+            s.text(x + 16, y + 44, b, 13, INK)
+    s.text(24, 420, "Sơ đồ phân loại theo nội dung các chương. Một kết quả “đã chứng minh” chỉ đúng khi các giả định của nó đúng." if vi
+           else "Grouped by the chapters' content. A “proven” result holds only when its assumptions hold.", 12, MUTED, italic=True)
+    return s
+
+
+def fig_rmsd(lang):
+    vi = lang == "vi"
+    s = Svg("Sai số trung vị của cấu trúc protein dự đoán ở CASP14: AlphaFold so với phương pháp tốt thứ hai, cạnh độ dài một liên kết carbon" if vi
+            else "Median error of predicted protein structures at CASP14: AlphaFold versus the next best method, beside the length of one carbon bond", W, 320)
+    header(s, "Sai số nhỏ hơn độ dài một liên kết carbon" if vi else "An error smaller than one carbon bond")
+    left, right, top, row = 230, 600, 96, 74
+    scale = (right - left) / 3.2
+    for v in (0, 1, 2, 3):
+        x = left + v * scale
+        s.line(x, top - 12, x, top + 2 * row + 10, "#ebe6e0")
+        s.text(x, top + 2 * row + 30, f"{v} Å", 12, MUTED, "middle")
+    bars = [("AlphaFold", 0.96, S1), ("phương pháp tốt thứ hai" if vi else "next best method", 2.8, S2)]
+    for i, (name, value, color) in enumerate(bars):
+        y = top + i * row
+        s.text(left - 12, y + 25, name, 14, INK, "end")
+        s.rect(left, y + 8, value * scale, 30, color, 4)
+        s.text(left + value * scale + 8, y + 28, num(value, lang, 2) + " Å", 13, INK)
+    x = left + 1.54 * scale
+    s.line(x, top - 14, x, top + 2 * row + 10, MUTED, 1.5, "6 4")
+    s.text(x + 6, top - 18, ("liên kết C–C ≈ 1,54 Å" if vi else "C–C bond ≈ 1.54 Å"), 12, MUTED)
+    s.text(left, top + 2 * row + 54, "độ lệch căn quân phương của khung xương, trung vị trên các miền CASP14" if vi
+           else "backbone root-mean-square deviation, median over CASP14 domains", 13, MUTED)
+    s.text(24, s.height - 12, "Số liệu: Jumper và cộng sự, Nature 2021." if vi else "Data: Jumper et al., Nature 2021.", 12, MUTED, italic=True)
+    return s
+
+
+def fig_monitor(lang):
+    vi = lang == "vi"
+    s = Svg("Xác suất bộ giám sát chuỗi suy nghĩ bắt được ít nhất một lần khi hành vi xấu xảy ra n lần" if vi
+            else "Chance a chain-of-thought monitor catches at least one case when a bad behaviour happens n times")
+    header(s, "Bắt được nếu lặp lại nhiều lần, dễ lọt nếu chỉ một lần" if vi else "Caught if it repeats, easily missed if it happens once")
+    p = Plot(s, 1, 100, 0, 1, xlog=True, right=200, bottom=88)
+    p.axes([(n, str(n)) for n in (1, 3, 10, 30, 100)], [(v, f"{int(v * 100)}%") for v in (0, 0.25, 0.5, 0.75, 1)],
+           "số lần hành vi xảy ra, thang log" if vi else "times the behaviour happens, log scale", "xác suất bắt được ít nhất một lần" if vi else "chance of catching at least one")
+    series = []
+    for q, color in [(0.225, S1), (0.05, S2)]:
+        pts = [(10 ** (k / 40), 1 - (1 - q) ** (10 ** (k / 40))) for k in range(0, 81)]
+        series.append((pts, color, None))
+    lines_chart(s, p, series, label_at_end=False)
+    s.text(p.px(2.2) - 6, p.py(0.62), ("mỗi lần bắt " if vi else "catch rate ") + num(22.5, lang, 1) + "%", 13, INK, "end")
+    s.text(p.px(14) + 10, p.py(0.42), ("mỗi lần bắt " if vi else "catch rate ") + "5%", 13, INK)
+    for n, q, color in [(1, 0.225, S1), (10, 0.225, S1)]:
+        v = 1 - (1 - q) ** n
+        s.dot(p.px(n), p.py(v), color)
+        s.text(p.px(n) + 8, p.py(v) + (16 if n == 1 else -8), f"{num(v * 100, lang, 1 if n == 1 else 0)}%", 12, INK)
+    s.text(24, s.height - 12, ("22,5% = 25% chuỗi suy nghĩ nói ra × 90% bộ giám sát nhận ra, giả định độc lập. Tỷ lệ 25% theo Chen và cộng sự (2025)." if vi
+                               else "22.5% = 25% of chains of thought say it × 90% of monitors notice, assuming independence. The 25% is from Chen et al. (2025)."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_test_time(lang):
+    vi = lang == "vi"
+    s = Svg("Xác suất ít nhất một mẫu đúng theo số mẫu k, với ba độ khó, và mốc cùng lượng tính toán với một mô hình lớn gấp 14 lần" if vi
+            else "Chance at least one sample is right by number of samples k, for three difficulties, with the compute-matched mark of a 14 times larger model")
+    header(s, "Tính toán lúc suy luận giúp nhiều ở bài vừa sức" if vi else "Test-time compute helps most on problems within reach")
+    p = Plot(s, 1, 32, 0, 1, xlog=True, right=210, bottom=88)
+    p.axes([(k, str(k)) for k in (1, 2, 4, 8, 16, 32)], [(v, f"{int(v * 100)}%") for v in (0, 0.25, 0.5, 0.75, 1)],
+           "số mẫu k, thang log" if vi else "number of samples k, log scale", "có ít nhất một mẫu đúng" if vi else "at least one sample right")
+    x14 = p.px(14)
+    s.line(x14, p.top - 6, x14, p.bottom, MUTED, 1.5, "6 4")
+    s.text(x14 + 6, p.top - 10, "k = 14: cùng FLOPs với mô hình lớn gấp 14" if vi else "k = 14: same FLOPs as a 14× larger model", 12, MUTED)
+    series = []
+    for q, color, label in [(0.15, S1, ("bài vừa sức, p = " if vi else "within reach, p = ") + num(0.15, lang, 2)),
+                            (0.05, S3, ("bài khó, p = " if vi else "hard, p = ") + num(0.05, lang, 2)),
+                            (0.01, S2, ("bài rất khó, p = " if vi else "very hard, p = ") + num(0.01, lang, 2))]:
+        pts = [(2 ** (k / 20), 1 - (1 - q) ** (2 ** (k / 20))) for k in range(0, 101)]
+        series.append((pts, color, label))
+    lines_chart(s, p, series)
+    for q, color in [(0.15, S1), (0.01, S2)]:
+        v = 1 - (1 - q) ** 14
+        s.dot(x14, p.py(v), color)
+        s.text(x14 - 8, p.py(v) - 8, f"{num(v * 100, lang, 0)}%", 12, INK, "end")
+    s.text(24, s.height - 12, ("Giả định có bộ kiểm hoàn hảo và các mẫu độc lập. Mỗi mẫu của mô hình nhỏ đúng với xác suất p." if vi
+                               else "Assumes a perfect checker and independent samples. Each small-model sample is right with probability p."), 12, MUTED, italic=True)
+    return s
+
+
 FIGURES = {
     "t12-ham-kich-hoat.svg": fig_activation,
     "t13-lan-truyen-nguoc.svg": fig_backprop,
@@ -400,6 +933,27 @@ FIGURES = {
     "t21-chuoi-buoc.svg": fig_chain,
     "t22-chen-lenh.svg": fig_injection,
     "t23-pheu-chat-luong.svg": fig_funnel,
+    "t24-moe.svg": fig_moe,
+    "t25-giai-ma-suy-doan.svg": fig_speculative,
+    "t26-tri-nho-trang-thai.svg": fig_decay,
+    "t27-bo-phieu.svg": fig_vote,
+    "t28-clip.svg": fig_clip,
+    "t29-khuech-tan.svg": fig_diffusion,
+    "t30-da-agent.svg": fig_multi_agent,
+    "t31-giam-kep.svg": fig_double_descent,
+    "t32-dot-sinh.svg": fig_emergence,
+    "t33-chong-chap.svg": fig_superposition,
+    "t34-buc-tuong-du-lieu.svg": fig_data_wall,
+    "t35-do-dai-nhiem-vu.svg": fig_horizon,
+    "t36-goodhart.svg": fig_goodhart,
+    "t38-do-sau-tuan-tu.svg": fig_depth,
+    "t39-cham-diem.svg": fig_scoring,
+    "t40-sup-do-mo-hinh.svg": fig_collapse,
+    "t41-watermark.svg": fig_watermark,
+    "t42-ban-do-gioi-han.svg": fig_limits_map,
+    "t43-alphafold.svg": fig_rmsd,
+    "t45-giam-sat-suy-nghi.svg": fig_monitor,
+    "t46-tinh-toan-suy-luan.svg": fig_test_time,
 }
 
 if __name__ == "__main__":

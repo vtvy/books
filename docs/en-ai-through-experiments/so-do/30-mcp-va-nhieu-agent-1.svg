@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 260" width="592" height="260" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>One shared protocol. Three AI applications, Claude, a coding assistant and a home-made agent, all talk through MCP. On the other side, three MCP servers provide a database, files and search. Each side implements MCP only once.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="592" height="260" fill="#fffefa"/>
+<path d="M148.5,74.5 L257.7,113.5" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M187.7,130.0 L257.7,130.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M166.6,179.0 L257.7,146.5" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M349.9,112.8 L444.6,77.6" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M349.9,132.7 L423.8,137.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M349.9,149.9 L443.1,190.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="67.2" y="39.0" width="81.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="107.8" y="65.0" font-size="14" fill="#24233a" text-anchor="middle">Claude</text>
+<polygon points="257.7,130.0 272.7,109.0 334.9,109.0 349.9,130.0 334.9,151.0 272.7,151.0" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="303.8" y="135.0" font-size="14" fill="#24233a" text-anchor="middle">MCP</text>
+<rect x="28.0" y="109.0" width="159.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="107.8" y="135.0" font-size="14" fill="#24233a" text-anchor="middle">Coding assistant</text>
+<rect x="29.7" y="179.0" width="156.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="107.8" y="205.0" font-size="14" fill="#24233a" text-anchor="middle">Home-made agent</text>
+<rect x="444.6" y="28.0" width="94.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="491.9" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Server:</text>
+<text x="491.9" y="76.0" font-size="14" fill="#24233a" text-anchor="middle">database</text>
+<rect x="423.8" y="120.0" width="136.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="491.9" y="146.0" font-size="14" fill="#24233a" text-anchor="middle">Server: files</text>
+<rect x="419.9" y="190.0" width="144.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="491.9" y="216.0" font-size="14" fill="#24233a" text-anchor="middle">Server: search</text>
+</svg>

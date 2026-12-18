@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T31 · Vì sao mạng lớn khái quát được: giảm kép và grokking · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T31 · Vì sao mạng lớn khái quát được: giảm kép và grokking · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/31-khai-quat-hoa.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-hoc-thuoc-ca-nhan-ngau-nhien">Học thuộc cả nhãn ngẫu nhiên</a></li><li class="h2"><a href="#muc-giam-kep-va-grokking">Giảm kép và grokking</a></li><li class="h3"><a href="#t31-e1">Bài T31-E1 · Khoảng cách khái quát</a></li><li class="h3"><a href="#t31-e2">Bài T31-E2 · Ngưỡng nội suy</a></li><li class="h3"><a href="#t31-e3">Bài T31-E3 · Dừng sớm hay huấn luyện tiếp</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần X · Giới hạn của lý thuyết</p><h1>T31 · Vì sao mạng lớn khái quát được: giảm kép và grokking</h1></header>
+        <p>Phần này đi tới những câu hỏi lý thuyết còn mở. Câu đầu tiên là vì sao mạng nơ-ron khổng lồ lại khái quát hóa được. Theo T04, mô hình quá nhiều tham số sẽ quá khớp. Thế mà các mạng có nhiều tham số hơn số mẫu huấn luyện vẫn làm tốt trên dữ liệu mới. Bài này xem ba quan sát làm lung lay cách hiểu cũ: mạng học thuộc được nhãn ngẫu nhiên, đường lỗi giảm kép, và hiện tượng “grokking”. <a href="https://arxiv.org/abs/1611.03530">Bài báo của Zhang và cộng sự</a></p>
+<h2 id="muc-hoc-thuoc-ca-nhan-ngau-nhien">Học thuộc cả nhãn ngẫu nhiên</h2>
+<p>Năm 2016, Zhang và cộng sự lấy một bộ ảnh, xáo trộn nhãn hoàn toàn ngẫu nhiên, rồi huấn luyện đúng những mạng vẫn dùng cho bộ ảnh gốc. Mạng vẫn đạt gần 100% trên tập huấn luyện, tức học thuộc được cả những nhãn vô nghĩa. Trên tập kiểm tra, nó chỉ đúng ở mức đoán mò. Với 10 lớp, mức đó là khoảng 10%. Cùng một kiến trúc, cùng cách huấn luyện, khi nhãn thật thì khái quát tốt, khi nhãn ngẫu nhiên thì không. Vậy khả năng khái quát không nằm riêng ở kiến trúc hay số tham số. Nó phụ thuộc cả vào dữ liệu và cách thuật toán huấn luyện chọn nghiệm trong vô số nghiệm khớp dữ liệu. Các cận lý thuyết cổ điển dựa trên độ “giàu” của họ mô hình thường cho kết quả vô dụng với mạng lớn.</p>
+<h2 id="muc-giam-kep-va-grokking">Giảm kép và grokking</h2>
+<p>Belkin và cộng sự năm 2019 vẽ lỗi kiểm tra theo độ phức tạp của mô hình và thấy một đường lạ. Lúc đầu lỗi giảm rồi tăng như sách giáo khoa. Lỗi đạt đỉnh quanh ngưỡng nội suy, nơi mô hình vừa đủ sức khớp đúng mọi mẫu huấn luyện. Sau đó lỗi lại giảm khi mô hình lớn thêm. Nakkiran và cộng sự cùng năm thấy hiện tượng này ở mạng sâu, theo cả kích thước mô hình lẫn số bước huấn luyện. <a href="https://arxiv.org/abs/1812.11118">Bài báo của Belkin và cộng sự</a> · <a href="https://arxiv.org/abs/1912.02292">Bài báo về giảm kép sâu</a></p>
+<p><img src="hinh/t31-giam-kep.svg" alt="Đường minh họa. Lỗi huấn luyện giảm về 0 ở ngưỡng nội suy, nơi số tham số bằng số mẫu. Lỗi kiểm tra giảm nhẹ, vọt lên đỉnh ở ngưỡng đó, rồi giảm xuống thấp hơn trước." /></p>
+<p>Một cách hiểu trực giác: đúng ở ngưỡng, chỉ có một cách khớp mọi điểm, thường là một đường cong vặn vẹo. Khi có nhiều tham số hơn, có vô số cách khớp, và gradient descent có xu hướng chọn cách “trơn” nhất. Grokking, do Power và cộng sự mô tả năm 2022, là một biến thể theo thời gian. Trên bài toán số học nhỏ, mạng học thuộc tập huấn luyện từ sớm, rồi rất lâu sau mới đột ngột khái quát được. <a href="https://arxiv.org/abs/2201.02177">Bài báo về grokking</a> Ngành vẫn chưa có một lý thuyết đầy đủ giải thích khi nào và vì sao mạng lớn khái quát tốt.</p>
+<h3 id="muc-bai-t31-e1-khoang-cach-khai-quat"><span id="t31-e1" class="heading-code" aria-hidden="true"></span>Bài T31-E1 · Khoảng cách khái quát</h3>
+<p>Một mạng đạt 100% trên tập huấn luyện nhãn ngẫu nhiên 10 lớp và 10% trên tập kiểm tra. Khi nhãn thật, nó đạt 100% và 95%. Tính khoảng cách giữa độ đúng huấn luyện và kiểm tra trong hai trường hợp. Điều này nói gì về việc chỉ nhìn độ đúng huấn luyện?</p>
+<details>
+<summary>Lời giải T31-E1</summary>
+<p>Nhãn ngẫu nhiên: khoảng cách 90 điểm phần trăm. Nhãn thật: 5 điểm. Độ đúng huấn luyện bằng nhau ở cả hai, nên nó không cho biết gì về khả năng khái quát. Phải đo trên dữ liệu mô hình chưa thấy, như ở T04.</p>
+</details>
+<h3 id="muc-bai-t31-e2-nguong-noi-suy"><span id="t31-e2" class="heading-code" aria-hidden="true"></span>Bài T31-E2 · Ngưỡng nội suy</h3>
+<p>Có 10 điểm dữ liệu với hoành độ khác nhau. Đa thức bậc mấy có thể đi qua đúng cả 10 điểm? Đa thức bậc 20 có bao nhiêu cách đi qua cả 10 điểm? Nếu chọn trong đó đa thức có hệ số nhỏ nhất, điều gì có thể xảy ra?</p>
+<details>
+<summary>Lời giải T31-E2</summary>
+<p>Đa thức bậc 9 có 10 hệ số, đúng bằng số điểm, nên có duy nhất một đa thức đi qua cả 10 điểm. Đó là ngưỡng nội suy, và đường này thường dao động mạnh giữa các điểm. Đa thức bậc 20 có 21 hệ số nhưng chỉ có 10 ràng buộc, nên có vô số cách đi qua. Chọn đa thức có hệ số nhỏ nhất thường cho đường êm hơn, ít dao động hơn. Đây là một phiên bản thu nhỏ của giảm kép.</p>
+</details>
+<h3 id="muc-bai-t31-e3-dung-som-hay-huan-luyen-tiep"><span id="t31-e3" class="heading-code" aria-hidden="true"></span>Bài T31-E3 · Dừng sớm hay huấn luyện tiếp</h3>
+<p>Một nhóm thấy lỗi kiểm tra bắt đầu tăng sau 1.000 bước và dừng huấn luyện. Dựa vào giảm kép và grokking, nêu một lý do nên thử huấn luyện tiếp, và một lý do không nên.</p>
+<details>
+<summary>Lời giải T31-E3</summary>
+<p>Nên thử tiếp: giảm kép theo số bước và grokking cho thấy lỗi kiểm tra có thể giảm lại sau một đỉnh, nhất là khi có điều chuẩn hóa như phạt trọng số. Không nên: không có gì bảo đảm lỗi sẽ giảm lại trên bài toán này, và huấn luyện tiếp tốn tính toán. Cách làm có căn cứ là chạy thử dài hơn trên một mô hình nhỏ, lưu mô hình ở nhiều thời điểm, rồi chọn theo lỗi trên tập kiểm định.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="30-mcp-va-nhieu-agent.html">Đọc trước · T30 · MCP và hệ nhiều agent</a><a href="32-kha-nang-dot-sinh.html">Đọc tiếp · T32 · Khả năng đột sinh hay ảo ảnh của thước đo</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

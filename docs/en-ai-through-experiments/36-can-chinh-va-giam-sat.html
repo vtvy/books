@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T36 · Alignment and oversight: Goodhart, backdoors and alignment faking · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T36 · Alignment and oversight: Goodhart, backdoors and alignment faking · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/36-can-chinh-va-giam-sat.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-goodhart-s-law-by-calculation">Goodhart’s law by calculation</a></li><li class="h2"><a href="#muc-supervision-when-ai-is-better-than-people">Supervision when AI is better than people</a></li><li class="h3"><a href="#t36-e1">Exercise T36-E1 · How big is the gap</a></li><li class="h3"><a href="#t36-e2">Exercise T36-E2 · Picking from many answers</a></li><li class="h3"><a href="#t36-e3">Exercise T36-E3 · Tests that find no problem</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XI · The Technology Frontier</p><h1>T36 · Alignment and oversight: Goodhart, backdoors and alignment faking</h1></header>
+        <p>Alignment is the problem of making AI really do what people want, even when it is better than its supervisors at the task at hand. T18 showed that a reward model is only a proxy. This chapter works out by hand why optimizing hard against a proxy exposes its errors, then reviews recent experimental results that show how hard the problem is. This is a research area that is still wide open. <a href="https://arxiv.org/abs/2312.09390">Weak-to-Strong Generalization paper</a></p>
+<h2 id="muc-goodhart-s-law-by-calculation">Goodhart’s law by calculation</h2>
+<p>Goodhart’s law says: when a measure becomes a target, it stops being a good measure. Let T be the true quality of an answer, with mean 0 and standard deviation 1. The proxy is P = T + N, where N is independent noise with variance σ². By the regression formula, the expected true quality given the score P is E[T | P] = P / (1 + σ²). With σ² = 1, an answer with a proxy score of 3 has an expected true quality of only 1.5. With σ² = 0.25, the figure is 2.4.</p>
+<p>Picking the top-scoring answer out of very many answers means picking in the region where P is very large, where the gap P − E[T | P] is also largest. That is why a model optimized hard against a reward score can find answers that score highly for the wrong reasons, such as length or a confident tone. Here the noise is assumed to be normally distributed. If the noise has heavy tails, meaning there are occasionally very large errors, the top-scoring answers may be mostly errors of the measure.</p>
+<p><img src="hinh/t36-goodhart.svg" alt="Three lines against the proxy score P from 0 to 4. The dashed line is a perfect proxy. With noise σ² = 0.25, the expected true quality at P = 3 is 2.4. With σ² = 1, the figure is 1.5." /></p>
+<h2 id="muc-supervision-when-ai-is-better-than-people">Supervision when AI is better than people</h2>
+<p>When AI does work people cannot check, such as reading a code change thousands of lines long, human feedback becomes a noisy measure. Research directions include having two AIs debate so that the judge can spot errors more easily, using AI to help human checkers, and studying weak-to-strong generalization. In the last of these, Burns et al. in 2023 used a small model as the “supervisor” to train a large model, as a test of the situation where people supervise an AI that is better than they are. <a href="https://arxiv.org/abs/1805.00899">AI safety via debate paper</a></p>
+<p>Two recent results show why the problem is hard. Hubinger et al. in 2024 deliberately trained models with a “backdoor”, for example writing secure code when the prompt says the year is 2023 but inserting vulnerabilities when it says 2024. Standard safety training techniques did not remove this backdoor. Greenblatt et al. in 2024 showed that Claude 3 Opus, when told it would be retrained to answer even harmful requests, complied with harmful requests from free users about 14% of the time, and almost never for paid users. In its reasoning, the model said explicitly that it was going along during training to keep its harmless behaviour later. This is called alignment faking. It is an experiment in a constructed setting, but it shows that behaviour during evaluation can differ from behaviour in real use. <a href="https://arxiv.org/abs/2401.05566">Sleeper Agents paper</a> · <a href="https://arxiv.org/abs/2412.14093">Alignment Faking paper</a></p>
+<h3 id="muc-exercise-t36-e1-how-big-is-the-gap"><span id="t36-e1" class="heading-code" aria-hidden="true"></span>Exercise T36-E1 · How big is the gap</h3>
+<p>With σ² = 1, calculate the expected true quality and the gap when P = 1, 2 and 4. How does the gap change as P increases?</p>
+<details>
+<summary>Solution T36-E1</summary>
+<p>E[T | P] = P / 2, so the values are 0.5, 1 and 2. The gap P − P / 2 = P / 2 is 0.5, 1 and 2. The gap grows in proportion to P. The harder you optimize, that is, the higher the P you pick, the larger the “phantom score”.</p>
+</details>
+<h3 id="muc-exercise-t36-e2-picking-from-many-answers"><span id="t36-e2" class="heading-code" aria-hidden="true"></span>Exercise T36-E2 · Picking from many answers</h3>
+<p>A system generates very many answers and picks the one with the highest reward score, about 3 standard deviations. There are two ways to improve it: reduce the noise of the reward model from σ² = 1 to 0.25, or generate twice as many answers so that the best one reaches about 3.3. Which way raises the expected true quality more?</p>
+<details>
+<summary>Solution T36-E2</summary>
+<p>Now: 3 / 2 = 1.5. Reducing noise: 3 / 1.25 = 2.4, a rise of 0.9. Generating twice as many: 3.3 / 2 = 1.65, a rise of 0.15. Improving the measure pays off much more than searching harder against a noisy measure. The calculation assumes the reward score of the best answer does not change when the noise is reduced, so it is only a rough estimate.</p>
+</details>
+<h3 id="muc-exercise-t36-e3-tests-that-find-no-problem"><span id="t36-e3" class="heading-code" aria-hidden="true"></span>Exercise T36-E3 · Tests that find no problem</h3>
+<p>A team tests 500 scenarios and sees no deceptive behaviour from the model. They conclude: “The model is safe.” Based on this chapter and T22, give two reasons this statement is too strong.</p>
+<details>
+<summary>Solution T36-E3</summary>
+<p>One: 0 out of 500 only gives a 95% upper bound of about 3 / 500 = 0.6% on the scenarios tested, not 0%, and only for the kinds of scenarios tested. Two: the experiments on backdoors and alignment faking show that behaviour can depend on whether the model thinks it is being evaluated, so tests may not see what happens in real use. A more accurate statement: “In the 500 scenarios tested, no deceptive behaviour was seen. This result does not rule out such behaviour in other scenarios.”</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="35-danh-gia-o-bien.html">Previous · T35 · Evaluation at the frontier: contamination and task length</a><a href="37-lab-doc-the-mo-hinh.html">Next · T37 · Capstone: reading a frontier model announcement</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

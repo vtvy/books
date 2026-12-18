@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Một giao thức chung. Ba ứng dụng AI, gồm Claude, một trợ lý lập trình và một agent tự viết, đều nói chuyện qua MCP. Phía bên kia, ba máy chủ MCP cung cấp cơ sở dữ liệu, tệp và tìm kiếm. Mỗi bên chỉ cần cài MCP một lần.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="620" height="260" fill="#fffefa"/>
+<path d="M148.5,74.5 L257.7,113.5" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M187.7,130.0 L257.7,130.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M166.6,179.0 L257.7,146.5" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M349.9,114.0 L439.0,83.2" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M349.9,132.5 L441.8,137.5" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M349.9,148.5 L453.5,190.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="67.2" y="39.0" width="81.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="107.8" y="65.0" font-size="14" fill="#24233a" text-anchor="middle">Claude</text>
+<polygon points="257.7,130.0 272.7,109.0 334.9,109.0 349.9,130.0 334.9,151.0 272.7,151.0" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="303.8" y="135.0" font-size="14" fill="#24233a" text-anchor="middle">MCP</text>
+<rect x="28.0" y="109.0" width="159.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="107.8" y="135.0" font-size="14" fill="#24233a" text-anchor="middle">Trợ lý lập trình</text>
+<rect x="39.8" y="179.0" width="136.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="107.8" y="205.0" font-size="14" fill="#24233a" text-anchor="middle">Agent tự viết</text>
+<rect x="439.0" y="28.0" width="133.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="505.9" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Máy chủ:</text>
+<text x="505.9" y="76.0" font-size="14" fill="#24233a" text-anchor="middle">cơ sở dữ liệu</text>
+<rect x="441.8" y="120.0" width="128.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="505.9" y="146.0" font-size="14" fill="#24233a" text-anchor="middle">Máy chủ: tệp</text>
+<rect x="419.9" y="190.0" width="172.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="505.9" y="216.0" font-size="14" fill="#24233a" text-anchor="middle">Máy chủ: tìm kiếm</text>
+</svg>

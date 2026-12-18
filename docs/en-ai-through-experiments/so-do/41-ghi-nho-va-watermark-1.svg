@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367 647" width="367" height="647" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Checking for a watermark. From the text, use each previous token to rebuild the green list for each position, count the green tokens g among T tokens, then compute z. If z is above 4, conclude the text is watermarked. If not, nothing can be concluded, not even that a person wrote it.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="367" height="647" fill="#fffefa"/>
+<path d="M183.3,70.0 L183.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M183.3,192.0 L183.3,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M183.3,292.0 L183.3,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M183.3,392.0 L183.3,450.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M164.1,507.7 L106.7,577.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M200.3,508.9 L248.0,577.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="119.3" y="532.3" width="32.2" height="20" rx="4" fill="#fffefa"/>
+<text x="135.4" y="546.3" font-size="12" fill="#524e63" text-anchor="middle">yes</text>
+<rect x="211.4" y="533.0" width="25.4" height="20" rx="4" fill="#fffefa"/>
+<text x="224.2" y="547.0" font-size="12" fill="#524e63" text-anchor="middle">no</text>
+<rect x="102.3" y="28.0" width="161.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="183.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Text of T tokens</text>
+<rect x="87.8" y="128.0" width="191.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="183.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Rebuild green lists</text>
+<text x="183.3" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">from previous tokens</text>
+<rect x="87.8" y="250.0" width="191.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="183.3" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Count green tokens g</text>
+<rect x="129.8" y="350.0" width="107.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="183.3" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Compute z</text>
+<polygon points="183.3,450.0 241.6,484.5 183.3,519.0 124.9,484.5" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="183.3" y="489.5" font-size="14" fill="#24233a" text-anchor="middle">z &gt; 4?</text>
+<rect x="28.0" y="577.0" width="122.7" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="89.4" y="603.0" font-size="14" fill="#24233a" text-anchor="middle">Watermarked</text>
+<rect x="186.7" y="577.0" width="151.8" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="262.6" y="603.0" font-size="14" fill="#24233a" text-anchor="middle">Cannot conclude</text>
+</svg>

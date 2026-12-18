@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T24 · Mixture of experts: total and active parameters · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T24 · Mixture of experts: total and active parameters · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/24-mixture-of-experts.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-the-router-and-the-experts">The router and the experts</a></li><li class="h2"><a href="#muc-the-price-of-moe">The price of MoE</a></li><li class="h3"><a href="#t24-e1">Exercise T24-E1 · The active share</a></li><li class="h3"><a href="#t24-e2">Exercise T24-E2 · Memory and speed</a></li><li class="h3"><a href="#t24-e3">Exercise T24-E3 · Overload</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part VIII · Efficiency at Scale</p><h1>T24 · Mixture of experts: total and active parameters</h1></header>
+        <p>From this part on, the book moves to what is happening at the frontier of the field. The larger the model, the more computation each token costs, as in T16. Mixture of experts (MoE) separates the two: the model keeps a great many parameters, but each token passes through only a small part of them. This chapter counts the total and active parameters of an MoE layer, then looks at the price to pay. <a href="https://arxiv.org/abs/2101.03961">Switch Transformers paper</a></p>
+<h2 id="muc-the-router-and-the-experts">The router and the experts</h2>
+<p>In an ordinary transformer block, every token passes through the same two-layer network. In an MoE block, the two-layer network is copied many times, and each copy is called an expert. A small router scores the experts for each token and picks only the few with the highest scores. The output is a weighted sum of the chosen experts, with the weights taken from the softmax of the scores as in T07.</p>
+<p>Take d = 4,096. From T16, each two-layer network has 8d² ≈ 134 million parameters. A layer with 8 experts holds 8 × 134 million ≈ 1.07 billion parameters. If each token picks 2 experts, it uses only about 268 million. The attention part, 4d² ≈ 67 million parameters, is used by every token. The Mixtral 8x7B model uses exactly this kind of 2-of-8 choice: 47 billion parameters in total, with 13 billion used per token. DeepSeek-V3 goes further, with 671 billion total parameters and 37 billion active parameters. <a href="https://arxiv.org/abs/2401.04088">Mixtral paper</a> · <a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 report</a></p>
+<p><img src="hinh/t24-moe.svg" alt="Two pairs of horizontal bars. Mixtral 8x7B has 47 billion total parameters and 13 billion active, or 27.7%. DeepSeek-V3 has 671 billion total parameters and 37 billion active, or 5.5%." /></p>
+<h2 id="muc-the-price-of-moe">The price of MoE</h2>
+<p>The computation per token is proportional to the number of active parameters, so an MoE model with 47 billion parameters runs almost as fast as a dense model with 13 billion. But the memory must hold all 47 billion parameters, because the next token may pick different experts. At 2 bytes per parameter, that is about 94 GB compared with 26 GB. MoE trades memory for speed.</p>
+<p>The second problem is load balancing. If the router sends most tokens to a few experts, those experts are overloaded while the rest sit idle and learn little. Systems set a capacity for each expert and add a mechanism that encourages an even split. Tokens beyond the capacity skip that layer or are sent elsewhere. DeepSeek-V3 uses a load-balancing method that needs no extra auxiliary loss function.</p>
+<h3 id="muc-exercise-t24-e1-the-active-share"><span id="t24-e1" class="heading-code" aria-hidden="true"></span>Exercise T24-E1 · The active share</h3>
+<p>Calculate the share of active parameters for Mixtral and for DeepSeek-V3. How many times more computation does each DeepSeek-V3 token use than each Mixtral token?</p>
+<details>
+<summary>Solution T24-E1</summary>
+<p>Mixtral: 13 / 47 ≈ 27.7%. DeepSeek-V3: 37 / 671 ≈ 5.5%. The computation per token is proportional to the active parameters, so DeepSeek-V3 costs about 37 / 13 ≈ 2.8 times as much, even though its total number of parameters is about 14 times larger.</p>
+</details>
+<h3 id="muc-exercise-t24-e2-memory-and-speed"><span id="t24-e2" class="heading-code" aria-hidden="true"></span>Exercise T24-E2 · Memory and speed</h3>
+<p>Compare an MoE model with 47 billion parameters, 13 billion of them active, with a dense model of 13 billion parameters. Both are stored at 2 bytes per parameter. Compare the memory needed to hold the weights and the computation per token.</p>
+<details>
+<summary>Solution T24-E2</summary>
+<p>Memory: the MoE model needs 47 × 2 = 94 GB, and the dense model needs 13 × 2 = 26 GB, so the MoE model needs about 3.6 times as much. The computation per token is almost the same, about 2 × 13 billion operations for one forward pass. In return, the MoE model is usually better, because it can learn more knowledge in 47 billion parameters.</p>
+</details>
+<h3 id="muc-exercise-t24-e3-overload"><span id="t24-e3" class="heading-code" aria-hidden="true"></span>Exercise T24-E3 · Overload</h3>
+<p>A batch has 1,000 tokens, and each token picks 2 of 8 experts. If the split is even, how many slots does each expert get? The capacity is set at 1.25 times the even level. One expert is picked by 600 tokens. How many slots overflow?</p>
+<details>
+<summary>Solution T24-E3</summary>
+<p>The total number of slots is 1,000 × 2 = 2,000, so an even split is 250 per expert. The capacity is 1.25 × 250 ≈ 312. The expert that gets 600 overflows by about 288 slots, nearly half. Those tokens are not processed by this expert in this layer. So load balancing directly affects quality.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="23-lab-bot-ho-tro.html">Previous · T23 · Capstone: evaluating a customer support bot</a><a href="25-luong-tu-hoa-va-giai-ma.html">Next · T25 · Quantization and speculative decoding</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

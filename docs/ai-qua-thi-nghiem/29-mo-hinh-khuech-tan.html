@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T29 · Mô hình khuếch tán: thêm nhiễu và gỡ nhiễu · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T29 · Mô hình khuếch tán: thêm nhiễu và gỡ nhiễu · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/29-mo-hinh-khuech-tan.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-them-nhieu-theo-lich">Thêm nhiễu theo lịch</a></li><li class="h2"><a href="#muc-go-nhieu-va-dieu-khien-bang-chu">Gỡ nhiễu và điều khiển bằng chữ</a></li><li class="h3"><a href="#t29-e1">Bài T29-E1 · Một điểm ảnh ở bước 259</a></li><li class="h3"><a href="#t29-e2">Bài T29-E2 · Đoán sai nhiễu</a></li><li class="h3"><a href="#t29-e3">Bài T29-E3 · Hướng dẫn mạnh</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IX · Suy luận, hình ảnh và agent</p><h1>T29 · Mô hình khuếch tán: thêm nhiễu và gỡ nhiễu</h1></header>
+        <p>Các công cụ tạo ảnh từ chữ và nhiều công cụ tạo video dựa trên mô hình khuếch tán. Ý tưởng nghe ngược đời: dạy mô hình gỡ nhiễu, rồi bắt đầu từ nhiễu thuần và gỡ dần cho tới khi thành ảnh. Bài này tính tay quá trình thêm nhiễu của DDPM, cách mô hình khôi phục ảnh khi đoán đúng nhiễu, và cách chữ điều khiển ảnh. <a href="https://arxiv.org/abs/2006.11239">Bài báo DDPM</a></p>
+<h2 id="muc-them-nhieu-theo-lich">Thêm nhiễu theo lịch</h2>
+<p>Mỗi điểm ảnh được đưa về khoảng −1 đến 1. Quá trình thuận thêm một chút nhiễu Gauss ở mỗi bước, với phương sai β_t tăng tuyến tính từ 0,0001 lên 0,02 qua T = 1.000 bước, như trong bài báo DDPM của Ho và cộng sự năm 2020. Gọi ᾱ_t là tích các (1 − β_s) từ bước 1 tới bước t. Có thể nhảy thẳng tới bước t: x_t = √ᾱ_t × x₀ + √(1 − ᾱ_t) × ε, với ε là nhiễu chuẩn.</p>
+<p>Tính theo lịch trên, ᾱ ≈ 0,897 ở bước 100, khoảng 0,5 ở bước 259, khoảng 0,079 ở bước 500 và chỉ còn 0,00004 ở bước 1.000. Ở bước cuối, ảnh gần như là nhiễu thuần. Ở bước 259, phần tín hiệu và phần nhiễu bằng nhau, mỗi phần nhân với √0,5 ≈ 0,707.</p>
+<p><img src="hinh/t29-khuech-tan.svg" alt="Hai đường theo bước t từ 0 đến 1.000. Tín hiệu √ᾱ giảm từ 1 về gần 0. Nhiễu √(1 − ᾱ) tăng từ 0 lên gần 1. Hai đường cắt nhau ở t ≈ 259." /></p>
+<h2 id="muc-go-nhieu-va-dieu-khien-bang-chu">Gỡ nhiễu và điều khiển bằng chữ</h2>
+<p>Mô hình được huấn luyện để nhìn x_t và bước t, rồi đoán nhiễu ε đã thêm vào. Loss là bình phương sai khác giữa nhiễu thật và nhiễu đoán. Nếu đoán đúng nhiễu, có thể suy ngược ra ảnh gốc: x₀ = (x_t − √(1 − ᾱ_t) × ε) / √ᾱ_t. Khi tạo ảnh, mô hình đi ngược từ nhiễu thuần, mỗi bước bớt một phần nhiễu. DDPM gốc cần 1.000 bước, nên chậm. Các phương pháp sau giảm xuống vài chục bước hoặc ít hơn.</p>
+<p>Để chữ điều khiển ảnh, mô hình nhận thêm vectơ của câu mô tả, thường từ một bộ mã hóa chữ giống CLIP ở T28. Kỹ thuật hướng dẫn không cần bộ phân loại chạy mô hình hai lần, một lần có câu mô tả và một lần không, rồi đẩy kết quả xa khỏi bản không có câu mô tả: ε̂ = ε_không + w × (ε_có − ε_không), với w &gt; 1. w lớn thì ảnh bám câu mô tả hơn nhưng kém đa dạng và có thể kém tự nhiên. <a href="https://arxiv.org/abs/2207.12598">Bài báo hướng dẫn không cần bộ phân loại</a></p>
+<figure class="diagram"><img src="so-do/29-mo-hinh-khuech-tan-1.svg" alt="Tạo ảnh bằng mô hình khuếch tán. Câu mô tả đi qua bộ mã hóa chữ thành vectơ. Bắt đầu từ nhiễu thuần ở bước 1.000, mô hình đoán nhiễu hai lần, có và không có câu mô tả, kết hợp bằng hệ số hướng dẫn w, bớt một phần nhiễu, rồi lặp lại cho tới bước 0 thì được ảnh." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t29-e1-mot-diem-anh-o-buoc-259"><span id="t29-e1" class="heading-code" aria-hidden="true"></span>Bài T29-E1 · Một điểm ảnh ở bước 259</h3>
+<p>Một điểm ảnh có x₀ = 0,8. Ở bước có ᾱ = 0,5, nhiễu rút ra là ε = −1,2. Tính x_t. Nếu mô hình đoán đúng ε, khôi phục x₀.</p>
+<details>
+<summary>Lời giải T29-E1</summary>
+<p>x_t = 0,707 × 0,8 + 0,707 × (−1,2) ≈ 0,566 − 0,849 = −0,283. Khôi phục: (−0,283 − 0,707 × (−1,2)) / 0,707 = (−0,283 + 0,849) / 0,707 ≈ 0,8. Phép suy ngược chính xác khi đoán đúng nhiễu. Cái khó là đoán nhiễu khi chỉ thấy x_t.</p>
+</details>
+<h3 id="muc-bai-t29-e2-doan-sai-nhieu"><span id="t29-e2" class="heading-code" aria-hidden="true"></span>Bài T29-E2 · Đoán sai nhiễu</h3>
+<p>Ở cùng bước, mô hình đoán ε̂ = −1,0 thay vì −1,2. x₀ khôi phục bằng bao nhiêu? Ở bước 900, với ᾱ ≈ 0,0003, sai số đoán nhiễu như vậy gây hậu quả gì?</p>
+<details>
+<summary>Lời giải T29-E2</summary>
+<p>x₀ ≈ (−0,283 + 0,707) / 0,707 ≈ 0,6, lệch 0,2. Sai số trong x₀ bằng sai số nhiễu nhân với √(1 − ᾱ) / √ᾱ. Ở ᾱ = 0,5 hệ số này là 1. Ở ᾱ = 0,0003 hệ số này khoảng 58, nên sai 0,2 ở nhiễu thành sai khoảng 11,5 ở x₀. Vì vậy ở các bước rất nhiễu, mô hình không đoán ngay ảnh gốc mà chỉ gỡ một chút mỗi bước.</p>
+</details>
+<h3 id="muc-bai-t29-e3-huong-dan-manh"><span id="t29-e3" class="heading-code" aria-hidden="true"></span>Bài T29-E3 · Hướng dẫn mạnh</h3>
+<p>Ở một điểm, ε_không = 0,2 và ε_có = 0,5. Tính ε̂ với w = 1, 3 và 7. Giải thích vì sao w quá lớn có hại.</p>
+<details>
+<summary>Lời giải T29-E3</summary>
+<p>w = 1: 0,2 + 0,3 = 0,5, đúng bằng bản có câu mô tả. w = 3: 0,2 + 0,9 = 1,1. w = 7: 0,2 + 2,1 = 2,3. Hướng dẫn phóng đại khác biệt do câu mô tả tạo ra. w vừa phải làm ảnh bám câu hơn. w quá lớn đẩy giá trị ra ngoài vùng mô hình từng thấy khi huấn luyện, nên ảnh bị gắt màu, thiếu chi tiết hoặc lặp một kiểu.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="28-anh-thanh-token.html">Đọc trước · T28 · Ảnh thành token: Vision Transformer và CLIP</a><a href="30-mcp-va-nhieu-agent.html">Đọc tiếp · T30 · MCP và hệ nhiều agent</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

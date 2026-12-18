@@ -6,6 +6,17 @@ Step one is supervised fine-tuning: people write examples of good answers, and t
 
 Anthropic, the company that makes Claude, developed a further method called Constitutional AI. Instead of people rating each pair for harmlessness, a model rates them based on a pre-written list of principles, called a “constitution”. Feedback from AI replaces part of the human feedback, so this is called RLAIF. [Constitutional AI paper](https://arxiv.org/abs/2212.08073)
 
+```mermaid
+%% alt: Three steps after pretraining. The base model gets supervised fine-tuning. The model writes two answers, a rater picks the better one, and a reward model learns from the choices. Then the assistant is optimized for reward, with a constraint not to drift too far from the original model, and the loop repeats.
+flowchart TD
+  A[Base model] --> B[Supervised<br>fine-tuning]
+  B --> C[Write two<br>answers]
+  C --> D[Rater picks<br>the better one]
+  D --> E[Reward<br>model]
+  E ==> F[Optimize for reward<br>without drifting far]
+  F -.->|next round| C
+```
+
 ## The reward model
 
 The reward model gives each answer a number r. Under the Bradley–Terry model, the probability that a rater prefers answer A to answer B is P(A ≻ B) = σ(r_A − r_B), where σ is the sigmoid function from T12. If r_A = 1.2 and r_B = 0.2, the difference is 1 and P ≈ 0.731. When the rater really does choose A, the loss is −ln 0.731 ≈ 0.313. Training makes the loss smaller, which pushes the score of the chosen answer up and the score of the rejected answer down.

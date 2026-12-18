@@ -6,6 +6,17 @@ Bước một là tinh chỉnh có giám sát: người viết mẫu các câu t
 
 Anthropic, công ty làm ra Claude, phát triển thêm phương pháp Constitutional AI. Thay vì người chấm từng cặp về tính vô hại, một mô hình chấm dựa trên một danh sách nguyên tắc viết sẵn, gọi là “hiến pháp”. Phản hồi từ AI thay một phần phản hồi của người, nên gọi là RLAIF. [Bài báo Constitutional AI](https://arxiv.org/abs/2212.08073)
 
+```mermaid
+%% alt: Ba bước sau tiền huấn luyện. Mô hình nền được tinh chỉnh có giám sát. Mô hình viết hai câu trả lời, người chấm chọn câu tốt hơn, và mô hình điểm thưởng học từ các lựa chọn. Sau đó mô hình trợ lý được tối ưu theo điểm thưởng, có ràng buộc không đi quá xa mô hình ban đầu, rồi lặp lại.
+flowchart TD
+  A[Mô hình nền] --> B[Tinh chỉnh<br>có giám sát]
+  B --> C[Viết hai<br>câu trả lời]
+  C --> D[Người chấm<br>chọn câu tốt hơn]
+  D --> E[Mô hình<br>điểm thưởng]
+  E ==> F[Tối ưu theo điểm thưởng<br>không đi quá xa]
+  F -.->|vòng sau| C
+```
+
 ## Mô hình điểm thưởng
 
 Mô hình điểm thưởng cho mỗi câu trả lời một số r. Theo mô hình Bradley–Terry, xác suất người chấm chọn câu A hơn câu B là P(A ≻ B) = σ(r_A − r_B), với σ là hàm sigmoid ở T12. Nếu r_A = 1,2 và r_B = 0,2 thì chênh 1, P ≈ 0,731. Khi người chấm thật sự chọn A, loss là −ln 0,731 ≈ 0,313. Huấn luyện làm loss nhỏ đi, tức đẩy điểm của câu được chọn lên và của câu bị loại xuống.

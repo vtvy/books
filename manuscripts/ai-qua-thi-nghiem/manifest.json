@@ -137,6 +137,144 @@
       "title": "T23 · Bài tổng hợp: đánh giá một bot hỗ trợ khách hàng",
       "group": "Phần VII · Agent và hệ thống AI",
       "answers": 3
+    },
+    {
+      "id": "24-mixture-of-experts",
+      "title": "T24 · Mixture of experts: tham số tổng và tham số hoạt động",
+      "group": "Phần VIII · Hiệu quả ở quy mô lớn",
+      "answers": 3
+    },
+    {
+      "id": "25-luong-tu-hoa-va-giai-ma",
+      "title": "T25 · Lượng tử hóa và giải mã suy đoán",
+      "group": "Phần VIII · Hiệu quả ở quy mô lớn",
+      "answers": 3
+    },
+    {
+      "id": "26-ngu-canh-dai-va-ssm",
+      "title": "T26 · Ngữ cảnh dài: FlashAttention, cửa sổ trượt và mô hình trạng thái",
+      "group": "Phần VIII · Hiệu quả ở quy mô lớn",
+      "answers": 3
+    },
+    {
+      "id": "27-tinh-toan-luc-suy-luan",
+      "title": "T27 · Mô hình suy luận: bỏ phiếu, pass@k và học tăng cường",
+      "group": "Phần IX · Suy luận, hình ảnh và agent",
+      "answers": 3
+    },
+    {
+      "id": "28-anh-thanh-token",
+      "title": "T28 · Ảnh thành token: Vision Transformer và CLIP",
+      "group": "Phần IX · Suy luận, hình ảnh và agent",
+      "answers": 3
+    },
+    {
+      "id": "29-mo-hinh-khuech-tan",
+      "title": "T29 · Mô hình khuếch tán: thêm nhiễu và gỡ nhiễu",
+      "group": "Phần IX · Suy luận, hình ảnh và agent",
+      "answers": 3
+    },
+    {
+      "id": "30-mcp-va-nhieu-agent",
+      "title": "T30 · MCP và hệ nhiều agent",
+      "group": "Phần IX · Suy luận, hình ảnh và agent",
+      "answers": 3
+    },
+    {
+      "id": "31-khai-quat-hoa",
+      "title": "T31 · Vì sao mạng lớn khái quát được: giảm kép và grokking",
+      "group": "Phần X · Giới hạn của lý thuyết",
+      "answers": 3
+    },
+    {
+      "id": "32-kha-nang-dot-sinh",
+      "title": "T32 · Khả năng đột sinh hay ảo ảnh của thước đo",
+      "group": "Phần X · Giới hạn của lý thuyết",
+      "answers": 3
+    },
+    {
+      "id": "33-dien-giai-mo-hinh",
+      "title": "T33 · Diễn giải mô hình: chồng chập và bộ tự mã hóa thưa",
+      "group": "Phần X · Giới hạn của lý thuyết",
+      "answers": 3
+    },
+    {
+      "id": "34-du-lieu-tinh-toan-nang-luong",
+      "title": "T34 · Dữ liệu, tính toán và năng lượng: còn tăng được bao lâu",
+      "group": "Phần XI · Biên của công nghệ",
+      "answers": 3
+    },
+    {
+      "id": "35-danh-gia-o-bien",
+      "title": "T35 · Đánh giá ở biên: nhiễm dữ liệu và độ dài nhiệm vụ",
+      "group": "Phần XI · Biên của công nghệ",
+      "answers": 3
+    },
+    {
+      "id": "36-can-chinh-va-giam-sat",
+      "title": "T36 · Căn chỉnh và giám sát: Goodhart, cửa hậu và giả vờ căn chỉnh",
+      "group": "Phần XI · Biên của công nghệ",
+      "answers": 3
+    },
+    {
+      "id": "37-lab-doc-the-mo-hinh",
+      "title": "T37 · Bài tổng hợp: đọc thông báo ra mắt một mô hình ở biên",
+      "group": "Phần XI · Biên của công nghệ",
+      "answers": 3
+    },
+    {
+      "id": "38-gioi-han-cua-transformer",
+      "title": "T38 · Giới hạn của transformer: độ sâu tuần tự và lời nguyền đảo chiều",
+      "group": "Phần XII · Những giới hạn đã chứng minh",
+      "answers": 3
+    },
+    {
+      "id": "39-ao-giac-tat-yeu",
+      "title": "T39 · Ảo giác có tất yếu không: Good-Turing và cách chấm điểm",
+      "group": "Phần XII · Những giới hạn đã chứng minh",
+      "answers": 3
+    },
+    {
+      "id": "40-sup-do-mo-hinh",
+      "title": "T40 · Sụp đổ mô hình: khi AI học từ chính đầu ra của AI",
+      "group": "Phần XII · Những giới hạn đã chứng minh",
+      "answers": 3
+    },
+    {
+      "id": "41-ghi-nho-va-watermark",
+      "title": "T41 · Ghi nhớ dữ liệu và watermark",
+      "group": "Phần XII · Những giới hạn đã chứng minh",
+      "answers": 3
+    },
+    {
+      "id": "42-lab-ban-do-gioi-han",
+      "title": "T42 · Bài tổng hợp: bản đồ giới hạn của AI hiện nay",
+      "group": "Phần XII · Những giới hạn đã chứng minh",
+      "answers": 3
+    },
+    {
+      "id": "43-ai-cho-khoa-hoc",
+      "title": "T43 · AI cho khoa học: AlphaFold và bài toán gấp protein",
+      "group": "Phần XIII · Biên đang chuyển động",
+      "answers": 3
+    },
+    {
+      "id": "44-agent-lam-viec-that",
+      "title": "T44 · Agent làm việc thật: SWE-bench và OSWorld",
+      "group": "Phần XIII · Biên đang chuyển động",
+      "answers": 3
+    },
+    {
+      "id": "45-suy-nghi-co-trung-thuc",
+      "title": "T45 · Chuỗi suy nghĩ có nói thật không",
+      "group": "Phần XIII · Biên đang chuyển động",
+      "answers": 3
+    },
+    {
+      "id": "46-co-gian-luc-suy-luan",
+      "title": "T46 · Co giãn lúc suy luận: nghĩ lâu hay mô hình lớn",
+      "group": "Phần XIII · Biên đang chuyển động",
+      "answers": 3
     }
   ],
   "assets": [
@@ -151,6 +289,27 @@
     "hinh/t21-chuoi-buoc.svg",
     "hinh/t21-vong-lap-agent.svg",
     "hinh/t22-chen-lenh.svg",
-    "hinh/t23-pheu-chat-luong.svg"
+    "hinh/t23-pheu-chat-luong.svg",
+    "hinh/t24-moe.svg",
+    "hinh/t25-giai-ma-suy-doan.svg",
+    "hinh/t26-tri-nho-trang-thai.svg",
+    "hinh/t27-bo-phieu.svg",
+    "hinh/t28-clip.svg",
+    "hinh/t29-khuech-tan.svg",
+    "hinh/t30-da-agent.svg",
+    "hinh/t31-giam-kep.svg",
+    "hinh/t32-dot-sinh.svg",
+    "hinh/t33-chong-chap.svg",
+    "hinh/t34-buc-tuong-du-lieu.svg",
+    "hinh/t35-do-dai-nhiem-vu.svg",
+    "hinh/t36-goodhart.svg",
+    "hinh/t38-do-sau-tuan-tu.svg",
+    "hinh/t39-cham-diem.svg",
+    "hinh/t40-sup-do-mo-hinh.svg",
+    "hinh/t41-watermark.svg",
+    "hinh/t42-ban-do-gioi-han.svg",
+    "hinh/t43-alphafold.svg",
+    "hinh/t45-giam-sat-suy-nghi.svg",
+    "hinh/t46-tinh-toan-suy-luan.svg"
   ]
 }

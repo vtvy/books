@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T44 · Agents at real work: SWE-bench and OSWorld · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T44 · Agents at real work: SWE-bench and OSWorld · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/44-agent-lam-viec-that.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-grading-by-running">Grading by running</a></li><li class="h2"><a href="#muc-why-scores-are-low-and-why-they-rise-fast">Why scores are low, and why they rise fast</a></li><li class="h3"><a href="#t44-e1">Exercise T44-E1 · Turning rates into task counts</a></li><li class="h3"><a href="#t44-e2">Exercise T44-E2 · Confidence intervals</a></li><li class="h3"><a href="#t44-e3">Exercise T44-E3 · Ten steps or twenty steps</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XIII · The Moving Frontier</p><h1>T44 · Agents at real work: SWE-bench and OSWorld</h1></header>
+        <p>The agents in T21 call a few simple tools. At today’s frontier, agents are measured on real work: fixing bugs in a large codebase, or using a computer the way a person does, through the screen, mouse and keyboard. This chapter looks at two such benchmarks, SWE-bench and OSWorld, how they grade by running the result, and why the early scores were very low. <a href="https://arxiv.org/abs/2310.06770">SWE-bench paper</a></p>
+<h2 id="muc-grading-by-running">Grading by running</h2>
+<p>SWE-bench has 2,294 issues taken from GitHub, from 12 popular Python projects. Each task gives the agent a codebase and a description of a bug. The agent must change the code, and then the test suite that the developers wrote for the real fix is run to grade it. There is no human grader’s opinion: the code passes the tests or it does not. When the benchmark was published in 2023, the best model, Claude 2, solved only 1.96% of the tasks.</p>
+<p>OSWorld, published in 2024, has 369 tasks on real computers running Ubuntu, Windows or macOS, such as editing a spreadsheet or moving data between two applications. Each task has a check script that checks the final state of the machine. People completed more than 72.36% of the tasks. The best model at the time reached only 12.24%, mainly because it was hard for it to find the right button to click on the screen. <a href="https://arxiv.org/abs/2404.07972">OSWorld paper</a></p>
+<figure class="diagram"><img src="so-do/44-agent-lam-viec-that-1.svg" alt="The loop of grading by running. The benchmark sets up the starting state and gives the task description to the agent. The agent observes, acts, then observes again until it is done. Then the check script runs on the final state and gives a result of pass or fail." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h2 id="muc-why-scores-are-low-and-why-they-rise-fast">Why scores are low, and why they rise fast</h2>
+<p>A task on a computer often needs dozens of steps, and as T21 showed, the probability of success falls exponentially with the number of steps. If each step is right 95% of the time, 20 steps in a row are all right only about 36% of the time. Raise each step to 99%, and 20 steps are right about 82% of the time. A small improvement at each step, such as reading the screen more accurately, makes the score for the whole task rise sharply. Later models raised their scores on both benchmarks very quickly, but the exact numbers change from month to month. So when you read a number, check the date it was measured and the version of the benchmark, as in T35.</p>
+<h3 id="muc-exercise-t44-e1-turning-rates-into-task-counts"><span id="t44-e1" class="heading-code" aria-hidden="true"></span>Exercise T44-E1 · Turning rates into task counts</h3>
+<p>Calculate how many tasks Claude 2 solved on SWE-bench when the benchmark was published. Calculate how many tasks people and the best model completed on OSWorld.</p>
+<details>
+<summary>Solution T44-E1</summary>
+<p>SWE-bench: 0.0196 × 2,294 ≈ 45 tasks. OSWorld: people 0.7236 × 369 ≈ 267 tasks, the model 0.1224 × 369 ≈ 45 tasks. A small percentage still stands for a few dozen tasks, which is enough to calculate a confidence interval in the next exercise.</p>
+</details>
+<h3 id="muc-exercise-t44-e2-confidence-intervals"><span id="t44-e2" class="heading-code" aria-hidden="true"></span>Exercise T44-E2 · Confidence intervals</h3>
+<p>Calculate an approximate 95% confidence interval for the model’s 12.24% and for the human 72.36% on 369 tasks. Is the gap between the two certain?</p>
+<details>
+<summary>Solution T44-E2</summary>
+<p>Model: 1.96 × √(0.1224 × 0.8776 / 369) ≈ 3.3 points, so about 9% to 16%. People: 1.96 × √(0.7236 × 0.2764 / 369) ≈ 4.6 points, so about 68% to 77%. The two intervals are more than 50 points apart, so the gap is certain. This is unlike the 1.5-point difference in T37.</p>
+</details>
+<h3 id="muc-exercise-t44-e3-ten-steps-or-twenty-steps"><span id="t44-e3" class="heading-code" aria-hidden="true"></span>Exercise T44-E3 · Ten steps or twenty steps</h3>
+<p>An agent gets each step right with probability 0.9. Calculate the probability of completing a 10-step task and a 20-step task. If a self-check step is added at the end that detects and fixes half of the errors, what is the probability that the 10-step task succeeds?</p>
+<details>
+<summary>Solution T44-E3</summary>
+<p>10 steps: 0.9¹⁰ ≈ 0.349. 20 steps: 0.9²⁰ ≈ 0.122. With the self-check step, under the simple assumption that it rescues half of the failures: 0.349 + 0.5 × 0.651 ≈ 0.674. Checking and fixing is how real agents become more reliable, but it costs extra tokens and time.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="43-ai-cho-khoa-hoc.html">Previous · T43 · AI for science: AlphaFold and protein folding</a><a href="45-suy-nghi-co-trung-thuc.html">Next · T45 · Does the chain of thought tell the truth</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

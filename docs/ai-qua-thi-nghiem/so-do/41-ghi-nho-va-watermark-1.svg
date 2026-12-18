@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 647" width="408" height="647" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Kiểm watermark. Từ văn bản, dùng token trước để dựng danh sách xanh cho mỗi vị trí, đếm số token xanh g trong T token, rồi tính z. Nếu z lớn hơn 4, kết luận văn bản có watermark. Nếu không, không kết luận được gì, kể cả việc văn bản do người viết.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="408" height="647" fill="#fffefa"/>
+<path d="M204.0,70.0 L204.0,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M204.0,192.0 L204.0,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M204.0,292.0 L204.0,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M204.0,392.0 L204.0,450.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M182.8,506.5 L114.7,577.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M221.8,508.5 L272.8,577.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="136.0" y="531.7" width="25.4" height="20" rx="4" fill="#fffefa"/>
+<text x="148.7" y="545.7" font-size="12" fill="#524e63" text-anchor="middle">có</text>
+<rect x="224.5" y="532.7" width="45.6" height="20" rx="4" fill="#fffefa"/>
+<text x="247.3" y="546.7" font-size="12" fill="#524e63" text-anchor="middle">không</text>
+<rect x="127.0" y="28.0" width="154.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="204.0" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Văn bản T token</text>
+<rect x="112.4" y="128.0" width="183.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="204.0" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Dựng danh sách xanh</text>
+<text x="204.0" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">từ token trước</text>
+<rect x="123.0" y="250.0" width="161.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="204.0" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Đếm token xanh g</text>
+<rect x="163.4" y="350.0" width="81.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="204.0" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Tính z</text>
+<polygon points="204.0,450.0 262.4,484.5 204.0,519.0 145.6,484.5" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="204.0" y="489.5" font-size="14" fill="#24233a" text-anchor="middle">z &gt; 4?</text>
+<rect x="28.0" y="577.0" width="132.8" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="94.4" y="603.0" font-size="14" fill="#24233a" text-anchor="middle">Có watermark</text>
+<rect x="196.8" y="577.0" width="183.2" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="288.4" y="603.0" font-size="14" fill="#24233a" text-anchor="middle">Không kết luận được</text>
+</svg>

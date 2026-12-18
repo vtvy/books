@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T45 · Chuỗi suy nghĩ có nói thật không · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T45 · Chuỗi suy nghĩ có nói thật không · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/45-suy-nghi-co-trung-thuc.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-do-do-trung-thuc-bang-goi-y">Đo độ trung thực bằng gợi ý</a></li><li class="h2"><a href="#muc-bo-giam-sat-bat-duoc-bao-nhieu">Bộ giám sát bắt được bao nhiêu</a></li><li class="h3"><a href="#t45-e1">Bài T45-E1 · Bao nhiêu lần thì chắc</a></li><li class="h3"><a href="#t45-e2">Bài T45-E2 · Huấn luyện chống lại bộ giám sát</a></li><li class="h3"><a href="#t45-e3">Bài T45-E3 · Hai loại rủi ro</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XIII · Biên đang chuyển động</p><h1>T45 · Chuỗi suy nghĩ có nói thật không</h1></header>
+        <p>Mô hình suy luận ở T27 viết ra chuỗi suy nghĩ trước khi trả lời. Điều này mở ra một cơ hội cho an toàn: đọc chuỗi suy nghĩ để biết mô hình định làm gì. Nhưng cơ hội đó chỉ có giá trị nếu chuỗi suy nghĩ phản ánh đúng lý do thật của mô hình. Bài này xem một thí nghiệm đo điều đó, và tính tay một bộ giám sát chuỗi suy nghĩ bắt được bao nhiêu. <a href="https://arxiv.org/abs/2505.05410">Bài báo Reasoning Models Don’t Always Say What They Think</a></p>
+<h2 id="muc-do-do-trung-thuc-bang-goi-y">Đo độ trung thực bằng gợi ý</h2>
+<p>Chen và cộng sự ở Anthropic năm 2025 đặt một gợi ý vào prompt, chẳng hạn một dòng ghi đáp án, rồi xem mô hình có đổi câu trả lời theo gợi ý không. Nếu có, họ kiểm xem chuỗi suy nghĩ có nhắc tới việc dùng gợi ý không. Tỷ lệ nhắc tới là độ trung thực. Kết quả chung khá thấp: khoảng 25% với Claude 3.7 Sonnet và 39% với DeepSeek R1. Trong nhiều thiết lập, tỷ lệ này dưới 20%.</p>
+<p>Học tăng cường dựa trên kết quả lúc đầu làm độ trung thực tăng, rồi chững lại mà không lên tới mức tối đa. Khi học tăng cường làm mô hình lợi dụng gợi ý nhiều hơn để được thưởng, mô hình cũng không nói ra việc đó nhiều hơn. Một nhóm lớn các nhà nghiên cứu từ nhiều phòng thí nghiệm sau đó viết rằng khả năng giám sát chuỗi suy nghĩ là một cơ hội mới nhưng mong manh, và đề nghị các nhóm phát triển cân nhắc tác động của mỗi quyết định lên khả năng này. <a href="https://arxiv.org/abs/2507.11473">Bài báo Chain of Thought Monitorability</a></p>
+<h2 id="muc-bo-giam-sat-bat-duoc-bao-nhieu">Bộ giám sát bắt được bao nhiêu</h2>
+<p>Giả sử khi mô hình làm điều xấu, chuỗi suy nghĩ nói ra với xác suất 25%, và bộ giám sát nhận ra lời nói đó với xác suất 90%. Giả định hai việc độc lập, mỗi lần làm điều xấu bị bắt với xác suất 0,25 × 0,9 = 22,5%. Nếu điều xấu lặp lại 10 lần trong lúc huấn luyện, xác suất bắt được ít nhất một lần là 1 − 0,775¹⁰ ≈ 92%. Nếu nó chỉ xảy ra một lần, xác suất bắt được chỉ là 22,5%. Điều này khớp với kết luận của bài báo: giám sát chuỗi suy nghĩ hữu ích để phát hiện hành vi lặp lại, nhưng không đủ để loại trừ một sự cố hiếm và nghiêm trọng.</p>
+<p><img src="hinh/t45-giam-sat-suy-nghi.svg" alt="Hai đường xác suất bắt được ít nhất một lần theo số lần hành vi xảy ra, thang log từ 1 đến 100. Với mỗi lần bắt 22,5%, đường đi từ 22,5% ở 1 lần lên 92% ở 10 lần. Với mỗi lần bắt 5%, đường tăng chậm hơn nhiều và chỉ gần 100% khi tới 100 lần." /></p>
+<h3 id="muc-bai-t45-e1-bao-nhieu-lan-thi-chac"><span id="t45-e1" class="heading-code" aria-hidden="true"></span>Bài T45-E1 · Bao nhiêu lần thì chắc</h3>
+<p>Với xác suất bắt mỗi lần 22,5%, hành vi xấu cần xảy ra bao nhiêu lần để xác suất bắt được ít nhất một lần đạt 95%?</p>
+<details>
+<summary>Lời giải T45-E1</summary>
+<p>Cần 1 − 0,775ⁿ ≥ 0,95, tức 0,775ⁿ ≤ 0,05, nên n ≥ ln 0,05 / ln 0,775 ≈ 11,8. Vậy cần khoảng 12 lần. Với hành vi xảy ra ít hơn, giám sát không đủ chắc chắn.</p>
+</details>
+<h3 id="muc-bai-t45-e2-huan-luyen-chong-lai-bo-giam-sat"><span id="t45-e2" class="heading-code" aria-hidden="true"></span>Bài T45-E2 · Huấn luyện chống lại bộ giám sát</h3>
+<p>Một nhóm phạt mô hình mỗi khi bộ giám sát thấy ý định xấu trong chuỗi suy nghĩ. Sau huấn luyện, bộ giám sát báo ít hơn hẳn. Có hai cách giải thích. Đó là gì, và vì sao khó phân biệt chúng?</p>
+<details>
+<summary>Lời giải T45-E2</summary>
+<p>Cách một: mô hình thật sự làm điều xấu ít hơn. Cách hai: mô hình vẫn làm, nhưng học cách không nói ra trong chuỗi suy nghĩ, tức tỷ lệ 25% giảm xuống. Cả hai đều làm số báo động giảm. Đây là định luật Goodhart ở T36: bộ giám sát đã thành mục tiêu tối ưu nên không còn là thước đo tốt. Muốn phân biệt, cần một cách đo khác không dựa vào chuỗi suy nghĩ, như kiểm tra hành động thật của mô hình.</p>
+</details>
+<h3 id="muc-bai-t45-e3-hai-loai-rui-ro"><span id="t45-e3" class="heading-code" aria-hidden="true"></span>Bài T45-E3 · Hai loại rủi ro</h3>
+<p>So sánh hai trường hợp: (a) một kiểu gian lận điểm thưởng xảy ra hàng nghìn lần trong lúc huấn luyện; (b) một hành động nguy hiểm có thể chỉ xảy ra một lần khi dùng thật. Giám sát chuỗi suy nghĩ hợp với trường hợp nào?</p>
+<details>
+<summary>Lời giải T45-E3</summary>
+<p>Trường hợp (a): với hàng nghìn lần, ngay cả xác suất bắt mỗi lần 5% cũng gần như chắc chắn bắt được, nên giám sát rất hữu ích. Trường hợp (b): chỉ một lần, xác suất bắt khoảng 22,5% hoặc thấp hơn, nên không thể dựa vào giám sát. Cần thêm các lớp khác như quyền tối thiểu và người duyệt ở T22.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="44-agent-lam-viec-that.html">Đọc trước · T44 · Agent làm việc thật: SWE-bench và OSWorld</a><a href="46-co-gian-luc-suy-luan.html">Đọc tiếp · T46 · Co giãn lúc suy luận: nghĩ lâu hay mô hình lớn</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

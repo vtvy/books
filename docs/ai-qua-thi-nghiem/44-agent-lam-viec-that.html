@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T44 · Agent làm việc thật: SWE-bench và OSWorld · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T44 · Agent làm việc thật: SWE-bench và OSWorld · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/44-agent-lam-viec-that.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-cham-bang-cach-chay-thu">Chấm bằng cách chạy thử</a></li><li class="h2"><a href="#muc-vi-sao-diem-thap-va-vi-sao-tang-nhanh">Vì sao điểm thấp, và vì sao tăng nhanh</a></li><li class="h3"><a href="#t44-e1">Bài T44-E1 · Đổi tỷ lệ ra số bài</a></li><li class="h3"><a href="#t44-e2">Bài T44-E2 · Khoảng tin cậy</a></li><li class="h3"><a href="#t44-e3">Bài T44-E3 · Mười bước hay hai mươi bước</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XIII · Biên đang chuyển động</p><h1>T44 · Agent làm việc thật: SWE-bench và OSWorld</h1></header>
+        <p>Agent ở T21 gọi vài công cụ đơn giản. Ở biên hiện nay, người ta đo agent trên công việc thật: sửa lỗi trong một kho mã lớn, hay dùng máy tính như con người qua màn hình, chuột và bàn phím. Bài này xem hai bộ đánh giá như vậy, SWE-bench và OSWorld, cách chúng chấm điểm bằng cách chạy thử, và vì sao điểm ban đầu rất thấp. <a href="https://arxiv.org/abs/2310.06770">Bài báo SWE-bench</a></p>
+<h2 id="muc-cham-bang-cach-chay-thu">Chấm bằng cách chạy thử</h2>
+<p>SWE-bench gồm 2.294 vấn đề lấy từ GitHub của 12 dự án Python phổ biến. Mỗi bài cho agent một kho mã và mô tả một lỗi. Agent phải sửa mã, rồi bộ kiểm thử mà nhóm phát triển đã viết cho bản sửa thật được chạy để chấm. Không có người chấm cảm tính: mã qua kiểm thử hoặc không. Khi công bố năm 2023, mô hình tốt nhất là Claude 2 chỉ giải được 1,96% số bài.</p>
+<p>OSWorld, công bố năm 2024, gồm 369 nhiệm vụ trên máy tính thật chạy Ubuntu, Windows hoặc macOS, như sửa bảng tính hay chuyển dữ liệu giữa hai ứng dụng. Mỗi nhiệm vụ có một kịch bản kiểm tra trạng thái cuối của máy. Con người hoàn thành hơn 72,36% số nhiệm vụ. Mô hình tốt nhất lúc đó chỉ đạt 12,24%, chủ yếu vì khó xác định đúng nút cần bấm trên màn hình. <a href="https://arxiv.org/abs/2404.07972">Bài báo OSWorld</a></p>
+<figure class="diagram"><img src="so-do/44-agent-lam-viec-that-1.svg" alt="Vòng chấm điểm bằng cách chạy thử. Bộ đánh giá dựng sẵn trạng thái ban đầu và đưa mô tả nhiệm vụ cho agent. Agent quan sát, hành động, rồi quan sát lại cho tới khi xong. Sau đó kịch bản kiểm tra chạy trên trạng thái cuối và cho kết quả đạt hoặc không đạt." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h2 id="muc-vi-sao-diem-thap-va-vi-sao-tang-nhanh">Vì sao điểm thấp, và vì sao tăng nhanh</h2>
+<p>Một nhiệm vụ trên máy tính thường cần hàng chục bước, và theo T21, xác suất thành công giảm theo cấp số nhân với số bước. Nếu mỗi bước đúng 95%, 20 bước liên tiếp chỉ đúng khoảng 36%. Nâng mỗi bước lên 99% thì 20 bước đúng khoảng 82%. Một cải thiện nhỏ ở từng bước, như nhìn màn hình chính xác hơn, làm điểm cả nhiệm vụ tăng mạnh. Các mô hình sau đó đã tăng điểm trên cả hai bộ rất nhanh, nhưng các con số cụ thể thay đổi theo từng tháng. Vì vậy khi đọc một con số, cần kiểm ngày đo và phiên bản của bộ đánh giá, như ở T35.</p>
+<h3 id="muc-bai-t44-e1-doi-ty-le-ra-so-bai"><span id="t44-e1" class="heading-code" aria-hidden="true"></span>Bài T44-E1 · Đổi tỷ lệ ra số bài</h3>
+<p>Tính số bài Claude 2 giải được trên SWE-bench khi công bố. Tính số nhiệm vụ con người và mô hình tốt nhất hoàn thành trên OSWorld.</p>
+<details>
+<summary>Lời giải T44-E1</summary>
+<p>SWE-bench: 0,0196 × 2.294 ≈ 45 bài. OSWorld: con người 0,7236 × 369 ≈ 267 nhiệm vụ, mô hình 0,1224 × 369 ≈ 45 nhiệm vụ. Con số phần trăm nhỏ vẫn ứng với vài chục bài, đủ để tính khoảng tin cậy ở bài sau.</p>
+</details>
+<h3 id="muc-bai-t44-e2-khoang-tin-cay"><span id="t44-e2" class="heading-code" aria-hidden="true"></span>Bài T44-E2 · Khoảng tin cậy</h3>
+<p>Tính khoảng tin cậy 95% gần đúng cho tỷ lệ 12,24% của mô hình và 72,36% của con người trên 369 nhiệm vụ. Khoảng cách giữa hai bên có chắc chắn không?</p>
+<details>
+<summary>Lời giải T44-E2</summary>
+<p>Mô hình: 1,96 × √(0,1224 × 0,8776 / 369) ≈ 3,3 điểm, nên khoảng 9% tới 16%. Con người: 1,96 × √(0,7236 × 0,2764 / 369) ≈ 4,6 điểm, nên khoảng 68% tới 77%. Hai khoảng cách nhau hơn 50 điểm, nên khoảng cách là chắc chắn. Khác với chênh lệch 1,5 điểm ở T37.</p>
+</details>
+<h3 id="muc-bai-t44-e3-muoi-buoc-hay-hai-muoi-buoc"><span id="t44-e3" class="heading-code" aria-hidden="true"></span>Bài T44-E3 · Mười bước hay hai mươi bước</h3>
+<p>Một agent đúng mỗi bước với xác suất 0,9. Tính xác suất hoàn thành nhiệm vụ 10 bước và 20 bước. Nếu thêm một bước tự kiểm ở cuối, phát hiện và sửa được một nửa số lỗi, nhiệm vụ 10 bước thành công với xác suất bao nhiêu?</p>
+<details>
+<summary>Lời giải T44-E3</summary>
+<p>10 bước: 0,9¹⁰ ≈ 0,349. 20 bước: 0,9²⁰ ≈ 0,122. Với bước tự kiểm, giả định đơn giản rằng nó cứu được một nửa số lần thất bại: 0,349 + 0,5 × 0,651 ≈ 0,674. Kiểm tra và sửa lại là cách các agent thật tăng độ tin cậy, nhưng nó tốn thêm token và thời gian.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="43-ai-cho-khoa-hoc.html">Đọc trước · T43 · AI cho khoa học: AlphaFold và bài toán gấp protein</a><a href="45-suy-nghi-co-trung-thuc.html">Đọc tiếp · T45 · Chuỗi suy nghĩ có nói thật không</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

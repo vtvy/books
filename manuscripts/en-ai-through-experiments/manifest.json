@@ -137,6 +137,144 @@
       "title": "T23 · Capstone: evaluating a customer support bot",
       "group": "Part VII · Agents and AI Systems",
       "answers": 3
+    },
+    {
+      "id": "24-mixture-of-experts",
+      "title": "T24 · Mixture of experts: total and active parameters",
+      "group": "Part VIII · Efficiency at Scale",
+      "answers": 3
+    },
+    {
+      "id": "25-luong-tu-hoa-va-giai-ma",
+      "title": "T25 · Quantization and speculative decoding",
+      "group": "Part VIII · Efficiency at Scale",
+      "answers": 3
+    },
+    {
+      "id": "26-ngu-canh-dai-va-ssm",
+      "title": "T26 · Long context: FlashAttention, sliding windows and state space models",
+      "group": "Part VIII · Efficiency at Scale",
+      "answers": 3
+    },
+    {
+      "id": "27-tinh-toan-luc-suy-luan",
+      "title": "T27 · Reasoning models: voting, pass@k and reinforcement learning",
+      "group": "Part IX · Reasoning, Images and Agents",
+      "answers": 3
+    },
+    {
+      "id": "28-anh-thanh-token",
+      "title": "T28 · Images as tokens: Vision Transformers and CLIP",
+      "group": "Part IX · Reasoning, Images and Agents",
+      "answers": 3
+    },
+    {
+      "id": "29-mo-hinh-khuech-tan",
+      "title": "T29 · Diffusion models: adding and removing noise",
+      "group": "Part IX · Reasoning, Images and Agents",
+      "answers": 3
+    },
+    {
+      "id": "30-mcp-va-nhieu-agent",
+      "title": "T30 · MCP and multi-agent systems",
+      "group": "Part IX · Reasoning, Images and Agents",
+      "answers": 3
+    },
+    {
+      "id": "31-khai-quat-hoa",
+      "title": "T31 · Why large networks generalize: double descent and grokking",
+      "group": "Part X · The Limits of Theory",
+      "answers": 3
+    },
+    {
+      "id": "32-kha-nang-dot-sinh",
+      "title": "T32 · Emergent abilities or a mirage of the metric",
+      "group": "Part X · The Limits of Theory",
+      "answers": 3
+    },
+    {
+      "id": "33-dien-giai-mo-hinh",
+      "title": "T33 · Interpretability: superposition and sparse autoencoders",
+      "group": "Part X · The Limits of Theory",
+      "answers": 3
+    },
+    {
+      "id": "34-du-lieu-tinh-toan-nang-luong",
+      "title": "T34 · Data, compute and energy: how long can growth last",
+      "group": "Part XI · The Technology Frontier",
+      "answers": 3
+    },
+    {
+      "id": "35-danh-gia-o-bien",
+      "title": "T35 · Evaluation at the frontier: contamination and task length",
+      "group": "Part XI · The Technology Frontier",
+      "answers": 3
+    },
+    {
+      "id": "36-can-chinh-va-giam-sat",
+      "title": "T36 · Alignment and oversight: Goodhart, backdoors and alignment faking",
+      "group": "Part XI · The Technology Frontier",
+      "answers": 3
+    },
+    {
+      "id": "37-lab-doc-the-mo-hinh",
+      "title": "T37 · Capstone: reading a frontier model announcement",
+      "group": "Part XI · The Technology Frontier",
+      "answers": 3
+    },
+    {
+      "id": "38-gioi-han-cua-transformer",
+      "title": "T38 · Limits of transformers: serial depth and the reversal curse",
+      "group": "Part XII · Proven Limits",
+      "answers": 3
+    },
+    {
+      "id": "39-ao-giac-tat-yeu",
+      "title": "T39 · Is hallucination inevitable: Good-Turing and grading",
+      "group": "Part XII · Proven Limits",
+      "answers": 3
+    },
+    {
+      "id": "40-sup-do-mo-hinh",
+      "title": "T40 · Model collapse: when AI learns from AI output",
+      "group": "Part XII · Proven Limits",
+      "answers": 3
+    },
+    {
+      "id": "41-ghi-nho-va-watermark",
+      "title": "T41 · Memorization and watermarks",
+      "group": "Part XII · Proven Limits",
+      "answers": 3
+    },
+    {
+      "id": "42-lab-ban-do-gioi-han",
+      "title": "T42 · Capstone: a map of AI's current limits",
+      "group": "Part XII · Proven Limits",
+      "answers": 3
+    },
+    {
+      "id": "43-ai-cho-khoa-hoc",
+      "title": "T43 · AI for science: AlphaFold and protein folding",
+      "group": "Part XIII · The Moving Frontier",
+      "answers": 3
+    },
+    {
+      "id": "44-agent-lam-viec-that",
+      "title": "T44 · Agents at real work: SWE-bench and OSWorld",
+      "group": "Part XIII · The Moving Frontier",
+      "answers": 3
+    },
+    {
+      "id": "45-suy-nghi-co-trung-thuc",
+      "title": "T45 · Does the chain of thought tell the truth",
+      "group": "Part XIII · The Moving Frontier",
+      "answers": 3
+    },
+    {
+      "id": "46-co-gian-luc-suy-luan",
+      "title": "T46 · Scaling at test time: think longer or go bigger",
+      "group": "Part XIII · The Moving Frontier",
+      "answers": 3
     }
   ],
   "assets": [
@@ -151,6 +289,27 @@
     "hinh/t21-chuoi-buoc.svg",
     "hinh/t21-vong-lap-agent.svg",
     "hinh/t22-chen-lenh.svg",
-    "hinh/t23-pheu-chat-luong.svg"
+    "hinh/t23-pheu-chat-luong.svg",
+    "hinh/t24-moe.svg",
+    "hinh/t25-giai-ma-suy-doan.svg",
+    "hinh/t26-tri-nho-trang-thai.svg",
+    "hinh/t27-bo-phieu.svg",
+    "hinh/t28-clip.svg",
+    "hinh/t29-khuech-tan.svg",
+    "hinh/t30-da-agent.svg",
+    "hinh/t31-giam-kep.svg",
+    "hinh/t32-dot-sinh.svg",
+    "hinh/t33-chong-chap.svg",
+    "hinh/t34-buc-tuong-du-lieu.svg",
+    "hinh/t35-do-dai-nhiem-vu.svg",
+    "hinh/t36-goodhart.svg",
+    "hinh/t38-do-sau-tuan-tu.svg",
+    "hinh/t39-cham-diem.svg",
+    "hinh/t40-sup-do-mo-hinh.svg",
+    "hinh/t41-watermark.svg",
+    "hinh/t42-ban-do-gioi-han.svg",
+    "hinh/t43-alphafold.svg",
+    "hinh/t45-giam-sat-suy-nghi.svg",
+    "hinh/t46-tinh-toan-suy-luan.svg"
   ]
 }
