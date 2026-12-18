@@ -91,8 +91,50 @@
       "answers": 3
     },
     {
+      "id": "17-goc-phuong-vi",
+      "title": "G17 · Azimuths, the compass and the three norths",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "18-do-lon-dong-dat",
+      "title": "G18 · Earthquake magnitude: a logarithmic scale and energy",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "19-cap-gio-va-bao",
+      "title": "G19 · Beaufort wind levels and storm bulletins",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "20-nuoc-bien-dang",
+      "title": "G20 · Sea level rise and the area below the water line",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "21-di-cu-thuan",
+      "title": "G21 · Net migration and the population balance equation",
+      "group": "Part III · Population geography",
+      "answers": 3
+    },
+    {
+      "id": "22-quy-tac-hang-quy-mo",
+      "title": "G22 · The rank–size rule and primate cities",
+      "group": "Part III · Population geography",
+      "answers": 3
+    },
+    {
       "id": "09-lab-ke-hoach-khao-sat",
       "title": "G09 · Capstone: planning a field trip",
+      "group": "Part IV · Practice",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-diem-so-tan",
+      "title": "G23 · Capstone: choosing an evacuation point before a storm",
       "group": "Part IV · Practice",
       "answers": 3
     }

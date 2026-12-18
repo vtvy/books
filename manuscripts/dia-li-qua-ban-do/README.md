@@ -4,4 +4,4 @@ Cuốn này luyện những thao tác cơ bản của người đọc bản đ�
 
 Tọa độ các thành phố trong sách là tọa độ gần đúng của khu trung tâm. Số liệu dân số lấy từ Tổng điều tra dân số và nhà ở năm 2019. Các bộ số liệu khí hậu và bản đồ tỉnh trong một số chương là số liệu giả lập để luyện đọc, và được ghi rõ như vậy.
 
-Kết thúc bằng [bài tổng hợp lập kế hoạch một chuyến khảo sát](09-lab-ke-hoach-khao-sat.md). Tự làm trước, rồi mở lời giải để so cả kết quả lẫn cách lập luận.
+Sách có hai bài tổng hợp. [Bài thứ nhất](09-lab-ke-hoach-khao-sat.md) lập kế hoạch một chuyến khảo sát. [Bài thứ hai](23-lab-diem-so-tan.md) chọn điểm sơ tán trước bão, dùng phương vị, cấp gió và bảng độ cao ngập. Tự làm trước, rồi mở lời giải để so cả kết quả lẫn cách lập luận.
