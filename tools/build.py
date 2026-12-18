@@ -10,6 +10,8 @@ from shutil import copyfile
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
+import mermaid_lite
+
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "bach-khoa-lap-trinh"
 TITLE = "Bách khoa lập trình"
@@ -79,8 +81,9 @@ def layout(title, depth, body, sidebar="", book_link=None, series=TITLE, script=
 '''
 
 
-def render(text, routes, page, heading_links=False, lang="vi"):
+def render(text, routes, page, heading_links=False, lang="vi", diagram_dir=None):
     tokens = MD.parse(text)
+    diagrams = 0
     contents = []
     seen = set()
     for index, token in enumerate(tokens):
@@ -120,7 +123,17 @@ def render(text, routes, page, heading_links=False, lang="vi"):
                     child.attrSet("href", routes[href])
         if token.type == "table_open":
             token.attrSet("class", "book-table")
-        if token.type == "fence" and token.info == "mermaid":
+        if token.type == "fence" and token.info == "mermaid" and diagram_dir is not None and page not in DIAGRAMS:
+            diagrams += 1
+            svg, alt = mermaid_lite.render(token.content)
+            name = f"{page}-{diagrams}.svg"
+            diagram_dir.mkdir(parents=True, exist_ok=True)
+            (diagram_dir / name).write_text(svg, encoding="utf-8", newline="\n")
+            token.type = "html_block"
+            caption = "Sơ đồ dựng từ mã mermaid trong bản thảo" if lang == "vi" else "Diagram drawn from mermaid code in the manuscript"
+            token.content = (f'<figure class="diagram"><img src="{diagram_dir.name}/{name}" alt="{escape(alt, quote=True)}" loading="lazy">'
+                             f'<figcaption>{caption}</figcaption></figure>\n')
+        elif token.type == "fence" and token.info == "mermaid":
             token.type = "html_block"
             src = f"../assets/{page}.png"
             token.content = (f'<figure><img src="{src}" alt="{escape((DIAGRAMS_EN if lang == "en" else DIAGRAMS)[page], quote=True)}" loading="lazy">'
@@ -265,7 +278,7 @@ def build_reading_collection(collection, counterparts):
     for index, chapter in enumerate(chapters):
         code = chapter["id"]
         text = (source / f"{code}.md").read_text(encoding="utf-8")
-        html, contents = render(text, routes, code, heading_links=True, lang=lang)
+        html, contents = render(text, routes, code, heading_links=True, lang=lang, diagram_dir=destination / "so-do")
         cover = chapter.get("cover")
         art = f'<figure><img src="{escape(cover)}" alt="{ui["cover"]} {escape(titles[code])}" width="800" height="500"></figure>' if cover else ""
         article = f"""<article class="chapter"><header class="chapter-header">
