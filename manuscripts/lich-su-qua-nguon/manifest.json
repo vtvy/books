@@ -1,0 +1,142 @@
+{
+  "chapters": [
+    {
+      "id": "01-nguon-so-cap-va-thu-cap",
+      "title": "H01 · Nguồn sơ cấp, nguồn thứ cấp và câu hỏi lịch sử",
+      "group": "Phần I · Phương pháp",
+      "answers": 3
+    },
+    {
+      "id": "02-nien-dai-va-can-chi",
+      "title": "H02 · Niên đại: can chi, âm lịch và không có năm 0",
+      "group": "Phần I · Phương pháp",
+      "answers": 3
+    },
+    {
+      "id": "03-lich-su-dan-so",
+      "title": "H03 · Lịch sử dân số qua ba kỳ tổng điều tra",
+      "group": "Phần II · Việt Nam qua văn bản và số liệu",
+      "answers": 3
+    },
+    {
+      "id": "04-lich-su-hien-phap",
+      "title": "H04 · Dòng thời gian các bản hiến pháp",
+      "group": "Phần II · Việt Nam qua văn bản và số liệu",
+      "answers": 3
+    },
+    {
+      "id": "05-lich-su-chu-viet",
+      "title": "H05 · Chữ Hán, chữ Nôm, chữ Quốc ngữ và niên đại tài liệu",
+      "group": "Phần II · Việt Nam qua văn bản và số liệu",
+      "answers": 3
+    },
+    {
+      "id": "06-eratosthenes-do-trai-dat",
+      "title": "H06 · Eratosthenes đo Trái Đất và đơn vị đo cổ",
+      "group": "Phần III · Thế giới qua khoa học, y tế, môi trường và kinh tế",
+      "answers": 3
+    },
+    {
+      "id": "07-john-snow-va-dich-ta",
+      "title": "H07 · John Snow, dịch tả và phép so sánh có kiểm soát",
+      "group": "Phần III · Thế giới qua khoa học, y tế, môi trường và kinh tế",
+      "answers": 3
+    },
+    {
+      "id": "08-duong-keeling-va-khi-hau",
+      "title": "H08 · Đường Keeling: đọc một chuỗi số môi trường",
+      "group": "Phần III · Thế giới qua khoa học, y tế, môi trường và kinh tế",
+      "answers": 3
+    },
+    {
+      "id": "09-dai-suy-thoai",
+      "title": "H09 · Đại suy thoái và lịch sử của một chuỗi thất nghiệp",
+      "group": "Phần III · Thế giới qua khoa học, y tế, môi trường và kinh tế",
+      "answers": 3
+    },
+    {
+      "id": "10-lich-su-truyen-mieng",
+      "title": "H10 · Lịch sử truyền miệng: phỏng vấn và đối chiếu",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "11-thang-long-ha-noi",
+      "title": "H11 · Thăng Long – Hà Nội: lịch sử đô thị qua tên gọi",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "12-van-mieu-va-bia-tien-si",
+      "title": "H12 · Văn Miếu và bia tiến sĩ: nguồn dựng sau sự kiện",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "13-internet-den-viet-nam",
+      "title": "H13 · Internet đến Việt Nam: lịch sử công nghệ và con số lan truyền",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "14-kim-tu-thap-giza",
+      "title": "H14 · Kim tự tháp Giza: niên đại dạng khoảng",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "15-olympic-xua-va-nay",
+      "title": "H15 · Olympic xưa và nay: khôi phục hay tiếp nối",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "17-tuyen-ngon-doc-lap",
+      "title": "H17 · Tuyên ngôn Độc lập 1945: trích dẫn và một mốc năm",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "18-xoa-so-dau-mua",
+      "title": "H18 · Xóa sổ đậu mùa: phương pháp, sự kiện và quyết định",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "19-hoi-nhap-kinh-te",
+      "title": "H19 · Đổi mới, ASEAN và WTO: một mốc và cả một quá trình",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "20-lich-gregory",
+      "title": "H20 · Lịch Gregory: năm nhuận và ngày tháng trong tài liệu cũ",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "21-lich-su-cay-thuoc-met",
+      "title": "H21 · Lịch sử cây thước mét: ba cách định nghĩa một đơn vị",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "22-dai-dich-cum-1918",
+      "title": "H22 · Đại dịch cúm 1918: con số dạng khoảng rộng",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "23-duong-sat-bac-nam",
+      "title": "H23 · Đường sắt Bắc–Nam: hai mốc cho một sự kiện",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "16-lab-dong-thoi-gian",
+      "title": "H16 · Bài tổng hợp: dựng dòng thời gian có nguồn",
+      "group": "Phần V · Tự làm sử",
+      "answers": 3
+    }
+  ]
+}

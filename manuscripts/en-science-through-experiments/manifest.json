@@ -1,0 +1,112 @@
+{
+  "chapters": [
+    {
+      "id": "01-don-vi-va-chu-so",
+      "title": "S01 · SI units, unit conversion and significant figures",
+      "group": "Part I · Measurement",
+      "answers": 3
+    },
+    {
+      "id": "02-con-lac-va-sai-so",
+      "title": "S02 · Measuring g with a pendulum: mean, error and uncertainty",
+      "group": "Part I · Measurement",
+      "answers": 3
+    },
+    {
+      "id": "03-roi-tu-do-va-thoi-gian-phan-xa",
+      "title": "S03 · Free fall and a reaction-time ruler",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "04-nang-luong-am-dien",
+      "title": "S04 · Heat, electrical energy and the efficiency of an electric kettle",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "05-mol-va-nong-do",
+      "title": "S05 · Moles, concentration and preparing solutions",
+      "group": "Part III · Chemistry",
+      "answers": 3
+    },
+    {
+      "id": "06-ph-va-pha-loang",
+      "title": "S06 · pH, the logarithmic scale and the limits of a formula",
+      "group": "Part III · Chemistry",
+      "answers": 3
+    },
+    {
+      "id": "07-tang-truong-vi-khuan",
+      "title": "S07 · Bacterial growth and the range of exponential growth",
+      "group": "Part IV · Biology",
+      "answers": 3
+    },
+    {
+      "id": "08-mendel-va-kiem-dinh",
+      "title": "S08 · Mendel's data and the chi-squared test",
+      "group": "Part IV · Biology",
+      "answers": 3
+    },
+    {
+      "id": "09-goc-mat-troi-va-mua",
+      "title": "S09 · Sun angle, latitude and the seasons",
+      "group": "Part V · Earth and Sky",
+      "answers": 3
+    },
+    {
+      "id": "10-thiet-ke-thi-nghiem",
+      "title": "S10 · Experimental design: variables, controls and replication",
+      "group": "Part VI · Scientific Method",
+      "answers": 3
+    },
+    {
+      "id": "12-toc-do-am-thanh",
+      "title": "S12 · The speed of sound, lightning and echoes",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "13-khoi-luong-rieng-va-su-noi",
+      "title": "S13 · Density, buoyancy and icebergs",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "14-dinh-luat-ohm",
+      "title": "S14 · Ohm’s law: choosing a resistor for an LED",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "15-giam-va-baking-soda",
+      "title": "S15 · Vinegar and baking soda: moles and the limiting reactant",
+      "group": "Part III · Chemistry",
+      "answers": 3
+    },
+    {
+      "id": "16-do-mach-dap",
+      "title": "S16 · Measuring your pulse: counting, error and conditions",
+      "group": "Part IV · Biology",
+      "answers": 3
+    },
+    {
+      "id": "17-dinh-luat-hooke",
+      "title": "S17 · Hooke’s law: spring constant and elastic limit",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "18-dinh-luat-lam-nguoi",
+      "title": "S18 · Newton’s law of cooling: predicting a cup of coffee",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "11-lab-bao-cao-thi-nghiem",
+      "title": "S11 · Capstone: writing a pendulum lab report",
+      "group": "Part VI · Scientific Method",
+      "answers": 3
+    }
+  ]
+}

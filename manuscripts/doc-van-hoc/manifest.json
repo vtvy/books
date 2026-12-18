@@ -1,0 +1,100 @@
+{
+  "chapters": [
+    {
+      "id": "01-luc-bat-truyen-kieu",
+      "title": "V01 · Lục bát: tiếng, vần và bằng trắc trong Truyện Kiều",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "02-ca-dao-so-sanh-an-du",
+      "title": "V02 · Ca dao: so sánh, ẩn dụ và hình ảnh",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "03-duong-luat-qua-deo-ngang",
+      "title": "V03 · Thơ Đường luật: vần và đối trong Qua đèo Ngang",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "04-nguoi-ke-chuyen-lao-hac",
+      "title": "V04 · Người kể chuyện và điểm nhìn trong Lão Hạc",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
+      "id": "05-chi-tiet-chiec-la-cuoi-cung",
+      "title": "V05 · Chi tiết và biểu tượng trong Chiếc lá cuối cùng",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
+      "id": "06-di-ban-va-van-ban",
+      "title": "V06 · Dị bản: chọn và ghi văn bản khi trích",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "07-dich-tho-sonnet-18",
+      "title": "V07 · Dịch thơ: so hai bản dịch Sonnet 18",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "08-doan-nghi-luan-banh-troi-nuoc",
+      "title": "V08 · Viết đoạn nghị luận về Bánh trôi nước",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "10-tam-cam-va-cau-truc-lap",
+      "title": "V10 · Tấm Cám: cấu trúc lặp và dị bản",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
+      "id": "11-thay-boi-xem-voi",
+      "title": "V11 · Thầy bói xem voi: đọc ngụ ngôn",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
+      "id": "12-thu-dieu-va-van-eo",
+      "title": "V12 · Thu điếu: vần hẹp, cảnh nhỏ và một dị bản",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "13-tuc-ngu-nghia-den-nghia-bong",
+      "title": "V13 · Tục ngữ: nghĩa đen, nghĩa bóng và giới hạn",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "14-ca-dao-cay-dong",
+      "title": "V14 · Ca dao “Cày đồng đang buổi ban trưa”: vần và lời nhắn",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "15-truyen-thuyet-ho-guom",
+      "title": "V15 · Truyền thuyết Hồ Gươm: lõi lịch sử và yếu tố kỳ ảo",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
+      "id": "16-ca-dao-cong-cha",
+      "title": "V16 · Ca dao “Công cha như núi Thái Sơn”: so sánh và vần thông",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "09-lab-so-sanh-hai-bai-than-em",
+      "title": "V09 · Bài tổng hợp: so sánh hai bài “thân em”",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "chapters": [
+    {
+      "id": "01-don-vi-va-chu-so",
+      "title": "S01 · Đơn vị SI, đổi đơn vị và chữ số có nghĩa",
+      "group": "Phần I · Đo lường",
+      "answers": 3
+    },
+    {
+      "id": "02-con-lac-va-sai-so",
+      "title": "S02 · Đo g bằng con lắc: trung bình, sai số và độ bất định",
+      "group": "Phần I · Đo lường",
+      "answers": 3
+    },
+    {
+      "id": "03-roi-tu-do-va-thoi-gian-phan-xa",
+      "title": "S03 · Rơi tự do và thước đo thời gian phản xạ",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "04-nang-luong-am-dien",
+      "title": "S04 · Nhiệt lượng, điện năng và hiệu suất của ấm điện",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "05-mol-va-nong-do",
+      "title": "S05 · Mol, nồng độ và pha dung dịch",
+      "group": "Phần III · Hóa học",
+      "answers": 3
+    },
+    {
+      "id": "06-ph-va-pha-loang",
+      "title": "S06 · pH, thang logarit và giới hạn của công thức",
+      "group": "Phần III · Hóa học",
+      "answers": 3
+    },
+    {
+      "id": "07-tang-truong-vi-khuan",
+      "title": "S07 · Tăng trưởng vi khuẩn và phạm vi của cấp số nhân",
+      "group": "Phần IV · Sinh học",
+      "answers": 3
+    },
+    {
+      "id": "08-mendel-va-kiem-dinh",
+      "title": "S08 · Số liệu của Mendel và phép kiểm khi bình phương",
+      "group": "Phần IV · Sinh học",
+      "answers": 3
+    },
+    {
+      "id": "09-goc-mat-troi-va-mua",
+      "title": "S09 · Góc Mặt Trời, vĩ độ và mùa",
+      "group": "Phần V · Trái Đất và bầu trời",
+      "answers": 3
+    },
+    {
+      "id": "10-thiet-ke-thi-nghiem",
+      "title": "S10 · Thiết kế thí nghiệm: biến, đối chứng và lặp lại",
+      "group": "Phần VI · Phương pháp khoa học",
+      "answers": 3
+    },
+    {
+      "id": "12-toc-do-am-thanh",
+      "title": "S12 · Tốc độ âm thanh, tia sét và tiếng vang",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "13-khoi-luong-rieng-va-su-noi",
+      "title": "S13 · Khối lượng riêng, sự nổi và tảng băng",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "14-dinh-luat-ohm",
+      "title": "S14 · Định luật Ohm: chọn điện trở cho đèn LED",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "15-giam-va-baking-soda",
+      "title": "S15 · Giấm và baking soda: số mol và chất phản ứng giới hạn",
+      "group": "Phần III · Hóa học",
+      "answers": 3
+    },
+    {
+      "id": "16-do-mach-dap",
+      "title": "S16 · Đo mạch đập: cách đếm, sai số và điều kiện đo",
+      "group": "Phần IV · Sinh học",
+      "answers": 3
+    },
+    {
+      "id": "17-dinh-luat-hooke",
+      "title": "S17 · Định luật Hooke: độ cứng lò xo và giới hạn đàn hồi",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "18-dinh-luat-lam-nguoi",
+      "title": "S18 · Định luật làm nguội: dự đoán nhiệt độ cốc cà phê",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "11-lab-bao-cao-thi-nghiem",
+      "title": "S11 · Bài tổng hợp: viết báo cáo thí nghiệm con lắc",
+      "group": "Phần VI · Phương pháp khoa học",
+      "answers": 3
+    }
+  ]
+}

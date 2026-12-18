@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="S14 · Định luật Ohm: chọn điện trở cho đèn LED · Khoa học qua thí nghiệm và số đo · Thư viện sách tiếng Việt">
+  <title>S14 · Định luật Ohm: chọn điện trở cho đèn LED · Khoa học qua thí nghiệm và số đo</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Khoa học qua thí nghiệm và số đo</a></nav><a class="lang-switch" href="../en-science-through-experiments/14-dinh-luat-ohm.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-tinh-dong-dien">Tính dòng điện</a></li><li class="h2"><a href="#muc-cong-suat-toa-nhiet">Công suất tỏa nhiệt</a></li><li class="h3"><a href="#s14-e1">Bài S14-E1 · Chọn điện trở</a></li><li class="h3"><a href="#s14-e2">Bài S14-E2 · Kiểm công suất</a></li><li class="h3"><a href="#s14-e3">Bài S14-E3 · Đèn không sáng</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần II · Vật lý</p><h1>S14 · Định luật Ohm: chọn điện trở cho đèn LED</h1></header>
+        <p>Một mạch đèn LED đơn giản gồm pin, điện trở và đèn. Điện trở giới hạn dòng điện để đèn không hỏng. Định luật Ohm cho quan hệ giữa hiệu điện thế U, cường độ dòng điện I và điện trở R: U = I × R. Bài này tính dòng điện, chọn điện trở và tính công suất tỏa nhiệt. Chỉ thực hành với pin nhỏ dưới 9 V. Không thử với điện lưới trong nhà. <a href="https://en.wikipedia.org/wiki/Ohm%27s_law">Định luật Ohm, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-tinh-dong-dien">Tính dòng điện</h2>
+<p>Một bộ pin 4,5 V nối với điện trở 220 Ω, chưa có đèn. Dòng điện là I = U / R = 4,5 / 220 ≈ 0,0205 A, tức khoảng 20,5 mA. Nếu thêm một đèn LED cần khoảng 2,0 V để sáng, hiệu điện thế còn lại trên điện trở là 4,5 − 2,0 = 2,5 V. Dòng điện qua mạch khi ấy là 2,5 / 220 ≈ 11,4 mA. Đèn LED cần được nối đúng chiều mới sáng.</p>
+<h2 id="muc-cong-suat-toa-nhiet">Công suất tỏa nhiệt</h2>
+<p>Điện trở biến điện năng thành nhiệt. Công suất là P = U × I. Với 2,5 V và 11,4 mA, P ≈ 0,0285 W, khoảng 28 mW. Điện trở loại thường chịu được 0,25 W nên dư sức. Nếu thay bằng điện trở 22 Ω, dòng điện tăng mười lần lên khoảng 114 mA, vượt mức nhiều đèn LED nhỏ chịu được, và đèn có thể hỏng.</p>
+<h3 id="muc-bai-s14-e1-chon-dien-tro"><span id="s14-e1" class="heading-code" aria-hidden="true"></span>Bài S14-E1 · Chọn điện trở</h3>
+<p>Muốn dòng qua đèn LED khoảng 15 mA với pin 4,5 V và đèn cần 2,0 V, cần điện trở bao nhiêu ôm?</p>
+<details>
+<summary>Lời giải S14-E1</summary>
+<p>Hiệu điện thế trên điện trở là 2,5 V. R = 2,5 / 0,015 ≈ 167 Ω. Điện trở bán sẵn có các giá trị chuẩn, nên chọn giá trị gần nhất lớn hơn, như 180 Ω, để dòng không vượt mức mong muốn.</p>
+</details>
+<h3 id="muc-bai-s14-e2-kiem-cong-suat"><span id="s14-e2" class="heading-code" aria-hidden="true"></span>Bài S14-E2 · Kiểm công suất</h3>
+<p>Với điện trở 180 Ω trong bài E1, công suất tỏa nhiệt trên điện trở là bao nhiêu?</p>
+<details>
+<summary>Lời giải S14-E2</summary>
+<p>I = 2,5 / 180 ≈ 13,9 mA. P = 2,5 × 0,0139 ≈ 0,035 W, khoảng 35 mW, nhỏ hơn nhiều so với 0,25 W.</p>
+</details>
+<h3 id="muc-bai-s14-e3-den-khong-sang"><span id="s14-e3" class="heading-code" aria-hidden="true"></span>Bài S14-E3 · Đèn không sáng</h3>
+<p>Mạch đúng như tính toán nhưng đèn không sáng. Nêu ba nguyên nhân cần kiểm.</p>
+<details>
+<summary>Lời giải S14-E3</summary>
+<p>Đèn LED nối ngược chiều. Pin đã yếu, hiệu điện thế thấp hơn 2,0 V cần cho đèn. Có mối nối lỏng làm hở mạch. Kiểm lần lượt từng nguyên nhân, và dùng đồng hồ đo nếu có.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="13-khoi-luong-rieng-va-su-noi.html">Đọc trước · S13 · Khối lượng riêng, sự nổi và tảng băng</a><a href="15-giam-va-baking-soda.html">Đọc tiếp · S15 · Giấm và baking soda: số mol và chất phản ứng giới hạn</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Khoa học qua thí nghiệm và số đo</footer>
+</body>
+</html>

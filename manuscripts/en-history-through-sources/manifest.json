@@ -1,0 +1,142 @@
+{
+  "chapters": [
+    {
+      "id": "01-nguon-so-cap-va-thu-cap",
+      "title": "H01 · Primary sources, secondary sources and historical questions",
+      "group": "Part I · Method",
+      "answers": 3
+    },
+    {
+      "id": "02-nien-dai-va-can-chi",
+      "title": "H02 · Dating: the sexagenary cycle, the lunar calendar and the missing year 0",
+      "group": "Part I · Method",
+      "answers": 3
+    },
+    {
+      "id": "03-lich-su-dan-so",
+      "title": "H03 · Population history through three censuses",
+      "group": "Part II · Vietnam through texts and numbers",
+      "answers": 3
+    },
+    {
+      "id": "04-lich-su-hien-phap",
+      "title": "H04 · A timeline of the constitutions",
+      "group": "Part II · Vietnam through texts and numbers",
+      "answers": 3
+    },
+    {
+      "id": "05-lich-su-chu-viet",
+      "title": "H05 · Chinese characters, chữ Nôm, chữ Quốc ngữ and dating documents",
+      "group": "Part II · Vietnam through texts and numbers",
+      "answers": 3
+    },
+    {
+      "id": "06-eratosthenes-do-trai-dat",
+      "title": "H06 · Eratosthenes measures the Earth, and ancient units of measure",
+      "group": "Part III · The world through science, health, environment and economics",
+      "answers": 3
+    },
+    {
+      "id": "07-john-snow-va-dich-ta",
+      "title": "H07 · John Snow, cholera and the controlled comparison",
+      "group": "Part III · The world through science, health, environment and economics",
+      "answers": 3
+    },
+    {
+      "id": "08-duong-keeling-va-khi-hau",
+      "title": "H08 · The Keeling Curve: reading an environmental data series",
+      "group": "Part III · The world through science, health, environment and economics",
+      "answers": 3
+    },
+    {
+      "id": "09-dai-suy-thoai",
+      "title": "H09 · The Great Depression and the history of an unemployment series",
+      "group": "Part III · The world through science, health, environment and economics",
+      "answers": 3
+    },
+    {
+      "id": "10-lich-su-truyen-mieng",
+      "title": "H10 · Oral history: interviewing and cross-checking",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "11-thang-long-ha-noi",
+      "title": "H11 · Thăng Long – Hanoi: urban history through names",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "12-van-mieu-va-bia-tien-si",
+      "title": "H12 · The Temple of Literature and its steles: sources made after the event",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "13-internet-den-viet-nam",
+      "title": "H13 · The Internet reaches Vietnam: technology history and spreading numbers",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "14-kim-tu-thap-giza",
+      "title": "H14 · The Great Pyramid of Giza: dates as ranges",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "15-olympic-xua-va-nay",
+      "title": "H15 · The Olympics then and now: revival or continuation",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "17-tuyen-ngon-doc-lap",
+      "title": "H17 · The 1945 Declaration of Independence: quotations and a date",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "18-xoa-so-dau-mua",
+      "title": "H18 · Eradicating smallpox: method, event and decision",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "19-hoi-nhap-kinh-te",
+      "title": "H19 · Đổi Mới, ASEAN and the WTO: one date and a whole process",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "20-lich-gregory",
+      "title": "H20 · The Gregorian calendar: leap years and dates in old documents",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "21-lich-su-cay-thuoc-met",
+      "title": "H21 · A history of the metre: three ways to define a unit",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "22-dai-dich-cum-1918",
+      "title": "H22 · The 1918 influenza pandemic: a figure as a wide range",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "23-duong-sat-bac-nam",
+      "title": "H23 · The North–South railway: two dates for one event",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "16-lab-dong-thoi-gian",
+      "title": "H16 · Capstone exercise: building a sourced timeline",
+      "group": "Part V · Doing history yourself",
+      "answers": 3
+    }
+  ]
+}

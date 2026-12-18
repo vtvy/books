@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G02 · Coordinates and distance on a sphere · Geography Through Maps and Numbers · Self-study library, English edition">
+  <title>G02 · Coordinates and distance on a sphere · Geography Through Maps and Numbers</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Geography Through Maps and Numbers</a></nav><a class="lang-switch" href="../dia-li-qua-ban-do/02-toa-do-va-khoang-cach.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-how-long-is-one-degree">How long is one degree</a></li><li class="h2"><a href="#muc-the-haversine-formula">The haversine formula</a></li><li class="h3"><a href="#g02-e1">Exercise G02-E1 · The east–west part</a></li><li class="h3"><a href="#g02-e2">Exercise G02-E2 · A quick check</a></li><li class="h3"><a href="#g02-e3">Exercise G02-E3 · Wrongly written coordinates</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part I · Reading maps</p><h1>G02 · Coordinates and distance on a sphere</h1></header>
+        <p>Every point on Earth is located by its latitude and longitude. Central Hanoi is at about 21.03° N, 105.85° E. Central Ho Chi Minh City is at about 10.82° N, 106.63° E. This chapter reads coordinates, calculates the great-circle distance on a sphere and compares it with the real travel distance. <a href="https://en.wikipedia.org/wiki/Haversine_formula">Haversine formula, English Wikipedia</a></p>
+<h2 id="muc-how-long-is-one-degree">How long is one degree</h2>
+<p>Treat Earth as a sphere with a mean radius of about 6,371 km. One degree of latitude is about 2π × 6,371 / 360 ≈ 111.2 km in the north–south direction. The two cities are about 10.2 degrees of latitude apart, so the north–south part alone is about 1,135 km. One degree of longitude gets shorter towards the poles, because the meridians converge. At latitude φ, one degree of longitude is about 111.2 × cos φ km long.</p>
+<h2 id="muc-the-haversine-formula">The haversine formula</h2>
+<p>The shortest distance between two points on a sphere follows a great circle. The haversine formula gives that distance from the coordinates of the two points. With the coordinates above, the distance from Hanoi to Ho Chi Minh City is about 1,138 km. The walking or driving distance is much longer, because roads follow the terrain and pass through towns. When you report a distance, state whether it is a straight-line distance or a travel distance.</p>
+<h3 id="muc-exercise-g02-e1-the-east-west-part"><span id="g02-e1" class="heading-code" aria-hidden="true"></span>Exercise G02-E1 · The east–west part</h3>
+<p>The two cities are about 0.78 degrees of longitude apart. At a mean latitude of about 16°, how many kilometres long is the east–west part?</p>
+<details>
+<summary>Solution G02-E1</summary>
+<p>111.2 × cos 16° ≈ 106.9 km for one degree. Multiplying by 0.78 gives about 83 km. This part is small compared with the north–south part, so the straight-line distance is only a few kilometres longer than the north–south distance.</p>
+</details>
+<h3 id="muc-exercise-g02-e2-a-quick-check"><span id="g02-e2" class="heading-code" aria-hidden="true"></span>Exercise G02-E2 · A quick check</h3>
+<p>Use the Pythagorean theorem on a plane with the north–south and east–west parts. Is the result close to the haversine formula? When is this method badly wrong?</p>
+<details>
+<summary>Solution G02-E2</summary>
+<p>√(1,135² + 83²) ≈ 1,138 km, very close to the haversine result. The flat approximation is badly wrong over long distances, such as between two continents, or near the poles.</p>
+</details>
+<h3 id="muc-exercise-g02-e3-wrongly-written-coordinates"><span id="g02-e3" class="heading-code" aria-hidden="true"></span>Exercise G02-E3 · Wrongly written coordinates</h3>
+<p>A document places Hanoi at 105.85° N, 21.03° E. What went wrong?</p>
+<details>
+<summary>Solution G02-E3</summary>
+<p>The latitude and longitude were swapped. Latitude only runs from 0° to 90°, so 105.85° cannot be a latitude. When you enter coordinates into a digital map, check the order the tool expects, because some tools take longitude first.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="01-ty-le-ban-do.html">Previous · G01 · Map scale and scale bars</a><a href="03-mui-gio-va-gio-mat-troi.html">Next · G03 · Time zones and solar time</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Geography Through Maps and Numbers</footer>
+</body>
+</html>

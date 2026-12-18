@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="S02 · Measuring g with a pendulum: mean, error and uncertainty · Science Through Experiments and Measurement · Self-study library, English edition">
+  <title>S02 · Measuring g with a pendulum: mean, error and uncertainty · Science Through Experiments and Measurement</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Science Through Experiments and Measurement</a></nav><a class="lang-switch" href="../khoa-hoc-qua-thi-nghiem/02-con-lac-va-sai-so.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-measuring-and-calculating">Measuring and calculating</a></li><li class="h2"><a href="#muc-comparing-with-the-reference-value">Comparing with the reference value</a></li><li class="h3"><a href="#s02-e1">Exercise S02-E1 · Wrong string length</a></li><li class="h3"><a href="#s02-e2">Exercise S02-E2 · Timing one oscillation</a></li><li class="h3"><a href="#s02-e3">Exercise S02-E3 · Large angle</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part I · Measurement</p><h1>S02 · Measuring g with a pendulum: mean, error and uncertainty</h1></header>
+        <p>A simple pendulum gives a way to measure the gravitational acceleration g with simple equipment. For small oscillations, the period T of a pendulum of length L satisfies T = 2π √(L/g), so g = 4π² L / T². This chapter measures several times, calculates the mean, the standard deviation and the standard error, then writes g with its uncertainty.</p>
+<h2 id="muc-measuring-and-calculating">Measuring and calculating</h2>
+<p>Hang a small object on a string. Measure L = 1.000 m from the pivot to the centre of the object. Pull it aside by a small angle, under about 10 degrees. Time 10 oscillations to reduce the effect of your reaction time when pressing the stopwatch. Five trials give 20.08 s, 20.12 s, 19.98 s, 20.05 s and 20.10 s.</p>
+<p>The mean is 20.066 s, so T = 2.0066 s. The standard deviation of the five trials is about 0.055 s. The standard error of the mean is 0.055 / √5 ≈ 0.024 s for 10 oscillations, or about 0.0024 s for one period. Substitute into the formula: g = 4π² × 1.000 / 2.0066² ≈ 9.80 m/s². The relative error of g is twice the relative error of T, so the uncertainty of g is about 0.02 m/s². Write the result: g = 9.80 ± 0.02 m/s².</p>
+<h2 id="muc-comparing-with-the-reference-value">Comparing with the reference value</h2>
+<p>Standard gravitational acceleration is defined by convention as 9.80665 m/s². The true value changes with latitude and altitude. The result in this chapter lies within the uncertainty range around the standard value. The standard error reflects only the random variation between trials. A systematic error, such as measuring the string length wrongly, does not shrink when you take more measurements. <a href="https://physics.nist.gov/cgi-bin/cuu/Value?gn">NIST, value of standard acceleration of gravity</a></p>
+<h3 id="muc-exercise-s02-e1-wrong-string-length"><span id="s02-e1" class="heading-code" aria-hidden="true"></span>Exercise S02-E1 · Wrong string length</h3>
+<p>If the true L is 0.980 m but you still use 1.000 m, how far off is the calculated g?</p>
+<details>
+<summary>Solution S02-E1</summary>
+<p>With L = 0.980 m and the same period, g = 4π² × 0.980 / 2.0066² ≈ 9.61 m/s². Using 1.000 m gives 9.80 m/s², about 2% higher. This bias is about ten times the random uncertainty and does not shrink with more measurements.</p>
+</details>
+<h3 id="muc-exercise-s02-e2-timing-one-oscillation"><span id="s02-e2" class="heading-code" aria-hidden="true"></span>Exercise S02-E2 · Timing one oscillation</h3>
+<p>Why not time each oscillation separately and then take the mean?</p>
+<details>
+<summary>Solution S02-E2</summary>
+<p>The error in pressing the stopwatch, about a few tenths of a second, stays almost the same whether you time one oscillation or ten. Timing ten oscillations divides that error by ten when you calculate T. If you time only one oscillation, that error is a large share of a period of about 2 seconds.</p>
+</details>
+<h3 id="muc-exercise-s02-e3-large-angle"><span id="s02-e3" class="heading-code" aria-hidden="true"></span>Exercise S02-E3 · Large angle</h3>
+<p>A student pulls the pendulum aside by 45 degrees. How will the measured period compare with the formula?</p>
+<details>
+<summary>Solution S02-E3</summary>
+<p>The formula T = 2π √(L/g) is only an approximation for small angles. At large angles, the true period is longer than the formula gives, so the calculated g will be lower. Record the starting angle in the report and keep the angle small.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="01-don-vi-va-chu-so.html">Previous · S01 · SI units, unit conversion and significant figures</a><a href="03-roi-tu-do-va-thoi-gian-phan-xa.html">Next · S03 · Free fall and a reaction-time ruler</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Science Through Experiments and Measurement</footer>
+</body>
+</html>

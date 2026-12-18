@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="S07 · Tăng trưởng vi khuẩn và phạm vi của cấp số nhân · Khoa học qua thí nghiệm và số đo · Thư viện sách tiếng Việt">
+  <title>S07 · Tăng trưởng vi khuẩn và phạm vi của cấp số nhân · Khoa học qua thí nghiệm và số đo</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Khoa học qua thí nghiệm và số đo</a></nav><a class="lang-switch" href="../en-science-through-experiments/07-tang-truong-vi-khuan.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-pha-tang-truong-theo-cap-so-nhan">Pha tăng trưởng theo cấp số nhân</a></li><li class="h2"><a href="#muc-bon-pha-cua-duong-cong">Bốn pha của đường cong</a></li><li class="h3"><a href="#s07-e1">Bài S07-E1 · Bao lâu để gấp 1.000 lần</a></li><li class="h3"><a href="#s07-e2">Bài S07-E2 · Ước lượng thời gian thế hệ</a></li><li class="h3"><a href="#s07-e3">Bài S07-E3 · Phép ngoại suy vô lý</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IV · Sinh học</p><h1>S07 · Tăng trưởng vi khuẩn và phạm vi của cấp số nhân</h1></header>
+        <p>Trong điều kiện nuôi cấy thuận lợi, một số vi khuẩn như <em>E. coli</em> có thể phân chia khoảng 20 phút một lần. Tăng trưởng theo cấp số nhân làm số lượng tăng rất nhanh, nhưng không kéo dài mãi. Bài này tính số tế bào theo thời gian thế hệ, dùng logarit để tìm thời gian và đọc các pha của đường cong tăng trưởng. <a href="https://en.wikipedia.org/wiki/Bacterial_growth">Tăng trưởng vi khuẩn, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-pha-tang-truong-theo-cap-so-nhan">Pha tăng trưởng theo cấp số nhân</h2>
+<p>Nếu mỗi tế bào chia đôi sau mỗi thời gian thế hệ g, số tế bào sau thời gian t là N = N₀ × 2^(t/g). Bắt đầu với 1.000 tế bào và g = 20 phút, sau 3 giờ có 9 thế hệ: 1.000 × 2⁹ = 512.000 tế bào. Để tìm thời gian đạt một số cho trước, lấy logarit: t = g × log₂(N / N₀). Từ 1.000 lên 1.000.000 cần log₂(1.000) ≈ 9,97 thế hệ, khoảng 199 phút.</p>
+<h2 id="muc-bon-pha-cua-duong-cong">Bốn pha của đường cong</h2>
+<p>Trong môi trường nuôi cấy kín, đường cong thường có bốn pha. Pha tiềm phát: tế bào thích nghi, gần như chưa tăng. Pha lũy thừa: tăng theo cấp số nhân như công thức. Pha cân bằng: chất dinh dưỡng cạn và chất thải tích tụ, số tế bào gần như không đổi. Pha suy vong: số tế bào sống giảm. Công thức cấp số nhân chỉ dùng được trong pha lũy thừa. Kéo công thức ra ngoài pha ấy cho những con số không có thật.</p>
+<h3 id="muc-bai-s07-e1-bao-lau-de-gap-1-000-lan"><span id="s07-e1" class="heading-code" aria-hidden="true"></span>Bài S07-E1 · Bao lâu để gấp 1.000 lần</h3>
+<p>Với g = 30 phút, cần bao lâu để số tế bào tăng 1.000 lần?</p>
+<details>
+<summary>Lời giải S07-E1</summary>
+<p>Khoảng 9,97 thế hệ × 30 phút ≈ 299 phút, gần 5 giờ.</p>
+</details>
+<h3 id="muc-bai-s07-e2-uoc-luong-thoi-gian-the-he"><span id="s07-e2" class="heading-code" aria-hidden="true"></span>Bài S07-E2 · Ước lượng thời gian thế hệ</h3>
+<p>Mẫu tăng từ 2 × 10⁴ lên 3,2 × 10⁵ tế bào trong 80 phút ở pha lũy thừa. Thời gian thế hệ là bao nhiêu?</p>
+<details>
+<summary>Lời giải S07-E2</summary>
+<p>Tỷ số là 16 = 2⁴, tức 4 thế hệ trong 80 phút. g = 20 phút.</p>
+</details>
+<h3 id="muc-bai-s07-e3-phep-ngoai-suy-vo-ly"><span id="s07-e3" class="heading-code" aria-hidden="true"></span>Bài S07-E3 · Phép ngoại suy vô lý</h3>
+<p>Một bạn tính rằng sau 48 giờ với g = 20 phút, một tế bào thành 2¹⁴⁴ tế bào, nặng hơn Trái Đất. Sai ở đâu?</p>
+<details>
+<summary>Lời giải S07-E3</summary>
+<p>Phép tính áp dụng pha lũy thừa cho 48 giờ. Trong môi trường thật, chất dinh dưỡng và không gian giới hạn đưa quần thể vào pha cân bằng sớm hơn nhiều. Công thức đúng trong phạm vi điều kiện của nó, và báo cáo phải ghi phạm vi ấy.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="06-ph-va-pha-loang.html">Đọc trước · S06 · pH, thang logarit và giới hạn của công thức</a><a href="08-mendel-va-kiem-dinh.html">Đọc tiếp · S08 · Số liệu của Mendel và phép kiểm khi bình phương</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Khoa học qua thí nghiệm và số đo</footer>
+</body>
+</html>

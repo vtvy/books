@@ -1,0 +1,100 @@
+{
+  "chapters": [
+    {
+      "id": "01-ty-le-ban-do",
+      "title": "G01 · Tỷ lệ bản đồ và thước tỷ lệ",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "02-toa-do-va-khoang-cach",
+      "title": "G02 · Tọa độ và khoảng cách trên mặt cầu",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "03-mui-gio-va-gio-mat-troi",
+      "title": "G03 · Múi giờ và giờ Mặt Trời",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "04-duong-dong-muc-va-do-doc",
+      "title": "G04 · Đường đồng mức, độ dốc và hình dạng địa hình",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "05-bieu-do-khi-hau",
+      "title": "G05 · Đọc biểu đồ khí hậu và ranh giới mùa",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "08-luu-vuc-va-nuoc",
+      "title": "G08 · Lưu vực, mưa và dòng chảy",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "06-mat-do-va-do-thi-hoa",
+      "title": "G06 · Mật độ dân số và đô thị hóa",
+      "group": "Phần III · Địa lí dân cư",
+      "answers": 3
+    },
+    {
+      "id": "07-ban-do-chuyen-de",
+      "title": "G07 · Bản đồ chuyên đề: tỷ lệ, số tuyệt đối và chia lớp",
+      "group": "Phần III · Địa lí dân cư",
+      "answers": 3
+    },
+    {
+      "id": "10-dan-so-the-gioi",
+      "title": "G10 · Dân số thế giới 8 tỷ: tốc độ tăng và dự báo",
+      "group": "Phần III · Địa lí dân cư",
+      "answers": 3
+    },
+    {
+      "id": "11-chieu-dai-bo-bien",
+      "title": "G11 · Chiều dài bờ biển và nghịch lý thước đo",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "12-nhiet-do-theo-do-cao",
+      "title": "G12 · Nhiệt độ giảm theo độ cao và nghịch nhiệt",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "13-phep-chieu-mercator",
+      "title": "G13 · Phép chiếu Mercator: vì sao Greenland trông to",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "14-duong-doi-ngay",
+      "title": "G14 · Đường đổi ngày quốc tế và giờ trên vé máy bay",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "15-thap-dan-so",
+      "title": "G15 · Tháp dân số và tỷ số phụ thuộc",
+      "group": "Phần III · Địa lí dân cư",
+      "answers": 3
+    },
+    {
+      "id": "16-phan-loai-khi-hau-koppen",
+      "title": "G16 · Phân loại khí hậu Köppen từng bước",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "09-lab-ke-hoach-khao-sat",
+      "title": "G09 · Bài tổng hợp: lập kế hoạch một chuyến khảo sát",
+      "group": "Phần IV · Thực hành",
+      "answers": 3
+    }
+  ]
+}

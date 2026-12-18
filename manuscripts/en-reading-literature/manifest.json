@@ -1,0 +1,100 @@
+{
+  "chapters": [
+    {
+      "id": "01-luc-bat-truyen-kieu",
+      "title": "V01 · Lục bát: syllables, rhyme and tones in The Tale of Kiều",
+      "group": "Part I · Poetry and rhythm",
+      "answers": 3
+    },
+    {
+      "id": "02-ca-dao-so-sanh-an-du",
+      "title": "V02 · Ca dao: simile, metaphor and image",
+      "group": "Part I · Poetry and rhythm",
+      "answers": 3
+    },
+    {
+      "id": "03-duong-luat-qua-deo-ngang",
+      "title": "V03 · Tang-regulated verse: rhyme and parallelism in Crossing the Ngang Pass",
+      "group": "Part I · Poetry and rhythm",
+      "answers": 3
+    },
+    {
+      "id": "04-nguoi-ke-chuyen-lao-hac",
+      "title": "V04 · Narrator and point of view in Old Hạc",
+      "group": "Part II · Stories and narrators",
+      "answers": 3
+    },
+    {
+      "id": "05-chi-tiet-chiec-la-cuoi-cung",
+      "title": "V05 · Detail and symbol in The Last Leaf",
+      "group": "Part II · Stories and narrators",
+      "answers": 3
+    },
+    {
+      "id": "06-di-ban-va-van-ban",
+      "title": "V06 · Variant texts: choosing and recording the text when quoting",
+      "group": "Part III · Texts and translations",
+      "answers": 3
+    },
+    {
+      "id": "07-dich-tho-sonnet-18",
+      "title": "V07 · Translating poetry: comparing two translations of Sonnet 18",
+      "group": "Part III · Texts and translations",
+      "answers": 3
+    },
+    {
+      "id": "08-doan-nghi-luan-banh-troi-nuoc",
+      "title": "V08 · Writing an argumentative paragraph on The Floating Rice Cake",
+      "group": "Part IV · Writing about literature",
+      "answers": 3
+    },
+    {
+      "id": "10-tam-cam-va-cau-truc-lap",
+      "title": "V10 · Tấm and Cám: repeating structure and variants",
+      "group": "Part II · Stories and narrators",
+      "answers": 3
+    },
+    {
+      "id": "11-thay-boi-xem-voi",
+      "title": "V11 · The Blind Fortune-Tellers and the Elephant: reading a fable",
+      "group": "Part II · Stories and narrators",
+      "answers": 3
+    },
+    {
+      "id": "12-thu-dieu-va-van-eo",
+      "title": "V12 · Autumn Fishing: a narrow rhyme, a small scene and a variant",
+      "group": "Part I · Poetry and rhythm",
+      "answers": 3
+    },
+    {
+      "id": "13-tuc-ngu-nghia-den-nghia-bong",
+      "title": "V13 · Proverbs: literal meaning, figurative meaning and limits",
+      "group": "Part I · Poetry and rhythm",
+      "answers": 3
+    },
+    {
+      "id": "14-ca-dao-cay-dong",
+      "title": "V14 · The ca dao “Ploughing the field at midday”: rhyme and message",
+      "group": "Part I · Poetry and rhythm",
+      "answers": 3
+    },
+    {
+      "id": "15-truyen-thuyet-ho-guom",
+      "title": "V15 · The Legend of the Returned Sword: historical core and supernatural elements",
+      "group": "Part II · Stories and narrators",
+      "answers": 3
+    },
+    {
+      "id": "16-ca-dao-cong-cha",
+      "title": "V16 · The ca dao “A father’s labour is like Mount Tai”: comparison and near rhyme",
+      "group": "Part I · Poetry and rhythm",
+      "answers": 3
+    },
+    {
+      "id": "09-lab-so-sanh-hai-bai-than-em",
+      "title": "V09 · Capstone: comparing two “thân em” poems",
+      "group": "Part IV · Writing about literature",
+      "answers": 3
+    }
+  ]
+}
