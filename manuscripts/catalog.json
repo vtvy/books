@@ -67,7 +67,7 @@
   {
     "slug": "ai-qua-thi-nghiem",
     "title": "AI qua thí nghiệm và phép tính",
-    "description": "Hồi quy, gradient descent, đánh giá mô hình, mô hình ngôn ngữ, vectơ nhúng và thiên lệch qua những phép tính làm tay được."
+    "description": "Từ hồi quy và đánh giá mô hình đến transformer, RLHF, RAG và agent như ChatGPT và Claude, qua những phép tính làm tay được và biểu đồ."
   },
   {
     "slug": "en-web-and-apps",
@@ -142,7 +142,7 @@
   {
     "slug": "en-ai-through-experiments",
     "title": "AI Through Experiments and Calculation",
-    "description": "Regression, gradient descent, model evaluation, language models, embeddings and bias through calculations you can do by hand.",
+    "description": "From regression and model evaluation to transformers, RLHF, RAG and agents like ChatGPT and Claude, through calculations you can do by hand and charts.",
     "lang": "en",
     "translation_of": "ai-qua-thi-nghiem"
   },

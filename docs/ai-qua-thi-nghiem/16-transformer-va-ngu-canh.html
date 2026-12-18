@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T16 · Transformer, số tham số và cửa sổ ngữ cảnh · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T16 · Transformer, số tham số và cửa sổ ngữ cảnh · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/16-transformer-va-ngu-canh.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-dem-tham-so">Đếm tham số</a></li><li class="h2"><a href="#muc-ngu-canh-dai-ton-gi">Ngữ cảnh dài tốn gì</a></li><li class="h3"><a href="#t16-e1">Bài T16-E1 · Mô hình rộng hơn</a></li><li class="h3"><a href="#t16-e2">Bài T16-E2 · Từ 4k lên 32k</a></li><li class="h3"><a href="#t16-e3">Bài T16-E3 · “Nó nhớ hết cuộc trò chuyện”</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần V · Mạng nơ-ron và transformer</p><h1>T16 · Transformer, số tham số và cửa sổ ngữ cảnh</h1></header>
+        <p>Một transformer chồng nhiều khối giống nhau. Mỗi khối có một lớp attention như ở T15 và một mạng nơ-ron hai lớp như ở T12, cùng các kết nối tắt. Bài này đếm số tham số của một mô hình cỡ GPT-2 nhỏ, rồi tính chi phí khi cửa sổ ngữ cảnh dài ra. Đây là lý do một cuộc trò chuyện rất dài làm chatbot chậm hơn và tốn hơn. <a href="https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)">Transformer, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-dem-tham-so">Đếm tham số</h2>
+<p>Gọi d là số chiều của vectơ ẩn. Lớp attention có bốn ma trận d × d cho query, key, value và đầu ra, tức 4d² tham số. Mạng hai lớp phía sau thường mở rộng lên 4d chiều rồi thu về d, tức 2 × d × 4d = 8d² tham số. Mỗi khối có khoảng 12d² tham số, chưa tính các số hạng nhỏ như độ lệch.</p>
+<p>Một mô hình có d = 768, 12 khối, từ vựng 50.257 token và ngữ cảnh 1.024 token. Các khối có 12 × 12 × 768² ≈ 84,9 triệu tham số. Bảng nhúng token có 50.257 × 768 ≈ 38,6 triệu. Bảng nhúng vị trí có 1.024 × 768 ≈ 0,8 triệu. Tổng khoảng 124 triệu tham số. Đây đúng là cấu hình và con số thường được nêu cho GPT-2 bản nhỏ, ra mắt năm 2019. Mô hình ngôn ngữ lớn ngày nay có từ hàng tỷ đến hàng trăm tỷ tham số, theo cùng công thức. <a href="https://en.wikipedia.org/wiki/GPT-2">GPT-2, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-ngu-canh-dai-ton-gi">Ngữ cảnh dài tốn gì</h2>
+<p>Cửa sổ ngữ cảnh là số token tối đa mô hình nhìn được cùng lúc, gồm lời nhắn hệ thống, lịch sử trò chuyện, tài liệu dán vào và câu trả lời đang viết. Ngoài cửa sổ, mô hình không thấy gì. Mỗi lớp attention so mọi cặp token, nên số phép so tăng theo bình phương độ dài n. Ngữ cảnh dài gấp đôi thì phần attention tốn gấp bốn.</p>
+<p>Khi sinh từng token, mô hình lưu sẵn key và value của các token trước để khỏi tính lại, gọi là KV cache. Bộ nhớ này tăng tuyến tính theo n: 2 × số lớp × d × n số. Với mô hình trên, n = 1.024 và mỗi số 2 byte, KV cache cần 2 × 12 × 768 × 1.024 × 2 ≈ 37,7 MB cho một cuộc trò chuyện. Mô hình lớn hơn và ngữ cảnh dài hơn nhân con số này lên rất nhiều. Đó là lý do nhà cung cấp tính tiền theo token, và có giới hạn độ dài ngữ cảnh.</p>
+<p><img src="hinh/t16-chi-phi-ngu-canh.svg" alt="Biểu đồ hai đường trên thang log. Khi ngữ cảnh tăng từ 1k lên 32k token, số điểm attention tăng 1.024 lần còn bộ nhớ KV cache tăng 32 lần." /></p>
+<h3 id="muc-bai-t16-e1-mo-hinh-rong-hon"><span id="t16-e1" class="heading-code" aria-hidden="true"></span>Bài T16-E1 · Mô hình rộng hơn</h3>
+<p>Một mô hình có d = 1.024, 24 khối, cùng từ vựng 50.257 token. Ước lượng số tham số của các khối và của bảng nhúng token.</p>
+<details>
+<summary>Lời giải T16-E1</summary>
+<p>Các khối: 12 × 24 × 1.024² ≈ 302 triệu. Bảng nhúng token: 50.257 × 1.024 ≈ 51,5 triệu. Tổng khoảng 350 triệu, chưa tính bảng vị trí. Con số này gần với bản GPT-2 cỡ vừa, thường được nêu là 355 triệu tham số. Tăng d gấp 1,33 lần và số khối gấp đôi thì phần khối tăng khoảng 1,33² × 2 ≈ 3,6 lần.</p>
+</details>
+<h3 id="muc-bai-t16-e2-tu-4k-len-32k"><span id="t16-e2" class="heading-code" aria-hidden="true"></span>Bài T16-E2 · Từ 4k lên 32k</h3>
+<p>Một mô hình được mở rộng ngữ cảnh từ 4.096 lên 32.768 token. Phần attention và KV cache tăng bao nhiêu lần cho một yêu cầu dùng hết cửa sổ?</p>
+<details>
+<summary>Lời giải T16-E2</summary>
+<p>Độ dài tăng 8 lần. Phần attention tăng 8² = 64 lần. KV cache tăng 8 lần. Các phần khác của mô hình, như mạng hai lớp, tăng tuyến tính, cũng 8 lần. Vì vậy với ngữ cảnh rất dài, attention chiếm phần lớn chi phí, và nhiều kỹ thuật được đề xuất để giảm nó.</p>
+</details>
+<h3 id="muc-bai-t16-e3-no-nho-het-cuoc-tro-chuyen"><span id="t16-e3" class="heading-code" aria-hidden="true"></span>Bài T16-E3 · “Nó nhớ hết cuộc trò chuyện”</h3>
+<p>Một người nói: “Chatbot nhớ mọi điều tôi từng nói với nó.” Câu này đúng đến đâu?</p>
+<details>
+<summary>Lời giải T16-E3</summary>
+<p>Trong một cuộc trò chuyện, mô hình chỉ “nhớ” những gì còn nằm trong cửa sổ ngữ cảnh. Khi vượt giới hạn, phần cũ phải bị cắt hoặc tóm tắt. Bản thân mô hình không tự học thêm từ cuộc trò chuyện, vì trọng số không đổi khi dùng. Một số sản phẩm có thêm tính năng ghi nhớ, nhưng đó là phần mềm lưu ghi chú rồi chèn lại vào ngữ cảnh. Câu đúng hơn: “Chatbot thấy được những gì còn trong ngữ cảnh, cộng với những gì sản phẩm lưu lại và chèn vào.”</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="15-co-che-attention.html">Đọc trước · T15 · Cơ chế attention: query, key và value</a><a href="17-luat-co-gian.html">Đọc tiếp · T17 · Tiền huấn luyện và luật co giãn</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

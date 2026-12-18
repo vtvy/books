@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Retriever recall@k by number of chunks retrieved</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">More chunks find more, with diminishing gains</text>
+<text x="696.0" y="30.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400" font-style="italic">Simulated data</text>
+<line x1="72.0" y1="336.0" x2="660.0" y2="336.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="340.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">50%</text>
+<line x1="72.0" y1="285.6" x2="660.0" y2="285.6" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="289.6" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">60%</text>
+<line x1="72.0" y1="235.2" x2="660.0" y2="235.2" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="239.2" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">70%</text>
+<line x1="72.0" y1="184.8" x2="660.0" y2="184.8" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="188.8" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">80%</text>
+<line x1="72.0" y1="134.4" x2="660.0" y2="134.4" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="138.4" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">90%</text>
+<line x1="72.0" y1="84.0" x2="660.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">100%</text>
+<line x1="72.0" y1="336.0" x2="72.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">k = 1</text>
+<line x1="219.0" y1="336.0" x2="219.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="219.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">k = 2</text>
+<line x1="366.0" y1="336.0" x2="366.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="366.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">k = 3</text>
+<line x1="513.0" y1="336.0" x2="513.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="513.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">k = 4</text>
+<line x1="660.0" y1="336.0" x2="660.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="660.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">k = 5</text>
+<line x1="72.0" y1="336.0" x2="660.0" y2="336.0" stroke="#524e63" stroke-width="1"/>
+<text x="366.0" y="380.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">chunks put into the prompt</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">recall@k</text>
+<path d="M72.0,310.8 L219.0,235.2 L366.0,184.8 L513.0,159.6 L660.0,134.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="310.8" r="5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="82.0" y="326.8" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">55%</text>
+<circle cx="219.0" cy="235.2" r="5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="219.0" y="221.2" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">70%</text>
+<circle cx="366.0" cy="184.8" r="5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="366.0" y="170.8" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">80%</text>
+<circle cx="513.0" cy="159.6" r="5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="513.0" y="145.6" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">85%</text>
+<circle cx="660.0" cy="134.4" r="5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="660.0" y="120.4" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">90%</text>
+</svg>

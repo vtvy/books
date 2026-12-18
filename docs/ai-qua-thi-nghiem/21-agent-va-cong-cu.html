@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T21 · Agent và gọi công cụ: lỗi cộng dồn, token cộng dồn · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T21 · Agent và gọi công cụ: lỗi cộng dồn, token cộng dồn · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/21-agent-va-cong-cu.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-vong-lap-goi-cong-cu">Vòng lặp gọi công cụ</a></li><li class="h2"><a href="#muc-loi-cong-don-va-token-cong-don">Lỗi cộng dồn và token cộng dồn</a></li><li class="h3"><a href="#t21-e1">Bài T21-E1 · Hai mươi bước</a></li><li class="h3"><a href="#t21-e2">Bài T21-E2 · Kiểm và thử lại</a></li><li class="h3"><a href="#t21-e3">Bài T21-E3 · Đếm token</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần VII · Agent và hệ thống AI</p><h1>T21 · Agent và gọi công cụ: lỗi cộng dồn, token cộng dồn</h1></header>
+        <p>Một chatbot chỉ viết chữ. Một agent thì làm việc: tìm kiếm trên web, đọc tệp, chạy mã, gọi API đặt lịch hay tra đơn hàng, rồi dùng kết quả để quyết định bước tiếp theo. Các trợ lý lập trình, trợ lý nghiên cứu và nhiều bot hỗ trợ khách hàng hiện nay là agent. Bài này mô tả vòng lặp agent, rồi tính vì sao một chuỗi dài nhiều bước dễ hỏng và tốn hơn ta tưởng. <a href="https://en.wikipedia.org/wiki/AI_agent">Agent AI, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-vong-lap-goi-cong-cu">Vòng lặp gọi công cụ</h2>
+<p>Nhà phát triển mô tả mỗi công cụ bằng tên, chức năng và các tham số, thường ở dạng JSON. Ví dụ công cụ tra_don_hang nhận tham số ma_don là một chuỗi. Khi cần, mô hình không tự chạy công cụ, mà viết ra một lệnh gọi như {&quot;ten&quot;: &quot;tra_don_hang&quot;, &quot;tham_so&quot;: {&quot;ma_don&quot;: &quot;A123&quot;}}. Chương trình bao quanh mô hình chạy lệnh đó, nhận kết quả và đưa kết quả vào lịch sử. Mô hình đọc lại toàn bộ lịch sử, rồi gọi công cụ khác hoặc trả lời. Kiểu xen kẽ giữa suy luận và hành động được Yao và cộng sự mô tả năm 2022 với tên ReAct. <a href="https://arxiv.org/abs/2210.03629">Bài báo ReAct</a></p>
+<p><img src="hinh/t21-vong-lap-agent.svg" alt="Sơ đồ vòng lặp agent. Mục tiêu từ người dùng đi vào mô hình. Mô hình gửi lệnh gọi JSON sang chương trình chạy công cụ. Kết quả quay lại lịch sử của mô hình. Khi đủ thông tin, mô hình trả lời." /></p>
+<p>Anthropic khuyên bắt đầu bằng cách đơn giản nhất có thể. Một lời gọi mô hình kèm truy xuất thường đủ. Một quy trình cố định gồm vài bước nối nhau thường dễ kiểm hơn một agent tự quyết mọi bước. Agent tự do chỉ nên dùng khi số bước thật sự không đoán trước được. <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents, Anthropic</a></p>
+<h2 id="muc-loi-cong-don-va-token-cong-don">Lỗi cộng dồn và token cộng dồn</h2>
+<p>Nếu mỗi bước đúng với xác suất p, độc lập với nhau, thì n bước đều đúng với xác suất pⁿ. Với p = 0,95 và 10 bước, pⁿ ≈ 0,60. Mỗi bước nghe rất ổn, nhưng cứ năm lần chạy thì hai lần hỏng ở đâu đó. Với p = 0,99, mười bước còn khoảng 90%. Muốn agent làm được việc dài, độ tin cậy của từng bước phải rất cao, hoặc agent phải biết kiểm kết quả và thử lại.</p>
+<p><img src="hinh/t21-chuoi-buoc.svg" alt="Ba đường pⁿ theo số bước từ 0 đến 20. Ở 10 bước, p = 0,99 còn 90%, p = 0,95 còn 60%, p = 0,90 còn 35%." /></p>
+<p>Chi phí cũng cộng dồn. Mỗi vòng, toàn bộ lịch sử được gửi lại, nên vòng sau dài hơn vòng trước. Một agent bắt đầu với 2.000 token, mỗi vòng thêm 500 token kết quả, sau 10 vòng đã gửi tổng cộng 42.500 token đầu vào, gấp hơn sáu lần con số 2.000 + 10 × 500 = 7.000 mà ta dễ nghĩ tới.</p>
+<h3 id="muc-bai-t21-e1-hai-muoi-buoc"><span id="t21-e1" class="heading-code" aria-hidden="true"></span>Bài T21-E1 · Hai mươi bước</h3>
+<p>Một agent cần 20 bước. Tính xác suất hoàn thành không lỗi với p = 0,99; 0,95 và 0,90.</p>
+<details>
+<summary>Lời giải T21-E1</summary>
+<p>0,99²⁰ ≈ 0,82. 0,95²⁰ ≈ 0,36. 0,90²⁰ ≈ 0,12. Gấp đôi số bước thì xác suất thành công bị bình phương. Một agent đúng 90% mỗi bước gần như chắc chắn hỏng ở việc 20 bước.</p>
+</details>
+<h3 id="muc-bai-t21-e2-kiem-va-thu-lai"><span id="t21-e2" class="heading-code" aria-hidden="true"></span>Bài T21-E2 · Kiểm và thử lại</h3>
+<p>Mỗi bước đúng với xác suất 0,90. Agent kiểm được mọi lỗi và thử lại đúng một lần, độc lập với lần đầu. Xác suất mỗi bước đúng là bao nhiêu? Xác suất cả 10 bước đúng là bao nhiêu?</p>
+<details>
+<summary>Lời giải T21-E2</summary>
+<p>Một bước chỉ hỏng khi cả hai lần đều sai: 0,10 × 0,10 = 0,01. Vậy mỗi bước đúng 0,99, và 10 bước đúng 0,99¹⁰ ≈ 0,90, so với 0,35 khi không thử lại. Giả định “kiểm được mọi lỗi” rất mạnh. Thực tế, khâu kiểm như chạy kiểm thử hay so với dữ liệu gốc cũng có lúc lọt lỗi.</p>
+</details>
+<h3 id="muc-bai-t21-e3-dem-token"><span id="t21-e3" class="heading-code" aria-hidden="true"></span>Bài T21-E3 · Đếm token</h3>
+<p>Kiểm con số 42.500 token: vòng thứ k, với k từ 0 đến 9, gửi 2.000 + 500k token. Nếu cắt lịch sử, chỉ giữ 2.000 token đầu và kết quả của hai vòng gần nhất, tổng còn bao nhiêu?</p>
+<details>
+<summary>Lời giải T21-E3</summary>
+<p>Tổng = 10 × 2.000 + 500 × (0 + 1 + … + 9) = 20.000 + 500 × 45 = 42.500. Khi chỉ giữ tối đa hai kết quả: vòng 0 gửi 2.000, vòng 1 gửi 2.500, từ vòng 2 đến vòng 9 mỗi vòng gửi 3.000. Tổng = 2.000 + 2.500 + 8 × 3.000 = 28.500 token, bớt khoảng một phần ba. Đổi lại, agent có thể quên một kết quả cũ mà nó cần.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="20-rag-tra-cuu.html">Đọc trước · T20 · RAG: cho mô hình tra cứu trước khi trả lời</a><a href="22-an-toan-agent.html">Đọc tiếp · T22 · An toàn khi agent hành động: chèn lệnh và quyền tối thiểu</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

@@ -65,6 +65,92 @@
       "title": "T11 · Capstone: evaluating a model that detects faulty invoices",
       "group": "Part IV · Using AI Responsibly",
       "answers": 3
+    },
+    {
+      "id": "12-no-ron-nhan-tao",
+      "title": "T12 · Artificial neurons, activation functions and XOR",
+      "group": "Part V · Neural Networks and Transformers",
+      "answers": 3
+    },
+    {
+      "id": "13-lan-truyen-nguoc",
+      "title": "T13 · Backpropagation: the chain rule on a tiny network",
+      "group": "Part V · Neural Networks and Transformers",
+      "answers": 3
+    },
+    {
+      "id": "14-tach-tu-bpe",
+      "title": "T14 · Tokenization with BPE: models read tokens",
+      "group": "Part V · Neural Networks and Transformers",
+      "answers": 3
+    },
+    {
+      "id": "15-co-che-attention",
+      "title": "T15 · Attention: queries, keys and values",
+      "group": "Part V · Neural Networks and Transformers",
+      "answers": 3
+    },
+    {
+      "id": "16-transformer-va-ngu-canh",
+      "title": "T16 · Transformers, parameter counts and the context window",
+      "group": "Part V · Neural Networks and Transformers",
+      "answers": 3
+    },
+    {
+      "id": "17-luat-co-gian",
+      "title": "T17 · Pretraining and scaling laws",
+      "group": "Part VI · Large Language Models",
+      "answers": 3
+    },
+    {
+      "id": "18-tu-mo-hinh-nen-den-tro-ly",
+      "title": "T18 · From base model to assistant: RLHF and reward models",
+      "group": "Part VI · Large Language Models",
+      "answers": 3
+    },
+    {
+      "id": "19-ao-giac-va-hieu-chuan",
+      "title": "T19 · Hallucination and calibration: when to say “not sure”",
+      "group": "Part VI · Large Language Models",
+      "answers": 3
+    },
+    {
+      "id": "20-rag-tra-cuu",
+      "title": "T20 · RAG: letting the model look things up first",
+      "group": "Part VII · Agents and AI Systems",
+      "answers": 3
+    },
+    {
+      "id": "21-agent-va-cong-cu",
+      "title": "T21 · Agents and tool calls: compounding errors and tokens",
+      "group": "Part VII · Agents and AI Systems",
+      "answers": 3
+    },
+    {
+      "id": "22-an-toan-agent",
+      "title": "T22 · Agent safety: prompt injection and least privilege",
+      "group": "Part VII · Agents and AI Systems",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-bot-ho-tro",
+      "title": "T23 · Capstone: evaluating a customer support bot",
+      "group": "Part VII · Agents and AI Systems",
+      "answers": 3
     }
+  ],
+  "assets": [
+    "hinh/t12-ham-kich-hoat.svg",
+    "hinh/t13-lan-truyen-nguoc.svg",
+    "hinh/t15-attention.svg",
+    "hinh/t16-chi-phi-ngu-canh.svg",
+    "hinh/t17-luat-co-gian.svg",
+    "hinh/t18-bradley-terry.svg",
+    "hinh/t19-bieu-do-tin-cay.svg",
+    "hinh/t20-recall-at-k.svg",
+    "hinh/t21-chuoi-buoc.svg",
+    "hinh/t21-vong-lap-agent.svg",
+    "hinh/t22-chen-lenh.svg",
+    "hinh/t23-pheu-chat-luong.svg"
   ]
 }

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Xác suất hoàn thành cả chuỗi bước khi mỗi bước thành công với xác suất p</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Lỗi nhỏ ở mỗi bước cộng dồn qua chuỗi dài</text>
+<line x1="72.0" y1="336.0" x2="610.0" y2="336.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="340.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0%</text>
+<line x1="72.0" y1="273.0" x2="610.0" y2="273.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="277.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">25%</text>
+<line x1="72.0" y1="210.0" x2="610.0" y2="210.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="214.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">50%</text>
+<line x1="72.0" y1="147.0" x2="610.0" y2="147.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="151.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">75%</text>
+<line x1="72.0" y1="84.0" x2="610.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">100%</text>
+<line x1="72.0" y1="336.0" x2="72.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">0</text>
+<line x1="206.5" y1="336.0" x2="206.5" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="206.5" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">5</text>
+<line x1="341.0" y1="336.0" x2="341.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="341.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10</text>
+<line x1="475.5" y1="336.0" x2="475.5" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="475.5" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">15</text>
+<line x1="610.0" y1="336.0" x2="610.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="610.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">20</text>
+<line x1="72.0" y1="336.0" x2="610.0" y2="336.0" stroke="#524e63" stroke-width="1"/>
+<text x="341.0" y="380.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">số bước n</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">P(cả chuỗi đúng) = pⁿ</text>
+<path d="M72.0,84.0 L98.9,86.5 L125.8,89.0 L152.7,91.5 L179.6,93.9 L206.5,96.4 L233.4,98.7 L260.3,101.1 L287.2,103.5 L314.1,105.8 L341.0,108.1 L367.9,110.4 L394.8,112.6 L421.7,114.9 L448.6,117.1 L475.5,119.3 L502.4,121.4 L529.3,123.6 L556.2,125.7 L583.1,127.8 L610.0,129.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="341.0" cy="108.1" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="349.0" y="99.1" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">90%</text>
+<text x="620.0" y="133.9" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">p = 0,99</text>
+<path d="M72.0,84.0 L98.9,96.6 L125.8,108.6 L152.7,119.9 L179.6,130.7 L206.5,141.0 L233.4,150.8 L260.3,160.0 L287.2,168.8 L314.1,177.2 L341.0,185.1 L367.9,192.7 L394.8,199.8 L421.7,206.6 L448.6,213.1 L475.5,219.3 L502.4,225.1 L529.3,230.6 L556.2,235.9 L583.1,240.9 L610.0,245.7" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="341.0" cy="185.1" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="349.0" y="176.1" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">60%</text>
+<text x="620.0" y="249.7" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">p = 0,95</text>
+<path d="M72.0,84.0 L98.9,109.2 L125.8,131.9 L152.7,152.3 L179.6,170.7 L206.5,187.2 L233.4,202.1 L260.3,215.5 L287.2,227.5 L314.1,238.4 L341.0,248.1 L367.9,256.9 L394.8,264.8 L421.7,271.9 L448.6,278.4 L475.5,284.1 L502.4,289.3 L529.3,294.0 L556.2,298.2 L583.1,302.0 L610.0,305.4" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="341.0" cy="248.1" r="4.5" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<text x="349.0" y="239.1" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">35%</text>
+<text x="620.0" y="309.4" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">p = 0,90</text>
+</svg>

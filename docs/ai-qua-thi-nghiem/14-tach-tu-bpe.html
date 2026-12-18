@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T14 · Tách từ bằng BPE: mô hình đọc token · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T14 · Tách từ bằng BPE: mô hình đọc token · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/14-tach-tu-bpe.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-ghep-cap-hay-gap-nhat">Ghép cặp hay gặp nhất</a></li><li class="h2"><a href="#muc-token-quyet-dinh-gia-va-gioi-han">Token quyết định giá và giới hạn</a></li><li class="h3"><a href="#t14-e1">Bài T14-E1 · Bước ghép thứ tư</a></li><li class="h3"><a href="#t14-e2">Bài T14-E2 · Cùng nội dung, khác ngôn ngữ</a></li><li class="h3"><a href="#t14-e3">Bài T14-E3 · Đếm chữ cái</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần V · Mạng nơ-ron và transformer</p><h1>T14 · Tách từ bằng BPE: mô hình đọc token</h1></header>
+        <p>ChatGPT và Claude không đọc từng chữ cái, cũng không đọc từng từ. Chúng đọc token: những mẩu văn bản được chọn sao cho chữ hay gặp gói gọn trong ít token. Giá dùng mô hình, độ dài ngữ cảnh và cả vài lỗi lạ đều tính theo token. Bài này chạy tay thuật toán BPE trên một kho chữ nhỏ, rồi tính hậu quả về chi phí. <a href="https://en.wikipedia.org/wiki/Byte_pair_encoding">Byte pair encoding, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-ghep-cap-hay-gap-nhat">Ghép cặp hay gặp nhất</h2>
+<p>BPE bắt đầu với mỗi ký tự là một token. Ở mỗi bước, nó đếm mọi cặp token đứng cạnh nhau, ghép cặp gặp nhiều nhất thành một token mới, rồi lặp lại. Sennrich và cộng sự đưa cách này vào dịch máy năm 2016 để xử lý từ hiếm. <a href="https://arxiv.org/abs/1508.07909">Bài báo của Sennrich và cộng sự</a></p>
+<p>Kho chữ có bốn từ: “nhanh” 5 lần, “nhà” 4 lần, “anh” 6 lần, “tranh” 3 lần. Ban đầu kho có 5 × 5 + 3 × 4 + 3 × 6 + 5 × 3 = 70 token. Cặp “n h” xuất hiện 10 lần trong “nhanh”, 4 lần trong “nhà”, 6 lần trong “anh” và 3 lần trong “tranh”, tổng 23 lần, nhiều nhất. Ghép thành “nh”, kho còn 47 token. Đếm lại, cặp “a nh” gặp 5 + 6 + 3 = 14 lần. Ghép thành “anh”, còn 33 token. Tiếp theo, “nh anh” gặp 5 lần và được ghép thành “nhanh”, còn 28 token. Sau ba bước, “nhanh” và “anh” mỗi từ chỉ còn một token, còn “tranh” là ba token “t”, “r”, “anh”.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Bước</th>
+<th>Cặp được ghép</th>
+<th>Số lần gặp</th>
+<th>Tổng số token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>(ký tự)</td>
+<td></td>
+<td>70</td>
+</tr>
+<tr>
+<td>1</td>
+<td>n + h → nh</td>
+<td>23</td>
+<td>47</td>
+</tr>
+<tr>
+<td>2</td>
+<td>a + nh → anh</td>
+<td>14</td>
+<td>33</td>
+</tr>
+<tr>
+<td>3</td>
+<td>nh + anh → nhanh</td>
+<td>5</td>
+<td>28</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="muc-token-quyet-dinh-gia-va-gioi-han">Token quyết định giá và giới hạn</h2>
+<p>Bộ tách từ thật học hàng chục nghìn đến vài trăm nghìn lần ghép từ một kho văn bản khổng lồ. Chữ hay gặp trong kho đó thành token ngắn gọn, còn chữ ít gặp bị chẻ nhỏ. Nếu kho chủ yếu là tiếng Anh, cùng một nội dung viết bằng ngôn ngữ khác thường tốn nhiều token hơn. Một nghiên cứu năm 2023 đo được chênh lệch độ dài lên tới 15 lần giữa một số cặp ngôn ngữ. Người dùng các ngôn ngữ ấy trả nhiều tiền hơn và nhét được ít nội dung hơn vào cùng một cửa sổ ngữ cảnh. <a href="https://arxiv.org/abs/2305.15425">Bài báo của Petrov và cộng sự</a></p>
+<p>Token cũng giải thích vài lỗi lạ. Mô hình thấy “nhanh” như một khối, không thấy năm chữ cái bên trong. Vì vậy câu hỏi “từ này có mấy chữ h?” khó với nó hơn hẳn so với người. Phép tính trên số dài cũng khó, vì một số có thể bị chẻ thành những mẩu không khớp với hàng đơn vị, hàng chục, hàng trăm.</p>
+<h3 id="muc-bai-t14-e1-buoc-ghep-thu-tu"><span id="t14-e1" class="heading-code" aria-hidden="true"></span>Bài T14-E1 · Bước ghép thứ tư</h3>
+<p>Sau ba bước, các cặp còn lại là “nh à” (4 lần), “t r” (3 lần) và “r anh” (3 lần). Thực hiện bước thứ tư. Tổng số token còn bao nhiêu?</p>
+<details>
+<summary>Lời giải T14-E1</summary>
+<p>Ghép cặp nhiều nhất là “nh à” thành “nhà”. Mỗi lần xuất hiện bớt một token, nên kho còn 28 − 4 = 24 token. Lúc này “nhanh”, “nhà” và “anh” đều là một token, chỉ “tranh” còn ba.</p>
+</details>
+<h3 id="muc-bai-t14-e2-cung-noi-dung-khac-ngon-ngu"><span id="t14-e2" class="heading-code" aria-hidden="true"></span>Bài T14-E2 · Cùng nội dung, khác ngôn ngữ</h3>
+<p>Một tài liệu dài 3.000 từ. Giả định bộ tách từ cần 1,3 token mỗi từ với bản tiếng Anh và 2,0 token mỗi từ với bản dịch. Giá đầu vào giả định là 3 đô la cho một triệu token. Mỗi ngày gửi tài liệu này 1.000 lần. Tính chi phí mỗi ngày của hai bản.</p>
+<details>
+<summary>Lời giải T14-E2</summary>
+<p>Bản tiếng Anh: 3.000 × 1,3 = 3.900 token mỗi lần, 3,9 triệu token mỗi ngày, tức 11,7 đô la. Bản dịch: 6.000 token mỗi lần, 6 triệu token mỗi ngày, tức 18 đô la, đắt hơn khoảng 54%. Cùng một cửa sổ ngữ cảnh cũng chứa được ít trang của bản dịch hơn. Các hệ số 1,3 và 2,0 là giả định. Muốn biết số thật, hãy đếm bằng chính bộ tách từ của mô hình mình dùng.</p>
+</details>
+<h3 id="muc-bai-t14-e3-dem-chu-cai"><span id="t14-e3" class="heading-code" aria-hidden="true"></span>Bài T14-E3 · Đếm chữ cái</h3>
+<p>Một người hỏi chatbot: “Từ ‘nhanh’ có mấy chữ n?” và nhận câu trả lời sai. Dùng ý của bài để giải thích. Gợi ý cách hỏi để dễ được trả lời đúng hơn.</p>
+<details>
+<summary>Lời giải T14-E3</summary>
+<p>Nếu “nhanh” là một token, mô hình chỉ thấy một mã số cho cả từ, không thấy các chữ n, h, a, n, h. Nó phải nhớ cách đánh vần từ dữ liệu huấn luyện thay vì đếm. Cách đỡ hơn là yêu cầu mô hình viết từng chữ cái cách nhau bằng dấu cách rồi mới đếm. Khi đó mỗi chữ thành một token riêng. Nếu mô hình có công cụ chạy mã thì tốt nhất là cho nó đếm bằng mã, xem T21.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="13-lan-truyen-nguoc.html">Đọc trước · T13 · Lan truyền ngược: quy tắc dây chuyền trên một mạng nhỏ</a><a href="15-co-che-attention.html">Đọc tiếp · T15 · Cơ chế attention: query, key và value</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T16 · Transformers, parameter counts and the context window · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T16 · Transformers, parameter counts and the context window · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/16-transformer-va-ngu-canh.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-counting-parameters">Counting parameters</a></li><li class="h2"><a href="#muc-what-a-long-context-costs">What a long context costs</a></li><li class="h3"><a href="#t16-e1">Exercise T16-E1 · A wider model</a></li><li class="h3"><a href="#t16-e2">Exercise T16-E2 · From 4k to 32k</a></li><li class="h3"><a href="#t16-e3">Exercise T16-E3 · “It remembers the whole conversation”</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part V · Neural Networks and Transformers</p><h1>T16 · Transformers, parameter counts and the context window</h1></header>
+        <p>A transformer stacks many identical blocks. Each block has an attention layer as in T15 and a two-layer neural network as in T12, along with skip connections. This chapter counts the parameters of a model the size of the small GPT-2, then works out the cost as the context window grows. This is why a very long conversation makes a chatbot slower and more expensive. <a href="https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)">Transformer, English Wikipedia</a></p>
+<h2 id="muc-counting-parameters">Counting parameters</h2>
+<p>Let d be the number of dimensions of the hidden vector. The attention layer has four d × d matrices for the query, key, value and output, that is, 4d² parameters. The two-layer network after it usually expands to 4d dimensions and then shrinks back to d, that is, 2 × d × 4d = 8d² parameters. Each block has about 12d² parameters, not counting small terms such as biases.</p>
+<p>A model has d = 768, 12 blocks, a vocabulary of 50,257 tokens and a context of 1,024 tokens. The blocks have 12 × 12 × 768² ≈ 84.9 million parameters. The token embedding table has 50,257 × 768 ≈ 38.6 million. The position embedding table has 1,024 × 768 ≈ 0.8 million. The total is about 124 million parameters. This is exactly the configuration and the figure usually given for the small version of GPT-2, released in 2019. Today's large language models have from billions to hundreds of billions of parameters, following the same formula. <a href="https://en.wikipedia.org/wiki/GPT-2">GPT-2, English Wikipedia</a></p>
+<h2 id="muc-what-a-long-context-costs">What a long context costs</h2>
+<p>The context window is the maximum number of tokens the model can see at once, including the system prompt, the conversation history, pasted documents and the answer being written. Outside the window, the model sees nothing. Each attention layer compares every pair of tokens, so the number of comparisons grows with the square of the length n. A context twice as long makes the attention part cost four times as much.</p>
+<p>When generating each token, the model stores the keys and values of the earlier tokens so it does not have to compute them again. This is called the KV cache. This memory grows linearly with n: 2 × number of layers × d × n numbers. For the model above, with n = 1,024 and 2 bytes per number, the KV cache needs 2 × 12 × 768 × 1,024 × 2 ≈ 37.7 MB for one conversation. Larger models and longer contexts multiply this figure many times over. That is why providers charge by the token and set limits on context length.</p>
+<p><img src="hinh/t16-chi-phi-ngu-canh.svg" alt="Chart of two lines on a log scale. As the context grows from 1k to 32k tokens, the number of attention scores grows 1,024 times while the KV cache memory grows 32 times." /></p>
+<h3 id="muc-exercise-t16-e1-a-wider-model"><span id="t16-e1" class="heading-code" aria-hidden="true"></span>Exercise T16-E1 · A wider model</h3>
+<p>A model has d = 1,024, 24 blocks and the same vocabulary of 50,257 tokens. Estimate the number of parameters in the blocks and in the token embedding table.</p>
+<details>
+<summary>Solution T16-E1</summary>
+<p>The blocks: 12 × 24 × 1,024² ≈ 302 million. The token embedding table: 50,257 × 1,024 ≈ 51.5 million. The total is about 350 million, not counting the position table. This figure is close to the medium version of GPT-2, usually given as 355 million parameters. Making d 1.33 times larger and doubling the number of blocks makes the blocks about 1.33² × 2 ≈ 3.6 times larger.</p>
+</details>
+<h3 id="muc-exercise-t16-e2-from-4k-to-32k"><span id="t16-e2" class="heading-code" aria-hidden="true"></span>Exercise T16-E2 · From 4k to 32k</h3>
+<p>A model's context is extended from 4,096 to 32,768 tokens. By how many times do the attention part and the KV cache grow for a request that uses the whole window?</p>
+<details>
+<summary>Solution T16-E2</summary>
+<p>The length grows 8 times. The attention part grows 8² = 64 times. The KV cache grows 8 times. The other parts of the model, such as the two-layer network, grow linearly, also 8 times. So with a very long context, attention takes most of the cost, and many techniques have been proposed to reduce it.</p>
+</details>
+<h3 id="muc-exercise-t16-e3-it-remembers-the-whole-conversation"><span id="t16-e3" class="heading-code" aria-hidden="true"></span>Exercise T16-E3 · “It remembers the whole conversation”</h3>
+<p>Someone says: “The chatbot remembers everything I have ever told it.” How true is this?</p>
+<details>
+<summary>Solution T16-E3</summary>
+<p>In a conversation, the model only “remembers” what is still inside the context window. When the limit is exceeded, the old part has to be cut or summarized. The model itself does not learn anything new from the conversation, because its weights do not change during use. Some products add a memory feature, but that is software that stores notes and inserts them back into the context. A more accurate sentence: “The chatbot can see what is still in the context, plus whatever the product stores and inserts.”</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="15-co-che-attention.html">Previous · T15 · Attention: queries, keys and values</a><a href="17-luat-co-gian.html">Next · T17 · Pretraining and scaling laws</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

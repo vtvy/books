@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Attention cost grows with the square of context length, KV cache memory grows linearly</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Twice the context, four times the attention</text>
+<line x1="72.0" y1="336.0" x2="520.0" y2="336.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="340.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1×</text>
+<line x1="72.0" y1="285.6" x2="520.0" y2="285.6" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="289.6" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">4×</text>
+<line x1="72.0" y1="235.2" x2="520.0" y2="235.2" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="239.2" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">16×</text>
+<line x1="72.0" y1="184.8" x2="520.0" y2="184.8" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="188.8" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">64×</text>
+<line x1="72.0" y1="134.4" x2="520.0" y2="134.4" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="138.4" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">256×</text>
+<line x1="72.0" y1="84.0" x2="520.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1,024×</text>
+<line x1="72.0" y1="336.0" x2="72.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">1k</text>
+<line x1="161.6" y1="336.0" x2="161.6" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="161.6" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">2k</text>
+<line x1="251.2" y1="336.0" x2="251.2" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="251.2" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">4k</text>
+<line x1="340.8" y1="336.0" x2="340.8" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="340.8" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">8k</text>
+<line x1="430.4" y1="336.0" x2="430.4" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="430.4" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">16k</text>
+<line x1="520.0" y1="336.0" x2="520.0" y2="341.0" stroke="#524e63" stroke-width="1"/>
+<text x="520.0" y="356.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">32k</text>
+<line x1="72.0" y1="336.0" x2="520.0" y2="336.0" stroke="#524e63" stroke-width="1"/>
+<text x="296.0" y="380.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">context length (tokens), log scale</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">times the cost at 1k (log scale)</text>
+<path d="M72.0,336.0 L161.6,285.6 L251.2,235.2 L340.8,184.8 L430.4,134.4 L520.0,84.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="336.0" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="161.6" cy="285.6" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="251.2" cy="235.2" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="340.8" cy="184.8" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="430.4" cy="134.4" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="520.0" cy="84.0" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="530.0" y="88.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">attention scores ∝ n²</text>
+<text x="512.0" y="72.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1,024×</text>
+<path d="M72.0,336.0 L161.6,310.8 L251.2,285.6 L340.8,260.4 L430.4,235.2 L520.0,210.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="336.0" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="161.6" cy="310.8" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="251.2" cy="285.6" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="340.8" cy="260.4" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="430.4" cy="235.2" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="520.0" cy="210.0" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="530.0" y="214.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">KV cache memory ∝ n</text>
+<text x="512.0" y="198.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">32×</text>
+</svg>

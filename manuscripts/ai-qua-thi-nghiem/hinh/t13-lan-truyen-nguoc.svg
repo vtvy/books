@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Lan truyền xuôi và lan truyền ngược trên một mạng nhỏ</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="860" height="330" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Một bước xuôi, một bước ngược</text>
+<text x="24.0" y="70.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Lan truyền xuôi (xanh): tính giá trị từ trái sang phải</text>
+<rect x="24.0" y="96.0" width="140.0" height="84.0" rx="6" fill="#f6f2ee" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="94.0" y="120.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">x</text>
+<text x="94.0" y="146.0" font-size="16" fill="#24233a" text-anchor="middle" font-weight="650">= 2</text>
+<rect x="198.0" y="96.0" width="140.0" height="84.0" rx="6" fill="#f6f2ee" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="268.0" y="120.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">z = w₁x</text>
+<text x="268.0" y="146.0" font-size="16" fill="#24233a" text-anchor="middle" font-weight="650">= 1</text>
+<text x="268.0" y="168.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">w₁ = 0,5</text>
+<text x="268.0" y="236.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">∂L/∂z = −0,75</text>
+<text x="268.0" y="260.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">∂L/∂w₁ = −1,5</text>
+<rect x="372.0" y="96.0" width="140.0" height="84.0" rx="6" fill="#f6f2ee" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="442.0" y="120.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">h = ReLU(z)</text>
+<text x="442.0" y="146.0" font-size="16" fill="#24233a" text-anchor="middle" font-weight="650">= 1</text>
+<text x="442.0" y="236.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">∂L/∂h = −0,75</text>
+<rect x="546.0" y="96.0" width="140.0" height="84.0" rx="6" fill="#f6f2ee" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="616.0" y="120.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">ŷ = w₂h</text>
+<text x="616.0" y="146.0" font-size="16" fill="#24233a" text-anchor="middle" font-weight="650">= 1,5</text>
+<text x="616.0" y="168.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">w₂ = 1,5</text>
+<text x="616.0" y="236.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">∂L/∂ŷ = −0,5</text>
+<text x="616.0" y="260.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="650">∂L/∂w₂ = −0,5</text>
+<rect x="720.0" y="96.0" width="140.0" height="84.0" rx="6" fill="#f6f2ee" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="790.0" y="120.0" font-size="13" fill="#24233a" text-anchor="middle" font-weight="400">L = (ŷ − y)²/2</text>
+<text x="790.0" y="146.0" font-size="16" fill="#24233a" text-anchor="middle" font-weight="650">= 0,125</text>
+<text x="790.0" y="168.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">y = 2</text>
+<line x1="167.0" y1="124.0" x2="195.0" y2="124.0" stroke="#257de0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<line x1="195.0" y1="154.0" x2="167.0" y2="154.0" stroke="#f47230" stroke-width="2" marker-end="url(#arrow-orange)"/>
+<line x1="341.0" y1="124.0" x2="369.0" y2="124.0" stroke="#257de0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<line x1="369.0" y1="154.0" x2="341.0" y2="154.0" stroke="#f47230" stroke-width="2" marker-end="url(#arrow-orange)"/>
+<line x1="515.0" y1="124.0" x2="543.0" y2="124.0" stroke="#257de0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<line x1="543.0" y1="154.0" x2="515.0" y2="154.0" stroke="#f47230" stroke-width="2" marker-end="url(#arrow-orange)"/>
+<line x1="689.0" y1="124.0" x2="717.0" y2="124.0" stroke="#257de0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<line x1="717.0" y1="154.0" x2="689.0" y2="154.0" stroke="#f47230" stroke-width="2" marker-end="url(#arrow-orange)"/>
+<text x="24.0" y="302.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Lan truyền ngược (cam): nhân các đạo hàm từ phải sang trái, theo quy tắc dây chuyền</text>
+<text x="24.0" y="324.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400">Dòng đậm là gradient của hai trọng số, dùng để cập nhật chúng.</text>
+</svg>

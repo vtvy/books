@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T12 · Artificial neurons, activation functions and XOR · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T12 · Artificial neurons, activation functions and XOR · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/12-no-ron-nhan-tao.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-weighted-sum-and-activation-function">Weighted sum and activation function</a></li><li class="h2"><a href="#muc-the-xor-problem-and-a-two-layer-network">The XOR problem and a two-layer network</a></li><li class="h3"><a href="#t12-e1">Exercise T12-E1 · The OR gate</a></li><li class="h3"><a href="#t12-e2">Exercise T12-E2 · Sigmoid and ReLU neurons</a></li><li class="h3"><a href="#t12-e3">Exercise T12-E3 · Checking the XOR network</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part V · Neural Networks and Transformers</p><h1>T12 · Artificial neurons, activation functions and XOR</h1></header>
+        <p>This part goes from the small models of the earlier chapters to how ChatGPT, Claude and agents are built. The first building block is an artificial neuron: multiply each input by a weight, add them up, add a bias, then pass the result through an activation function. This chapter works out a few neurons by hand, shows that one neuron cannot solve the XOR problem, and joins two layers to solve it. <a href="https://en.wikipedia.org/wiki/Perceptron">Perceptron, English Wikipedia</a></p>
+<h2 id="muc-weighted-sum-and-activation-function">Weighted sum and activation function</h2>
+<p>A neuron with two inputs computes z = w₁x₁ + w₂x₂ + b, then returns f(z). With the step function, f(z) = 1 if z ≥ 0, and 0 otherwise. Set w₁ = w₂ = 1 and b = −1.5, and you get an AND gate. For (0, 0), z = −1.5, so the output is 0. For (0, 1) or (1, 0), z = −0.5, so the output is 0. Only (1, 1) gives z = 0.5 and an output of 1.</p>
+<p>The step function jumps suddenly, so you cannot take its derivative to learn by gradient descent as in T02. Modern networks use smoother functions. The sigmoid function σ(z) = 1 / (1 + e^(−z)) gives values from 0 to 1, with σ(0) = 0.5 and σ(2) ≈ 0.881. The function ReLU(z) = max(0, z) keeps positive numbers as they are and turns negative numbers into 0. ReLU is very cheap to compute and is a popular choice in deep networks. <a href="https://en.wikipedia.org/wiki/Activation_function">Activation function, English Wikipedia</a></p>
+<p><img src="hinh/t12-ham-kich-hoat.svg" alt="Graph of three activation functions for z from −3 to 3. The step function jumps from 0 to 1 at z = 0. Sigmoid rises smoothly through 0.5 at z = 0. ReLU is 0 when z is negative, then rises in a straight line." /></p>
+<h2 id="muc-the-xor-problem-and-a-two-layer-network">The XOR problem and a two-layer network</h2>
+<p>XOR gives 1 when exactly one of the two inputs is 1: (0, 1) and (1, 0) give 1, while (0, 0) and (1, 1) give 0. A step neuron divides the plane with a straight line w₁x₁ + w₂x₂ + b = 0. No straight line can separate the two points (0, 1), (1, 0) from the two points (0, 0), (1, 1), because the segments joining each pair cross at the very center of the square. In 1969, Minsky and Papert used this limit to show a weakness of the single-layer perceptron.</p>
+<p>Adding a hidden layer solves it. Neuron h₁ is an OR gate, with weights 1, 1 and bias −0.5. Neuron h₂ is the AND gate above. The output neuron computes h₁ − h₂ − 0.5, then passes it through the step function. For (0, 0): h₁ = 0, h₂ = 0, z = −0.5, output 0. For (0, 1): h₁ = 1, h₂ = 0, z = 0.5, output 1. For (1, 1): h₁ = 1, h₂ = 1, z = −0.5, output 0. The hidden layer moves the problem into a new coordinate system (h₁, h₂), where one straight line is enough to separate the points. Deep networks repeat this idea over many layers.</p>
+<h3 id="muc-exercise-t12-e1-the-or-gate"><span id="t12-e1" class="heading-code" aria-hidden="true"></span>Exercise T12-E1 · The OR gate</h3>
+<p>Check the truth table of neuron h₁, with weights 1, 1 and bias −0.5, for all four inputs.</p>
+<details>
+<summary>Solution T12-E1</summary>
+<p>(0, 0): z = −0.5, output 0. (0, 1) and (1, 0): z = 0.5, output 1. (1, 1): z = 1.5, output 1. It is indeed an OR gate: the output is 1 when at least one input is 1.</p>
+</details>
+<h3 id="muc-exercise-t12-e2-sigmoid-and-relu-neurons"><span id="t12-e2" class="heading-code" aria-hidden="true"></span>Exercise T12-E2 · Sigmoid and ReLU neurons</h3>
+<p>A neuron has x = (2, 1), w = (0.5, −1) and b = 0.5. Calculate z, then the output if it uses sigmoid and if it uses ReLU.</p>
+<details>
+<summary>Solution T12-E2</summary>
+<p>z = 0.5 × 2 + (−1) × 1 + 0.5 = 0.5. Sigmoid gives σ(0.5) = 1 / (1 + e^(−0.5)) ≈ 1 / 1.607 ≈ 0.622. ReLU gives max(0, 0.5) = 0.5. If b is changed to −1, then z = −1, sigmoid gives about 0.269 and ReLU gives 0.</p>
+</details>
+<h3 id="muc-exercise-t12-e3-checking-the-xor-network"><span id="t12-e3" class="heading-code" aria-hidden="true"></span>Exercise T12-E3 · Checking the XOR network</h3>
+<p>Calculate the output of the two-layer network above for the input (1, 0). Why can we not just use one neuron with the sigmoid function instead of the step function?</p>
+<details>
+<summary>Solution T12-E3</summary>
+<p>h₁ = OR(1, 0) = 1, h₂ = AND(1, 0) = 0, z = 1 − 0 − 0.5 = 0.5, output 1. This is correct for XOR. Sigmoid only softens the jump, and the boundary σ(z) = 0.5 is still the straight line z = 0. So one sigmoid neuron still cannot separate XOR. You need a hidden layer, that is, one more change of coordinates.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="11-lab-danh-gia-mo-hinh.html">Previous · T11 · Capstone: evaluating a model that detects faulty invoices</a><a href="13-lan-truyen-nguoc.html">Next · T13 · Backpropagation: the chain rule on a tiny network</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

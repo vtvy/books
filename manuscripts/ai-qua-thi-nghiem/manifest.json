@@ -65,6 +65,92 @@
       "title": "T11 · Bài tổng hợp: đánh giá mô hình phát hiện hóa đơn lỗi",
       "group": "Phần IV · Dùng AI có trách nhiệm",
       "answers": 3
+    },
+    {
+      "id": "12-no-ron-nhan-tao",
+      "title": "T12 · Nơ-ron nhân tạo, hàm kích hoạt và bài XOR",
+      "group": "Phần V · Mạng nơ-ron và transformer",
+      "answers": 3
+    },
+    {
+      "id": "13-lan-truyen-nguoc",
+      "title": "T13 · Lan truyền ngược: quy tắc dây chuyền trên một mạng nhỏ",
+      "group": "Phần V · Mạng nơ-ron và transformer",
+      "answers": 3
+    },
+    {
+      "id": "14-tach-tu-bpe",
+      "title": "T14 · Tách từ bằng BPE: mô hình đọc token",
+      "group": "Phần V · Mạng nơ-ron và transformer",
+      "answers": 3
+    },
+    {
+      "id": "15-co-che-attention",
+      "title": "T15 · Cơ chế attention: query, key và value",
+      "group": "Phần V · Mạng nơ-ron và transformer",
+      "answers": 3
+    },
+    {
+      "id": "16-transformer-va-ngu-canh",
+      "title": "T16 · Transformer, số tham số và cửa sổ ngữ cảnh",
+      "group": "Phần V · Mạng nơ-ron và transformer",
+      "answers": 3
+    },
+    {
+      "id": "17-luat-co-gian",
+      "title": "T17 · Tiền huấn luyện và luật co giãn",
+      "group": "Phần VI · Mô hình ngôn ngữ lớn",
+      "answers": 3
+    },
+    {
+      "id": "18-tu-mo-hinh-nen-den-tro-ly",
+      "title": "T18 · Từ mô hình nền đến trợ lý: RLHF và mô hình điểm thưởng",
+      "group": "Phần VI · Mô hình ngôn ngữ lớn",
+      "answers": 3
+    },
+    {
+      "id": "19-ao-giac-va-hieu-chuan",
+      "title": "T19 · Ảo giác và hiệu chuẩn: khi nào nên nói “không chắc”",
+      "group": "Phần VI · Mô hình ngôn ngữ lớn",
+      "answers": 3
+    },
+    {
+      "id": "20-rag-tra-cuu",
+      "title": "T20 · RAG: cho mô hình tra cứu trước khi trả lời",
+      "group": "Phần VII · Agent và hệ thống AI",
+      "answers": 3
+    },
+    {
+      "id": "21-agent-va-cong-cu",
+      "title": "T21 · Agent và gọi công cụ: lỗi cộng dồn, token cộng dồn",
+      "group": "Phần VII · Agent và hệ thống AI",
+      "answers": 3
+    },
+    {
+      "id": "22-an-toan-agent",
+      "title": "T22 · An toàn khi agent hành động: chèn lệnh và quyền tối thiểu",
+      "group": "Phần VII · Agent và hệ thống AI",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-bot-ho-tro",
+      "title": "T23 · Bài tổng hợp: đánh giá một bot hỗ trợ khách hàng",
+      "group": "Phần VII · Agent và hệ thống AI",
+      "answers": 3
     }
+  ],
+  "assets": [
+    "hinh/t12-ham-kich-hoat.svg",
+    "hinh/t13-lan-truyen-nguoc.svg",
+    "hinh/t15-attention.svg",
+    "hinh/t16-chi-phi-ngu-canh.svg",
+    "hinh/t17-luat-co-gian.svg",
+    "hinh/t18-bradley-terry.svg",
+    "hinh/t19-bieu-do-tin-cay.svg",
+    "hinh/t20-recall-at-k.svg",
+    "hinh/t21-chuoi-buoc.svg",
+    "hinh/t21-vong-lap-agent.svg",
+    "hinh/t22-chen-lenh.svg",
+    "hinh/t23-pheu-chat-luong.svg"
   ]
 }

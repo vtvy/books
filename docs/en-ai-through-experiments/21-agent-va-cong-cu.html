@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T21 · Agents and tool calls: compounding errors and tokens · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T21 · Agents and tool calls: compounding errors and tokens · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/21-agent-va-cong-cu.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-the-tool-calling-loop">The tool-calling loop</a></li><li class="h2"><a href="#muc-compounding-errors-and-compounding-tokens">Compounding errors and compounding tokens</a></li><li class="h3"><a href="#t21-e1">Exercise T21-E1 · Twenty steps</a></li><li class="h3"><a href="#t21-e2">Exercise T21-E2 · Check and retry</a></li><li class="h3"><a href="#t21-e3">Exercise T21-E3 · Counting tokens</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part VII · Agents and AI Systems</p><h1>T21 · Agents and tool calls: compounding errors and tokens</h1></header>
+        <p>A chatbot only writes text. An agent does work: it searches the web, reads files, runs code, calls APIs to book appointments or look up orders, then uses the results to decide its next step. Coding assistants, research assistants and many customer support bots today are agents. This chapter describes the agent loop, then works out why a long chain of steps breaks more easily and costs more than we might think. <a href="https://en.wikipedia.org/wiki/AI_agent">AI agent, English Wikipedia</a></p>
+<h2 id="muc-the-tool-calling-loop">The tool-calling loop</h2>
+<p>The developer describes each tool by its name, what it does and its parameters, usually in JSON. For example, the tool look_up_order takes a parameter order_id, which is a string. When needed, the model does not run the tool itself, but writes out a call such as {&quot;name&quot;: &quot;look_up_order&quot;, &quot;arguments&quot;: {&quot;order_id&quot;: &quot;A123&quot;}}. The program around the model runs that call, gets the result and adds the result to the history. The model reads the whole history again, then calls another tool or answers. This interleaving of reasoning and acting was described by Yao et al. in 2022 under the name ReAct. <a href="https://arxiv.org/abs/2210.03629">ReAct paper</a></p>
+<p><img src="hinh/t21-vong-lap-agent.svg" alt="Diagram of the agent loop. A goal from the user goes into the model. The model sends a JSON call to the program that runs the tool. The result comes back into the model’s history. When it has enough information, the model answers." /></p>
+<p>Anthropic advises starting with the simplest approach possible. A single model call with retrieval is often enough. A fixed workflow of a few chained steps is often easier to check than an agent that decides every step itself. A free-running agent should be used only when the number of steps really cannot be predicted. <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents, Anthropic</a></p>
+<h2 id="muc-compounding-errors-and-compounding-tokens">Compounding errors and compounding tokens</h2>
+<p>If each step is right with probability p, independently of the others, then all n steps are right with probability pⁿ. With p = 0.95 and 10 steps, pⁿ ≈ 0.60. Each step sounds very good, but two runs in five fail somewhere. With p = 0.99, ten steps still succeed about 90% of the time. For an agent to do long tasks, each step must be very reliable, or the agent must be able to check results and try again.</p>
+<p><img src="hinh/t21-chuoi-buoc.svg" alt="Three pⁿ curves by number of steps from 0 to 20. At 10 steps, p = 0.99 keeps 90%, p = 0.95 keeps 60%, p = 0.90 keeps 35%." /></p>
+<p>Costs compound too. Each round, the whole history is sent again, so each round is longer than the one before. An agent that starts with 2,000 tokens and adds 500 tokens of results each round has sent 42,500 input tokens in total after 10 rounds, more than six times the figure 2,000 + 10 × 500 = 7,000 that comes easily to mind.</p>
+<h3 id="muc-exercise-t21-e1-twenty-steps"><span id="t21-e1" class="heading-code" aria-hidden="true"></span>Exercise T21-E1 · Twenty steps</h3>
+<p>An agent needs 20 steps. Calculate the probability of finishing without an error with p = 0.99, 0.95 and 0.90.</p>
+<details>
+<summary>Solution T21-E1</summary>
+<p>0.99²⁰ ≈ 0.82. 0.95²⁰ ≈ 0.36. 0.90²⁰ ≈ 0.12. Doubling the number of steps squares the probability of success. An agent that is right 90% of the time at each step almost certainly fails a 20-step task.</p>
+</details>
+<h3 id="muc-exercise-t21-e2-check-and-retry"><span id="t21-e2" class="heading-code" aria-hidden="true"></span>Exercise T21-E2 · Check and retry</h3>
+<p>Each step is right with probability 0.90. The agent can detect every error and retries exactly once, independently of the first attempt. What is the probability that each step is right? What is the probability that all 10 steps are right?</p>
+<details>
+<summary>Solution T21-E2</summary>
+<p>A step fails only when both attempts are wrong: 0.10 × 0.10 = 0.01. So each step is right with probability 0.99, and all 10 steps with 0.99¹⁰ ≈ 0.90, compared with 0.35 without retries. The assumption that it “detects every error” is very strong. In practice, checks such as running tests or comparing with the source data also let errors slip through sometimes.</p>
+</details>
+<h3 id="muc-exercise-t21-e3-counting-tokens"><span id="t21-e3" class="heading-code" aria-hidden="true"></span>Exercise T21-E3 · Counting tokens</h3>
+<p>Check the figure of 42,500 tokens: round k, for k from 0 to 9, sends 2,000 + 500k tokens. If the history is trimmed to keep only the first 2,000 tokens and the results of the two most recent rounds, what is the total?</p>
+<details>
+<summary>Solution T21-E3</summary>
+<p>Total = 10 × 2,000 + 500 × (0 + 1 + … + 9) = 20,000 + 500 × 45 = 42,500. When at most two results are kept: round 0 sends 2,000, round 1 sends 2,500, and rounds 2 to 9 each send 3,000. Total = 2,000 + 2,500 + 8 × 3,000 = 28,500 tokens, about a third less. In return, the agent may forget an old result that it needs.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="20-rag-tra-cuu.html">Previous · T20 · RAG: letting the model look things up first</a><a href="22-an-toan-agent.html">Next · T22 · Agent safety: prompt injection and least privilege</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>
