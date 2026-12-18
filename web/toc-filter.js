@@ -17,5 +17,5 @@ input.addEventListener("input", () => {
     }
     group.hidden = entries.every((entry) => entry.hidden);
   }
-  status.textContent = input.value.trim() ? `${matches} kết quả` : "";
+  status.textContent = input.value.trim() ? `${matches} ${filter.dataset.results || "kết quả"}` : "";
 });

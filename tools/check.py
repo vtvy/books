@@ -5,7 +5,7 @@ import re
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
-from build import BOOK, PUBLIC, ROOT, SOURCE, SLUG
+from build import BOOK, PUBLIC, ROOT, SLUG, SOURCE
 
 
 class Page(HTMLParser):
@@ -61,7 +61,7 @@ def check():
             if "answers" in chapter:
                 page = pages[directory / (chapter["id"] + ".html")]
                 assert page.closed_answers == chapter["answers"] > 0, (slug, chapter["id"])
-                exercise_links = [a for a in page.ids if re.fullmatch(r"[wekflm]\d{2}-e\d+", a)]
+                exercise_links = [a for a in page.ids if re.fullmatch(r"[a-z]\d{2}-e\d+", a)]
                 assert len(exercise_links) == chapter["answers"], (slug, chapter["id"])
 
     for path, page in pages.items():

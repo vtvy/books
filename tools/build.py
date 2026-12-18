@@ -10,7 +10,6 @@ from shutil import copyfile
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
-
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "bach-khoa-lap-trinh"
 TITLE = "Bách khoa lập trình"
@@ -23,22 +22,44 @@ DIAGRAMS = {
     "b06": "Activity A yêu cầu tải hồ sơ qua ViewModel. Khi xoay máy, Activity A bị hủy và Activity B quan sát ViewModel. Repository trả hồ sơ về ViewModel, rồi Activity B nhận trạng thái có dữ liệu.",
     "d07": "E1 và E2 cùng xác nhận C9. Nhật ký giữ cả hai sự kiện. Khóa C9 bảo đảm sổ chỉ ghi 100.000 đồng một lần. Đối soát dùng báo cáo phí 2.000 đồng và tiền ròng 98.000 đồng.",
 }
+DIAGRAMS_EN = {
+    "b06": "Activity A requests the profile through the ViewModel. When the device rotates, Activity A is destroyed and Activity B observes the ViewModel. The repository returns the profile to the ViewModel, then Activity B receives the state with data.",
+    "d07": "E1 and E2 both confirm C9. The log keeps both events. The C9 key ensures the ledger records 100,000 VND only once. Reconciliation uses the fee report of 2,000 VND and the net amount of 98,000 VND.",
+}
+UI = {
+    "vi": {
+        "skip": "Đến nội dung chính", "where": "Vị trí trong thư viện", "library": "Thư viện",
+        "contents": "Mục lục", "view_contents": "Xem mục lục", "find": "Tìm theo tên", "results": "kết quả",
+        "back": "Về mục lục", "prev": "Đọc trước", "next": "Đọc tiếp", "chapter_nav": "Điều hướng chương",
+        "on_page": "Trong trang này", "table": "Bảng dữ liệu", "suffix": "Thư viện sách tiếng Việt",
+        "cover": "Bìa truyện", "other": "English", "other_label": "Read this page in English",
+    },
+    "en": {
+        "skip": "Skip to main content", "where": "Location in the library", "library": "Library",
+        "contents": "Contents", "view_contents": "View contents", "find": "Find by title", "results": "results",
+        "back": "Back to contents", "prev": "Previous", "next": "Next", "chapter_nav": "Chapter navigation",
+        "on_page": "On this page", "table": "Data table", "suffix": "Self-study library, English edition",
+        "cover": "Cover of", "other": "Tiếng Việt", "other_label": "Đọc trang này bằng tiếng Việt",
+    },
+}
 
 
 def link(url, label):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
 
-def layout(title, depth, body, sidebar="", book_link=None, series=TITLE, script=None):
+def layout(title, depth, body, sidebar="", book_link=None, series=TITLE, script=None, lang="vi", other=None):
+    ui = UI[lang]
     root = "../" * depth
     page_title = title if depth == 0 or title == series else f"{title} · {series}"
-    description = "Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ." if series == TITLE else f"{page_title} · Thư viện sách tiếng Việt"
+    description = "Sách tham chiếu tiếng Việt về nền tảng tính toán, kỹ nghệ phần mềm và nghiệp vụ." if series == TITLE else f"{page_title} · {ui['suffix']}"
     footer = f"{TITLE} · Bản đọc {EDITION}" if series == TITLE else series
     book_breadcrumb = f'<span aria-hidden="true">/</span>{link(book_link, series)}' if book_link else ""
     reader_class = ' class="reader"' if sidebar else ' class="reader reader-single"' if book_link else ""
     script_tag = f'\n  <script src="{root}assets/{script}" defer></script>' if script else ""
+    other_link = f'<a class="lang-switch" href="{escape(other, quote=True)}" lang="{"en" if lang == "vi" else "vi"}" aria-label="{escape(ui["other_label"], quote=True)}">{ui["other"]}</a>' if other else ""
     return f'''<!doctype html>
-<html lang="vi">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,8 +68,8 @@ def layout(title, depth, body, sidebar="", book_link=None, series=TITLE, script=
   <link rel="stylesheet" href="{root}assets/book.css">{script_tag}
 </head>
 <body>
-  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
-  <header class="site-header"><nav aria-label="Vị trí trong thư viện">{link(root + 'index.html', 'Thư viện')}{book_breadcrumb}</nav></header>
+  <a class="skip" href="#noi-dung">{ui['skip']}</a>
+  <header class="site-header"><nav aria-label="{ui['where']}">{link(root + 'index.html', ui['library'])}{book_breadcrumb}</nav>{other_link}</header>
   <div{reader_class}>{sidebar}
     <main id="noi-dung" tabindex="-1">{body}</main>
   </div>
@@ -58,7 +79,7 @@ def layout(title, depth, body, sidebar="", book_link=None, series=TITLE, script=
 '''
 
 
-def render(text, routes, page, heading_links=False):
+def render(text, routes, page, heading_links=False, lang="vi"):
     tokens = MD.parse(text)
     contents = []
     seen = set()
@@ -81,7 +102,7 @@ def render(text, routes, page, heading_links=False):
                         sequence += 1
                 seen.add(anchor)
                 token.attrSet("id", anchor)
-                reference = re.match(r"(?:Bài )?([WEKFLM]\d{2}(?:\.\d{2}|-E\d+))(?= · )", label) if heading_links else None
+                reference = re.match(r"(?:Bài |Exercise )?([A-Z]\d{2}(?:\.\d{2}|-E\d+))(?= · )", label) if heading_links else None
                 if reference:
                     reference_id = reference[1].lower()
                     assert reference_id not in seen, (page, reference_id)
@@ -102,34 +123,36 @@ def render(text, routes, page, heading_links=False):
         if token.type == "fence" and token.info == "mermaid":
             token.type = "html_block"
             src = f"../assets/{page}.png"
-            token.content = (f'<figure><img src="{src}" alt="{escape(DIAGRAMS[page], quote=True)}" loading="lazy">'
-                             f'<figcaption>{link(src, "Mở sơ đồ ở kích thước đầy đủ")}</figcaption></figure>\n')
+            token.content = (f'<figure><img src="{src}" alt="{escape((DIAGRAMS_EN if lang == "en" else DIAGRAMS)[page], quote=True)}" loading="lazy">'
+                             f'<figcaption>{link(src, "Open the full-size diagram" if lang == "en" else "Mở sơ đồ ở kích thước đầy đủ")}</figcaption></figure>\n')
     html = MD.renderer.render(tokens, MD.options, {})
-    html = html.replace('<table class="book-table">', '<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">')
+    html = html.replace('<table class="book-table">', f'<div class="scrollable" tabindex="0" role="region" aria-label="{UI[lang]["table"]}"><table class="book-table">')
     return html.replace('</table>', '</table></div>'), contents
 
 
-def chapter_nav(all_codes, index, titles):
-    items = [f'<a href="index.html#muc-luc">Về mục lục</a>']
-    for offset, name in [(-1, "Đọc trước"), (1, "Đọc tiếp")]:
+def chapter_nav(all_codes, index, titles, lang="vi"):
+    ui = UI[lang]
+    items = [f'<a href="index.html#muc-luc">{ui["back"]}</a>']
+    for offset, name in [(-1, ui["prev"]), (1, ui["next"])]:
         other = index + offset
         if 0 <= other < len(all_codes):
             code = all_codes[other]
             items.append(link(f"{code}.html", f"{name} · {titles[code]}"))
-    return '<nav class="chapter-nav" aria-label="Điều hướng chương">' + ''.join(items) + '</nav>'
+    return f'<nav class="chapter-nav" aria-label="{ui["chapter_nav"]}">' + ''.join(items) + '</nav>'
 
 
-def page_outline(contents):
+def page_outline(contents, lang="vi"):
     if not contents:
         return ""
+    label = UI[lang]["on_page"]
     items = ''.join(f'<li class="{tag}">{link("#" + anchor, title)}</li>' for anchor, title, tag in contents)
-    return f'<aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul>{items}</ul></nav></details></aside>'
+    return f'<aside><details open><summary>{label}</summary><nav aria-label="{label}"><ul>{items}</ul></nav></details></aside>'
 
 
-def build_programming():
+def build_programming(twin=None):
     manifest = json.loads((SOURCE / "manifest.json").read_text(encoding="utf-8"))
     draft = (SOURCE / f"{SLUG}.md").read_text(encoding="utf-8")
-    sections = re.split(r'^<a id="([^\"]+)"></a>\n\n', draft, flags=re.M)
+    sections = re.split(r'^<a id="([^\"]+)"></a>\n\n', draft, flags=re.MULTILINE)
     front = sections[0].removeprefix(f"# {TITLE}\n\n")
     pages = dict(zip(sections[1::2], sections[2::2]))
     pages.pop("muc-luc-sach")
@@ -170,7 +193,7 @@ def build_programming():
       <div class="toc-grid">{''.join(groups)}</div>
       <section class="toc-group"><h3>Phụ lục</h3><ul>{appendices}</ul></section>
     </nav>'''
-    (BOOK / "index.html").write_text(layout(TITLE, 1, home), encoding="utf-8", newline="\n")
+    (BOOK / "index.html").write_text(layout(TITLE, 1, home, other=f"../{twin}/index.html" if twin else None), encoding="utf-8", newline="\n")
 
     for index, code in enumerate(reading_order):
         text = pages[code]
@@ -183,7 +206,8 @@ def build_programming():
           {html}
           {chapter_nav(reading_order, index, titles)}
         </article>'''
-        page = layout(titles[code], 1, article, page_outline(contents), book_link="index.html")
+        other = f"../{twin}/{code}.html" if twin and (ROOT / "manuscripts" / twin / f"{code}.md").exists() else None
+        page = layout(titles[code], 1, article, page_outline(contents), book_link="index.html", other=other)
         (BOOK / f"{code}.html").write_text(page, encoding="utf-8", newline="\n")
 
 
@@ -192,8 +216,11 @@ def write_page(path, html):
     path.write_text(html, encoding="utf-8", newline="\n")
 
 
-def build_reading_collection(collection):
+def build_reading_collection(collection, counterparts):
     slug = collection["slug"]
+    lang = collection.get("lang", "vi")
+    ui = UI[lang]
+    twin = counterparts.get(slug)
     name = collection["title"]
     source = ROOT / "manuscripts" / slug
     destination = PUBLIC / slug
@@ -209,7 +236,7 @@ def build_reading_collection(collection):
         target = destination / asset
         target.parent.mkdir(parents=True, exist_ok=True)
         copyfile(source / asset, target)
-    intro, _ = render((source / "README.md").read_text(encoding="utf-8"), routes, "index")
+    intro, _ = render((source / "README.md").read_text(encoding="utf-8"), routes, "index", lang=lang)
     grouped = {}
     for chapter in chapters:
         code = chapter["id"]
@@ -218,41 +245,57 @@ def build_reading_collection(collection):
     for group, entries in grouped.items():
         items = "".join(entries)
         sections.append(f'<section class="toc-group"><h3>{escape(group)}</h3><ul>{items}</ul></section>')
-    search = """<div class="toc-filter" hidden><label for="tim-ten">Tìm theo tên</label>
+    search = f"""<div class="toc-filter" data-results="{ui['results']}" hidden><label for="tim-ten">{ui['find']}</label>
     <input id="tim-ten" type="search" aria-controls="cac-muc">
     <span role="status"></span></div>""" if len(chapters) > 50 else ""
     home = f"""<header class="cover"><h1>{escape(name)}</h1>
     <p class="subtitle">{escape(collection['description'])}</p>
-    <div class="cover-links">{link('#muc-luc', 'Xem mục lục')}</div></header>
+    <div class="cover-links">{link('#muc-luc', ui['view_contents'])}</div></header>
     <section class="intro">{intro}</section>
-    <nav class="toc" aria-labelledby="muc-luc"><h2 id="muc-luc">Mục lục</h2>
+    <nav class="toc" aria-labelledby="muc-luc"><h2 id="muc-luc">{ui['contents']}</h2>
     {search}<div class="toc-grid" id="cac-muc">{''.join(sections)}</div></nav>"""
-    write_page(destination / "index.html", layout(name, 1, home, series=name, script="toc-filter.js" if search else None))
+    twin_index = f"../{twin}/index.html" if twin else None
+    write_page(destination / "index.html", layout(name, 1, home, series=name, script="toc-filter.js" if search else None, lang=lang, other=twin_index))
+    twin_codes = set()
+    if twin:
+        twin_codes = {c["id"].lower() for c in json.loads((ROOT / "manuscripts" / twin / "manifest.json").read_text(encoding="utf-8"))["chapters"]}
+        if twin == SLUG:
+            twin_codes |= {"tra-cuu", "tinh-huong"}
 
     for index, chapter in enumerate(chapters):
         code = chapter["id"]
         text = (source / f"{code}.md").read_text(encoding="utf-8")
-        html, contents = render(text, routes, code, heading_links=True)
+        html, contents = render(text, routes, code, heading_links=True, lang=lang)
         cover = chapter.get("cover")
-        art = f'<figure><img src="{escape(cover)}" alt="Bìa truyện {escape(titles[code])}" width="800" height="500"></figure>' if cover else ""
+        art = f'<figure><img src="{escape(cover)}" alt="{ui["cover"]} {escape(titles[code])}" width="800" height="500"></figure>' if cover else ""
         article = f"""<article class="chapter"><header class="chapter-header">
         <p class="eyebrow">{escape(chapter['group'])}</p><h1>{escape(titles[code])}</h1></header>
-        {art}{html}{chapter_nav(codes, index, titles)}</article>"""
-        write_page(destination / f"{code}.html", layout(titles[code], 1, article, page_outline(contents), "index.html", name))
+        {art}{html}{chapter_nav(codes, index, titles, lang)}</article>"""
+        other = f"../{twin}/{code.lower()}.html" if code.lower() in twin_codes else None
+        write_page(destination / f"{code}.html", layout(titles[code], 1, article, page_outline(contents, lang), "index.html", name, lang=lang, other=other))
 
 
 def build():
-    build_programming()
     catalog = json.loads((ROOT / "manuscripts" / "catalog.json").read_text(encoding="utf-8"))
+    counterparts = {}
+    for book in catalog:
+        if book.get("translation_of"):
+            counterparts[book["slug"]] = book["translation_of"]
+            counterparts[book["translation_of"]] = book["slug"]
+    build_programming(counterparts.get(SLUG))
     for collection in catalog:
         if collection["slug"] != SLUG:
-            build_reading_collection(collection)
-    cards = "".join(
-        f'<article class="book-card"><h2>{escape(book["title"])}</h2><p>{escape(book["description"])}</p>'
-        f'{link(book["slug"] + "/index.html", "Mở " + book["title"])}</article>'
-        for book in catalog
-    )
-    home = f'<section class="landing"><h1>Thư viện sách</h1><p>{link("lo-trinh.html", "Lộ trình tự học")}</p><div class="catalog-grid">{cards}</div></section>'
+            build_reading_collection(collection, counterparts)
+
+    def cards(lang, verb):
+        return "".join(
+            f'<article class="book-card"{"" if lang == "vi" else f" lang={chr(34)}{lang}{chr(34)}"}><h2>{escape(book["title"])}</h2><p>{escape(book["description"])}</p>'
+            f'{link(book["slug"] + "/index.html", verb + " " + book["title"])}</article>'
+            for book in catalog if book.get("lang", "vi") == lang
+        )
+    english = cards("en", "Open")
+    english_section = f'<section class="landing" lang="en" aria-labelledby="english-editions"><h2 id="english-editions">English editions</h2><div class="catalog-grid">{english}</div></section>' if english else ""
+    home = f'<section class="landing"><h1>Thư viện sách</h1><p>{link("lo-trinh.html", "Lộ trình tự học")}</p><div class="catalog-grid">{cards("vi", "Mở")}</div></section>{english_section}'
     write_page(PUBLIC / "index.html", layout("Thư viện sách", 0, home, series="Thư viện sách"))
     guide = (ROOT / "manuscripts" / "LO-TRINH-BIEN-SOAN.md").read_text(encoding="utf-8")
     body, _ = render(guide, {}, "lo-trinh")

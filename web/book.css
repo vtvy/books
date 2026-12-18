@@ -28,7 +28,8 @@ a:hover { text-decoration-thickness: .15em; }
 .skip:focus { transform: none; }
 
 .site-header, .site-footer { padding: 1rem max(1.25rem, calc((100vw - 76rem) / 2)); }
-.site-header { border-bottom: 1px solid var(--line); }
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem; border-bottom: 1px solid var(--line); }
+.lang-switch { font-size: .95rem; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; font-size: .95rem; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 h1, h2, h3 { line-height: 1.2; }
