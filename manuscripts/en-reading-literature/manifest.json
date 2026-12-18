@@ -91,8 +91,50 @@
       "answers": 3
     },
     {
+      "id": "17-nam-quoc-son-ha",
+      "title": "V17 · Nam quốc sơn hà: reading, meaning and the question of authorship",
+      "group": "Part III · Texts and translations",
+      "answers": 3
+    },
+    {
+      "id": "18-binh-ngo-dai-cao",
+      "title": "V18 · Bình Ngô đại cáo: the argument of the opening",
+      "group": "Part IV · Writing about literature",
+      "answers": 3
+    },
+    {
+      "id": "19-chinh-phu-ngam-song-that",
+      "title": "V19 · Chinh phụ ngâm: the song thất lục bát form and the question of the translator",
+      "group": "Part I · Poetry and rhythm",
+      "answers": 3
+    },
+    {
+      "id": "20-ban-den-choi-nha",
+      "title": "V20 · Bạn đến chơi nhà: self-mockery and the last line",
+      "group": "Part I · Poetry and rhythm",
+      "answers": 3
+    },
+    {
+      "id": "21-nguoi-con-gai-nam-xuong",
+      "title": "V21 · The Woman of Nam Xương: plot and the knot of the shadow",
+      "group": "Part II · Stories and narrators",
+      "answers": 3
+    },
+    {
+      "id": "22-bo-quan-ao-moi-cua-hoang-de",
+      "title": "V22 · The Emperor’s New Clothes: irony and the truth-teller",
+      "group": "Part II · Stories and narrators",
+      "answers": 3
+    },
+    {
       "id": "09-lab-so-sanh-hai-bai-than-em",
       "title": "V09 · Capstone: comparing two “thân em” poems",
+      "group": "Part IV · Writing about literature",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-hai-ban-tuyen-ngon",
+      "title": "V23 · Capstone: comparing Nam quốc sơn hà and Bình Ngô đại cáo",
       "group": "Part IV · Writing about literature",
       "answers": 3
     }

@@ -91,8 +91,50 @@
       "answers": 3
     },
     {
+      "id": "17-nam-quoc-son-ha",
+      "title": "V17 · Nam quốc sơn hà: phiên âm, dịch nghĩa và câu hỏi tác giả",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "18-binh-ngo-dai-cao",
+      "title": "V18 · Bình Ngô đại cáo: lập luận trong đoạn mở đầu",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "19-chinh-phu-ngam-song-that",
+      "title": "V19 · Chinh phụ ngâm: thể song thất lục bát và câu hỏi người dịch",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "20-ban-den-choi-nha",
+      "title": "V20 · Bạn đến chơi nhà: giọng tự trào và câu kết",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "21-nguoi-con-gai-nam-xuong",
+      "title": "V21 · Chuyện người con gái Nam Xương: cốt truyện và nút thắt cái bóng",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
+      "id": "22-bo-quan-ao-moi-cua-hoang-de",
+      "title": "V22 · Bộ quần áo mới của hoàng đế: mỉa mai và người nói thật",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
       "id": "09-lab-so-sanh-hai-bai-than-em",
       "title": "V09 · Bài tổng hợp: so sánh hai bài “thân em”",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "23-lab-hai-ban-tuyen-ngon",
+      "title": "V23 · Bài tổng hợp: so sánh Nam quốc sơn hà và Bình Ngô đại cáo",
       "group": "Phần IV · Viết về văn học",
       "answers": 3
     }
