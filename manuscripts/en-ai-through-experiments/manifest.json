@@ -1,0 +1,70 @@
+{
+  "chapters": [
+    {
+      "id": "01-hoi-quy-tuyen-tinh",
+      "title": "T01 · Linear regression: fitting a line by hand",
+      "group": "Part I · Learning from Data",
+      "answers": 3
+    },
+    {
+      "id": "02-gradient-descent",
+      "title": "T02 · Gradient descent: walking downhill step by step",
+      "group": "Part I · Learning from Data",
+      "answers": 3
+    },
+    {
+      "id": "03-loc-thu-rac",
+      "title": "T03 · Filtering spam: confusion matrix, precision and recall",
+      "group": "Part II · Evaluating Models",
+      "answers": 3
+    },
+    {
+      "id": "04-qua-khop",
+      "title": "T04 · Overfitting: training set and test set",
+      "group": "Part II · Evaluating Models",
+      "answers": 3
+    },
+    {
+      "id": "05-ty-le-co-so",
+      "title": "T05 · Base rates: when accuracy misleads",
+      "group": "Part II · Evaluating Models",
+      "answers": 3
+    },
+    {
+      "id": "06-doan-tu-tiep-theo",
+      "title": "T06 · Guessing the next word by counting: the bigram model",
+      "group": "Part III · Language Models",
+      "answers": 3
+    },
+    {
+      "id": "07-softmax-va-nhiet-do",
+      "title": "T07 · Softmax and temperature: from scores to probabilities",
+      "group": "Part III · Language Models",
+      "answers": 3
+    },
+    {
+      "id": "08-vecto-nhung",
+      "title": "T08 · Embedding vectors and cosine similarity",
+      "group": "Part III · Language Models",
+      "answers": 3
+    },
+    {
+      "id": "09-thien-lech-va-simpson",
+      "title": "T09 · Bias, the four-fifths rule and Simpson’s paradox",
+      "group": "Part IV · Using AI Responsibly",
+      "answers": 3
+    },
+    {
+      "id": "10-do-ty-le-loi-chatbot",
+      "title": "T10 · Measuring a chatbot’s error rate: test questions and confidence intervals",
+      "group": "Part IV · Using AI Responsibly",
+      "answers": 3
+    },
+    {
+      "id": "11-lab-danh-gia-mo-hinh",
+      "title": "T11 · Capstone: evaluating a model that detects faulty invoices",
+      "group": "Part IV · Using AI Responsibly",
+      "answers": 3
+    }
+  ]
+}

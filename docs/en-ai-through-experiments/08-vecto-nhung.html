@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T08 · Embedding vectors and cosine similarity · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T08 · Embedding vectors and cosine similarity · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/08-vecto-nhung.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-cosine-similarity">Cosine similarity</a></li><li class="h2"><a href="#muc-adding-and-subtracting-meaning-and-the-limits">Adding and subtracting meaning, and the limits</a></li><li class="h3"><a href="#t08-e1">Exercise T08-E1 · Dog and car</a></li><li class="h3"><a href="#t08-e2">Exercise T08-E2 · Who is the king closest to?</a></li><li class="h3"><a href="#t08-e3">Exercise T08-E3 · Length does not matter</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part III · Language Models</p><h1>T08 · Embedding vectors and cosine similarity</h1></header>
+        <p>To let a machine compare the meaning of two words or two sentences, each one is represented by a list of numbers called an embedding vector. Two close meanings have vectors pointing in nearly the same direction. Cosine similarity measures that. This chapter uses made-up three-dimensional vectors to calculate by hand, then explains how real vectors differ. <a href="https://en.wikipedia.org/wiki/Cosine_similarity">Cosine similarity, English Wikipedia</a></p>
+<h2 id="muc-cosine-similarity">Cosine similarity</h2>
+<p>For two vectors a and b, cos(a, b) = (a · b) / (|a| × |b|), where a · b is the sum of the products of the components and |a| is the length of the vector. The result lies between −1 and 1. A value of 1 means the same direction and 0 means perpendicular.</p>
+<p>Suppose three words have these vectors: cat = (0.8, 0.6, 0.1), dog = (0.7, 0.7, 0.2), car = (0.1, 0.2, 0.9). The product cat · dog = 0.56 + 0.42 + 0.02 = 1.00. The lengths are |cat| = √(0.64 + 0.36 + 0.01) ≈ 1.005 and |dog| = √(0.49 + 0.49 + 0.04) ≈ 1.010. So cos(cat, dog) ≈ 1.00 / (1.005 × 1.010) ≈ 0.985. In the same way, cos(cat, car) ≈ 0.311. Cat is much closer to dog than to car.</p>
+<h2 id="muc-adding-and-subtracting-meaning-and-the-limits">Adding and subtracting meaning, and the limits</h2>
+<p>In the familiar example, the vector for “king” minus “man” plus “woman” lands near “queen”. Try it with made-up three-dimensional vectors: king = (0.9, 0.9, 0.1), man = (0.1, 0.9, 0.1), woman = (0.1, 0.1, 0.9), queen = (0.9, 0.1, 0.9). The calculation king − man + woman = (0.9, 0.1, 0.9) matches queen exactly. The example fits perfectly because the numbers were chosen to fit.</p>
+<p>Real vectors have hundreds to thousands of dimensions, learned from how words appear next to each other in text. No dimension comes with a meaning as easy to name as “royal” or “female”. Because they learn from real text, vectors also learn the prejudices in that text. For example, a job title may sit closer to “man” than to “woman” simply because newspapers tend to write that way. Semantic search, document recommendations and assistants that answer from documents all rely on this cosine comparison.</p>
+<h3 id="muc-exercise-t08-e1-dog-and-car"><span id="t08-e1" class="heading-code" aria-hidden="true"></span>Exercise T08-E1 · Dog and car</h3>
+<p>Calculate cos(dog, car) with the vectors above.</p>
+<details>
+<summary>Solution T08-E1</summary>
+<p>The product dog · car = 0.07 + 0.14 + 0.18 = 0.39. |car| = √(0.01 + 0.04 + 0.81) ≈ 0.927. cos ≈ 0.39 / (1.010 × 0.927) ≈ 0.416. Dog is a little closer to car than cat is, because dog’s third component is larger.</p>
+</details>
+<h3 id="muc-exercise-t08-e2-who-is-the-king-closest-to"><span id="t08-e2" class="heading-code" aria-hidden="true"></span>Exercise T08-E2 · Who is the king closest to?</h3>
+<p>With the made-up vectors, calculate cos(king, queen) and cos(king, man). Is the result surprising?</p>
+<details>
+<summary>Solution T08-E2</summary>
+<p>king · queen = 0.81 + 0.09 + 0.09 = 0.99. |king| = |queen| = √1.63 ≈ 1.277, so cos ≈ 0.99 / 1.63 ≈ 0.607. king · man = 0.09 + 0.81 + 0.01 = 0.91. |man| = √0.83 ≈ 0.911, so cos ≈ 0.91 / (1.277 × 0.911) ≈ 0.782. By these vectors, king is closer to man than to queen. “Close in meaning” depends on which dimensions count, and a single cosine does not say which aspect it measures.</p>
+</details>
+<h3 id="muc-exercise-t08-e3-length-does-not-matter"><span id="t08-e3" class="heading-code" aria-hidden="true"></span>Exercise T08-E3 · Length does not matter</h3>
+<p>Multiply the cat vector by 2 to get (1.6, 1.2, 0.2). How does its cosine with dog change? Why is this useful?</p>
+<details>
+<summary>Solution T08-E3</summary>
+<p>The product and the length of cat both double, so the cosine stays ≈ 0.985. Cosine measures only direction, not length. Thanks to this, a long passage and a short one on the same topic are still treated as close, even if their vectors differ in length.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="07-softmax-va-nhiet-do.html">Previous · T07 · Softmax and temperature: from scores to probabilities</a><a href="09-thien-lech-va-simpson.html">Next · T09 · Bias, the four-fifths rule and Simpson’s paradox</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

@@ -10,6 +10,7 @@
 - [Khoa học qua thí nghiệm và số đo](https://www.20012019.xyz/books/khoa-hoc-qua-thi-nghiem/)
 - [Đọc văn học qua văn bản](https://www.20012019.xyz/books/doc-van-hoc/)
 - [Địa lí qua bản đồ và số liệu](https://www.20012019.xyz/books/dia-li-qua-ban-do/)
+- [AI qua thí nghiệm và phép tính](https://www.20012019.xyz/books/ai-qua-thi-nghiem/)
 - English editions of the subject and foundation books, linked from the library home page. Each chapter page links to its Vietnamese original.
 
 Bách khoa lập trình bản ngày 02/12/2026 gồm sáu phần, 62 chương và hai phụ lục. Mỗi chương có địa chỉ riêng. Ví dụ, có thể dẫn trực tiếp tới [D05.02.03](https://vtvy.github.io/books/bach-khoa-lap-trinh/d05.html#d05.02.03).

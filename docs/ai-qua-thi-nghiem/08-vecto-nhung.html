@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T08 · Vectơ nhúng và độ tương đồng cosine · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T08 · Vectơ nhúng và độ tương đồng cosine · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/08-vecto-nhung.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-do-tuong-dong-cosine">Độ tương đồng cosine</a></li><li class="h2"><a href="#muc-phep-cong-tru-nghia-va-gioi-han">Phép cộng trừ nghĩa và giới hạn</a></li><li class="h3"><a href="#t08-e1">Bài T08-E1 · Chó và ô tô</a></li><li class="h3"><a href="#t08-e2">Bài T08-E2 · Vua gần ai hơn</a></li><li class="h3"><a href="#t08-e3">Bài T08-E3 · Độ dài không quan trọng</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần III · Mô hình ngôn ngữ</p><h1>T08 · Vectơ nhúng và độ tương đồng cosine</h1></header>
+        <p>Để máy so được nghĩa của hai từ hay hai câu, người ta biểu diễn mỗi thứ bằng một dãy số, gọi là vectơ nhúng. Hai nghĩa gần nhau thì hai vectơ chỉ về gần cùng một hướng. Độ tương đồng cosine đo điều đó. Bài này dùng vectơ ba chiều tự đặt để tính bằng tay, rồi nêu khác biệt với vectơ thật. <a href="https://en.wikipedia.org/wiki/Cosine_similarity">Độ tương đồng cosine, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-do-tuong-dong-cosine">Độ tương đồng cosine</h2>
+<p>Với hai vectơ a và b, cos(a, b) = (a · b) / (|a| × |b|), trong đó a · b là tổng các tích từng thành phần và |a| là độ dài vectơ. Kết quả nằm từ −1 đến 1. Bằng 1 nghĩa là cùng hướng, bằng 0 nghĩa là vuông góc.</p>
+<p>Giả sử ba từ có vectơ: mèo = (0,8; 0,6; 0,1), chó = (0,7; 0,7; 0,2), ô tô = (0,1; 0,2; 0,9). Tích mèo · chó = 0,56 + 0,42 + 0,02 = 1,00. Độ dài |mèo| = √(0,64 + 0,36 + 0,01) ≈ 1,005, |chó| = √(0,49 + 0,49 + 0,04) ≈ 1,010. Vậy cos(mèo, chó) ≈ 1,00 / (1,005 × 1,010) ≈ 0,985. Tính tương tự, cos(mèo, ô tô) ≈ 0,311. Mèo gần chó hơn nhiều so với ô tô.</p>
+<h2 id="muc-phep-cong-tru-nghia-va-gioi-han">Phép cộng trừ nghĩa và giới hạn</h2>
+<p>Trong ví dụ quen thuộc, vectơ “vua” trừ “đàn ông” cộng “phụ nữ” ra gần “hoàng hậu”. Thử với vectơ ba chiều tự đặt: vua = (0,9; 0,9; 0,1), đàn ông = (0,1; 0,9; 0,1), phụ nữ = (0,1; 0,1; 0,9), hoàng hậu = (0,9; 0,1; 0,9). Phép tính vua − đàn ông + phụ nữ = (0,9; 0,1; 0,9), trùng hoàng hậu. Ví dụ này khớp hoàn hảo vì các con số được đặt cho khớp.</p>
+<p>Vectơ thật có hàng trăm đến hàng nghìn chiều, được học từ cách các từ xuất hiện cạnh nhau trong văn bản. Không chiều nào có sẵn một nghĩa dễ đặt tên như “hoàng gia” hay “giống cái”. Vì học từ văn bản thật, vectơ cũng học cả định kiến trong văn bản. Ví dụ, một nghề có thể nằm gần “nam” hơn “nữ” chỉ vì báo chí hay viết như vậy. Tìm kiếm theo nghĩa, gợi ý tài liệu và trợ lý trả lời từ tài liệu đều dựa trên phép so cosine này.</p>
+<h3 id="muc-bai-t08-e1-cho-va-o-to"><span id="t08-e1" class="heading-code" aria-hidden="true"></span>Bài T08-E1 · Chó và ô tô</h3>
+<p>Tính cos(chó, ô tô) với các vectơ trên.</p>
+<details>
+<summary>Lời giải T08-E1</summary>
+<p>Tích chó · ô tô = 0,07 + 0,14 + 0,18 = 0,39. |ô tô| = √(0,01 + 0,04 + 0,81) ≈ 0,927. cos ≈ 0,39 / (1,010 × 0,927) ≈ 0,416. Chó gần ô tô hơn mèo một chút, vì thành phần thứ ba của chó lớn hơn.</p>
+</details>
+<h3 id="muc-bai-t08-e2-vua-gan-ai-hon"><span id="t08-e2" class="heading-code" aria-hidden="true"></span>Bài T08-E2 · Vua gần ai hơn</h3>
+<p>Với các vectơ tự đặt, tính cos(vua, hoàng hậu) và cos(vua, đàn ông). Kết quả có lạ không?</p>
+<details>
+<summary>Lời giải T08-E2</summary>
+<p>vua · hoàng hậu = 0,81 + 0,09 + 0,09 = 0,99. |vua| = |hoàng hậu| = √1,63 ≈ 1,277, nên cos ≈ 0,99 / 1,63 ≈ 0,607. vua · đàn ông = 0,09 + 0,81 + 0,01 = 0,91. |đàn ông| = √0,83 ≈ 0,911, nên cos ≈ 0,91 / (1,277 × 0,911) ≈ 0,782. Theo các vectơ này, vua gần đàn ông hơn hoàng hậu. “Gần nghĩa” phụ thuộc vào chiều nào được tính, và một số cosine không nói nó đo khía cạnh nào.</p>
+</details>
+<h3 id="muc-bai-t08-e3-do-dai-khong-quan-trong"><span id="t08-e3" class="heading-code" aria-hidden="true"></span>Bài T08-E3 · Độ dài không quan trọng</h3>
+<p>Nhân vectơ mèo với 2 thành (1,6; 1,2; 0,2). cos với chó thay đổi thế nào? Vì sao điều này có ích?</p>
+<details>
+<summary>Lời giải T08-E3</summary>
+<p>Tích và độ dài của mèo cùng nhân 2, nên cos giữ nguyên ≈ 0,985. Cosine chỉ đo hướng, không đo độ dài. Nhờ vậy, một đoạn văn dài và một đoạn ngắn cùng chủ đề vẫn được coi là gần nhau, dù vectơ của chúng có thể dài ngắn khác nhau.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="07-softmax-va-nhiet-do.html">Đọc trước · T07 · Softmax và nhiệt độ: từ điểm số đến xác suất</a><a href="09-thien-lech-va-simpson.html">Đọc tiếp · T09 · Thiên lệch, quy tắc bốn phần năm và nghịch lý Simpson</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

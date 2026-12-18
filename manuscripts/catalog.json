@@ -65,6 +65,11 @@
     "description": "Tỷ lệ, tọa độ, múi giờ, đường đồng mức, khí hậu, lưu vực, mật độ dân số và bản đồ chuyên đề qua phép tính có thể kiểm."
   },
   {
+    "slug": "ai-qua-thi-nghiem",
+    "title": "AI qua thí nghiệm và phép tính",
+    "description": "Hồi quy, gradient descent, đánh giá mô hình, mô hình ngôn ngữ, vectơ nhúng và thiên lệch qua những phép tính làm tay được."
+  },
+  {
     "slug": "en-web-and-apps",
     "title": "Web and Apps in Practice",
     "description": "Build a note-taking app from accessible HTML to data, APIs, testing and release.",
@@ -133,6 +138,13 @@
     "description": "Scale, coordinates, time zones, contour lines, climate, drainage basins, population density and thematic maps through calculations you can check.",
     "lang": "en",
     "translation_of": "dia-li-qua-ban-do"
+  },
+  {
+    "slug": "en-ai-through-experiments",
+    "title": "AI Through Experiments and Calculation",
+    "description": "Regression, gradient descent, model evaluation, language models, embeddings and bias through calculations you can do by hand.",
+    "lang": "en",
+    "translation_of": "ai-qua-thi-nghiem"
   },
   {
     "slug": "en-programming-encyclopedia",

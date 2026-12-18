@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T07 · Softmax and temperature: from scores to probabilities · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T07 · Softmax and temperature: from scores to probabilities · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/07-softmax-va-nhiet-do.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-from-scores-to-probabilities">From scores to probabilities</a></li><li class="h2"><a href="#muc-temperature">Temperature</a></li><li class="h3"><a href="#t07-e1">Exercise T07-E1 · Drawing 100 times</a></li><li class="h3"><a href="#t07-e2">Exercise T07-E2 · Adding a constant</a></li><li class="h3"><a href="#t07-e3">Exercise T07-E3 · Two equal logits</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part III · Language Models</p><h1>T07 · Softmax and temperature: from scores to probabilities</h1></header>
+        <p>Inside, a language model does not produce probabilities directly. It gives each token that could come next a raw score, called a logit. The softmax function turns those scores into probabilities that add up to 1. The temperature parameter decides whether the distribution is sharp or flat, that is, whether the model answers consistently or with variety. This chapter calculates softmax by hand at three temperatures. <a href="https://en.wikipedia.org/wiki/Softmax_function">Softmax function, English Wikipedia</a></p>
+<h2 id="muc-from-scores-to-probabilities">From scores to probabilities</h2>
+<p>After the phrase “For lunch I’ll have”, suppose the model gives three candidates these logits: “rice” 2.0, “fish” 1.0, “pho” 0.0. Softmax with temperature T is P(i) = e^(zᵢ / T) / Σ e^(zⱼ / T). With T = 1: e² ≈ 7.389, e¹ ≈ 2.718, e⁰ = 1. The sum is 11.107. The probabilities are 7.389 / 11.107 ≈ 0.665 for “rice”, 0.245 for “fish” and 0.090 for “pho”.</p>
+<p>The exponential does two jobs. Every probability is positive, even for a candidate with a negative logit. And differences in logits become ratios of probabilities: one logit unit apart means e ≈ 2.72 times the probability at T = 1. Adding the same number to every logit does not change the result, because it cancels in the numerator and the denominator.</p>
+<h2 id="muc-temperature">Temperature</h2>
+<p>Divide the logits by T before taking the exponential. At T = 0.5, the logits become 4, 2, 0, and the probabilities are 0.867, 0.117, 0.016. The distribution is sharper and “rice” is almost always chosen. At T = 2, the logits become 1, 0.5, 0, and the probabilities are 0.506, 0.307, 0.186. The distribution is flatter and the answers more varied. As T approaches 0, the model always picks the candidate with the highest logit, which is called greedy decoding.</p>
+<p>A high temperature does not make the model “creative” in the sense of understanding anything more. It only gives less likely candidates more chance of being drawn. For tasks that need one correct answer, such as quoting a figure, a low temperature is safer. For tasks that need many options, such as naming a product, a high temperature gives more choices for a person to review.</p>
+<h3 id="muc-exercise-t07-e1-drawing-100-times"><span id="t07-e1" class="heading-code" aria-hidden="true"></span>Exercise T07-E1 · Drawing 100 times</h3>
+<p>At T = 1, if you draw at random 100 times, about how many times is each candidate chosen on average? And at T = 0.5?</p>
+<details>
+<summary>Solution T07-E1</summary>
+<p>T = 1: about 66–67 times “rice”, 24–25 times “fish”, 9 times “pho”. T = 0.5: about 87 times “rice”, 12 times “fish”, 1–2 times “pho”. These are averages. Any particular run of 100 draws will vary around them.</p>
+</details>
+<h3 id="muc-exercise-t07-e2-adding-a-constant"><span id="t07-e2" class="heading-code" aria-hidden="true"></span>Exercise T07-E2 · Adding a constant</h3>
+<p>Add 10 to all three logits: 12, 11, 10. Recalculate the probabilities at T = 1.</p>
+<details>
+<summary>Solution T07-E2</summary>
+<p>Each exponential gains a factor of e¹⁰, in both the numerator and the denominator, so the probabilities stay the same: 0.665, 0.245, 0.090. Only the differences between logits matter. When computing by machine, people subtract the largest logit before taking exponentials to avoid huge numbers, and the result does not change.</p>
+</details>
+<h3 id="muc-exercise-t07-e3-two-equal-logits"><span id="t07-e3" class="heading-code" aria-hidden="true"></span>Exercise T07-E3 · Two equal logits</h3>
+<p>If “rice” and “fish” both have logit 2.0 and “pho” has 0.0, what does the model choose at a very small T? At T = 1?</p>
+<details>
+<summary>Solution T07-E3</summary>
+<p>At a very small T, “pho” is almost never chosen, and “rice” and “fish” are each chosen about half the time. Pure greedy decoding needs a tie-breaking rule. At T = 1: the sum is 7.389 + 7.389 + 1 = 15.778, so “rice” and “fish” each get about 0.468 and “pho” 0.063.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="06-doan-tu-tiep-theo.html">Previous · T06 · Guessing the next word by counting: the bigram model</a><a href="08-vecto-nhung.html">Next · T08 · Embedding vectors and cosine similarity</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

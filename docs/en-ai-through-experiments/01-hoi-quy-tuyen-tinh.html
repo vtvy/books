@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T01 · Linear regression: fitting a line by hand · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T01 · Linear regression: fitting a line by hand · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/01-hoi-quy-tuyen-tinh.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-fitting-a-line-by-hand">Fitting a line by hand</a></li><li class="h2"><a href="#muc-residuals-and-goodness-of-fit">Residuals and goodness of fit</a></li><li class="h3"><a href="#t01-e1">Exercise T01-E1 · Predicting inside the range</a></li><li class="h3"><a href="#t01-e2">Exercise T01-E2 · Predicting outside the range</a></li><li class="h3"><a href="#t01-e3">Exercise T01-E3 · From association to advice</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part I · Learning from Data</p><h1>T01 · Linear regression: fitting a line by hand</h1></header>
+        <p>Most of machine learning starts from something simple: find a pattern that fits the data you have, then use it to guess new cases. The simplest way is to fit a straight line. This chapter fits a line to five students by least squares, reads the residuals and asks when a prediction should not be trusted. <a href="https://en.wikipedia.org/wiki/Ordinary_least_squares">Ordinary least squares, English Wikipedia</a></p>
+<h2 id="muc-fitting-a-line-by-hand">Fitting a line by hand</h2>
+<p>Five students record their hours of self-study per week x and their test score y: (2, 55), (4, 62), (6, 70), (8, 74), (10, 84). We look for the line y = a + b x that makes the sum of squared vertical distances from the points to the line as small as possible. The formulas are b = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)² and a = ȳ − b x̄.</p>
+<p>The means are x̄ = 6 hours and ȳ = 69 points. The deviations of x are −4, −2, 0, 2, 4. The deviations of y are −14, −7, 1, 5, 15. The sum of products is 56 + 14 + 0 + 10 + 60 = 140. The sum of squared x deviations is 16 + 4 + 0 + 4 + 16 = 40. So b = 140 / 40 = 3.5 points per hour and a = 69 − 3.5 × 6 = 48. The fitted line is y = 48 + 3.5 x.</p>
+<h2 id="muc-residuals-and-goodness-of-fit">Residuals and goodness of fit</h2>
+<p>A residual is the actual score minus the predicted score. The line predicts 55, 62, 69, 76, 83, so the residuals are 0, 0, 1, −2, 1. They sum to 0, which is always true for a least-squares line with an intercept. The sum of squared residuals is 6. The sum of squared deviations of y around its mean is 196 + 49 + 1 + 25 + 225 = 496. The ratio R² = 1 − 6 / 496 ≈ 0.988 says the line accounts for almost all the variation in score among these five students.</p>
+<p>A high R² does not mean that one more hour of study will add 3.5 points for anyone. The line only describes the five students we have. Students who study more may also sleep more or have extra tutoring. Observational data shows an association, not yet a cause.</p>
+<h3 id="muc-exercise-t01-e1-predicting-inside-the-range"><span id="t01-e1" class="heading-code" aria-hidden="true"></span>Exercise T01-E1 · Predicting inside the range</h3>
+<p>Use the fitted line to predict the score of a student who studies 7 hours a week.</p>
+<details>
+<summary>Solution T01-E1</summary>
+<p>y = 48 + 3.5 × 7 = 72.5 points. 7 hours lies within the 2–10 hours of the data, so this is interpolation. With five data points, say “about 72 points” rather than 72.5.</p>
+</details>
+<h3 id="muc-exercise-t01-e2-predicting-outside-the-range"><span id="t01-e2" class="heading-code" aria-hidden="true"></span>Exercise T01-E2 · Predicting outside the range</h3>
+<p>Predict the score for a student who studies 15 hours and one who studies 30 hours. What do the results say about extrapolation?</p>
+<details>
+<summary>Solution T01-E2</summary>
+<p>15 hours gives 48 + 52.5 = 100.5 points and 30 hours gives 153 points. Both exceed the 100-point scale. The line does not know the scale has a ceiling. The model is only trustworthy in the region covered by data, here 2–10 hours.</p>
+</details>
+<h3 id="muc-exercise-t01-e3-from-association-to-advice"><span id="t01-e3" class="heading-code" aria-hidden="true"></span>Exercise T01-E3 · From association to advice</h3>
+<p>A classmate concludes: “Anyone who studies 2 more hours a week will gain 7 points.” Correct the sentence so it matches the data.</p>
+<details>
+<summary>Solution T01-E3</summary>
+<p>“Among these five students, each extra hour of self-study goes with a score about 3.5 points higher on average.” The new sentence only describes the data we have. To know whether studying more raises scores, you need a controlled experiment, or at least data on other factors such as sleep and tutoring.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="02-gradient-descent.html">Next · T02 · Gradient descent: walking downhill step by step</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

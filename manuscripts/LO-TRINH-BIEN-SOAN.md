@@ -246,11 +246,12 @@ Mỗi bài dùng lại năm chương gần nhất của cuốn tương ứng tr�
 
 ## Mở rộng sang các môn nền tảng
 
-Sau sáu cuốn theo nghề, thư viện thêm bốn cuốn nền tảng. Mỗi cuốn giữ cùng cách học: một câu hỏi, một nguồn hoặc phép đo có thể kiểm, và lời giải đặt sau đề.
+Sau sáu cuốn theo nghề, thư viện thêm năm cuốn nền tảng. Mỗi cuốn giữ cùng cách học: một câu hỏi, một nguồn hoặc phép đo có thể kiểm, và lời giải đặt sau đề.
 
 - [Lịch sử qua nguồn và số liệu](lich-su-qua-nguon/index.html): nguồn sơ cấp, niên đại, dân số, hiến pháp, chữ viết, lịch sử khoa học, y tế, môi trường, kinh tế, lịch sử truyền miệng, đô thị, giáo dục, công nghệ, cổ đại và thể thao.
 - [Khoa học qua thí nghiệm và số đo](khoa-hoc-qua-thi-nghiem/index.html): đơn vị, sai số, chuyển động, năng lượng, nồng độ, pH, vi khuẩn, di truyền, mùa, thiết kế thí nghiệm, chu vi Trái Đất, ước lượng quần thể, tốc độ phản ứng và độ rọi.
-- [Đọc văn học qua văn bản](doc-van-hoc/index.html): lục bát, ca dao, Đường luật, người kể chuyện, chi tiết, dị bản, dịch thơ và đoạn nghị luận.
+- [Đọc văn học qua văn bản](doc-van-hoc/index.html): lục bát, ca dao, Đường luật, song thất lục bát, người kể chuyện, cốt truyện, mỉa mai, chi tiết, dị bản, dịch thơ, phiên âm chữ Hán và đoạn nghị luận.
 - [Địa lí qua bản đồ và số liệu](dia-li-qua-ban-do/index.html): tỷ lệ, tọa độ, múi giờ, đường đồng mức, khí hậu, lưu vực, mật độ dân số và bản đồ chuyên đề.
+- [AI qua thí nghiệm và phép tính](ai-qua-thi-nghiem/index.html): hồi quy, gradient descent, ma trận nhầm lẫn, quá khớp, tỷ lệ cơ sở, mô hình bigram, softmax, vectơ nhúng, thiên lệch và đo tỷ lệ lỗi của chatbot.
 
 Mỗi cuốn có bản tiếng Anh, mở từ trang chủ thư viện hoặc từ liên kết ngôn ngữ ở đầu mỗi trang.

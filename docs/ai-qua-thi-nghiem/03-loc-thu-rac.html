@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T03 · Lọc thư rác: ma trận nhầm lẫn, độ chuẩn và độ phủ · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T03 · Lọc thư rác: ma trận nhầm lẫn, độ chuẩn và độ phủ · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/03-loc-thu-rac.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-ma-tran-nham-lan">Ma trận nhầm lẫn</a></li><li class="h2"><a href="#muc-nguong-va-cai-gia-cua-tung-loai-loi">Ngưỡng và cái giá của từng loại lỗi</a></li><li class="h3"><a href="#t03-e1">Bài T03-E1 · Tính bốn chỉ số</a></li><li class="h3"><a href="#t03-e2">Bài T03-E2 · Mô hình không làm gì</a></li><li class="h3"><a href="#t03-e3">Bài T03-E3 · Chọn ngưỡng cho bệnh viện</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần II · Đánh giá mô hình</p><h1>T03 · Lọc thư rác: ma trận nhầm lẫn, độ chuẩn và độ phủ</h1></header>
+        <p>Một bộ lọc thư rác là mô hình phân loại: mỗi thư được gắn nhãn “rác” hoặc “không rác”. Câu “mô hình đúng 94%” nghe tốt nhưng chưa nói đủ. Bài này lập ma trận nhầm lẫn, tính độ chính xác, độ chuẩn (precision) và độ phủ (recall), rồi xem đổi ngưỡng làm các chỉ số ấy đổi theo hướng ngược nhau. <a href="https://en.wikipedia.org/wiki/Precision_and_recall">Precision và recall, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-ma-tran-nham-lan">Ma trận nhầm lẫn</h2>
+<p>Kiểm bộ lọc trên 1.000 thư đã được người gắn nhãn, trong đó 200 thư là rác. Bộ lọc gắn cờ 180 thư, trong số đó 160 thư đúng là rác. Bốn ô của ma trận nhầm lẫn là: dương tính thật TP = 160 (rác bị chặn), dương tính giả FP = 20 (thư thường bị chặn nhầm), âm tính giả FN = 40 (rác lọt vào hộp thư) và âm tính thật TN = 780.</p>
+<p>Độ chính xác là (TP + TN) / tổng = 940 / 1.000 = 94%. Độ chuẩn là TP / (TP + FP) = 160 / 180 ≈ 88,9%: trong các thư bị chặn, bao nhiêu thật là rác. Độ phủ là TP / (TP + FN) = 160 / 200 = 80%: trong các thư rác, bộ lọc bắt được bao nhiêu. Điểm F1 = 2 × P × R / (P + R) ≈ 0,842 gộp hai chỉ số làm một khi cần.</p>
+<h2 id="muc-nguong-va-cai-gia-cua-tung-loai-loi">Ngưỡng và cái giá của từng loại lỗi</h2>
+<p>Bộ lọc thật thường cho mỗi thư một điểm từ 0 đến 1, rồi chặn khi điểm vượt ngưỡng. Nâng ngưỡng thì chặn ít hơn. Một ngưỡng chặt hơn chỉ gắn cờ 120 thư, trong đó 115 thư là rác. Độ chuẩn lên 115 / 120 ≈ 95,8%, nhưng độ phủ xuống 115 / 200 = 57,5%. Độ chính xác còn (115 + 795) / 1.000 = 91%.</p>
+<p>Chọn ngưỡng là chọn chấp nhận lỗi nào. Với thư rác, chặn nhầm một thư công việc thường tệ hơn để lọt một thư quảng cáo, nên người ta ưu tiên độ chuẩn. Với xét nghiệm sàng lọc bệnh, bỏ sót người bệnh thường tệ hơn, nên ưu tiên độ phủ. Một chỉ số đơn lẻ không thay được câu hỏi: lỗi nào đắt hơn, và đắt với ai.</p>
+<h3 id="muc-bai-t03-e1-tinh-bon-chi-so"><span id="t03-e1" class="heading-code" aria-hidden="true"></span>Bài T03-E1 · Tính bốn chỉ số</h3>
+<p>Một bộ lọc khác chạy trên cùng 1.000 thư, gắn cờ 250 thư, trong đó 190 thư là rác. Lập ma trận nhầm lẫn, tính độ chính xác, độ chuẩn và độ phủ.</p>
+<details>
+<summary>Lời giải T03-E1</summary>
+<p>TP = 190, FP = 60, FN = 10, TN = 740. Độ chính xác (190 + 740) / 1.000 = 93%. Độ chuẩn 190 / 250 = 76%. Độ phủ 190 / 200 = 95%. Bộ lọc này bắt gần hết rác nhưng chặn nhầm 60 thư thường, gấp ba bộ lọc đầu.</p>
+</details>
+<h3 id="muc-bai-t03-e2-mo-hinh-khong-lam-gi"><span id="t03-e2" class="heading-code" aria-hidden="true"></span>Bài T03-E2 · Mô hình không làm gì</h3>
+<p>Một “bộ lọc” không chặn thư nào. Tính độ chính xác và độ phủ của nó. Bài học là gì?</p>
+<details>
+<summary>Lời giải T03-E2</summary>
+<p>TP = 0, FP = 0, FN = 200, TN = 800. Độ chính xác 80%, độ phủ 0%. Độ chính xác cao một phần chỉ vì phần lớn thư không phải rác. Khi hai lớp lệch nhau, luôn báo kèm độ chuẩn và độ phủ, và so với mô hình không làm gì.</p>
+</details>
+<h3 id="muc-bai-t03-e3-chon-nguong-cho-benh-vien"><span id="t03-e3" class="heading-code" aria-hidden="true"></span>Bài T03-E3 · Chọn ngưỡng cho bệnh viện</h3>
+<p>Một mô hình đọc phim X-quang để báo nghi viêm phổi cho bác sĩ xem lại. Nên ưu tiên độ chuẩn hay độ phủ? Nêu cái giá của lựa chọn đó.</p>
+<details>
+<summary>Lời giải T03-E3</summary>
+<p>Ưu tiên độ phủ, vì bỏ sót người bệnh có thể nguy hiểm, còn báo nhầm chỉ làm bác sĩ xem thêm một phim. Cái giá là nhiều báo động giả. Nếu quá nhiều, bác sĩ có thể mệt và bỏ qua cả báo động thật. Vì vậy vẫn cần đo độ chuẩn và giới hạn số ca phải xem lại mỗi ngày.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="02-gradient-descent.html">Đọc trước · T02 · Gradient descent: xuống dốc từng bước</a><a href="04-qua-khop.html">Đọc tiếp · T04 · Quá khớp: tập huấn luyện và tập kiểm tra</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

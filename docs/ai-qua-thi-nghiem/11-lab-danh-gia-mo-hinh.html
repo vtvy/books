@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T11 · Bài tổng hợp: đánh giá mô hình phát hiện hóa đơn lỗi · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T11 · Bài tổng hợp: đánh giá mô hình phát hiện hóa đơn lỗi · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/11-lab-danh-gia-mo-hinh.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-ho-so-danh-gia">Hồ sơ đánh giá</a></li><li class="h2"><a href="#muc-ba-cau-hoi-phai-tra-loi">Ba câu hỏi phải trả lời</a></li><li class="h3"><a href="#t11-e1">Bài T11-E1 · Chỉ số ở ngưỡng mặc định</a></li><li class="h3"><a href="#t11-e2">Bài T11-E2 · Chọn ngưỡng theo chi phí</a></li><li class="h3"><a href="#t11-e3">Bài T11-E3 · Hai chi nhánh</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IV · Dùng AI có trách nhiệm</p><h1>T11 · Bài tổng hợp: đánh giá mô hình phát hiện hóa đơn lỗi</h1></header>
+        <p>Bài tổng hợp này đánh giá từ đầu đến cuối một mô hình phát hiện hóa đơn lỗi trước khi đưa vào dùng. Bài dùng lại ma trận nhầm lẫn ở T03, tập kiểm tra ở T04, tỷ lệ cơ sở ở T05, so sánh theo nhóm ở T09 và cỡ mẫu ở T10. Câu hỏi cuối không phải “mô hình có tốt không”, mà “dùng mô hình với ngưỡng nào thì tốn ít nhất, và nó sai với ai”. <a href="https://en.wikipedia.org/wiki/Confusion_matrix">Ma trận nhầm lẫn, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-ho-so-danh-gia">Hồ sơ đánh giá</h2>
+<p>Bộ phận kế toán của một chuỗi hai chi nhánh nhận khoảng 2.000 hóa đơn mỗi tháng. Khoảng 5% có lỗi như sai mã số thuế, sai đơn giá hay cộng sai. Một mô hình chấm điểm từng hóa đơn, và kế toán viên kiểm lại các hóa đơn bị gắn cờ. Kiểm một hóa đơn tốn khoảng 20.000 đồng công lao động. Một lỗi lọt qua tốn trung bình 500.000 đồng để xử lý sau.</p>
+<p>Tập kiểm tra là 2.000 hóa đơn của một tháng mà mô hình chưa thấy khi huấn luyện, đã được kiểm toàn bộ bằng tay. Có 100 hóa đơn lỗi, 60 ở chi nhánh A và 40 ở chi nhánh B. Ở ngưỡng mặc định, mô hình gắn cờ 150 hóa đơn, bắt được 80 hóa đơn lỗi: 54 ở chi nhánh A và 26 ở chi nhánh B. Ở một ngưỡng thấp hơn, mô hình gắn cờ 300 hóa đơn và bắt được 92 hóa đơn lỗi.</p>
+<h2 id="muc-ba-cau-hoi-phai-tra-loi">Ba câu hỏi phải trả lời</h2>
+<p>Thứ nhất, các chỉ số trên tập kiểm tra là bao nhiêu, và so với tỷ lệ cơ sở 5% thì sao. Thứ hai, với chi phí đã cho, ngưỡng nào tốn ít nhất, và so với hai cách không dùng mô hình là kiểm hết hoặc không kiểm gì. Thứ ba, mô hình có bắt lỗi đều ở hai chi nhánh không, và số liệu có đủ để kết luận không. Trả lời từng câu bằng số, rồi viết một khuyến nghị ba câu.</p>
+<h3 id="muc-bai-t11-e1-chi-so-o-nguong-mac-dinh"><span id="t11-e1" class="heading-code" aria-hidden="true"></span>Bài T11-E1 · Chỉ số ở ngưỡng mặc định</h3>
+<p>Lập ma trận nhầm lẫn và tính độ chính xác, độ chuẩn, độ phủ ở ngưỡng mặc định. So độ chuẩn với tỷ lệ cơ sở.</p>
+<details>
+<summary>Lời giải T11-E1</summary>
+<p>TP = 80, FP = 150 − 80 = 70, FN = 100 − 80 = 20, TN = 2.000 − 80 − 70 − 20 = 1.830. Độ chính xác (80 + 1.830) / 2.000 = 95,5%, thấp hơn mức 95% của “mô hình” không gắn cờ gì chỉ 0,5 điểm, nên con số này gần như không nói gì. Độ chuẩn 80 / 150 ≈ 53,3%, độ phủ 80 / 100 = 80%. Kiểm ngẫu nhiên thì chỉ 5% hóa đơn được kiểm là lỗi. Mô hình nâng tỷ lệ đó lên hơn 10 lần.</p>
+</details>
+<h3 id="muc-bai-t11-e2-chon-nguong-theo-chi-phi"><span id="t11-e2" class="heading-code" aria-hidden="true"></span>Bài T11-E2 · Chọn ngưỡng theo chi phí</h3>
+<p>Tính tổng chi phí mỗi tháng cho bốn cách: kiểm hết, không kiểm gì, ngưỡng mặc định và ngưỡng thấp. Chọn cách nào?</p>
+<details>
+<summary>Lời giải T11-E2</summary>
+<p>Kiểm hết: 2.000 × 20.000 = 40 triệu đồng, không lọt lỗi nào. Không kiểm: 100 × 500.000 = 50 triệu đồng. Ngưỡng mặc định: 150 × 20.000 + 20 × 500.000 = 3 + 10 = 13 triệu đồng. Ngưỡng thấp: 300 × 20.000 + 8 × 500.000 = 6 + 4 = 10 triệu đồng. Ngưỡng thấp rẻ nhất dù độ chuẩn chỉ 92 / 300 ≈ 30,7%, vì mỗi lỗi lọt đắt gấp 25 lần một lần kiểm. Ngưỡng tốt nhất phụ thuộc vào chi phí, không phụ thuộc vào một chỉ số đẹp.</p>
+</details>
+<h3 id="muc-bai-t11-e3-hai-chi-nhanh"><span id="t11-e3" class="heading-code" aria-hidden="true"></span>Bài T11-E3 · Hai chi nhánh</h3>
+<p>Ở ngưỡng mặc định, tính độ phủ ở từng chi nhánh. Khoảng cách có đáng lo không, và nên làm gì?</p>
+<details>
+<summary>Lời giải T11-E3</summary>
+<p>Chi nhánh A: 54 / 60 = 90%. Chi nhánh B: 26 / 40 = 65%. Lỗi ở chi nhánh B lọt nhiều gấp khoảng 3,5 lần (35% so với 10%). Với chỉ 40 lỗi, khoảng tin cậy của 65% rộng, khoảng ±15 điểm, nhưng ngay cả cận trên khoảng 80% vẫn dưới 90%. Nên tìm nguyên nhân, ví dụ chi nhánh B dùng mẫu hóa đơn khác hay ít xuất hiện trong dữ liệu huấn luyện. Cần báo cáo chỉ số theo từng chi nhánh, và thu thêm dữ liệu kiểm của chi nhánh B trước khi kết luận.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="10-do-ty-le-loi-chatbot.html">Đọc trước · T10 · Đo tỷ lệ lỗi của chatbot: mẫu kiểm và khoảng tin cậy</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

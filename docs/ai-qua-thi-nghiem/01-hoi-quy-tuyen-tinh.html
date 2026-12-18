@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T01 · Hồi quy tuyến tính: khớp đường thẳng bằng tay · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T01 · Hồi quy tuyến tính: khớp đường thẳng bằng tay · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/01-hoi-quy-tuyen-tinh.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-khop-duong-thang-bang-tay">Khớp đường thẳng bằng tay</a></li><li class="h2"><a href="#muc-phan-du-va-do-khop">Phần dư và độ khớp</a></li><li class="h3"><a href="#t01-e1">Bài T01-E1 · Dự đoán trong khoảng</a></li><li class="h3"><a href="#t01-e2">Bài T01-E2 · Dự đoán ngoài khoảng</a></li><li class="h3"><a href="#t01-e3">Bài T01-E3 · Từ liên hệ đến khuyến nghị</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần I · Học từ dữ liệu</p><h1>T01 · Hồi quy tuyến tính: khớp đường thẳng bằng tay</h1></header>
+        <p>Phần lớn học máy bắt đầu từ một việc giản dị: tìm một quy luật khớp với dữ liệu đã có, rồi dùng nó để đoán trường hợp mới. Cách đơn giản nhất là khớp một đường thẳng. Bài này khớp đường thẳng cho năm học sinh bằng phương pháp bình phương nhỏ nhất, đọc phần dư và hỏi khi nào không nên tin dự đoán. <a href="https://en.wikipedia.org/wiki/Ordinary_least_squares">Bình phương nhỏ nhất, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-khop-duong-thang-bang-tay">Khớp đường thẳng bằng tay</h2>
+<p>Năm học sinh ghi số giờ tự học mỗi tuần x và điểm kiểm tra y: (2; 55), (4; 62), (6; 70), (8; 74), (10; 84). Ta tìm đường y = a + b x sao cho tổng bình phương khoảng cách theo chiều dọc từ các điểm tới đường là nhỏ nhất. Công thức là b = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)² và a = ȳ − b x̄.</p>
+<p>Trung bình x̄ = 6 giờ, ȳ = 69 điểm. Các độ lệch của x là −4, −2, 0, 2, 4. Các độ lệch của y là −14, −7, 1, 5, 15. Tổng tích là 56 + 14 + 0 + 10 + 60 = 140. Tổng bình phương độ lệch x là 16 + 4 + 0 + 4 + 16 = 40. Vậy b = 140 / 40 = 3,5 điểm mỗi giờ và a = 69 − 3,5 × 6 = 48. Đường khớp là y = 48 + 3,5 x.</p>
+<h2 id="muc-phan-du-va-do-khop">Phần dư và độ khớp</h2>
+<p>Phần dư là điểm thật trừ điểm dự đoán. Đường dự đoán 55, 62, 69, 76, 83, nên phần dư là 0, 0, 1, −2, 1. Tổng phần dư bằng 0, điều luôn đúng với đường bình phương nhỏ nhất có hệ số a. Tổng bình phương phần dư là 6. Tổng bình phương độ lệch của y quanh trung bình là 196 + 49 + 1 + 25 + 225 = 496. Tỷ số R² = 1 − 6 / 496 ≈ 0,988 cho biết đường thẳng giải thích gần hết độ biến thiên của điểm trong năm học sinh này.</p>
+<p>R² cao không có nghĩa là học thêm một giờ sẽ làm tăng 3,5 điểm cho bất kỳ ai. Đường thẳng chỉ mô tả năm học sinh đã có. Học sinh học nhiều có thể cũng ngủ đủ hơn hay được kèm thêm. Dữ liệu quan sát cho thấy liên hệ, chưa cho thấy nguyên nhân.</p>
+<h3 id="muc-bai-t01-e1-du-doan-trong-khoang"><span id="t01-e1" class="heading-code" aria-hidden="true"></span>Bài T01-E1 · Dự đoán trong khoảng</h3>
+<p>Dùng đường khớp, dự đoán điểm của một học sinh tự học 7 giờ mỗi tuần.</p>
+<details>
+<summary>Lời giải T01-E1</summary>
+<p>y = 48 + 3,5 × 7 = 72,5 điểm. 7 giờ nằm trong khoảng 2–10 giờ của dữ liệu, nên đây là nội suy. Với năm điểm dữ liệu, nên nói “khoảng 72 điểm” thay vì 72,5.</p>
+</details>
+<h3 id="muc-bai-t01-e2-du-doan-ngoai-khoang"><span id="t01-e2" class="heading-code" aria-hidden="true"></span>Bài T01-E2 · Dự đoán ngoài khoảng</h3>
+<p>Dự đoán điểm cho học sinh tự học 15 giờ và 30 giờ. Kết quả nói gì về ngoại suy?</p>
+<details>
+<summary>Lời giải T01-E2</summary>
+<p>15 giờ cho 48 + 52,5 = 100,5 điểm, 30 giờ cho 153 điểm. Cả hai vượt thang điểm 100. Đường thẳng không biết thang điểm có trần. Mô hình chỉ đáng tin trong vùng có dữ liệu, ở đây là 2–10 giờ.</p>
+</details>
+<h3 id="muc-bai-t01-e3-tu-lien-he-den-khuyen-nghi"><span id="t01-e3" class="heading-code" aria-hidden="true"></span>Bài T01-E3 · Từ liên hệ đến khuyến nghị</h3>
+<p>Một bạn kết luận: “Ai học thêm 2 giờ mỗi tuần sẽ được thêm 7 điểm.” Sửa câu cho đúng với dữ liệu.</p>
+<details>
+<summary>Lời giải T01-E3</summary>
+<p>“Trong năm học sinh này, mỗi giờ tự học thêm đi kèm trung bình khoảng 3,5 điểm cao hơn.” Câu mới chỉ mô tả dữ liệu đã có. Muốn biết học thêm có làm tăng điểm hay không, cần một thí nghiệm có đối chứng, hoặc ít nhất là dữ liệu về các yếu tố khác như giờ ngủ và học thêm.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="02-gradient-descent.html">Đọc tiếp · T02 · Gradient descent: xuống dốc từng bước</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

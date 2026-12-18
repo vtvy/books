@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T10 · Đo tỷ lệ lỗi của chatbot: mẫu kiểm và khoảng tin cậy · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T10 · Đo tỷ lệ lỗi của chatbot: mẫu kiểm và khoảng tin cậy · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/10-do-ty-le-loi-chatbot.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-lap-bo-cau-hoi-kiem">Lập bộ câu hỏi kiểm</a></li><li class="h2"><a href="#muc-khoang-tin-cay-va-co-mau">Khoảng tin cậy và cỡ mẫu</a></li><li class="h3"><a href="#t10-e1">Bài T10-E1 · Mẫu lớn hơn</a></li><li class="h3"><a href="#t10-e2">Bài T10-E2 · Hai phiên bản</a></li><li class="h3"><a href="#t10-e3">Bài T10-E3 · Lỗi nào nặng hơn</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IV · Dùng AI có trách nhiệm</p><h1>T10 · Đo tỷ lệ lỗi của chatbot: mẫu kiểm và khoảng tin cậy</h1></header>
+        <p>Chatbot đôi khi trả lời trôi chảy nhưng sai, thậm chí bịa ra nguồn không có thật. Hiện tượng này thường được gọi là ảo giác. Không thể biết một chatbot sai bao nhiêu nếu chỉ thử vài câu rồi nhận xét. Bài này đo tỷ lệ lỗi bằng một mẫu câu hỏi có đáp án kiểm được, tính khoảng tin cậy và tính cỡ mẫu cần thiết. <a href="https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)">Ảo giác của AI, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-lap-bo-cau-hoi-kiem">Lập bộ câu hỏi kiểm</h2>
+<p>Một nhóm cần biết chatbot trả lời đúng đến đâu về quy định nghỉ phép của công ty. Nhóm soạn 50 câu hỏi mà đáp án có trong văn bản quy định, ghi đáp án trước, rồi hỏi chatbot từng câu. Một người đối chiếu từng câu trả lời với văn bản và chấm “đúng” hay “sai”, không chấm theo cảm giác câu văn hay hay dở. Kết quả là 7 câu sai trên 50, tỷ lệ lỗi 14%.</p>
+<p>Bộ câu hỏi phải giống những câu người dùng thật sẽ hỏi. Nếu nhóm chỉ chọn câu dễ, tỷ lệ lỗi đo được sẽ thấp hơn thực tế. Không được sửa bộ câu hỏi sau khi đã thấy chatbot trả lời, vì như vậy giống nhìn tập kiểm tra ở T04.</p>
+<h2 id="muc-khoang-tin-cay-va-co-mau">Khoảng tin cậy và cỡ mẫu</h2>
+<p>14% chỉ là ước lượng từ 50 câu. Khoảng tin cậy 95% theo công thức xấp xỉ chuẩn là p ± 1,96 × √(p(1 − p) / n). Với p = 0,14 và n = 50, sai số chuẩn là √(0,14 × 0,86 / 50) ≈ 0,049, nên khoảng là 14% ± 9,6%, tức khoảng 4,4% đến 23,6%. Với mẫu nhỏ, khoảng Wilson tin cậy hơn và cho khoảng 7,0% đến 26,2%. <a href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval">Khoảng tin cậy cho tỷ lệ, Wikipedia tiếng Anh</a></p>
+<p>Muốn biết tỷ lệ lỗi với sai số khoảng ±5%, cần n ≈ 1,96² × p(1 − p) / 0,05². Với p ≈ 0,14, n ≈ 185 câu. Nếu chưa biết p, dùng p = 0,5 cho trường hợp xấu nhất và được n ≈ 385. Cỡ mẫu tăng theo bình phương: muốn sai số giảm một nửa, cần gấp bốn lần số câu.</p>
+<h3 id="muc-bai-t10-e1-mau-lon-hon"><span id="t10-e1" class="heading-code" aria-hidden="true"></span>Bài T10-E1 · Mẫu lớn hơn</h3>
+<p>Nhóm hỏi thêm cho đủ 200 câu, tổng cộng 28 câu sai. Tính tỷ lệ lỗi và khoảng tin cậy 95% theo công thức xấp xỉ chuẩn.</p>
+<details>
+<summary>Lời giải T10-E1</summary>
+<p>p = 28 / 200 = 14%. Sai số chuẩn √(0,14 × 0,86 / 200) ≈ 0,0245. Khoảng là 14% ± 4,8%, tức khoảng 9,2% đến 18,8%. Cùng tỷ lệ lỗi, nhưng gấp bốn lần số câu thì khoảng hẹp đi một nửa.</p>
+</details>
+<h3 id="muc-bai-t10-e2-hai-phien-ban"><span id="t10-e2" class="heading-code" aria-hidden="true"></span>Bài T10-E2 · Hai phiên bản</h3>
+<p>Phiên bản mới sai 5 trên 50 câu, phiên bản cũ sai 7 trên 50 câu. Có thể kết luận phiên bản mới tốt hơn không?</p>
+<details>
+<summary>Lời giải T10-E2</summary>
+<p>Chưa thể. 10% và 14% đều nằm gọn trong khoảng tin cậy rộng của nhau, và chênh nhau chỉ 2 câu. Cần một bộ câu hỏi lớn hơn, chạy cả hai phiên bản trên cùng các câu, rồi đếm những câu mà một bản đúng còn bản kia sai.</p>
+</details>
+<h3 id="muc-bai-t10-e3-loi-nao-nang-hon"><span id="t10-e3" class="heading-code" aria-hidden="true"></span>Bài T10-E3 · Lỗi nào nặng hơn</h3>
+<p>Trong 7 câu sai, có 2 câu chatbot dẫn một điều khoản không có trong quy định. Vì sao nên đếm riêng loại lỗi này?</p>
+<details>
+<summary>Lời giải T10-E3</summary>
+<p>Trả lời sai một con số còn có thể bị phát hiện khi người dùng đối chiếu. Dẫn một điều khoản không tồn tại khiến câu trả lời trông có căn cứ, nên người dùng dễ tin và khó phát hiện. Báo cáo nên tách tỷ lệ bịa nguồn khỏi tỷ lệ sai chung, và đặt ngưỡng chấp nhận riêng cho nó.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="09-thien-lech-va-simpson.html">Đọc trước · T09 · Thiên lệch, quy tắc bốn phần năm và nghịch lý Simpson</a><a href="11-lab-danh-gia-mo-hinh.html">Đọc tiếp · T11 · Bài tổng hợp: đánh giá mô hình phát hiện hóa đơn lỗi</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T07 · Softmax và nhiệt độ: từ điểm số đến xác suất · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T07 · Softmax và nhiệt độ: từ điểm số đến xác suất · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/07-softmax-va-nhiet-do.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-tu-diem-so-den-xac-suat">Từ điểm số đến xác suất</a></li><li class="h2"><a href="#muc-nhiet-do">Nhiệt độ</a></li><li class="h3"><a href="#t07-e1">Bài T07-E1 · Bốc 100 lần</a></li><li class="h3"><a href="#t07-e2">Bài T07-E2 · Cộng hằng số</a></li><li class="h3"><a href="#t07-e3">Bài T07-E3 · Hai logit bằng nhau</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần III · Mô hình ngôn ngữ</p><h1>T07 · Softmax và nhiệt độ: từ điểm số đến xác suất</h1></header>
+        <p>Bên trong, mô hình ngôn ngữ không cho xác suất ngay. Nó cho mỗi token có thể đứng tiếp theo một điểm số thô, gọi là logit. Hàm softmax đổi các điểm ấy thành xác suất cộng lại bằng 1. Tham số nhiệt độ quyết định phân phối nhọn hay bẹt, tức mô hình trả lời đều đặn hay đa dạng. Bài này tính softmax bằng tay ở ba nhiệt độ. <a href="https://en.wikipedia.org/wiki/Softmax_function">Hàm softmax, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-tu-diem-so-den-xac-suat">Từ điểm số đến xác suất</h2>
+<p>Sau câu “Trưa nay em ăn”, giả sử mô hình cho ba ứng viên với logit: “cơm” 2,0; “cá” 1,0; “phở” 0,0. Softmax với nhiệt độ T là P(i) = e^(zᵢ / T) / Σ e^(zⱼ / T). Với T = 1: e² ≈ 7,389, e¹ ≈ 2,718, e⁰ = 1. Tổng là 11,107. Xác suất là 7,389 / 11,107 ≈ 0,665 cho “cơm”, 0,245 cho “cá” và 0,090 cho “phở”.</p>
+<p>Hàm mũ làm hai việc. Mọi xác suất đều dương, kể cả ứng viên có logit âm. Và chênh lệch logit thành tỷ số xác suất: hơn nhau 1 đơn vị logit thì xác suất gấp e ≈ 2,72 lần ở T = 1. Cộng cùng một số vào mọi logit không đổi kết quả, vì số ấy triệt tiêu ở tử và mẫu.</p>
+<h2 id="muc-nhiet-do">Nhiệt độ</h2>
+<p>Chia logit cho T trước khi lấy mũ. Với T = 0,5, các logit thành 4; 2; 0, và xác suất là 0,867; 0,117; 0,016. Phân phối nhọn hơn, “cơm” gần như luôn được chọn. Với T = 2, các logit thành 1; 0,5; 0, và xác suất là 0,506; 0,307; 0,186. Phân phối bẹt hơn, câu trả lời đa dạng hơn. Khi T tiến về 0, mô hình luôn chọn ứng viên có logit cao nhất, gọi là giải mã tham lam.</p>
+<p>Nhiệt độ cao không làm mô hình “sáng tạo” theo nghĩa hiểu thêm điều gì. Nó chỉ cho các ứng viên ít khả năng hơn thêm cơ hội được bốc. Với việc cần đúng một đáp án, như trích số liệu, nhiệt độ thấp an toàn hơn. Với việc cần nhiều phương án, như đặt tên sản phẩm, nhiệt độ cao giúp có nhiều lựa chọn để người duyệt.</p>
+<h3 id="muc-bai-t07-e1-boc-100-lan"><span id="t07-e1" class="heading-code" aria-hidden="true"></span>Bài T07-E1 · Bốc 100 lần</h3>
+<p>Ở T = 1, nếu bốc ngẫu nhiên 100 lần, trung bình mỗi ứng viên được chọn bao nhiêu lần? Còn ở T = 0,5?</p>
+<details>
+<summary>Lời giải T07-E1</summary>
+<p>T = 1: khoảng 66–67 lần “cơm”, 24–25 lần “cá”, 9 lần “phở”. T = 0,5: khoảng 87 lần “cơm”, 12 lần “cá”, 1–2 lần “phở”. Đây là số trung bình. Một lần bốc 100 cụ thể sẽ lệch quanh các số này.</p>
+</details>
+<h3 id="muc-bai-t07-e2-cong-hang-so"><span id="t07-e2" class="heading-code" aria-hidden="true"></span>Bài T07-E2 · Cộng hằng số</h3>
+<p>Cộng 10 vào cả ba logit: 12; 11; 10. Tính lại xác suất ở T = 1.</p>
+<details>
+<summary>Lời giải T07-E2</summary>
+<p>Mỗi số mũ nhân thêm e¹⁰, cả tử và mẫu, nên xác suất giữ nguyên: 0,665; 0,245; 0,090. Chỉ chênh lệch giữa các logit mới quan trọng. Khi tính bằng máy, người ta trừ logit lớn nhất trước khi lấy mũ để tránh số quá lớn, và kết quả không đổi.</p>
+</details>
+<h3 id="muc-bai-t07-e3-hai-logit-bang-nhau"><span id="t07-e3" class="heading-code" aria-hidden="true"></span>Bài T07-E3 · Hai logit bằng nhau</h3>
+<p>Nếu “cơm” và “cá” cùng có logit 2,0, còn “phở” 0,0, thì ở T rất nhỏ mô hình chọn gì? Ở T = 1?</p>
+<details>
+<summary>Lời giải T07-E3</summary>
+<p>Ở T rất nhỏ, “phở” gần như không bao giờ được chọn, còn “cơm” và “cá” mỗi từ khoảng một nửa số lần. Giải mã tham lam thuần túy phải có quy tắc phá hòa. Ở T = 1: tổng là 7,389 + 7,389 + 1 = 15,778, nên “cơm” và “cá” mỗi từ khoảng 0,468, “phở” 0,063.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="06-doan-tu-tiep-theo.html">Đọc trước · T06 · Đoán từ tiếp theo bằng cách đếm: mô hình bigram</a><a href="08-vecto-nhung.html">Đọc tiếp · T08 · Vectơ nhúng và độ tương đồng cosine</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T10 · Measuring a chatbot’s error rate: test questions and confidence intervals · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T10 · Measuring a chatbot’s error rate: test questions and confidence intervals · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/10-do-ty-le-loi-chatbot.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-building-a-test-set-of-questions">Building a test set of questions</a></li><li class="h2"><a href="#muc-confidence-interval-and-sample-size">Confidence interval and sample size</a></li><li class="h3"><a href="#t10-e1">Exercise T10-E1 · A larger sample</a></li><li class="h3"><a href="#t10-e2">Exercise T10-E2 · Two versions</a></li><li class="h3"><a href="#t10-e3">Exercise T10-E3 · Which errors are worse?</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · Using AI Responsibly</p><h1>T10 · Measuring a chatbot’s error rate: test questions and confidence intervals</h1></header>
+        <p>Chatbots sometimes answer fluently but wrongly, and may even invent sources that do not exist. This is often called hallucination. You cannot know how often a chatbot is wrong by trying a few questions and forming an impression. This chapter measures the error rate with a sample of questions whose answers can be checked, calculates a confidence interval and works out the sample size needed. <a href="https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)">Hallucination (artificial intelligence), English Wikipedia</a></p>
+<h2 id="muc-building-a-test-set-of-questions">Building a test set of questions</h2>
+<p>A team needs to know how well a chatbot answers questions about the company’s leave policy. The team writes 50 questions whose answers are in the policy document, records the answers first, then asks the chatbot each question. One person checks every answer against the document and marks it “right” or “wrong”, not by how well it is written. The result is 7 wrong out of 50, an error rate of 14%.</p>
+<p>The questions must resemble the ones real users will ask. If the team picks only easy questions, the measured error rate will be lower than in practice. The questions must not be changed after seeing the chatbot’s answers, because that is like looking at the test set in T04.</p>
+<h2 id="muc-confidence-interval-and-sample-size">Confidence interval and sample size</h2>
+<p>14% is only an estimate from 50 questions. The 95% confidence interval from the normal approximation is p ± 1.96 × √(p(1 − p) / n). With p = 0.14 and n = 50, the standard error is √(0.14 × 0.86 / 50) ≈ 0.049, so the interval is 14% ± 9.6%, from about 4.4% to 23.6%. For small samples, the Wilson interval is more reliable and gives 7.0% to 26.2%. <a href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval">Binomial proportion confidence interval, English Wikipedia</a></p>
+<p>To know the error rate to within about ±5%, you need n ≈ 1.96² × p(1 − p) / 0.05². With p ≈ 0.14, n ≈ 185 questions. If p is not known yet, use p = 0.5 as the worst case and get n ≈ 385. Sample size grows with the square: to halve the margin of error, you need four times as many questions.</p>
+<h3 id="muc-exercise-t10-e1-a-larger-sample"><span id="t10-e1" class="heading-code" aria-hidden="true"></span>Exercise T10-E1 · A larger sample</h3>
+<p>The team asks more questions to reach 200 in total, with 28 wrong. Calculate the error rate and the 95% confidence interval from the normal approximation.</p>
+<details>
+<summary>Solution T10-E1</summary>
+<p>p = 28 / 200 = 14%. Standard error √(0.14 × 0.86 / 200) ≈ 0.0245. The interval is 14% ± 4.8%, from about 9.2% to 18.8%. The same error rate, but four times as many questions halves the width of the interval.</p>
+</details>
+<h3 id="muc-exercise-t10-e2-two-versions"><span id="t10-e2" class="heading-code" aria-hidden="true"></span>Exercise T10-E2 · Two versions</h3>
+<p>A new version gets 5 of 50 questions wrong and the old version 7 of 50. Can you conclude the new version is better?</p>
+<details>
+<summary>Solution T10-E2</summary>
+<p>Not yet. 10% and 14% each sit well inside the other’s wide confidence interval, and they differ by only 2 questions. You need a larger set of questions, run both versions on the same questions, then count the questions that one version gets right and the other gets wrong.</p>
+</details>
+<h3 id="muc-exercise-t10-e3-which-errors-are-worse"><span id="t10-e3" class="heading-code" aria-hidden="true"></span>Exercise T10-E3 · Which errors are worse?</h3>
+<p>Of the 7 wrong answers, 2 cite a clause that is not in the policy. Why should this kind of error be counted separately?</p>
+<details>
+<summary>Solution T10-E3</summary>
+<p>A wrong figure may still be caught when the user checks the document. Citing a clause that does not exist makes the answer look well founded, so users are more likely to believe it and less likely to notice. The report should separate the rate of invented sources from the overall error rate and set its own acceptance threshold for it.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="09-thien-lech-va-simpson.html">Previous · T09 · Bias, the four-fifths rule and Simpson’s paradox</a><a href="11-lab-danh-gia-mo-hinh.html">Next · T11 · Capstone: evaluating a model that detects faulty invoices</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

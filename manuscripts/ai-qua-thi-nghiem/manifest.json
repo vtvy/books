@@ -1,0 +1,70 @@
+{
+  "chapters": [
+    {
+      "id": "01-hoi-quy-tuyen-tinh",
+      "title": "T01 · Hồi quy tuyến tính: khớp đường thẳng bằng tay",
+      "group": "Phần I · Học từ dữ liệu",
+      "answers": 3
+    },
+    {
+      "id": "02-gradient-descent",
+      "title": "T02 · Gradient descent: xuống dốc từng bước",
+      "group": "Phần I · Học từ dữ liệu",
+      "answers": 3
+    },
+    {
+      "id": "03-loc-thu-rac",
+      "title": "T03 · Lọc thư rác: ma trận nhầm lẫn, độ chuẩn và độ phủ",
+      "group": "Phần II · Đánh giá mô hình",
+      "answers": 3
+    },
+    {
+      "id": "04-qua-khop",
+      "title": "T04 · Quá khớp: tập huấn luyện và tập kiểm tra",
+      "group": "Phần II · Đánh giá mô hình",
+      "answers": 3
+    },
+    {
+      "id": "05-ty-le-co-so",
+      "title": "T05 · Tỷ lệ cơ sở: khi độ chính xác đánh lừa",
+      "group": "Phần II · Đánh giá mô hình",
+      "answers": 3
+    },
+    {
+      "id": "06-doan-tu-tiep-theo",
+      "title": "T06 · Đoán từ tiếp theo bằng cách đếm: mô hình bigram",
+      "group": "Phần III · Mô hình ngôn ngữ",
+      "answers": 3
+    },
+    {
+      "id": "07-softmax-va-nhiet-do",
+      "title": "T07 · Softmax và nhiệt độ: từ điểm số đến xác suất",
+      "group": "Phần III · Mô hình ngôn ngữ",
+      "answers": 3
+    },
+    {
+      "id": "08-vecto-nhung",
+      "title": "T08 · Vectơ nhúng và độ tương đồng cosine",
+      "group": "Phần III · Mô hình ngôn ngữ",
+      "answers": 3
+    },
+    {
+      "id": "09-thien-lech-va-simpson",
+      "title": "T09 · Thiên lệch, quy tắc bốn phần năm và nghịch lý Simpson",
+      "group": "Phần IV · Dùng AI có trách nhiệm",
+      "answers": 3
+    },
+    {
+      "id": "10-do-ty-le-loi-chatbot",
+      "title": "T10 · Đo tỷ lệ lỗi của chatbot: mẫu kiểm và khoảng tin cậy",
+      "group": "Phần IV · Dùng AI có trách nhiệm",
+      "answers": 3
+    },
+    {
+      "id": "11-lab-danh-gia-mo-hinh",
+      "title": "T11 · Bài tổng hợp: đánh giá mô hình phát hiện hóa đơn lỗi",
+      "group": "Phần IV · Dùng AI có trách nhiệm",
+      "answers": 3
+    }
+  ]
+}

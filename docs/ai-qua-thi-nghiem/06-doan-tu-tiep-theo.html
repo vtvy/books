@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T06 · Đoán từ tiếp theo bằng cách đếm: mô hình bigram · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T06 · Đoán từ tiếp theo bằng cách đếm: mô hình bigram · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/06-doan-tu-tiep-theo.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-dem-cap-tu">Đếm cặp từ</a></li><li class="h2"><a href="#muc-cap-chua-gap-va-don-vi-chu">Cặp chưa gặp và đơn vị chữ</a></li><li class="h3"><a href="#t06-e1">Bài T06-E1 · Xác suất một câu</a></li><li class="h3"><a href="#t06-e2">Bài T06-E2 · Làm trơn</a></li><li class="h3"><a href="#t06-e3">Bài T06-E3 · Mô hình chỉ biết điều đã đọc</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần III · Mô hình ngôn ngữ</p><h1>T06 · Đoán từ tiếp theo bằng cách đếm: mô hình bigram</h1></header>
+        <p>Một mô hình ngôn ngữ lớn làm một việc lặp đi lặp lại: nhìn đoạn chữ đã có và cho xác suất của từng đơn vị chữ có thể đứng tiếp theo. Trước khi có mạng nơ-ron, người ta làm việc ấy bằng cách đếm. Bài này dựng một mô hình bigram từ bốn câu ngắn, tính xác suất của một câu và xử lý cặp từ chưa từng gặp. <a href="https://en.wikipedia.org/wiki/Word_n-gram_language_model">Mô hình n-gram, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-dem-cap-tu">Đếm cặp từ</h2>
+<p>Kho văn bản gồm bốn câu: “mèo ăn cá”, “mèo ăn cơm”, “chó ăn cơm”, “mèo ngủ”. Đánh dấu đầu câu bằng ⟨đầu⟩. Mô hình bigram ước lượng xác suất từ tiếp theo chỉ dựa vào một từ đứng trước: P(từ | từ trước) = số lần cặp xuất hiện / số lần từ trước xuất hiện.</p>
+<p>Sau ⟨đầu⟩ có “mèo” 3 lần, “chó” 1 lần, nên P(mèo | ⟨đầu⟩) = 3/4. Sau “mèo” có “ăn” 2 lần, “ngủ” 1 lần, nên P(ăn | mèo) = 2/3. Sau “ăn” có “cá” 1 lần, “cơm” 2 lần, nên P(cơm | ăn) = 2/3. Xác suất của câu “mèo ăn cơm” là tích 3/4 × 2/3 × 2/3 = 1/3. Đọc ngược lại, đây cũng là cách sinh văn bản: bốc từ đầu theo xác suất, rồi bốc từ tiếp theo, cứ thế.</p>
+<h2 id="muc-cap-chua-gap-va-don-vi-chu">Cặp chưa gặp và đơn vị chữ</h2>
+<p>Câu “chó ngủ” rất bình thường, nhưng cặp “chó ngủ” chưa từng xuất hiện, nên mô hình cho xác suất 0. Một cách sửa đơn giản là làm trơn cộng một: cộng 1 vào mọi số đếm cặp, và cộng số từ vựng V vào mẫu. Kho trên có 6 từ: mèo, ăn, cá, cơm, chó, ngủ. Thêm dấu kết câu ⟨cuối⟩ là V = 7. Khi đó P(ngủ | chó) = (0 + 1) / (1 + 7) = 1/8.</p>
+<p>Mô hình lớn khác ở hai điểm. Thứ nhất, nó nhìn cả đoạn dài phía trước chứ không chỉ một từ, nên mới giữ được mạch ý. Thứ hai, nó không làm việc trên từ mà trên token, những mẩu chữ do bộ tách token chọn. Một token có thể là một âm tiết tiếng Việt, một phần của âm tiết, hay một dấu câu. Nhưng câu hỏi cốt lõi vẫn là: với phần đã có, chữ nào có khả năng đứng tiếp theo.</p>
+<h3 id="muc-bai-t06-e1-xac-suat-mot-cau"><span id="t06-e1" class="heading-code" aria-hidden="true"></span>Bài T06-E1 · Xác suất một câu</h3>
+<p>Dùng mô hình bigram chưa làm trơn, tính xác suất câu “chó ăn cá”.</p>
+<details>
+<summary>Lời giải T06-E1</summary>
+<p>P(chó | ⟨đầu⟩) = 1/4. Sau “chó” chỉ có “ăn”, nên P(ăn | chó) = 1. P(cá | ăn) = 1/3. Tích là 1/4 × 1 × 1/3 = 1/12. Câu này chưa có trong kho nhưng vẫn có xác suất dương, vì từng cặp đều đã gặp.</p>
+</details>
+<h3 id="muc-bai-t06-e2-lam-tron"><span id="t06-e2" class="heading-code" aria-hidden="true"></span>Bài T06-E2 · Làm trơn</h3>
+<p>Với làm trơn cộng một và V = 7, tính P(ăn | mèo). So với khi chưa làm trơn.</p>
+<details>
+<summary>Lời giải T06-E2</summary>
+<p>“mèo” xuất hiện 3 lần, cặp “mèo ăn” 2 lần. P = (2 + 1) / (3 + 7) = 3/10 = 0,3, thấp hơn 2/3. Làm trơn lấy bớt xác suất từ các cặp đã gặp để chia cho các cặp chưa gặp. Với kho quá nhỏ, cộng một lấy bớt quá nhiều. Kho lớn thì ảnh hưởng ít hơn.</p>
+</details>
+<h3 id="muc-bai-t06-e3-mo-hinh-chi-biet-dieu-da-doc"><span id="t06-e3" class="heading-code" aria-hidden="true"></span>Bài T06-E3 · Mô hình chỉ biết điều đã đọc</h3>
+<p>Một bạn thêm 100 câu “mèo ăn cá” vào kho. Điều gì xảy ra với P(cá | ăn)? Liên hệ với dữ liệu huấn luyện của mô hình lớn.</p>
+<details>
+<summary>Lời giải T06-E3</summary>
+<p>Cặp “ăn cá” còn 101 lần trên 103 lần “ăn”, nên P(cá | ăn) = 101/103 ≈ 0,98. Mô hình gần như luôn nói mèo ăn cá. Mô hình chỉ phản ánh tần suất trong dữ liệu nó đọc. Một điều lặp nhiều trên mạng sẽ được mô hình coi là “có khả năng cao”, dù đúng hay sai.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="05-ty-le-co-so.html">Đọc trước · T05 · Tỷ lệ cơ sở: khi độ chính xác đánh lừa</a><a href="07-softmax-va-nhiet-do.html">Đọc tiếp · T07 · Softmax và nhiệt độ: từ điểm số đến xác suất</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>
