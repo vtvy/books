@@ -12,6 +12,23 @@ Sách có bốn bài tổng hợp. [Bài thứ nhất](11-lab-danh-gia-mo-hinh.m
 
 ## Sách dừng ở đâu
 
-Sách cố đi tới giới hạn của những gì đã được kiểm chứng vào cuối năm 2026, và dừng ở đó. Phần XII tập hợp những giới hạn đã được chứng minh hoặc đo được. Phần XIII đi qua những mảng đang chuyển động nhanh nhất: AI trong khoa học, agent làm việc thật trên máy tính, độ trung thực của chuỗi suy nghĩ, và co giãn tính toán lúc suy luận. [Bài tổng hợp thứ tư](42-lab-ban-do-gioi-han.md) chia mọi giới hạn trong sách thành ba ô: đã chứng minh với giả định, đo được trong thí nghiệm, và còn mở.
+Sách cố đi tới giới hạn của những gì đã được kiểm chứng vào cuối năm 2026, và dừng ở đó. Phần XII tập hợp những giới hạn đã được chứng minh hoặc đo được. Phần XIII đi qua những mảng đang chuyển động nhanh nhất: AI trong khoa học, agent làm việc thật trên máy tính, độ trung thực của chuỗi suy nghĩ, co giãn tính toán lúc suy luận, mô hình nhỏ và chưng cất, robot và xe tự lái, và lập kế hoạch. [Bài tổng hợp thứ tư](42-lab-ban-do-gioi-han.md) chia mọi giới hạn trong sách thành ba ô: đã chứng minh với giả định, đo được trong thí nghiệm, và còn mở.
 
 Vượt qua ô “còn mở” là nghiên cứu chưa có câu trả lời: vì sao mạng lớn khái quát được, kỹ năng của mô hình sau là gì, bên trong mô hình thật sự diễn ra điều gì, và làm sao giám sát AI giỏi hơn người. Sách không đoán thay những câu trả lời đó. Những con số đo năng lực, như điểm trên các bộ đánh giá, sẽ cũ đi nhanh. Các phép tính thì không cũ: khoảng tin cậy, tỷ lệ cơ sở, lỗi cộng dồn, cách chấm có phạt và định luật Goodhart vẫn là công cụ để đọc những con số mới.
+
+Để kiểm xem sách đã phủ tới biên chưa, bảng dưới đối chiếu 12 kết luận chính của [AI Index 2025 của Stanford](https://hai.stanford.edu/ai-index/2025-ai-index-report) với các chương. Những kết luận về kinh tế, chính sách, dư luận và giáo dục nằm ngoài phạm vi công nghệ và lý thuyết của sách.
+
+| Kết luận của AI Index 2025 | Chương |
+| --- | --- |
+| 1. Điểm trên các bộ đánh giá khó tăng nhanh, kể cả video và agent lập trình | T29, T35, T44 |
+| 2. AI vào đời sống: thiết bị y tế, xe tự lái | T43, T48 |
+| 3. Doanh nghiệp đầu tư và dùng AI kỷ lục | ngoài phạm vi |
+| 4. Mỹ dẫn đầu về số mô hình, Trung Quốc thu hẹp khoảng cách | ngoài phạm vi |
+| 5. Hệ sinh thái AI có trách nhiệm phát triển không đều | T19, T22, T36, T39 |
+| 6. Mức lạc quan về AI khác nhau giữa các nước | ngoài phạm vi |
+| 7. AI hiệu quả hơn, rẻ hơn, mô hình mở bắt kịp | T25, T47 |
+| 8. Chính phủ tăng quy định và đầu tư | ngoài phạm vi |
+| 9. Giáo dục khoa học máy tính mở rộng | ngoài phạm vi |
+| 10. Tính toán huấn luyện gấp đôi mỗi 5 tháng, biên ngày càng sít | T17, T34 |
+| 11. AI nhận giải Nobel và giải Turing | T12, T13, T18, T43 |
+| 12. Suy luận phức tạp vẫn là thách thức | T38, T49 |

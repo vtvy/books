@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T47 · Small models and knowledge distillation · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T47 · Small models and knowledge distillation · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/47-mo-hinh-nho-va-chung-cat.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-how-much-cheaper-each-year">How much cheaper each year</a></li><li class="h2"><a href="#muc-knowledge-distillation">Knowledge distillation</a></li><li class="h3"><a href="#t47-e1">Exercise T47-E1 · The rate of price decline</a></li><li class="h3"><a href="#t47-e2">Exercise T47-E2 · Temperature 2</a></li><li class="h3"><a href="#t47-e3">Exercise T47-E3 · The student model’s loss</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XIII · The Moving Frontier</p><h1>T47 · Small models and knowledge distillation</h1></header>
+        <p>Stanford’s AI Index 2025 report notes that AI is getting cheaper very fast. The cost of running a system at the level of GPT-3.5 fell by more than 280 times between November 2022 and October 2024, mostly because small models keep getting better. This chapter works out that rate of decline by hand, then looks at knowledge distillation, a common way to teach a small model to imitate a large one. <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report">AI Index 2025, Stanford HAI</a></p>
+<h2 id="muc-how-much-cheaper-each-year">How much cheaper each year</h2>
+<p>From November 2022 to October 2024 is 23 months. A fall of 280 times in 23 months is the same as a fall of 280^(12/23) ≈ 19 times each year. A job that costs 20 dollars for a million tokens would then cost about 7 cents. According to the same report, hardware prices fall by about 30% each year and energy efficiency rises by about 40% each year. These two numbers are much smaller than 19 times, so most of the fall comes from models and software: smaller models that are still good, quantization in T25, speculative decoding and more efficient serving. The report also notes that the gap between open-weight and closed models on some benchmarks shrank from 8% to 1.7% in just one year.</p>
+<h2 id="muc-knowledge-distillation">Knowledge distillation</h2>
+<p>In 2015, Hinton et al. proposed teaching a small model, called the student model, with the outputs of a large model, called the teacher model. Instead of learning only the correct label, the student model learns the teacher’s whole probability distribution. To make that distribution carry more information, the logits are divided by a temperature T &gt; 1 before the softmax, as in T07. With logits 4, 2 and 1 for cat, tiger and car, at T = 1 the probabilities are 0.844, 0.114 and 0.042. At T = 4, they become 0.481, 0.292 and 0.227. The softer distribution shows something that the label “cat” does not say: this image looks more like a tiger than like a car. The authors call that information “dark knowledge”. <a href="https://arxiv.org/abs/1503.02531">Distilling the Knowledge in a Neural Network paper</a></p>
+<p><img src="hinh/t47-chung-cat.svg" alt="A bar chart for three classes, cat, tiger and car. At T = 1, cat 0.844, tiger 0.114, car 0.042. At T = 4, cat 0.481, tiger 0.292, car 0.227." /></p>
+<p>Today, many small models are trained partly on the outputs of larger models, including the chains of thought of the reasoning models in T27. The limit is that the student model has a hard time going beyond the teacher on things the teacher does not know, and as T40 showed, learning too much from model outputs can lose the tail of the data.</p>
+<h3 id="muc-exercise-t47-e1-the-rate-of-price-decline"><span id="t47-e1" class="heading-code" aria-hidden="true"></span>Exercise T47-E1 · The rate of price decline</h3>
+<p>Calculate the factor of decline each year if the cost falls by 280 times in 23 months. If the trend holds for 2 more years, how much will a job that now costs 1 dollar cost?</p>
+<details>
+<summary>Solution T47-E1</summary>
+<p>280^(12/23) = e^(ln 280 × 12 / 23) ≈ e^(5.635 × 0.522) ≈ e^2.94 ≈ 19 times each year. Two years later: 1 / 19² ≈ 1 / 360, about 0.3 cents. This is an extrapolation. As in T35, an exponential trend can slow down at any time.</p>
+</details>
+<h3 id="muc-exercise-t47-e2-temperature-2"><span id="t47-e2" class="heading-code" aria-hidden="true"></span>Exercise T47-E2 · Temperature 2</h3>
+<p>Calculate the probabilities of cat, tiger and car with logits 4, 2 and 1 at temperature T = 2. Rank the three distributions at T = 1, 2 and 4 by how “soft” they are.</p>
+<details>
+<summary>Solution T47-E2</summary>
+<p>Divide the logits by 2: 2, 1 and 0.5. e² ≈ 7.39, e¹ ≈ 2.72, e^0.5 ≈ 1.65, a total of 11.76. Probabilities: 0.629, 0.231 and 0.140. The largest probability falls as the temperature rises: 0.844 at T = 1, 0.629 at T = 2, 0.481 at T = 4. The higher the temperature, the softer the distribution, and the more clearly the minor classes show.</p>
+</details>
+<h3 id="muc-exercise-t47-e3-the-student-model-s-loss"><span id="t47-e3" class="heading-code" aria-hidden="true"></span>Exercise T47-E3 · The student model’s loss</h3>
+<p>The student model currently gives cat, tiger and car the probabilities 0.6, 0.3 and 0.1. Calculate the cross-entropy with the hard label “cat”, and with the teacher’s soft distribution at T = 4. Why are the two numbers different?</p>
+<details>
+<summary>Solution T47-E3</summary>
+<p>Hard label: −ln 0.6 ≈ 0.51. Soft distribution: −(0.481 × ln 0.6 + 0.292 × ln 0.3 + 0.227 × ln 0.1) ≈ 0.246 + 0.352 + 0.523 ≈ 1.12. With the hard label, the student model is graded only on the cat class. With the soft distribution, it is also graded down for giving car too little probability compared with the teacher. The soft loss carries extra information about how the classes relate to each other.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="46-co-gian-luc-suy-luan.html">Previous · T46 · Scaling at test time: think longer or go bigger</a><a href="48-ai-co-than-the.html">Next · T48 · Embodied AI: robots and self-driving cars</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

@@ -920,6 +920,58 @@ def fig_test_time(lang):
     return s
 
 
+def fig_soft_targets(lang):
+    vi = lang == "vi"
+    s = Svg("Xác suất mô hình thầy gán cho ba lớp mèo, hổ, ô tô ở nhiệt độ 1 và nhiệt độ 4" if vi
+            else "Teacher probabilities for the classes cat, tiger and car at temperature 1 and temperature 4")
+    header(s, "Nhiệt độ cao làm lộ “kiến thức tối”" if vi else "A high temperature reveals “dark knowledge”")
+    classes = ["mèo", "hổ", "ô tô"] if vi else ["cat", "tiger", "car"]
+    sets = [([0.844, 0.114, 0.042], S1, "T = 1"), ([0.481, 0.292, 0.227], S2, "T = 4")]
+    left, base, top, group, bar = 100, 320, 90, 160, 54
+    for v in (0, 0.25, 0.5, 0.75, 1):
+        y = base - v * (base - top)
+        s.line(left - 10, y, left + 3 * group, y, GRID)
+        s.text(left - 16, y + 4, f"{int(v * 100)}%", 12, MUTED, "end")
+    for c, name in enumerate(classes):
+        x0 = left + c * group + 22
+        for j, (vals, color, _) in enumerate(sets):
+            h = vals[c] * (base - top)
+            x = x0 + j * (bar + 6)
+            s.rect(x, base - h, bar, h, color, 4)
+            s.text(x + bar / 2, base - h - 8, num(vals[c], lang, 3), 12, INK, "middle")
+        s.text(x0 + bar + 3, base + 22, name, 14, INK, "middle")
+    s.line(left - 10, base, left + 3 * group, base, MUTED)
+    for j, (_, color, label) in enumerate(sets):
+        s.rect(left + 3 * group + 30, 120 + j * 30, 14, 14, color, 3)
+        s.text(left + 3 * group + 52, 132 + j * 30, label, 13, INK)
+    s.text(24, s.height - 12, ("Logit giả định 4, 2 và 1. Ở T = 4, mô hình thầy cho thấy mèo giống hổ hơn giống ô tô." if vi
+                               else "Assumed logits 4, 2 and 1. At T = 4, the teacher shows that a cat is more like a tiger than a car."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_blocks(lang):
+    vi = lang == "vi"
+    s = Svg("Số trạng thái của thế giới khối theo số khối, thang log" if vi else "Number of Blocksworld states by number of blocks, log scale")
+    header(s, "Số trạng thái tăng nhanh hơn cấp số nhân" if vi else "The number of states grows faster than exponentially")
+    vals = [1, 3, 13, 73, 501, 4051, 37633, 394353, 4596553, 58941091]
+    p = Plot(s, 1, 10, 1, 1e8, ylog=True, right=150, bottom=88)
+    p.axes([(n, str(n)) for n in range(1, 11)], [(10 ** k, "1" if k == 0 else f"10{'⁰¹²³⁴⁵⁶⁷⁸'[k]}") for k in range(0, 9, 2)],
+           "số khối n" if vi else "number of blocks n", "số trạng thái, thang log" if vi else "number of states, log scale")
+    pts = [(n + 1, v) for n, v in enumerate(vals)]
+    lines_chart(s, p, [(pts, S1, None)], label_at_end=False)
+    lines_chart(s, p, [([(n, 2 ** n) for n in range(1, 11)], S3, None)], label_at_end=False)
+    for n, v in pts:
+        s.dot(p.px(n), p.py(v), S1)
+    for n in (3, 5, 10):
+        v = vals[n - 1]
+        s.text(p.px(n) - 8, p.py(v) - 10, num(v, lang, 0), 12, INK, "end")
+    s.text(p.right + 10, p.py(vals[-1]) + 4, "thế giới khối" if vi else "Blocksworld", 13, INK)
+    s.text(p.right + 10, p.py(1024) + 4, "2ⁿ, để so sánh" if vi else "2ⁿ, for comparison", 13, INK)
+    s.text(24, s.height - 12, ("Mỗi trạng thái là một cách xếp n khối có tên thành các chồng trên bàn." if vi
+                               else "Each state is one way to arrange n named blocks into stacks on a table."), 12, MUTED, italic=True)
+    return s
+
+
 FIGURES = {
     "t12-ham-kich-hoat.svg": fig_activation,
     "t13-lan-truyen-nguoc.svg": fig_backprop,
@@ -954,6 +1006,8 @@ FIGURES = {
     "t43-alphafold.svg": fig_rmsd,
     "t45-giam-sat-suy-nghi.svg": fig_monitor,
     "t46-tinh-toan-suy-luan.svg": fig_test_time,
+    "t47-chung-cat.svg": fig_soft_targets,
+    "t49-the-gioi-khoi.svg": fig_blocks,
 }
 
 if __name__ == "__main__":

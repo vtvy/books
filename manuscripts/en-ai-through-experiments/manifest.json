@@ -275,6 +275,24 @@
       "title": "T46 · Scaling at test time: think longer or go bigger",
       "group": "Part XIII · The Moving Frontier",
       "answers": 3
+    },
+    {
+      "id": "47-mo-hinh-nho-va-chung-cat",
+      "title": "T47 · Small models and knowledge distillation",
+      "group": "Part XIII · The Moving Frontier",
+      "answers": 3
+    },
+    {
+      "id": "48-ai-co-than-the",
+      "title": "T48 · Embodied AI: robots and self-driving cars",
+      "group": "Part XIII · The Moving Frontier",
+      "answers": 3
+    },
+    {
+      "id": "49-lap-ke-hoach",
+      "title": "T49 · Planning: Blocksworld and PlanBench",
+      "group": "Part XIII · The Moving Frontier",
+      "answers": 3
     }
   ],
   "assets": [
@@ -310,6 +328,8 @@
     "hinh/t42-ban-do-gioi-han.svg",
     "hinh/t43-alphafold.svg",
     "hinh/t45-giam-sat-suy-nghi.svg",
-    "hinh/t46-tinh-toan-suy-luan.svg"
+    "hinh/t46-tinh-toan-suy-luan.svg",
+    "hinh/t47-chung-cat.svg",
+    "hinh/t49-the-gioi-khoi.svg"
   ]
 }

@@ -275,6 +275,24 @@
       "title": "T46 · Co giãn lúc suy luận: nghĩ lâu hay mô hình lớn",
       "group": "Phần XIII · Biên đang chuyển động",
       "answers": 3
+    },
+    {
+      "id": "47-mo-hinh-nho-va-chung-cat",
+      "title": "T47 · Mô hình nhỏ và chưng cất kiến thức",
+      "group": "Phần XIII · Biên đang chuyển động",
+      "answers": 3
+    },
+    {
+      "id": "48-ai-co-than-the",
+      "title": "T48 · AI có thân thể: robot và xe tự lái",
+      "group": "Phần XIII · Biên đang chuyển động",
+      "answers": 3
+    },
+    {
+      "id": "49-lap-ke-hoach",
+      "title": "T49 · Lập kế hoạch: thế giới khối và PlanBench",
+      "group": "Phần XIII · Biên đang chuyển động",
+      "answers": 3
     }
   ],
   "assets": [
@@ -310,6 +328,8 @@
     "hinh/t42-ban-do-gioi-han.svg",
     "hinh/t43-alphafold.svg",
     "hinh/t45-giam-sat-suy-nghi.svg",
-    "hinh/t46-tinh-toan-suy-luan.svg"
+    "hinh/t46-tinh-toan-suy-luan.svg",
+    "hinh/t47-chung-cat.svg",
+    "hinh/t49-the-gioi-khoi.svg"
   ]
 }

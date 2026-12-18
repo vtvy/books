@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 642" width="414" height="642" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Vòng điều khiển của một mô hình thị giác ngôn ngữ hành động. Ảnh từ camera và câu lệnh đi vào mô hình. Mô hình sinh 8 token hành động, được đổi lại thành số đo dịch chuyển, xoay và độ mở kẹp. Robot thực hiện, camera chụp ảnh mới, và vòng lặp tiếp tục cho tới khi mô hình sinh lệnh kết thúc.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="414" height="642" fill="#fffefa"/>
+<path d="M184.2,92.0 L184.2,150.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M253.4,593.0 C374.5,593.0 374.5,171.0 249.8,171.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M184.2,192.0 L184.2,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M174.0,292.0 L145.8,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M145.8,414.0 L174.0,472.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M184.2,514.0 L184.2,572.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M207.0,292.0 L281.7,361.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="153.8" y="533.0" width="61.0" height="20" rx="4" fill="#fffefa"/>
+<text x="184.2" y="547.0" font-size="12" fill="#524e63" text-anchor="middle">ảnh mới</text>
+<rect x="194.7" y="316.5" width="99.4" height="20" rx="4" fill="#fffefa"/>
+<text x="244.4" y="330.5" font-size="12" fill="#524e63" text-anchor="middle">lệnh kết thúc</text>
+<rect x="93.8" y="28.0" width="181.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="184.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Câu lệnh:</text>
+<text x="184.2" y="76.0" font-size="14" fill="#24233a" text-anchor="middle">đặt quả táo vào bát</text>
+<rect x="120.6" y="150.0" width="127.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="184.2" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">Mô hình VLA</text>
+<rect x="115.0" y="572.0" width="138.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="184.2" y="598.0" font-size="14" fill="#24233a" text-anchor="middle">Ảnh từ camera</text>
+<rect x="101.6" y="250.0" width="165.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="184.2" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">8 token hành động</text>
+<rect x="28.0" y="350.0" width="204.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="130.2" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Đổi token thành</text>
+<text x="130.2" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">dịch chuyển, xoay, kẹp</text>
+<rect x="108.3" y="472.0" width="151.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="184.2" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">Robot thực hiện</text>
+<rect x="268.5" y="361.0" width="72.0" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="304.5" y="387.0" font-size="14" fill="#24233a" text-anchor="middle">Xong</text>
+</svg>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T48 · Embodied AI: robots and self-driving cars · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T48 · Embodied AI: robots and self-driving cars · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/48-ai-co-than-the.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-actions-as-tokens">Actions as tokens</a></li><li class="h2"><a href="#muc-why-the-real-world-is-hard">Why the real world is hard</a></li><li class="h3"><a href="#t48-e1">Exercise T48-E1 · The resolution of 256 bins</a></li><li class="h3"><a href="#t48-e2">Exercise T48-E2 · A sequence of 180 actions</a></li><li class="h3"><a href="#t48-e3">Exercise T48-E3 · Evidence of safety</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XIII · The Moving Frontier</p><h1>T48 · Embodied AI: robots and self-driving cars</h1></header>
+        <p>Most of this book is about AI that works with text, images and code. This chapter looks at AI that controls physical things in the real world: robots and self-driving cars. According to the AI Index 2025, Waymo was giving more than 150,000 self-driving rides each week. This chapter works out by hand how a language model turns a robot’s actions into tokens, and why reliability in the real world is much harder to reach than on a screen. <a href="https://arxiv.org/abs/2307.15818">RT-2 paper</a></p>
+<h2 id="muc-actions-as-tokens">Actions as tokens</h2>
+<p>RT-2 from Google DeepMind, published in 2023, is a vision-language-action model, or VLA for short. The main idea is to represent the robot’s actions as text. Each action has 6 numbers for the movement and rotation of the robot’s end effector, 1 number for how far the gripper is open, and 1 terminate command. Each continuous number is split evenly into 256 bins, so an action is 8 integers. The model reserves 256 tokens to represent those bins. It is trained at the same time on robot data and on question-and-answer data about images from the internet, so it can also carry out commands that are not in the robot data, such as putting an object on a particular number or icon. The authors evaluated it over about 6,000 trials.</p>
+<figure class="diagram"><img src="so-do/48-ai-co-than-the-1.svg" alt="The control loop of a vision-language-action model. The camera image and the command go into the model. The model produces 8 action tokens, which are turned back into measurements of movement, rotation and how far the gripper is open. The robot carries out the action, the camera takes a new image, and the loop continues until the model produces the terminate command." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h2 id="muc-why-the-real-world-is-hard">Why the real world is hard</h2>
+<p>Moravec’s paradox, stated in the 1980s, says that things that are hard for people, such as chess, are easy for machines, while things that are easy for a child, such as picking up a cup, are hard for machines. One reason is that errors build up over a great many steps. A robot that acts 3 times a second for one minute carries out 180 actions. If each action is right 99% of the time, the whole sequence is right only about 16% of the time. Each action has to reach 99.9% for the whole sequence to be right about 84% of the time, unless the robot looks again and corrects its mistakes at each step. <a href="https://en.wikipedia.org/wiki/Moravec%27s_paradox">Moravec’s paradox, English Wikipedia</a></p>
+<p>Another reason is data. Text on the web runs to tens of trillions of tokens, but robot data has to be collected with real robots, which is slow and expensive. When something goes wrong, the result is also physical: breakage or a collision, not just a wrong answer. That is why self-driving cars are evaluated over millions of trips, and calculations such as the rule of three in T36 become very important.</p>
+<h3 id="muc-exercise-t48-e1-the-resolution-of-256-bins"><span id="t48-e1" class="heading-code" aria-hidden="true"></span>Exercise T48-E1 · The resolution of 256 bins</h3>
+<p>The movement of the robot’s end effector along one axis lies between −10 cm and +10 cm, split evenly into 256 bins. How wide is each bin? What is the largest error when rounding to the middle of a bin?</p>
+<details>
+<summary>Solution T48-E1</summary>
+<p>20 cm / 256 ≈ 0.078 cm, or about 0.8 mm. Rounding to the middle of a bin is off by at most half a bin, about 0.4 mm. That is enough for ordinary grasping, but it may not be enough for work that needs high precision, such as assembling electronic components.</p>
+</details>
+<h3 id="muc-exercise-t48-e2-a-sequence-of-180-actions"><span id="t48-e2" class="heading-code" aria-hidden="true"></span>Exercise T48-E2 · A sequence of 180 actions</h3>
+<p>Calculate the probability that a whole sequence of 180 actions is right when each action is right 99% and 99.9% of the time. For the whole sequence to be right 95% of the time, how often must each action be right?</p>
+<details>
+<summary>Solution T48-E2</summary>
+<p>0.99¹⁸⁰ ≈ 0.164 and 0.999¹⁸⁰ ≈ 0.835. We need p¹⁸⁰ = 0.95, so p = 0.95^(1/180) ≈ 0.99972. Each action may be wrong only about 3 times in 10,000. This is the same calculation of compounding errors as in T21 and T44, but with many more steps.</p>
+</details>
+<h3 id="muc-exercise-t48-e3-evidence-of-safety"><span id="t48-e3" class="heading-code" aria-hidden="true"></span>Exercise T48-E3 · Evidence of safety</h3>
+<p>A fleet of self-driving cars makes 150,000 trips each week for a year without a single serious crash. Use the rule of three to estimate a 95% upper bound for the rate of serious crashes per trip. What does this result tell us, and what does it not tell us?</p>
+<details>
+<summary>Solution T48-E3</summary>
+<p>A year is about 150,000 × 52 = 7.8 million trips. Upper bound ≈ 3 / 7,800,000 ≈ 3.8 × 10⁻⁷, or about 4 crashes per 10 million trips. The result applies only to the cities, weather and types of road the fleet has driven on. It does not tell us the rate in a new place, and it has to be compared with the rate for human drivers on the same kind of trip to know whether self-driving cars are safer.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="47-mo-hinh-nho-va-chung-cat.html">Previous · T47 · Small models and knowledge distillation</a><a href="49-lap-ke-hoach.html">Next · T49 · Planning: Blocksworld and PlanBench</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

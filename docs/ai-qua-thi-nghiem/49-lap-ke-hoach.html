@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T49 · Lập kế hoạch: thế giới khối và PlanBench · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T49 · Lập kế hoạch: thế giới khối và PlanBench · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/49-lap-ke-hoach.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-the-gioi-khoi">Thế giới khối</a></li><li class="h2"><a href="#muc-mo-hinh-suy-luan-tren-planbench">Mô hình suy luận trên PlanBench</a></li><li class="h3"><a href="#t49-e1">Bài T49-E1 · Đếm trạng thái 3 khối</a></li><li class="h3"><a href="#t49-e2">Bài T49-E2 · Đọc các con số</a></li><li class="h3"><a href="#t49-e3">Bài T49-E3 · Vì sao đổi tên làm giảm điểm</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XIII · Biên đang chuyển động</p><h1>T49 · Lập kế hoạch: thế giới khối và PlanBench</h1></header>
+        <p>AI Index 2025 kết luận rằng suy luận phức tạp vẫn là một thách thức: mô hình giải được đề thi Olympic toán nhưng vẫn vấp ở các bài lập kế hoạch như PlanBench, kể cả khi lời giải đúng chắc chắn tồn tại. Bài này tính tay vì sao lập kế hoạch khó, đọc các con số của mô hình suy luận trên PlanBench, và so với một chương trình lập kế hoạch cổ điển. <a href="https://arxiv.org/abs/2206.10498">Bài báo PlanBench</a></p>
+<h2 id="muc-the-gioi-khoi">Thế giới khối</h2>
+<p>Bài toán kinh điển là thế giới khối: vài khối có tên nằm trên bàn, xếp thành các chồng. Mỗi bước chỉ được nhấc một khối ở đỉnh chồng và đặt lên bàn hoặc lên đỉnh một chồng khác. Nhiệm vụ là tìm chuỗi bước đi từ trạng thái đầu tới trạng thái đích. Số trạng thái tăng rất nhanh: 3 khối có 13 trạng thái, 5 khối có 501, 10 khối có gần 59 triệu. Một chương trình lập kế hoạch cổ điển tìm kiếm có hệ thống trong không gian này và bảo đảm kế hoạch đúng nếu tìm được.</p>
+<p><img src="hinh/t49-the-gioi-khoi.svg" alt="Đường số trạng thái của thế giới khối theo số khối từ 1 đến 10 trên thang log: 13 trạng thái với 3 khối, 501 với 5 khối, 58.941.091 với 10 khối. Đường 2ⁿ để so sánh tăng chậm hơn nhiều." /></p>
+<h2 id="muc-mo-hinh-suy-luan-tren-planbench">Mô hình suy luận trên PlanBench</h2>
+<p>Valmeekam và cộng sự năm 2024 thử mô hình o1-preview của OpenAI trên 600 bài thế giới khối. Nó giải đúng 587 bài, tức 97,8%, một bước tiến lớn so với các mô hình trước. Nhưng khi đổi tên các khối và hành động thành những từ vô nghĩa, gọi là thế giới khối bí ẩn, dù logic không đổi, tỷ lệ chỉ còn 52,8%. Với 110 bài cần ít nhất 20 bước, tỷ lệ là 23,63%. Trong khi đó, chương trình lập kế hoạch cổ điển Fast Downward giải đúng 100% mọi bộ, trung bình 0,265 giây mỗi bài, so với 40,43 giây của o1-preview trên thế giới khối thường. <a href="https://arxiv.org/abs/2409.13373">Bài báo LLMs Still Can’t Plan; Can LRMs?</a></p>
+<p>Kết quả này phù hợp với T38: mô hình làm tốt hơn khi được nghĩ lâu, nhưng không có bảo đảm đúng như một thuật toán. Một hướng thực tế là kết hợp: mô hình ngôn ngữ hiểu yêu cầu và đề xuất kế hoạch, còn một bộ kiểm hoặc chương trình lập kế hoạch cổ điển kiểm tra hay tìm kế hoạch, giống vai trò của bộ kiểm ở T27 và T46.</p>
+<h3 id="muc-bai-t49-e1-dem-trang-thai-3-khoi"><span id="t49-e1" class="heading-code" aria-hidden="true"></span>Bài T49-E1 · Đếm trạng thái 3 khối</h3>
+<p>Với 3 khối A, B, C, đếm số trạng thái theo số chồng: cả ba thành một chồng, hai chồng, và ba chồng riêng lẻ. Kiểm tra tổng bằng 13.</p>
+<details>
+<summary>Lời giải T49-E1</summary>
+<p>Một chồng ba khối: thứ tự từ dưới lên có 3! = 6 cách. Hai chồng, một chồng 2 khối và một chồng 1 khối: chọn khối đứng riêng có 3 cách, hai khối còn lại xếp theo 2 thứ tự, nên 6 cách. Ba chồng riêng lẻ: 1 cách. Tổng 6 + 6 + 1 = 13.</p>
+</details>
+<h3 id="muc-bai-t49-e2-doc-cac-con-so"><span id="t49-e2" class="heading-code" aria-hidden="true"></span>Bài T49-E2 · Đọc các con số</h3>
+<p>Tính số bài o1-preview giải đúng trên thế giới khối bí ẩn và trên bộ 110 bài dài. Fast Downward nhanh hơn bao nhiêu lần trên thế giới khối thường?</p>
+<details>
+<summary>Lời giải T49-E2</summary>
+<p>Thế giới khối bí ẩn: 0,528 × 600 ≈ 317 bài. Bộ bài dài: 0,2363 × 110 ≈ 26 bài. Tốc độ: 40,43 / 0,265 ≈ 153 lần. Mô hình suy luận chậm hơn, tốn hơn, và không bảo đảm đúng. Ưu điểm của nó là nhận yêu cầu bằng ngôn ngữ tự nhiên, không cần ai viết lại bài toán thành ngôn ngữ hình thức.</p>
+</details>
+<h3 id="muc-bai-t49-e3-vi-sao-doi-ten-lam-giam-diem"><span id="t49-e3" class="heading-code" aria-hidden="true"></span>Bài T49-E3 · Vì sao đổi tên làm giảm điểm</h3>
+<p>Logic của thế giới khối bí ẩn giống hệt thế giới khối thường, chỉ đổi tên. Điểm giảm từ 97,8% xuống 52,8%. Điều này gợi ý gì về cách mô hình giải bài? Liên hệ với T35.</p>
+<details>
+<summary>Lời giải T49-E3</summary>
+<p>Nếu mô hình suy luận hoàn toàn theo quy tắc, đổi tên không làm điểm thay đổi. Điểm giảm mạnh gợi ý rằng một phần thành công đến từ việc nhận ra một bài toán quen, vốn có nhiều trong dữ liệu huấn luyện, chứ không chỉ từ suy luận trừu tượng. Đây là lý do T35 khuyên dùng đề mới hoặc đề đã biến đổi để đánh giá: điểm trên đề quen có thể đánh giá quá cao năng lực thật.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="48-ai-co-than-the.html">Đọc trước · T48 · AI có thân thể: robot và xe tự lái</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

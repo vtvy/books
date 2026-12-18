@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 458 642" width="458" height="642" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The control loop of a vision-language-action model. The camera image and the command go into the model. The model produces 8 action tokens, which are turned back into measurements of movement, rotation and how far the gripper is open. The robot carries out the action, the camera takes a new image, and the loop continues until the model produces the terminate command.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="458" height="642" fill="#fffefa"/>
+<path d="M206.1,92.0 L206.1,150.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M272.5,593.0 C418.2,593.0 418.2,171.0 263.8,171.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M206.1,192.0 L206.1,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M195.9,292.0 L167.6,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M167.6,414.0 L195.9,472.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M206.1,514.0 L206.1,572.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M233.0,292.0 L321.3,361.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="167.9" y="533.0" width="76.3" height="20" rx="4" fill="#fffefa"/>
+<text x="206.1" y="547.0" font-size="12" fill="#524e63" text-anchor="middle">new image</text>
+<rect x="211.1" y="316.5" width="132.0" height="20" rx="4" fill="#fffefa"/>
+<text x="277.1" y="330.5" font-size="12" fill="#524e63" text-anchor="middle">terminate command</text>
+<rect x="91.0" y="28.0" width="230.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="206.1" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Command:</text>
+<text x="206.1" y="76.0" font-size="14" fill="#24233a" text-anchor="middle">put the apple in the bowl</text>
+<rect x="150.3" y="150.0" width="111.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="206.1" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">VLA model</text>
+<rect x="139.7" y="572.0" width="132.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="206.1" y="598.0" font-size="14" fill="#24233a" text-anchor="middle">Camera image</text>
+<rect x="131.3" y="250.0" width="149.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="206.1" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">8 action tokens</text>
+<rect x="28.0" y="350.0" width="248.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="152.1" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Turn tokens into</text>
+<text x="152.1" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">movement, rotation, gripper</text>
+<rect x="149.8" y="472.0" width="112.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="206.1" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">Robot acts</text>
+<rect x="312.2" y="361.0" width="72.0" height="42.0" rx="21.0" fill="#e3f6f1" stroke="#00b894" stroke-width="1.5"/>
+<text x="348.2" y="387.0" font-size="14" fill="#24233a" text-anchor="middle">Done</text>
+</svg>

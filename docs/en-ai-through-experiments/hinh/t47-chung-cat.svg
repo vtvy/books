@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Teacher probabilities for the classes cat, tiger and car at temperature 1 and temperature 4</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">A high temperature reveals “dark knowledge”</text>
+<line x1="90.0" y1="320.0" x2="580.0" y2="320.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="324.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0%</text>
+<line x1="90.0" y1="262.5" x2="580.0" y2="262.5" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="266.5" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">25%</text>
+<line x1="90.0" y1="205.0" x2="580.0" y2="205.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="209.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">50%</text>
+<line x1="90.0" y1="147.5" x2="580.0" y2="147.5" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="151.5" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">75%</text>
+<line x1="90.0" y1="90.0" x2="580.0" y2="90.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="94.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">100%</text>
+<rect x="122.0" y="125.9" width="54.0" height="194.1" rx="4" fill="#257de0"/>
+<text x="149.0" y="117.9" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.844</text>
+<rect x="182.0" y="209.4" width="54.0" height="110.6" rx="4" fill="#f47230"/>
+<text x="209.0" y="201.4" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.481</text>
+<text x="179.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">cat</text>
+<rect x="282.0" y="293.8" width="54.0" height="26.2" rx="4" fill="#257de0"/>
+<text x="309.0" y="285.8" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.114</text>
+<rect x="342.0" y="252.8" width="54.0" height="67.2" rx="4" fill="#f47230"/>
+<text x="369.0" y="244.8" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.292</text>
+<text x="339.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">tiger</text>
+<rect x="442.0" y="310.3" width="54.0" height="9.7" rx="4" fill="#257de0"/>
+<text x="469.0" y="302.3" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.042</text>
+<rect x="502.0" y="267.8" width="54.0" height="52.2" rx="4" fill="#f47230"/>
+<text x="529.0" y="259.8" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.227</text>
+<text x="499.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">car</text>
+<line x1="90.0" y1="320.0" x2="580.0" y2="320.0" stroke="#524e63" stroke-width="1"/>
+<rect x="610.0" y="120.0" width="14.0" height="14.0" rx="3" fill="#257de0"/>
+<text x="632.0" y="132.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">T = 1</text>
+<rect x="610.0" y="150.0" width="14.0" height="14.0" rx="3" fill="#f47230"/>
+<text x="632.0" y="162.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">T = 4</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Assumed logits 4, 2 and 1. At T = 4, the teacher shows that a cat is more like a tiger than a car.</text>
+</svg>

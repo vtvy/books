@@ -12,6 +12,23 @@ The book has four capstones. [The first](11-lab-danh-gia-mo-hinh.md) evaluates a
 
 ## Where the book stops
 
-The book tries to reach the limit of what had been checked by the end of 2026, and it stops there. Part XII collects the limits that have been proven or measured. Part XIII covers the areas moving fastest: AI in science, agents doing real work on computers, the faithfulness of chains of thought, and scaling compute at test time. [The fourth capstone](42-lab-ban-do-gioi-han.md) sorts every limit in the book into three boxes: proven under assumptions, measured in experiments, and still open.
+The book tries to reach the limit of what had been checked by the end of 2026, and it stops there. Part XII collects the limits that have been proven or measured. Part XIII covers the areas moving fastest: AI in science, agents doing real work on computers, the faithfulness of chains of thought, scaling compute at test time, small models and distillation, robots and self-driving cars, and planning. [The fourth capstone](42-lab-ban-do-gioi-han.md) sorts every limit in the book into three boxes: proven under assumptions, measured in experiments, and still open.
 
 Beyond the “still open” box lies research with no answer yet: why large networks generalize, what the next model will be able to do, what really happens inside a model, and how to oversee AI that is better than us. The book does not guess those answers. Ability numbers, like scores on evaluations, go stale quickly. The calculations do not: confidence intervals, base rates, compounding errors, penalty grading and Goodhart’s law remain the tools for reading the new numbers.
+
+To check whether the book reaches the frontier, the table below maps the 12 main takeaways of [Stanford’s AI Index 2025](https://hai.stanford.edu/ai-index/2025-ai-index-report) to chapters. The takeaways on the economy, policy, public opinion and education lie outside the book’s scope of technology and theory.
+
+| AI Index 2025 takeaway | Chapters |
+| --- | --- |
+| 1. Scores on demanding benchmarks rise fast, including video and coding agents | T29, T35, T44 |
+| 2. AI enters daily life: medical devices, self-driving cars | T43, T48 |
+| 3. Record business investment and use | out of scope |
+| 4. The U.S. leads in model count, China closes the gap | out of scope |
+| 5. The responsible AI ecosystem evolves unevenly | T19, T22, T36, T39 |
+| 6. Optimism about AI differs between countries | out of scope |
+| 7. AI becomes more efficient and affordable, open models catch up | T25, T47 |
+| 8. Governments step up regulation and investment | out of scope |
+| 9. Computer science education expands | out of scope |
+| 10. Training compute doubles every five months, the frontier tightens | T17, T34 |
+| 11. AI earns Nobel Prizes and the Turing Award | T12, T13, T18, T43 |
+| 12. Complex reasoning remains a challenge | T38, T49 |
