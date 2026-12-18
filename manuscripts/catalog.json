@@ -43,5 +43,116 @@
     "slug": "tieng-anh-va-ielts",
     "title": "Tiếng Anh thực hành và IELTS",
     "description": "Xây nền câu, luyện bốn kỹ năng và tự đánh giá bằng bài tập gốc và tài liệu chính thức."
+  },
+  {
+    "slug": "lich-su-qua-nguon",
+    "title": "Lịch sử qua nguồn và số liệu",
+    "description": "Đọc nguồn, đổi niên đại và tính lại số liệu qua lịch sử chính trị, dân số, chữ viết, khoa học, y tế, môi trường và kinh tế."
+  },
+  {
+    "slug": "khoa-hoc-qua-thi-nghiem",
+    "title": "Khoa học qua thí nghiệm và số đo",
+    "description": "Vật lý, hóa học, sinh học và khoa học Trái Đất qua phép đo làm được ở nhà, cách tính và độ bất định."
+  },
+  {
+    "slug": "doc-van-hoc",
+    "title": "Đọc văn học qua văn bản",
+    "description": "Đếm tiếng và vần, nhận ra người kể, theo dõi chi tiết, so dị bản và bản dịch, viết đoạn nghị luận có dẫn chứng."
+  },
+  {
+    "slug": "dia-li-qua-ban-do",
+    "title": "Địa lí qua bản đồ và số liệu",
+    "description": "Tỷ lệ, tọa độ, múi giờ, đường đồng mức, khí hậu, lưu vực, mật độ dân số và bản đồ chuyên đề qua phép tính có thể kiểm."
+  },
+  {
+    "slug": "en-web-and-apps",
+    "title": "Web and Apps in Practice",
+    "description": "Build a note-taking app from accessible HTML to data, APIs, testing and release.",
+    "lang": "en",
+    "translation_of": "web-va-ung-dung"
+  },
+  {
+    "slug": "en-practical-accounting",
+    "title": "Practical Accounting",
+    "description": "Read source documents, keep the books, close the period and understand the reports through one running data set.",
+    "lang": "en",
+    "translation_of": "ke-toan-thuc-hanh"
+  },
+  {
+    "slug": "en-applied-finance",
+    "title": "Applied Finance",
+    "description": "Work with the time value of money, read cash flows and test decisions with scenarios.",
+    "lang": "en",
+    "translation_of": "tai-chinh-ung-dung"
+  },
+  {
+    "slug": "en-reading-vietnamese-law",
+    "title": "Reading Vietnamese Law in Practice",
+    "description": "Find legal texts, check when they apply, read contracts and work through consumer, data and civil-law cases. A study translation.",
+    "lang": "en",
+    "translation_of": "doc-phap-luat-viet-nam"
+  },
+  {
+    "slug": "en-practical-marketing",
+    "title": "Practical Marketing",
+    "description": "Understand users, position an offer, write content and measure experiments through the right channel.",
+    "lang": "en",
+    "translation_of": "marketing-thuc-hanh"
+  },
+  {
+    "slug": "en-english-and-ielts",
+    "title": "Practical English and IELTS",
+    "description": "Build sentence foundations, practise the four skills and check your own work with original exercises and official materials.",
+    "lang": "en",
+    "translation_of": "tieng-anh-va-ielts"
+  },
+  {
+    "slug": "en-history-through-sources",
+    "title": "History Through Sources and Numbers",
+    "description": "Read sources, convert dates and recheck figures across political, population, script, science, health, environmental and economic history.",
+    "lang": "en",
+    "translation_of": "lich-su-qua-nguon"
+  },
+  {
+    "slug": "en-science-through-experiments",
+    "title": "Science Through Experiments and Measurement",
+    "description": "Physics, chemistry, biology and Earth science through measurements you can make at home, worked calculations and uncertainty.",
+    "lang": "en",
+    "translation_of": "khoa-hoc-qua-thi-nghiem"
+  },
+  {
+    "slug": "en-reading-literature",
+    "title": "Reading Literature Through the Text",
+    "description": "Count syllables and rhymes, identify narrators, follow a detail, compare variants and translations, and write an argued paragraph with evidence.",
+    "lang": "en",
+    "translation_of": "doc-van-hoc"
+  },
+  {
+    "slug": "en-geography-through-maps",
+    "title": "Geography Through Maps and Numbers",
+    "description": "Scale, coordinates, time zones, contour lines, climate, drainage basins, population density and thematic maps through calculations you can check.",
+    "lang": "en",
+    "translation_of": "dia-li-qua-ban-do"
+  },
+  {
+    "slug": "en-programming-encyclopedia",
+    "title": "Programming Encyclopedia",
+    "description": "62 chapters from the foundations of computing to building software and the business domains it serves.",
+    "lang": "en",
+    "translation_of": "bach-khoa-lap-trinh"
+  },
+  {
+    "slug": "en-media-studio-ai",
+    "title": "A Media Studio with AI Agents and MCP",
+    "description": "A hands-on Windows handbook from brief to finished cut, with lab files and sources.",
+    "lang": "en",
+    "translation_of": "xuong-media-ai"
+  },
+  {
+    "slug": "en-hometown-stories",
+    "title": "Hometown Story Shelf",
+    "description": "Short stories about family, the village and childhood in rural Vietnam, each with an illustrated cover.",
+    "lang": "en",
+    "translation_of": "tu-truyen-que-em"
   }
 ]

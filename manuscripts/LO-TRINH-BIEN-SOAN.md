@@ -30,6 +30,8 @@ Mỗi cuốn giữ nguyên địa chỉ các chương nền và thêm các chư�
 5. **Marketing.** Thiết kế mẫu nghiên cứu, đọc hiệu quả tăng thêm và phân tích nhóm người dùng quay lại.
 6. **Tiếng Anh và IELTS.** Luyện theo cụm và diễn ngôn, làm bài tích hợp và phân tích các bản sửa bằng tiêu chí.
 
+Bản 3 hoàn tất sáu cuốn theo môn. Các phần từ XII đến XVI tiếp tục theo chủ đề liên môn, và Phần XVII đóng mỗi cuốn bằng một bài tổng hợp dùng lại năm chương gần nhất.
+
 ### Sáu bài tổng hợp
 
 Sau các chương chuyên sâu, dùng bài tổng hợp để tự làm một hồ sơ đầu cuối rồi đối chiếu lời giải. Mỗi bài có dữ liệu và kết quả để người khác kiểm lại. Có thể chia sẻ thẳng một bài bằng mã, chẳng hạn [W08-E1](web-va-ung-dung/08-lab-dong-bo.html#w08-e1).
@@ -174,3 +176,81 @@ Vẽ lại lịch hoặc đường đi trước khi mở lời giải. Thử đ�
 - [L18 · Tính thời hạn từ sự kiện có chứng cứ](doc-phap-luat-viet-nam/18-tinh-thoi-han-dan-su.html)
 - [M18 · Quy kết đăng ký theo thời điểm tiếp xúc](marketing-thuc-hanh/18-cua-so-quy-ket.html)
 - [E20 · Viết Task 1 cho quy trình có vòng lặp](tieng-anh-va-ielts/20-writing-so-do-quy-trinh.html)
+
+<a id="gop-tach-lam-tron"></a>
+
+## Gộp, tách và làm tròn
+
+Tính trên từng phần rồi tính trên tổng. Nếu hai kết quả khác nhau, ghi phần chênh lệch và quy tắc quyết định phần ấy thuộc về đâu.
+
+- [W19 · Chia tiền theo tỷ lệ mà tổng vẫn khớp](web-va-ung-dung/19-chia-tien-va-lam-tron.html)
+- [K19 · Cấn trừ một khoản thu cho nhiều hóa đơn](ke-toan-thuc-hanh/19-can-tru-khoan-thu.html)
+- [F19 · Lập lịch trả góp có làm tròn](tai-chinh-ung-dung/19-lich-tra-gop-lam-tron.html)
+- [L19 · Tính lãi chậm trả khi tiền được trả từng phần](doc-phap-luat-viet-nam/19-lai-cham-tra-tung-phan.html)
+- [M19 · Đếm người dùng duy nhất qua tuần và kênh](marketing-thuc-hanh/19-nguoi-dung-duy-nhat.html)
+- [E21 · Gộp và tách câu khi viết](tieng-anh-va-ielts/21-gop-va-tach-cau.html)
+
+<a id="nguong-va-gioi-han"></a>
+
+## Ngưỡng và giới hạn
+
+Tìm mốc mà quy tắc đổi kết quả. Tính ngay dưới mốc, ngay trên mốc, rồi ghi bằng chứng cần có để biết mình đang ở phía nào.
+
+- [W20 · Giới hạn tốc độ và báo thời gian thử lại](web-va-ung-dung/20-gioi-han-toc-do.html)
+- [K20 · So giá gốc với giá trị thuần của từng mặt hàng](ke-toan-thuc-hanh/20-gia-tri-thuan-ton-kho.html)
+- [F20 · Tính chi phí hạn mức theo triệu–ngày](tai-chinh-ung-dung/20-han-muc-va-phi-cam-ket.html)
+- [L20 · Đọc mức trần phạt vi phạm theo loại hợp đồng](doc-phap-luat-viet-nam/20-phat-vi-pham-va-muc-tran.html)
+- [M20 · Chọn giới hạn tần suất bằng giá trị biên](marketing-thuc-hanh/20-gioi-han-tan-suat.html)
+- [E22 · Mô tả số gần đúng mà vẫn đúng hướng](tieng-anh-va-ielts/22-writing-so-gan-dung.html)
+
+<a id="ban-giao-va-uy-quyen"></a>
+
+## Bàn giao và ủy quyền
+
+Viết lại công việc sao cho người khác tiếp nhận được mà không cần hỏi lại. Với mỗi bài, liệt kê ai giữ quyền gì, đến khi nào và bằng chứng nào cho thấy việc bàn giao đã xong.
+
+- [W21 · Đổi khóa truy cập có khoảng chồng lấn](web-va-ung-dung/21-ban-giao-khoa-truy-cap.html)
+- [K21 · Lập danh mục bàn giao và thời hạn lưu trữ](ke-toan-thuc-hanh/21-ban-giao-va-luu-tru.html)
+- [F21 · Kiểm một mô hình trước khi nhận bàn giao](tai-chinh-ung-dung/21-ban-giao-mo-hinh.html)
+- [L21 · Đọc thời hạn và phạm vi của văn bản ủy quyền](doc-phap-luat-viet-nam/21-uy-quyen-pham-vi-thoi-han.html)
+- [M21 · Viết brief có tiêu chí nghiệm thu](marketing-thuc-hanh/21-brief-va-nghiem-thu.html)
+- [E23 · Viết email bàn giao rõ việc, hạn và người](tieng-anh-va-ielts/23-email-ban-giao.html)
+
+<a id="trinh-bay-ket-qua"></a>
+
+## Trình bày kết quả cho người quyết định
+
+Viết câu trả lời trước, bằng chứng sau. Mỗi bài có một người đọc không chuyên, nên kiểm xem họ có thể hành động chỉ từ đoạn đầu hay không.
+
+- [W22 · Viết báo cáo sau sự cố không đổ lỗi](web-va-ung-dung/22-bao-cao-sau-su-co.html)
+- [K22 · Giải thích vì sao lãi khác tiền](ke-toan-thuc-hanh/22-luu-chuyen-tien-gian-tiep.html)
+- [F22 · Viết khuyến nghị khi hoàn vốn và NPV bất đồng](tai-chinh-ung-dung/22-khuyen-nghi-mot-trang.html)
+- [L22 · Viết bản ghi nhớ pháp lý cho người không đọc luật](doc-phap-luat-viet-nam/22-viet-ban-ghi-nho.html)
+- [M22 · Báo cáo thử nghiệm trong năm câu](marketing-thuc-hanh/22-bao-cao-thu-nghiem-cho-lanh-dao.html)
+- [E24 · Viết khuyến nghị đúng cấu trúc và đúng mức chắc chắn](tieng-anh-va-ielts/24-viet-khuyen-nghi.html)
+
+<a id="tong-hop-cuoi-sach"></a>
+
+## Bài tổng hợp cuối sách
+
+Mỗi bài dùng lại năm chương gần nhất của cuốn tương ứng trên một hồ sơ mới. Làm trọn bài trước khi mở lời giải, rồi ghi chương cần đọc lại cho từng chỗ sai.
+
+- [W23 · Phát hành tính năng đặt nhóm từ đầu đến cuối](web-va-ung-dung/23-lab-dat-nhom.html)
+- [K23 · Khóa sổ một quý](ke-toan-thuc-hanh/23-lab-khoa-so-quy.html)
+- [F23 · Quyết định mở phòng học thứ hai](tai-chinh-ung-dung/23-lab-mo-phong-thu-hai.html)
+- [L23 · Dựng hồ sơ tranh chấp thanh toán chậm](doc-phap-luat-viet-nam/23-lab-tranh-chap-thanh-toan.html)
+- [M23 · Báo cáo tiếp cận, tần suất và tác động của một quý](marketing-thuc-hanh/23-lab-bao-cao-chien-dich-quy.html)
+- [E25 · Viết ba văn bản tiếng Anh từ một bộ dữ liệu](tieng-anh-va-ielts/25-lab-bo-bai-viet.html)
+
+<a id="mo-rong"></a>
+
+## Mở rộng sang các môn nền tảng
+
+Sau sáu cuốn theo nghề, thư viện thêm bốn cuốn nền tảng. Mỗi cuốn giữ cùng cách học: một câu hỏi, một nguồn hoặc phép đo có thể kiểm, và lời giải đặt sau đề.
+
+- [Lịch sử qua nguồn và số liệu](lich-su-qua-nguon/index.html): nguồn sơ cấp, niên đại, dân số, hiến pháp, chữ viết, lịch sử khoa học, y tế, môi trường, kinh tế, lịch sử truyền miệng, đô thị, giáo dục, công nghệ, cổ đại và thể thao.
+- [Khoa học qua thí nghiệm và số đo](khoa-hoc-qua-thi-nghiem/index.html): đơn vị, sai số, chuyển động, năng lượng, nồng độ, pH, vi khuẩn, di truyền, mùa và thiết kế thí nghiệm.
+- [Đọc văn học qua văn bản](doc-van-hoc/index.html): lục bát, ca dao, Đường luật, người kể chuyện, chi tiết, dị bản, dịch thơ và đoạn nghị luận.
+- [Địa lí qua bản đồ và số liệu](dia-li-qua-ban-do/index.html): tỷ lệ, tọa độ, múi giờ, đường đồng mức, khí hậu, lưu vực, mật độ dân số và bản đồ chuyên đề.
+
+Mỗi cuốn có bản tiếng Anh, mở từ trang chủ thư viện hoặc từ liên kết ngôn ngữ ở đầu mỗi trang.

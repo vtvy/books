@@ -6,6 +6,11 @@
 - [Xưởng media với AI agents và MCP](https://www.20012019.xyz/books/xuong-media-ai/)
 - [Tủ Truyện Quê Em](https://www.20012019.xyz/books/tu-truyen-que-em/)
 - [Lộ trình tự học và sáu cuốn theo môn](https://www.20012019.xyz/books/lo-trinh.html)
+- [Lịch sử qua nguồn và số liệu](https://www.20012019.xyz/books/lich-su-qua-nguon/)
+- [Khoa học qua thí nghiệm và số đo](https://www.20012019.xyz/books/khoa-hoc-qua-thi-nghiem/)
+- [Đọc văn học qua văn bản](https://www.20012019.xyz/books/doc-van-hoc/)
+- [Địa lí qua bản đồ và số liệu](https://www.20012019.xyz/books/dia-li-qua-ban-do/)
+- English editions of the subject and foundation books, linked from the library home page. Each chapter page links to its Vietnamese original.
 
 Bách khoa lập trình bản ngày 02/12/2026 gồm sáu phần, 62 chương và hai phụ lục. Mỗi chương có địa chỉ riêng. Ví dụ, có thể dẫn trực tiếp tới [D05.02.03](https://vtvy.github.io/books/bach-khoa-lap-trinh/d05.html#d05.02.03).
 
@@ -15,7 +20,7 @@ Bách khoa lập trình bản ngày 02/12/2026 gồm sáu phần, 62 chương v�
 
 Sửa chương trong `manuscripts/bach-khoa-lap-trinh/manuscript/`. Manifest giữ thứ tự và mã tham chiếu. Nguồn cấp mục và chương đến từ `outline/`. Các tệp HTML trong `docs/` được tạo lại từ bản ghép Markdown.
 
-Các bộ còn lại lấy thứ tự từ `manuscripts/<tên-bộ>/manifest.json`. Tạo tệp `<id>.md` cho chương, thêm mã, tên chương và nhóm vào manifest rồi chạy build. Muốn thêm một bộ, tạo thêm `README.md` làm lời mở đầu và đăng ký bộ trong `manuscripts/catalog.json`. Chỉ liệt kê tài sản dành cho bản đọc công khai trong trường `assets`.
+Các bộ còn lại lấy thứ tự từ `manuscripts/<tên-bộ>/manifest.json`. Bản tiếng Anh là bộ riêng có `"lang": "en"` và `"translation_of"` trong `catalog.json`, giữ nguyên mã chương của bản tiếng Việt để hai trang trỏ được sang nhau. Tạo tệp `<id>.md` cho chương, thêm mã, tên chương và nhóm vào manifest rồi chạy build. Muốn thêm một bộ, tạo thêm `README.md` làm lời mở đầu và đăng ký bộ trong `manuscripts/catalog.json`. Chỉ liệt kê tài sản dành cho bản đọc công khai trong trường `assets`.
 
 Bách khoa lập trình chuyển từ `hr-core/docs/book`. Sổ tay AI media và bản chữ có bìa của Tủ Truyện Quê Em lấy từ workspace `videos`. Các bản dựng nghe nhìn có quy trình phát hành riêng trong dự án nguồn.
 
