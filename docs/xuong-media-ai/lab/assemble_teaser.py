@@ -8,7 +8,6 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-
 SECONDS = 15
 WIDTH, HEIGHT, FPS = 1080, 1920, 24
 
@@ -63,8 +62,10 @@ def build(args: argparse.Namespace) -> None:
         inputs += ["-i", str(motion)]
         video = [
             f"[0:v]{frame},trim=duration=4,setpts=PTS-STARTPTS[intro]",
-            f"[1:v]fps={FPS},{frame},trim=duration=2,setpts=PTS-STARTPTS,"
-            "tpad=stop_mode=clone:stop_duration=9[motion]",
+            (
+                f"[1:v]fps={FPS},{frame},trim=duration=2,setpts=PTS-STARTPTS,"
+                "tpad=stop_mode=clone:stop_duration=9[motion]"
+            ),
             "[intro][motion]concat=n=2:v=1:a=0[v]",
         ]
         voice_index = 2
@@ -74,13 +75,19 @@ def build(args: argparse.Namespace) -> None:
 
     inputs += ["-i", str(voice), "-i", str(music)]
     audio = [
-        f"[{voice_index}:a]aresample=48000,aformat=channel_layouts=stereo,"
-        f"adelay=1000:all=1,apad,atrim=duration={SECONDS}[voice]",
-        f"[{voice_index + 1}:a]aresample=48000,aformat=channel_layouts=stereo,"
-        f"atrim=duration={SECONDS},asetpts=PTS-STARTPTS,volume={args.music_db}dB,"
-        "afade=t=in:st=0:d=0.5,afade=t=out:st=13.5:d=1.5[music]",
-        "[voice][music]amix=inputs=2:duration=first:normalize=0,"
-        "alimiter=limit=0.84:level=false:latency=true[a]",
+        (
+            f"[{voice_index}:a]aresample=48000,aformat=channel_layouts=stereo,"
+            f"adelay=1000:all=1,apad,atrim=duration={SECONDS}[voice]"
+        ),
+        (
+            f"[{voice_index + 1}:a]aresample=48000,aformat=channel_layouts=stereo,"
+            f"atrim=duration={SECONDS},asetpts=PTS-STARTPTS,volume={args.music_db}dB,"
+            "afade=t=in:st=0:d=0.5,afade=t=out:st=13.5:d=1.5[music]"
+        ),
+        (
+            "[voice][music]amix=inputs=2:duration=first:normalize=0,"
+            "alimiter=limit=0.84:level=false:latency=true[a]"
+        ),
     ]
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="teaser-", dir=output.parent) as staging:

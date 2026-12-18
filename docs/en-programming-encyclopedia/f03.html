@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F03 — Formats, serialization, and interoperability · Programming Encyclopedia · Self-study library, English edition">
+  <title>F03 — Formats, serialization, and interoperability · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/f03.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#f03.01">F03.01 — Text data, binary data, and artifacts</a></li><li class="h3"><a href="#f03.01.01">F03.01.01 — CSV, JSON, XML, YAML, and schema validation</a></li><li class="h3"><a href="#f03.01.02">F03.01.02 — Protobuf, Avro, CBOR, and evolution</a></li><li class="h3"><a href="#f03.01.03">F03.01.03 — Compression, checksums, canonicalization, and streaming</a></li><li class="h2"><a href="#muc-an-employee-id-that-loses-two-zeros">An employee ID that loses two zeros</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part F — Monographs and extended reference</p><h1>F03 — Formats, serialization, and interoperability</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://json-schema.org/specification">JSON Schema</a> · <a href="https://protobuf.dev/programming-guides/">Protocol Buffers Programming Guides</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A partner sends a CSV file with commas inside names, an old app reads a payload of a different version, and two systems compute different checksums even though the data looks the same. We will turn the format into a contract with fixtures.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>An implicit layout is easy to start with, but it causes errors when the sender and receiver change independently. Schemas, specified encodings, and canonicalization set rules that can be tested.</p>
+<h2 id="f03.01">F03.01 — Text data, binary data, and artifacts</h2>
+<p><strong>Section sources.</strong> <a href="https://www.rfc-editor.org/rfc/rfc8259">RFC 8259 JSON</a> · <a href="https://protobuf.dev/programming-guides/">Protocol Buffers Programming Guides</a></p>
+<p>Define syntax, semantics, and evolution separately. Choose streaming or random access according to the workload.</p>
+<h3 id="f03.01.01">F03.01.01 — CSV, JSON, XML, YAML, and schema validation</h3>
+<p>CSV uses delimiter, quoting, line, and encoding conventions set by contract. JSON has types and structure but still needs a schema. XML has structure and namespaces. YAML has style and type rules that depend on the version and loader. Test delimiters inside strings, newlines, empty fields, BOMs, and implicit types. Decide how the format handles duplicate field names or extra data.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180 CSV</a> · <a href="https://json-schema.org/specification">JSON Schema</a></p>
+<h3 id="f03.01.02">F03.01.02 — Protobuf, Avro, CBOR, and evolution</h3>
+<p>Protobuf keeps field numbers and wire compatibility rules. Avro has a writer schema and a reader schema with a resolution mechanism. CBOR is a binary representation of structured data, with a separate profile when you need canonical form. Build an old/new schema pair that adds a field, and test reading in both directions. Do not change the meaning of an old field number or reuse it while ignoring existing readers.</p>
+<p><a href="https://protobuf.dev/programming-guides/">Protocol Buffers Programming Guides</a> · <a href="https://avro.apache.org/docs/current/specification/">Apache Avro Specification</a></p>
+<h3 id="f03.01.03">F03.01.03 — Compression, checksums, canonicalization, and streaming</h3>
+<p>Compression reduces bytes but increases CPU and affects random access, depending on the block structure. A checksum detects errors or checks integrity, depending on its mechanism and assumptions. Canonicalization produces a deterministic representation when you need to sign or compare bytes. Streaming reads by block or record and requires resource limits. Keep schema validation separate from verifying the source and read permissions.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc1952">RFC 1952 Gzip</a> · <a href="https://www.rfc-editor.org/rfc/rfc8785">RFC 8785 JSON Canonicalization</a></p>
+<h2 id="muc-an-employee-id-that-loses-two-zeros">An employee ID that loses two zeros</h2>
+<p>The source exports the employee ID <code>00127</code>. If the receiver casts the ID to an integer and then writes it back as a string, the result becomes <code>127</code>. The two values can lead to two different records. Specify the field as a string, keep its length if the business requires it, and add a read → write → read case with the expected value <code>00127</code>. Apply the same test case to both CSV and JSON.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Create fixtures with Unicode, commas, newlines, and a new field. Write two readers and compare their results. Measure sequential reads and partial reads. Verify identical canonical bytes before you compare checksums.</p>
+<p><strong>Read with this chapter.</strong> <a href="a03.html">A03</a> · <a href="b04.html">B04</a> · <a href="b08.html">B08</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="f02.html">Previous · F02 — Debugging, profiling, and end-to-end optimization</a><a href="f04.html">Next · F04 — SaaS, enterprise onboarding, and system migration</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

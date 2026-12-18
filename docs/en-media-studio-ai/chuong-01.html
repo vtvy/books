@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="1. From idea to handover criteria · A Media Studio with AI Agents and MCP · Self-study library, English edition">
+  <title>1. From idea to handover criteria · A Media Studio with AI Agents and MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">A Media Studio with AI Agents and MCP</a></nav><a class="lang-switch" href="../xuong-media-ai/chuong-01.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h3"><a href="#muc-a-brief-clear-enough-to-delegate">A brief clear enough to delegate</a></li><li class="h3"><a href="#muc-assign-decisions-by-type-of-work">Assign decisions by type of work</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part I · Designing the workflow</p><h1>1. From idea to handover criteria</h1></header>
+        <h3 id="muc-a-brief-clear-enough-to-delegate">A brief clear enough to delegate</h3>
+<p>Start with one viewer and one action or feeling. For the teaser <em>An Afternoon by the Pond</em> (<em>Một buổi chiều bên ao</em>), the viewer is scrolling on a phone and has 15 seconds. They need to see a cat by a pond and feel the slow rhythm of the afternoon. The deliverables are a vertical video, a cover image, a separate subtitle file and a source record. When a brief says &quot;beautiful, emotional film&quot;, an agent can generate many assets but has no basis for choosing one.</p>
+<p>The brief below is an internal template. <code>max_motion_variants</code> is a limit chosen by the person doing the exercise. The number of image attempts and video attempts can differ because their time costs differ.</p>
+<pre><code class="language-json">{
+  &quot;project_id&quot;: &quot;buoi-chieu-ben-ao&quot;,
+  &quot;audience&quot;: &quot;Người xem tiếng Việt trên điện thoại&quot;,
+  &quot;message&quot;: &quot;Một khoảnh khắc bình yên bên ao làng&quot;,
+  &quot;delivery&quot;: {
+    &quot;duration_seconds&quot;: 15,
+    &quot;width&quot;: 1080,
+    &quot;height&quot;: 1920,
+    &quot;fps&quot;: 24,
+    &quot;files&quot;: [&quot;teaser-v1.mp4&quot;, &quot;cover-v1.png&quot;, &quot;teaser-vi.srt&quot;]
+  },
+  &quot;must_keep&quot;: [&quot;Một mèo cam&quot;, &quot;Màu chiều ấm&quot;, &quot;Giọng đọc nghe rõ&quot;],
+  &quot;max_image_variants&quot;: 3,
+  &quot;max_motion_variants&quot;: 2
+}
+</code></pre>
+<p>(The Vietnamese values are project data. <code>audience</code> is &quot;Vietnamese viewers on a phone&quot;, <code>message</code> is &quot;A peaceful moment by a village pond&quot;, and <code>must_keep</code> lists &quot;One orange cat&quot;, &quot;Warm afternoon colours&quot; and &quot;Clearly audible voice-over&quot;.)</p>
+<p>Turn each item into a criterion you can see or hear. &quot;One orange cat&quot; means watching the shots to count subjects and comparing the fur colour between the start and the end. &quot;Clearly audible voice-over&quot; means playing the export on a phone speaker and asking someone who has not read the script to write down the line. &quot;15 seconds&quot; is checked with FFprobe and the timeline. A draft can pass the technical checks and still need fixing because the line comes in too late or the cover is hard to read.</p>
+<h3 id="muc-assign-decisions-by-type-of-work">Assign decisions by type of work</h3>
+<p>A fixed workflow does repetitive work well. For example, use the same preset to make a 540×960 preview of each clip. An agent is useful when a choice depends on context. For example, it can read two transcript passages and explain which one stands on its own when taken out of the interview. The editing software and the encoder handle the deterministic transformations.</p>
+<pre><code class="language-text">Brief → shot list / đề xuất dựng → người dựng duyệt
+                                     ↓
+Nguồn thu hoặc sinh cục bộ → kiểm tra tài sản → ghép timeline
+                                                       ↓
+                                      bản nháp → duyệt → bàn giao
+</code></pre>
+<p>(The diagram reads: brief → shot list / edit proposal → editor approves; captured or locally generated sources → asset check → timeline assembly; draft → review → handover.)</p>
+<p>One model can write the brief, compare images and reread the timeline in three separate passes. Each pass needs clear inputs and a clear role. The editing pass only proposes. The review pass only points out errors and the timestamps that prove them. If a single LLM call already produces a good proposal and the editor fixes it quickly, a one-pass workflow is enough.</p>
+<p><strong>Exercise.</strong> Write a brief for a video you actually want to make. Decide in advance on three faults that would make you reject a draft. If the answer depends on taste, add examples that pass and examples that do not.</p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="chuong-02.html">Next · 2. Setting up the local studio</a></nav></article></main>
+  </div>
+  <footer class="site-footer">A Media Studio with AI Agents and MCP</footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Appendix: cross-chapter case studies · Programming Encyclopedia · Self-study library, English edition">
+  <title>Appendix: cross-chapter case studies · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/tinh-huong.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#t01">T01 — Orders, inventory, payments, and journal entries</a></li><li class="h2"><a href="#t02">T02 — From shifts to payroll</a></li><li class="h2"><a href="#t03">T03 — A bank transaction with a late result</a></li><li class="h2"><a href="#t04">T04 — Temperature monitoring and lot traceability</a></li><li class="h2"><a href="#t05">T05 — Support knowledge search with citations</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Appendices</p><h1>Appendix: cross-chapter case studies</h1></header>
+        <p>Each case study links chapters around one simulated dataset. Record the object IDs, events, the state after each event, and the evidence used to reach a conclusion. Try to solve the case before you open the solution, and then change one fact to test your reasoning. <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a></p>
+<h2 id="t01">T01 — Orders, inventory, payments, and journal entries</h2>
+<ul>
+<li><strong>Chapters:</strong> <a href="b04.html">B04</a>, <a href="b08.html">B08</a>, <a href="c01.html">C01</a>, <a href="d02.html">D02</a>, <a href="d04.html">D04</a>, <a href="d05.html">D05</a>, D07.</li>
+<li><strong>Sample data:</strong> <code>ORD-01</code> buys 3 units of <code>SKU-01</code>. Warehouse A ships 2 and warehouse B ships 0. The provider confirms capture <code>C9</code> for 100,000 VND with a 2,000 VND fee. The log receives <code>E1</code>, a redelivery of <code>E1</code>, and then <code>E2</code>. All three messages confirm <code>C9</code> on the same account.</li>
+<li><strong>Try it yourself:</strong> Make three columns: quantity still to ship, number of distinct event IDs, and number of captures recorded. Compute the net amount. Name the identifying key for each column.</li>
+<li><strong>Try a variant:</strong> <code>E3</code> confirms <code>C9</code> on a different account. Under the simulated contract in this exercise, a capture ID is unique only within one account of one provider. How many additional captures should the system record?</li>
+</ul>
+<details>
+<summary>Solution</summary>
+<p>The order is still short by 1 unit. The log has two distinct event IDs, and the ledger records one capture, net 98,000 VND. Separate the event intake key <code>(provider, account, event ID)</code> from the capture recording key <code>(provider, account, capture ID)</code>. A refund branch creates its own document and links back to the original capture. In the variant, the capture key has a different account, so the system records one more capture.</p>
+</details>
+<p><a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a> · <a href="https://docs.stripe.com/payments/payment-intents">Stripe PaymentIntents</a></p>
+<h2 id="t02">T02 — From shifts to payroll</h2>
+<ul>
+<li><strong>Chapters:</strong> <a href="a03.html">A03</a>, <a href="b02.html">B02</a>, <a href="c05.html">C05</a>, <a href="d01.html">D01</a>, <a href="d02.html">D02</a>, D03.</li>
+<li><strong>Sample data:</strong> <code>SHIFT-01</code> starts at 22:00 on 30/11 and ends at 05:00 on 01/12, both in UTC+7. The shift has no break. The simulated rule <code>RULE-01</code> pays 80,000 VND per hour, with no other multiplier. After the timesheet lock, <code>ADJ-01</code> is approved to pay an extra 30 minutes in the next period.</li>
+<li><strong>Try it yourself:</strong> Compute the amount on the locked run and the adjustment amount, and then describe the facts you must store to recheck both lines.</li>
+<li><strong>Try a variant:</strong> The system receives <code>ADJ-01</code> again after it was already recorded successfully. Determine the amount to add on this receipt.</li>
+</ul>
+<details>
+<summary>Solution</summary>
+<p>The shift has 7 paid hours, so the locked run records 560,000 VND. The adjustment creates a 40,000 VND line in the next period, linked to <code>SHIFT-01</code>, <code>RULE-01</code>, and the approval decision <code>ADJ-01</code>. Use the adjustment ID so that the redelivery adds 0 VND. Check that the locked run still shows 560,000 VND after the adjustment is recorded.</p>
+</details>
+<p><a href="https://github.com/odoo/documentation/blob/19.0/content/applications/hr/payroll.rst">Odoo Payroll</a> · <a href="https://www.iana.org/time-zones">IANA Time Zone Database</a></p>
+<h2 id="t03">T03 — A bank transaction with a late result</h2>
+<ul>
+<li><strong>Chapters:</strong> <a href="b04.html">B04</a>, <a href="c01.html">C01</a>, <a href="c04.html">C04</a>, <a href="c05.html">C05</a>, <a href="d02.html">D02</a>, <a href="d07.html">D07</a>, D08.</li>
+<li><strong>Sample data:</strong> A disbursement request <code>TX-01</code> for 60 million VND times out after the processor has received it. The client resends it with the same idempotency key and the same content. The period-close report has one line confirming <code>TX-01</code> for the correct amount, with a processing time later than the client's send time.</li>
+<li><strong>Try it yourself:</strong> Describe the state shown at timeout and the criteria for closing the reconciliation. Choose the ID, amount, and period scope as evidence.</li>
+<li><strong>Try a variant:</strong> The report is closed but has no <code>TX-01</code> line. Set the case status and state the missing evidence.</li>
+</ul>
+<details>
+<summary>Solution</summary>
+<p>At timeout, the channel shows &quot;verifying&quot;. In this dataset, one confirmation line with the same ID and amount in the correct period is enough to close the reconciliation. The send time and processing time are recorded as two separate timestamps. If the line is missing, keep the investigation case open with the close cutoff and ask the processor to verify the result for ID <code>TX-01</code>.</p>
+</details>
+<p><a href="https://www.iso20022.org/iso-20022-message-definitions">ISO 20022 Catalogue</a> · <a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a></p>
+<h2 id="t04">T04 — Temperature monitoring and lot traceability</h2>
+<ul>
+<li><strong>Chapters:</strong> <a href="c04.html">C04</a>, <a href="c07.html">C07</a>, <a href="d05.html">D05</a>, <a href="d14.html">D14</a>, <a href="e02.html">E02</a>, E03.</li>
+<li><strong>Sample data:</strong> On the same day and in the same time zone, the old sensor of <code>LOT-01</code> measures at A at 09:00, and the server receives the reading at 13:00. After a replacement, the new sensor measures at B at 11:00, and the server receives the reading at 12:00.</li>
+<li><strong>Try it yourself:</strong> Sort by measurement time and by receipt time. Compute the delay of each sample. Choose the fields used to recheck alerts when data arrives late.</li>
+<li><strong>Try a variant:</strong> A late sample has a measurement time after the old sensor's validity end. Describe how to handle it before using the sample to compute alerts.</li>
+</ul>
+<details>
+<summary>Solution</summary>
+<p>By measurement time, the route is A then B. By receipt time, it is B then A. Sample A is 4 hours late; sample B is 1 hour late. Keep both timestamps, the sensor ID, and the validity interval. If the measurement time falls outside the validity interval of the sending device, keep the sample with a reason so that the source and measurement time can be verified before it is used for alerts.</p>
+</details>
+<p><a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a> · <a href="https://www.ogc.org/standards/sensorthings/">OGC SensorThings</a></p>
+<h2 id="t05">T05 — Support knowledge search with citations</h2>
+<ul>
+<li><strong>Chapters:</strong> <a href="b05.html">B05</a>, <a href="b09.html">B09</a>, <a href="c05.html">C05</a>, <a href="c08.html">C08</a>, <a href="c09.html">C09</a>, D17.</li>
+<li><strong>Sample data:</strong> Customers often ask, “How many days do I have to return an item?” The public guide <code>v1</code> has expired and states 14 days. The public guide <code>v2</code> is in effect and states 30 days for standard items and 7 days for custom orders. An admin document states 90 days and is available only to administrators. The customer has not said which item type it is.</li>
+<li><strong>Try it yourself:</strong> Choose the documents eligible for retrieval, and then write a sourced answer or a clarifying question. Grade the document selection and the answer against two separate criteria.</li>
+<li><strong>Try a variant:</strong> The customer replies that it is a custom order. Determine the answer and the source to cite.</li>
+</ul>
+<details>
+<summary>Solution</summary>
+<p>Only <code>v2</code> passes both the validity and the access conditions. Ask for the item type, because the two limits differ. Once the customer confirms a custom order, answer 7 days and cite the relevant section of <code>v2</code>. Even when retrieval finds the right source, you still need to check that the answer uses the right clause.</p>
+</details>
+<p><a href="https://arxiv.org/abs/2005.11401">RAG paper</a> · <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST GenAI Profile</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="tra-cuu.html">Previous · Appendix: scope, boundaries, and terminology</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

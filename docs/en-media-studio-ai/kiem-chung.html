@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sample run log · A Media Studio with AI Agents and MCP · Self-study library, English edition">
+  <title>Sample run log · A Media Studio with AI Agents and MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">A Media Studio with AI Agents and MCP</a></nav><a class="lang-switch" href="../xuong-media-ai/kiem-chung.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-studio-and-cpu-pipeline">Studio and CPU pipeline</a></li><li class="h2"><a href="#muc-generated-assets-and-teaser">Generated assets and teaser</a></li><li class="h2"><a href="#muc-mcp-and-agent">MCP and agent</a></li><li class="h2"><a href="#muc-verification-scope">Verification scope</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Appendix</p><h1>Sample run log</h1></header>
+        <p>These checks were run on 2 December 2026 at <code>P:\videos</code>, on an AMD Radeon RX 9060 XT 16 GB. The times below are a single run on this machine, taken from each job's records.</p>
+<h2 id="muc-studio-and-cpu-pipeline">Studio and CPU pipeline</h2>
+<ul>
+<li><code>Run.cmd --help</code>, <code>doctor</code> and <code>projects</code> ran successfully. <code>doctor</code> found FFmpeg/FFprobe, Kdenlive and the runtime/model files named in the book.</li>
+<li>The <a href="lab/smoke.ps1">CPU smoke test</a> generated a 6-second, 640×360, 24 FPS source. AIVE cut two segments from a manual plan. The 3-second edit has both video and audio. Two timeline files were exported. The 3-second edit <em>(in the original workspace)</em> · <a href="lab/jobs/smoke-book-20261202/plan.json">Manual plan</a></li>
+</ul>
+<h2 id="muc-generated-assets-and-teaser">Generated assets and teaser</h2>
+<ul>
+<li>FLUX.2 Klein 4B, 576×1024, seed 7, 4 steps. About 34 seconds according to the job record. The result has one orange cat, a watercolour scene and a light paper border. The border was kept for the sample. Image record <em>(in the original workspace)</em></li>
+<li>Wan Fun Inpaint 1.3B, 432×768, seed 7, 33 frames, 20 steps. About 5 minutes 26 seconds according to the job record. FFprobe confirmed an H.264 MP4, 16 FPS, 2.0625 seconds. Inspecting three frames showed the cat's head lowering and tilting. The edit holds the last frame of the segment used, to avoid a jump in pose. Motion record <em>(in the original workspace)</em></li>
+<li>ACE-Step 1.5 Turbo AIO generated a 20-second FLAC with seed 7 and 8 steps. About 20 seconds according to the job record. The enhance step exported a 48 kHz stereo WAV, 20 seconds long. Music record <em>(in the original workspace)</em></li>
+<li>OmniVoice produced a Vietnamese WAV of about 4.24 seconds. The worker recorded 13 word timestamps with Whisper turbo ROCm. <code>Run.cmd transcribe --language vi</code> on the teaser recognized the correct words with different punctuation and merged them into one segment. Word timestamps <em>(in the original workspace)</em> · Teaser transcript <em>(in the original workspace)</em></li>
+<li>The <a href="lab/assemble_teaser.py">assembly script</a> ran the still-image branch, the motion branch and the teaser build with the exercise's real media. The deliverable is exactly 15 seconds, H.264 1080×1920 at 24 FPS, AAC 48 kHz stereo. FFmpeg decoded the whole file successfully. Loudness measured on the AAC version was −20.28 LUFS and −4.10 dBTP. These are the measurements of the sample mix. Teaser <em>(in the original workspace)</em> · SRT <em>(in the original workspace)</em> · Manifest <em>(in the original workspace)</em></li>
+</ul>
+<h2 id="muc-mcp-and-agent">MCP and agent</h2>
+<ul>
+<li>The <a href="lab/mcp_check.py">test client</a> connected to the <a href="lab/mcp_server.py">server</a> over stdio with SDK 1.30.0. Checked protocol version 2025-11-25, two tools, the resource, the prompt, reading data with a schema and rejection of the ID <code>..</code>.</li>
+<li>The <a href="lab/edit_agent.py">local agent</a> read the teaser transcript over MCP and used <code>Run.cmd chat</code> with <code>moe</code>. The agent proposed a 0–4.98-second candidate with the status <code>needs_review</code>. Based on the word timestamps in the take, the last word may run to about 5.08 seconds in the teaser. Extend the out point and listen again if you use this proposal. <a href="lab/jobs/teaser-book-20261202/agent-proposal.json">Agent proposal</a></li>
+<li>The branch without a transcript also ran. With the smoke source, the agent fetched the scenes over MCP and proposed 0–3 seconds within the input limit.</li>
+<li>The AIVE pipeline ran through <code>analyze → transcribe → describe → plan → render → export</code> on the teaser. The original 0–4.98-second plan was kept. The plan used for rendering sets the out point at 5.35 seconds to leave a handle after the speech. FFprobe read the cut as 5.375 seconds with H.264 and AAC. The auto-generated <code>draft.srt</code> keeps the ASR cue timestamps, while the delivered teaser SRT uses word-aligned timestamps. Vision <em>(in the original workspace)</em> · <a href="lab/jobs/teaser-book-20261202/plan-model.json">Original plan</a> · <a href="lab/jobs/teaser-book-20261202/plan.json">Corrected plan</a> · The cut <em>(in the original workspace)</em></li>
+</ul>
+<h2 id="muc-verification-scope">Verification scope</h2>
+<ul>
+<li>The deliverables were checked by probing, decoding and word timestamps. Music level on device speakers, voice quality for listeners and the rights to use the reference voice must be reviewed before publication.</li>
+<li>The FCP7 XML file was created. Importing it into DaVinci Resolve and relinking on this machine is still pending.</li>
+<li>Additional branches such as SDXL, RealVisXL, per-platform delivery and other MCP hosts are guidance based on the code and documentation cited in the book. This verification run focused on the branches needed for the teaser and the transcript-based cut.</li>
+</ul>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="phu-luc.html">Previous · Sources and verification notes</a></nav></article></main>
+  </div>
+  <footer class="site-footer">A Media Studio with AI Agents and MCP</footer>
+</body>
+</html>

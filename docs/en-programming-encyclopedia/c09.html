@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="C09 — LLMs, text generation systems and tool-using AI applications · Programming Encyclopedia · Self-study library, English edition">
+  <title>C09 — LLMs, text generation systems and tool-using AI applications · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/c09.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#c09.01">C09.01 — Generative models, retrieval and serving</a></li><li class="h3"><a href="#c09.01.01">C09.01.01 — Tokenizer, embeddings, attention and context window</a></li><li class="h3"><a href="#c09.01.02">C09.01.02 — Pretraining, instruction tuning, adapters and quantization</a></li><li class="h3"><a href="#c09.01.03">C09.01.03 — RAG, chunking, reranking and citations</a></li><li class="h2"><a href="#c09.02">C09.02 — Workflows, agents and system evaluation</a></li><li class="h3"><a href="#c09.02.01">C09.02.01 — Tool calling, structured output and orchestration</a></li><li class="h3"><a href="#c09.02.02">C09.02.02 — Evaluations, hallucination, latency and cost</a></li><li class="h3"><a href="#c09.02.03">C09.02.03 — Prompt injection from a defensive perspective, human approval and audit</a></li><li class="h2"><a href="#muc-a-wrong-answer-can-break-in-three-places">A wrong answer can break in three places</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part C — Infrastructure, distributed systems, security and data</p><h1>C09 — LLMs, text generation systems and tool-using AI applications</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST GenAI Profile</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A support assistant has two versions of one guide and an admin document. A user asks a vague question and then requests a ticket. The system must find permitted sources, answer from evidence and check permissions before taking action.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Keyword search returns documents; semantic retrieval adds search by intent, and generative models synthesize. Tools can take actions, which also increases the need for permission control and cost control outside the model.</p>
+<h2 id="c09.01">C09.01 — Generative models, retrieval and serving</h2>
+<p><strong>Section sources.</strong> <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · <a href="https://arxiv.org/abs/2005.11401">RAG paper</a></p>
+<p>Trace documents through retrieval, context and output. Choose measurements that separate retrieval errors from interpretation errors.</p>
+<h3 id="c09.01.01">C09.01.01 — Tokenizer, embeddings, attention and context window</h3>
+<p>A tokenizer splits a string into tokens according to the model. An embedding maps content to a vector. Attention combines information within the mechanism and scope allowed. The context window limits input and output according to the specification. Record the cost of instructions, history and snippets. Try placing evidence at different positions to measure actual behavior.</p>
+<p><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · <a href="https://arxiv.org/abs/2005.11401">RAG paper</a></p>
+<h3 id="c09.01.02">C09.01.02 — Pretraining, instruction tuning, adapters and quantization</h3>
+<p>Pretraining learns patterns from large data. Instruction tuning adapts the model to tasks in instruction form. An adapter updates an auxiliary set of parameters. Quantization lowers representation precision to save memory or compute, with effects that depend on the hardware and the model. For frequently changing information, try changing the retrieval source before updating parameters.</p>
+<p><a href="https://arxiv.org/abs/2106.09685">LoRA paper</a> · <a href="https://arxiv.org/abs/2210.17323">GPTQ paper</a></p>
+<h3 id="c09.01.03">C09.01.03 — RAG, chunking, reranking and citations</h3>
+<p>RAG retrieves candidates by keyword, vector or hybrid search. Chunking sets boundaries and metadata. Reranking reorders the top candidates. A citation must point to the passage that supports the conclusion, that is still in effect and that the reader is allowed to see. For a sentence with two sources, measure retrieval recall, evidence in the prompt and groundedness separately. Do not let the model cite a link that exists but does not support the conclusion.</p>
+<p><a href="https://arxiv.org/abs/2005.11401">RAG paper</a> · <a href="https://arxiv.org/abs/2104.08663">BEIR paper</a></p>
+<h2 id="c09.02">C09.02 — Workflows, agents and system evaluation</h2>
+<p><strong>Section sources.</strong> <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST GenAI Profile</a> · <a href="https://genai.owasp.org/">OWASP GenAI Security Project</a></p>
+<p>When tools are connected, contracts, permissions and checks must be held by the executing components.</p>
+<h3 id="c09.02.01">C09.02.01 — Tool calling, structured output and orchestration</h3>
+<p>Tool calling lets the model propose requests that follow a schema. The execution loop validates input, permissions, budget and deadline. Creating a ticket has side effects, unlike querying documents. Keep a correlation ID and check idempotency. A structured output can match the schema and still carry a wrong business code, so the application layer checks further.</p>
+<p><a href="https://json-schema.org/specification">JSON Schema Specification</a> · <a href="https://modelcontextprotocol.io/specification/">MCP Specification</a></p>
+<h3 id="c09.02.02">C09.02.02 — Evaluations, hallucination, latency and cost</h3>
+<p>A golden dataset includes correct, ambiguous, expired, incomplete and permission-restricted cases. Classify errors as retrieval, reasoning, citation and refusal. Measure latency, cost and number of calls together with quality. When changing versions, run the baseline and the variant on the same fixture, then read the differences per group. Handle the case of insufficient evidence.</p>
+<p><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST GenAI Profile</a> · <a href="https://genai.owasp.org/">OWASP GenAI Security Project</a></p>
+<h3 id="c09.02.03">C09.02.03 — Prompt injection from a defensive perspective, human approval and audit</h3>
+<p>Retrieved text is data and may come from sources that are not trustworthy enough. Design defenses with permission checks outside the model, based on the subject. Actions with side effects may need human confirmation. The audit records reasons and results and avoids storing secrets indiscriminately. Verify that documents outside the user's permissions do not enter the prompt and that source data cannot trigger controlled operations.</p>
+<p><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST GenAI Profile</a> · <a href="https://genai.owasp.org/">OWASP GenAI Security Project</a></p>
+<h2 id="muc-a-wrong-answer-can-break-in-three-places">A wrong answer can break in three places</h2>
+<p>The question asks for the current return period. The search returns two passages: version v1 says 14 days, version v2 says 30 days. If v2 has not been indexed, fix the source and the ingestion process. If v2 is among the candidates but is dropped from the prompt, review the version filter and ranking. If the prompt contains only v2 and the answer still says 14 days, mark it as an interpretation error. Three test results lead to three different changes.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Build a Q&amp;A flow with two document versions and admin permissions, and measure retrieval and answers separately. Simulate ticket creation with confirmation and a valid log.</p>
+<p><strong>Read with this chapter.</strong> <a href="b09.html">B09</a> · <a href="c05.html">C05</a> · <a href="c08.html">C08</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="c08.html">Previous · C08 — AI, data science and machine learning engineering</a><a href="phan-d.html">Next · Part D — Business domains and application industries</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

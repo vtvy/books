@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="C02 — DevOps, CI/CD, infrastructure as code and platform engineering · Programming Encyclopedia · Self-study library, English edition">
+  <title>C02 — DevOps, CI/CD, infrastructure as code and platform engineering · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/c02.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#c02.01">C02.01 — Build, artifact and release</a></li><li class="h3"><a href="#c02.01.01">C02.01.01 — Package manager, lockfile and reproducible builds</a></li><li class="h3"><a href="#c02.01.02">C02.01.02 — Pipeline, runner, artifact promotion and environments</a></li><li class="h3"><a href="#c02.01.03">C02.01.03 — Feature flag, canary, blue/green and data rollback</a></li><li class="h2"><a href="#c02.02">C02.02 — IaC, GitOps and developer platform</a></li><li class="h3"><a href="#c02.02.01">C02.02.01 — Provisioning, configuration, state and drift</a></li><li class="h3"><a href="#c02.02.02">C02.02.02 — Reconciliation, policy as code and secret delivery</a></li><li class="h3"><a href="#c02.02.03">C02.02.03 — Golden path, catalog, self-service and DX</a></li><li class="h2"><a href="#muc-stop-the-canary-when-the-overall-picture-still-looks-fine">Stop the canary when the overall picture still looks fine</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part C — Infrastructure, distributed systems, security and data</p><h1>C02 — DevOps, CI/CD, infrastructure as code and platform engineering</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://dora.dev/capabilities/">DORA Capabilities</a> · <a href="https://opengitops.dev/">OpenGitOps</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>Two environments report the same release name, but one of them fails because of a different dependency. Find the digest of the code that is running, decide whether traffic can move back to the old version and record the conditions for stopping the release.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Manual releases have few steps but are hard to repeat. A pipeline describes the verification work, a digest preserves identity, and IaC and GitOps describe the target state and drift. Configuration and responsibilities still have to be decided at each layer.</p>
+<h2 id="c02.01">C02.01 — Build, artifact and release</h2>
+<p><strong>Section sources.</strong> <a href="https://dora.dev/capabilities/continuous-delivery/">DORA Continuous Delivery</a></p>
+<p>The release path keeps evidence at every step, from the inputs of the build to what users receive.</p>
+<h3 id="c02.01.01">C02.01.01 — Package manager, lockfile and reproducible builds</h3>
+<p>A package manager resolves transitive dependencies. A lockfile records the result under the tool's contract. A reproducible build also needs a pinned toolchain, base image, externally downloaded data and inputs such as timestamps. Build twice in a clean environment and compare digests. If they differ, narrow it down step by step to find the differing file, such as a path embedded at compile time.</p>
+<p><a href="https://reproducible-builds.org/docs/">Reproducible Builds</a></p>
+<h3 id="c02.01.02">C02.01.02 — Pipeline, runner, artifact promotion and environments</h3>
+<p>A runner executes tasks in an environment with defined permissions. An artifact should be built once for the promotion path, tagged with its digest and test results, then deployed to each environment with its own configuration. If each environment builds on its own, comparing test results may no longer mean anything. Trace back from the running digest to the commit, the pipeline and the approval policy.</p>
+<p><a href="https://dora.dev/capabilities/continuous-delivery/">DORA Continuous Delivery</a></p>
+<h3 id="c02.01.03">C02.01.03 — Feature flag, canary, blue/green and data rollback</h3>
+<p>A feature flag separates deployment from feature enablement. A canary sends part of the traffic to the new version and compares its error rate or latency with a control. Blue/green moves traffic between two environments; shared data and cost must be accounted for separately. If the new version changes the schema so that the old version cannot read it, moving traffic back alone may fail. Use expand/contract and rehearse rollback or forward fix.</p>
+<p><a href="https://sre.google/workbook/canarying-releases/">Google SRE Canarying Releases</a> · <a href="https://openfeature.dev/specification/">OpenFeature</a></p>
+<h2 id="c02.02">C02.02 — IaC, GitOps and developer platform</h2>
+<p><strong>Section sources.</strong> <a href="https://developer.hashicorp.com/terraform/language/state">Terraform State</a> · <a href="https://opengitops.dev/">OpenGitOps</a></p>
+<p>Declaring resources is different from operating an application. Self-service needs access control and a path for handling exceptions.</p>
+<h3 id="c02.02.01">C02.02.01 — Provisioning, configuration, state and drift</h3>
+<p>IaC describes the desired resources. State maps declarations to external IDs and can contain data that needs protection. Drift can come from direct edits or from changes made by external systems. Review the plan and decide whether to bring the resource back to its declaration or accept the change by adding it to the repo. Set up locking, permissions and handling for interrupted operations.</p>
+<p><a href="https://developer.hashicorp.com/terraform/language/state">Terraform State</a> · <a href="https://opengitops.dev/">OpenGitOps</a></p>
+<h3 id="c02.02.02">C02.02.02 — Reconciliation, policy as code and secret delivery</h3>
+<p>GitOps uses versioned declarative configuration and a controller that reconciles state. When someone changes the cluster by hand, the controller can correct it or raise an alert according to policy. Policy as code checks artifact provenance, limits and configuration. Deliver secrets at runtime through a suitable storage mechanism, with short-lived credentials where possible. When delivery is interrupted or a secret expires, the behavior must be observable.</p>
+<p><a href="https://opengitops.dev/">OpenGitOps</a> · <a href="https://www.openpolicyagent.org/docs/">Open Policy Agent</a></p>
+<h3 id="c02.02.03">C02.02.03 — Golden path, catalog, self-service and DX</h3>
+<p>A golden path is a standard option that helps teams set up a service with a pipeline and basic operations. A catalog records the owner, dependencies, runbook and status. Self-service reduces waiting time if forms and permission scopes are clear. Measure the time to first deploy and the number of tickets raised when teams deviate from the standard. The exception path needs an owner so that the template does not become a bottleneck.</p>
+<p><a href="https://tag-app-delivery.cncf.io/whitepapers/platforms/">CNCF Platforms White Paper</a></p>
+<h2 id="muc-stop-the-canary-when-the-overall-picture-still-looks-fine">Stop the canary when the overall picture still looks fine</h2>
+<p>The new version receives 100 of 10,000 requests and fails 10 times. The old version receives 9,900 requests and fails 9 times. The system-wide error rate is 0.19%, but the new version alone fails 10% of the time. If the two groups receive comparable request types, this difference is enough to investigate before expanding. Record the digest and configuration of both groups so the comparison can be repeated.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Draw commit → build → test → staging → canary → production. Record the digest and the promotion conditions at each step. Create one drift, one failing canary and one compatibility-breaking migration, and define the action for each.</p>
+<p><strong>Read with this chapter.</strong> <a href="b01.html">B01</a> · <a href="b03.html">B03</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="c01.html">Previous · C01 — Distributed systems and system design</a><a href="c03.html">Next · C03 — Cloud, containers and multi-region operations</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="B07 — HCI, Desktop, CLI, and Developer Tools · Programming Encyclopedia · Self-study library, English edition">
+  <title>B07 — HCI, Desktop, CLI, and Developer Tools · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/b07.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#b07.01">B07.01 — Human–computer interaction and desktop interfaces</a></li><li class="h3"><a href="#b07.01.01">B07.01.01 — Task analysis, prototypes, usability, and accessibility</a></li><li class="h3"><a href="#b07.01.02">B07.01.02 — Native desktop, model/view, Electron, and application updates</a></li><li class="h2"><a href="#b07.02">B07.02 — Shell, automation, and IDE tooling</a></li><li class="h3"><a href="#b07.02.01">B07.02.01 — CLI, pipes, stdin/stdout, exit codes, and configuration</a></li><li class="h3"><a href="#b07.02.02">B07.02.02 — IDE extensions, LSP, DAP, and debugging</a></li><li class="h2"><a href="#muc-one-operation-two-ways-to-report-the-result">One operation, two ways to report the result</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part B — Building Application Software</p><h1>B07 — HCI, Desktop, CLI, and Developer Tools</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a> · <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html">POSIX Shell</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>An operations team approves many requests. New staff use a desktop app, on-call staff want an automatable CLI, and plugin authors need diagnostics in the IDE. This chapter shows how to split one process into business operations shared by several interfaces.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Batch jobs can be automated but give no direct feedback. Desktop apps add interaction; CLIs, plugins, and protocols keep tools composable. Design interfaces around the job, so that internal mechanisms do not leak into the user's actions.</p>
+<h2 id="b07.01">B07.01 — Human–computer interaction and desktop interfaces</h2>
+<p><strong>Section sources.</strong> <a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a> · <a href="https://doc.qt.io/qt-6/model-view-programming.html">Qt Model/View</a></p>
+<p>Observe the user's flow before choosing controls or a desktop architecture.</p>
+<h3 id="b07.01.01">B07.01.01 — Task analysis, prototypes, usability, and accessibility</h3>
+<p>Task analysis records what users want to achieve and where they get stuck. A prototype puts one approach to an early test. Measure completion time, user errors, and whether users can explain the result. Test the keyboard, focus, zoom, and assistive tools. Do not use the operating time of people who already know the system as the only criterion.</p>
+<p><a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a> · <a href="https://www.w3.org/WAI/">W3C WAI</a></p>
+<h3 id="b07.01.02">B07.01.02 — Native desktop, model/view, Electron, and application updates</h3>
+<p>Native desktop apps usually stay close to the platform's controls and event loop. Model/view separates data from presentation; you must choose where selection is held and how changes are notified. Electron separates the main and renderer scopes, and the permissions and IPC between them must be controlled. Compare footprint, accessibility, signing, and updates for each distribution channel. When releasing, keep the ability to handle old configuration and to recover if an update download is corrupted.</p>
+<p><a href="https://doc.qt.io/qt-6/model-view-programming.html">Qt Model/View</a> · <a href="https://www.electronjs.org/docs/latest/tutorial/process-model">Electron Process Model</a></p>
+<h2 id="b07.02">B07.02 — Shell, automation, and IDE tooling</h2>
+<p><strong>Section sources.</strong> <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html">POSIX Shell</a> · <a href="https://microsoft.github.io/language-server-protocol/">Microsoft Language Server Protocol</a></p>
+<p>CLIs and extensions need contracts that other tools understand, and errors that can be diagnosed.</p>
+<h3 id="b07.02.01">B07.02.01 — CLI, pipes, stdin/stdout, exit codes, and configuration</h3>
+<p>A CLI accepts options, arguments, stdin, and config in a published order of precedence. Send machine-readable data to stdout and diagnostics to stderr. Exit codes distinguish success, usage errors, and execution errors according to the contract. A pipe can close early; handle cancellation and do not print extra progress into structured output. Test the command both in a terminal and in a pipeline.</p>
+<p><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html">POSIX Shell</a></p>
+<h3 id="b07.02.02">B07.02.02 — IDE extensions, LSP, DAP, and debugging</h3>
+<p>An IDE extension is the editor integration layer. LSP defines messages for language features such as diagnostics and go-to-definition. DAP describes communication with a debugger. Separating the parser or debugger process from the editor allows reuse across many UIs, but it requires rules for syncing changes, document versions, and error reporting if the server starts slowly.</p>
+<p><a href="https://microsoft.github.io/language-server-protocol/">Microsoft LSP</a> · <a href="https://microsoft.github.io/debug-adapter-protocol/">Microsoft DAP</a></p>
+<h2 id="muc-one-operation-two-ways-to-report-the-result">One operation, two ways to report the result</h2>
+<p>A successful approval of request R12 returns one line of JSON on stdout and exit code 0. For a closed request, the command returns the exit code defined in the contract and writes the reason to stderr. A downstream pipeline can therefore read the JSON without diagnostic messages mixed in. On the desktop, the same business result appears as a message that a screen reader can read, and the user stays on the same request. Both interfaces share the state check in the business layer.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Choose one workflow and create a desktop mock together with a CLI spec. Measure keyboard operations and check stdout/stderr with a consuming tool. Draw the editor–language server flow when two edits arrive in succession.</p>
+<p><strong>Read with this chapter.</strong> <a href="a06.html">A06</a> · <a href="b01.html">B01</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="b06.html">Previous · B06 — Native Mobile, Cross-Platform, and Release</a><a href="b08.html">Next · B08 — Relational Databases and SQL</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

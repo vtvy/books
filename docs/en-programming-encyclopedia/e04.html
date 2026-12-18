@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E04 — Media, streaming, social networks and AdTech · Programming Encyclopedia · Self-study library, English edition">
+  <title>E04 — Media, streaming, social networks and AdTech · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/e04.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#e04.01">E04.01 — Audio, video and delivery</a></li><li class="h3"><a href="#e04.01.01">E04.01.01 — Codecs, containers, transcoding and adaptive bitrate</a></li><li class="h3"><a href="#e04.01.02">E04.01.02 — Live, WebRTC, latency and QoE</a></li><li class="h3"><a href="#e04.01.03">E04.01.03 — Metadata, subtitles, content rights and CDN</a></li><li class="h2"><a href="#e04.02">E04.02 — Social graphs, advertising and content governance</a></li><li class="h3"><a href="#e04.02.01">E04.02.01 — Feeds, social graphs, federation and moderation</a></li><li class="h3"><a href="#e04.02.02">E04.02.02 — Ad auctions, ad servers, consent and attribution</a></li><li class="h2"><a href="#muc-how-much-time-does-the-buffer-buy">How much time does the buffer buy?</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part E — Specialized platforms and professional responsibility</p><h1>E04 — Media, streaming, social networks and AdTech</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 HLS</a> · <a href="https://www.w3.org/TR/activitypub/">ActivityPub</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A viewer on a mobile network wants to switch quality without the video freezing. Meanwhile, a feed contains content reported on another server, and the ad system may only measure within the permissions granted. This chapter connects media delivery with the content lifecycle and measurement signals.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Downloading the whole file and a chronological feed are simple. Media streaming separates encoding, delivery formats and quality selection. Social feeds and AdTech separate ranking, governance and consent so that decisions can be explained.</p>
+<h2 id="e04.01">E04.01 — Audio, video and delivery</h2>
+<p><strong>Section sources.</strong> <a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 HLS</a> · <a href="https://www.w3.org/TR/webrtc/">W3C WebRTC</a></p>
+<p>Measure quality of experience and trace data from the original content to the viewer.</p>
+<h3 id="e04.01.01">E04.01.01 — Codecs, containers, transcoding and adaptive bitrate</h3>
+<p>A codec encodes audio and video, and a container combines streams and metadata. Transcoding creates renditions with different bitrates or sizes. Adaptive bitrate selects a version based on the network and the buffer. Choose the segment length and the ability to switch stream types. When playback freezes, separate the time spent loading the manifest, loading segments, decoding and buffering.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 HLS</a> · <a href="https://www.w3.org/TR/webrtc/">W3C WebRTC</a></p>
+<h3 id="e04.01.02">E04.01.02 — Live, WebRTC, latency and QoE</h3>
+<p>Live streaming has latency from capture to playback. WebRTC suits many interactive streams that need low delay, with network contracts as defined in the spec. Segmented streaming is usually easier to cache, with latency depending on the design. QoE includes startup time, stalls, picture and sound. A larger buffer reduces stutter on a weak network but delays responsiveness, so choose based on the purpose.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 HLS</a> · <a href="https://www.w3.org/TR/webrtc/">W3C WebRTC</a></p>
+<h3 id="e04.01.03">E04.01.03 — Metadata, subtitles, content rights and CDN</h3>
+<p>Metadata holds the title, language, rights and version. Subtitles have timing, a format and accessibility features. A CDN caches by path and policy. If rights change by region or date, define the rights checkpoint, the cache signals and the cases that change after release. Test several languages with the same content and timestamps.</p>
+<p><a href="https://www.w3.org/TR/webvtt1/">W3C WebVTT</a> · <a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 HLS</a></p>
+<h2 id="e04.02">E04.02 — Social graphs, advertising and content governance</h2>
+<p><strong>Section sources.</strong> <a href="https://www.w3.org/TR/activitypub/">ActivityPub</a> · <a href="https://iabtechlab.com/standards/openrtb/">IAB Tech Lab OpenRTB</a></p>
+<p>Feeds and AdTech need policies based on data, permissions and delivery targets.</p>
+<h3 id="e04.02.01">E04.02.01 — Feeds, social graphs, federation and moderation</h3>
+<p>A social graph holds relationships and visibility permissions. A feed selects candidates and ranks them by time or signals. Federation sends activities across domains with different policies. When content is reported, record the content, timestamps and decision within the scope of permissions; hiding content on your own domain is different from asking another domain to remove it. Provide an appeal path and review sharing permissions.</p>
+<p><a href="https://www.w3.org/TR/activitypub/">ActivityPub</a> · <a href="https://www.w3.org/TR/activitystreams-core/">W3C ActivityStreams</a></p>
+<h3 id="e04.02.02">E04.02.02 — Ad auctions, ad servers, consent and attribution</h3>
+<p>An ad auction selects candidates by bid and rules. An ad server delivers according to campaign conditions. An impression or click event is an observed outcome with a timestamp. Consent and configuration limit which data passes through, and attribution chooses the window and the assignment method. Reports on the same transaction can differ depending on attribution; keep the definitions and check for duplicates.</p>
+<p><a href="https://iabtechlab.com/standards/openrtb/">IAB Tech Lab OpenRTB</a> · <a href="https://www.w3.org/TR/privacy-principles/">W3C Privacy Principles</a></p>
+<h2 id="muc-how-much-time-does-the-buffer-buy">How much time does the buffer buy?</h2>
+<p>The player has 12 seconds of video encoded at 4 Mbit/s already buffered. The network can only download an additional 2 Mbit/s. Ignoring overhead and assuming a constant bitrate, each second of playback consumes a net half second of buffer. After 24 seconds, the buffer runs dry. Switching early to a lower rendition can keep playback continuous. For interactive live video, a larger buffer also puts the viewer further behind the real event.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Draw a video pipeline with three renditions, a network whose bitrate changes and two languages. Trace one federated content report and one campaign with measurement restrictions.</p>
+<p><strong>Read with this chapter.</strong> <a href="a05.html">A05</a> · <a href="b09.html">B09</a> · <a href="c07.html">C07</a> · <a href="c08.html">C08</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="e03.html">Previous · E03 — GIS, scientific computing and high-performance computing</a><a href="e05.html">Next · E05 — Blockchain and quantum computing</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

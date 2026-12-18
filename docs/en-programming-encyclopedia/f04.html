@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F04 — SaaS, enterprise onboarding, and system migration · Programming Encyclopedia · Self-study library, English edition">
+  <title>F04 — SaaS, enterprise onboarding, and system migration · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/f04.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#f04.01">F04.01 — Multi-customer product architecture</a></li><li class="h3"><a href="#f04.01.01">F04.01.01 — Tenant isolation, customization, and deployment rings</a></li><li class="h3"><a href="#f04.01.02">F04.01.02 — Entitlements, metering, and usage-based billing</a></li><li class="h3"><a href="#f04.01.03">F04.01.03 — SSO, SCIM, import, and the customer lifecycle</a></li><li class="h3"><a href="#f04.01.04">F04.01.04 — Legacy coexistence, reconciliation, cutover, and rollback</a></li><li class="h2"><a href="#muc-two-customers-both-have-invoice-number-42">Two customers both have invoice number 42</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part F — Monographs and extended reference</p><h1>F04 — SaaS, enterprise onboarding, and system migration</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html">AWS SaaS Lens</a> · <a href="https://www.rfc-editor.org/rfc/rfc7644">RFC 7644 SCIM</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>An enterprise customer needs SSO, a large data import, and a custom plan. The service already has other tenants. This chapter covers isolation, customization, billing, and cutover from the legacy system.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>A separate installation per customer makes boundaries easy but costs more to operate. Shared SaaS needs a tenant model, entitlements, and controlled migration. Some customers may still get a dedicated data tier or ring.</p>
+<h2 id="f04.01">F04.01 — Multi-customer product architecture</h2>
+<p><strong>Section sources.</strong> <a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html">AWS SaaS Lens</a></p>
+<p>Onboarding is a sequence of states for the tenant, data, identity, permissions, and billing.</p>
+<h3 id="f04.01.01">F04.01.01 — Tenant isolation, customization, and deployment rings</h3>
+<p>A pool shares resources, a silo dedicates them, and a hybrid combines both. Tenant isolation is a runtime requirement, not a deployment name. Check it from identity through queries, caches, and logs. Customize through schema-backed configuration. A ring rolls out a change to observable groups, with a stop policy. Test with two tenants that use the same local code and the same API.</p>
+<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html">AWS SaaS Lens</a></p>
+<h3 id="f04.01.02">F04.01.02 — Entitlements, metering, and usage-based billing</h3>
+<p>Entitlements decide features, metering collects usage, and billing turns usage into charges by plan and period. Keep the ID, event time, and unit. If an event is duplicated or arrives late, a policy decides whether to merge it or adjust the period. Reconcile invoices to recognized data, and keep the latency and the pricing version source.</p>
+<p><a href="https://docs.stripe.com/billing">Stripe Billing</a> · <a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html">AWS SaaS Lens</a></p>
+<h3 id="f04.01.03">F04.01.03 — SSO, SCIM, import, and the customer lifecycle</h3>
+<p>SSO lets customers use an IdP under a contract; SCIM supports identity lifecycle management. Group mappings need versions and a rule for name changes. A data import needs validation, error reports, staging, and retry evidence. When an employee leaves the organization, revoke new access according to the profile, identify old sessions, and audit. Design tenant offboarding with export and retention where they apply.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc7644">RFC 7644 SCIM</a> · <a href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect Core</a></p>
+<h3 id="f04.01.04">F04.01.04 — Legacy coexistence, reconciliation, cutover, and rollback</h3>
+<p>Coexistence runs the old and new systems at the same time, based on an authoritative source. Reconcile records, totals, and exceptions; set the cutoff and switch conditions per tenant. Rollback must consider facts already written in the new system, to avoid losing changes made after the switch. Choose temporary sync, forward fix, or switching back based on the contract and a rehearsal.</p>
+<p><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig">Azure Strangler Fig</a></p>
+<h2 id="muc-two-customers-both-have-invoice-number-42">Two customers both have invoice number 42</h2>
+<p>Customers A and B both have invoice 42. A cache that uses only the invoice number as the key can return A's data to B. Take the customer ID from the authenticated session context, check read permission, and build the key from the pair (customer, invoice). In testing, load A's invoice first and then read B's invoice in a separate session. The result must contain exactly B's amount.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Design onboarding for two tenants, an import with duplicate records, an IdP configuration, a metering log, and a mock cutover. Prove that cross-tenant access is blocked, and identify the source of truth after rollback.</p>
+<p><strong>Read with this chapter.</strong> <a href="b02.html">B02</a> · <a href="c03.html">C03</a> · <a href="c06.html">C06</a> · <a href="d01.html">D01</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="f03.html">Previous · F03 — Formats, serialization, and interoperability</a><a href="f05.html">Next · F05 — Research computing, academic data, and life sciences</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

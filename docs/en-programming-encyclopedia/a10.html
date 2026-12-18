@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A10 — Concurrency, parallelism and computational performance · Programming Encyclopedia · Self-study library, English edition">
+  <title>A10 — Concurrency, parallelism and computational performance · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/a10.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#a10.01">A10.01 — Shared state and synchronization</a></li><li class="h3"><a href="#a10.01.01">A10.01.01 — Races, atomicity, visibility and happens-before</a></li><li class="h3"><a href="#a10.01.02">A10.01.02 — Mutexes, semaphores, condition variables and deadlock</a></li><li class="h3"><a href="#a10.01.03">A10.01.03 — CAS, lock-free algorithms and contention</a></li><li class="h2"><a href="#a10.02">A10.02 — Async, tasks and data parallelism</a></li><li class="h3"><a href="#a10.02.01">A10.02.01 — Event loops, coroutines and structured concurrency</a></li><li class="h3"><a href="#a10.02.02">A10.02.02 — Actors, channels, backpressure and worker pools</a></li><li class="h3"><a href="#a10.02.03">A10.02.03 — Amdahl&#x27;s law, locality, vectorization and GPUs</a></li><li class="h2"><a href="#muc-worked-example">Worked example</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part A — Foundations of computing</p><h1>A10 — Concurrency, parallelism and computational performance</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a> · <a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/">MIT Performance Engineering</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>Two threads increment the same counter a total of 2,000 times, and the result is less than 2,000. After adding a mutex, the program is correct but throughput drops. A cancelled request still has a worker running. This chapter looks for causes in the execution schedule, the scope of synchronization and the finiteness of resources.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Sequential execution has one clear order. Splitting work across threads, tasks or GPUs increases capacity under suitable conditions, but creates shared data and cancellation boundaries. Each model simplifies part of the cost and makes another part more visible.</p>
+<h2 id="a10.01">A10.01 — Shared state and synchronization</h2>
+<p><strong>Section sources.</strong> <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<p>Reduce the bug to a small trace. Identify the atomic operations, the synchronization edges and the progress conditions.</p>
+<h3 id="a10.01.01">A10.01.01 — Races, atomicity, visibility and happens-before</h3>
+<p>Two threads both read 5, each increments, and both write 6. Atomicity lets an operation be treated as one step that cannot be interleaved, according to the mechanism. Visibility asks which data another thread sees. Happens-before creates an observation order under the memory model, for example through a suitable lock. Each individual read and write being atomic is not enough to make the whole read–modify–write sequence correct.</p>
+<p><a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html">Java Memory Model</a> · <a href="https://go.dev/ref/mem">Go Memory Model</a></p>
+<h3 id="a10.01.02">A10.01.02 — Mutexes, semaphores, condition variables and deadlock</h3>
+<p>A mutex protects a critical section, a semaphore limits the number of concurrent permits, and a condition variable helps wait for a predicate. When woken, check the predicate again under the appropriate convention, because the state may have changed. Deadlock can arise when A holds K1 and waits for K2 while B holds K2 and waits for K1. Defining a total order on locks and acquiring them in that order rules out cycles in the stated model. You still need to check for locks held during long I/O.</p>
+<p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<h3 id="a10.01.03">A10.01.03 — CAS, lock-free algorithms and contention</h3>
+<p>Compare-and-swap updates a value if it currently equals the expected value. Under high contention, many retries increase the load. Lock-free means system-wide progress under a specific guarantee, while wait-free guarantees per-operation progress within a bound. When implementing, consider ABA, memory management and the memory ordering model. Benchmark throughput and tail latency as the number of threads and hot locks changes.</p>
+<p><a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/">MIT 6.172</a></p>
+<p>Locks protect shared state. As the number of tasks grows, we must also decide which work runs, which work waits and how far a cancellation signal travels.</p>
+<h2 id="a10.02">A10.02 — Async, tasks and data parallelism</h2>
+<p><strong>Section sources.</strong> <a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/">MIT 6.172</a></p>
+<p>Tasks and parallel jobs need a shared budget, as well as a way to propagate cancellation and handle slowness.</p>
+<h3 id="a10.02.01">A10.02.01 — Event loops, coroutines and structured concurrency</h3>
+<p>An event loop runs work according to the runtime's schedule. A coroutine pauses at suspension points; it does not run on its own core by default. Structured concurrency attaches child tasks to a parent scope and defines cancellation or waiting. When a request is cancelled, propagate the signal down to the I/O step or check it inside loops. Cancellation is cooperative and must handle cleanup, commits that have already taken effect and late results.</p>
+<p><a href="https://kotlinlang.org/docs/coroutines-basics.html">Kotlin Coroutines</a> · <a href="https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick">Node.js Event Loop</a></p>
+<h3 id="a10.02.02">A10.02.02 — Actors, channels, backpressure and worker pools</h3>
+<p>An actor owns state and receives messages. A channel carries data between tasks. A worker pool uses a finite number of workers. If 1,000 jobs/second are produced and 800 can be processed, an unbounded queue grows by 200 each second. Backpressure delays, drops or changes the job creation strategy according to the contract. Record the limits, deadlines, ordering and how the producer handles a rejected send.</p>
+<p><a href="https://www.erlang.org/doc/system/ref_man_processes.html">Erlang Processes</a> · <a href="https://go.dev/blog/pipelines">Go Pipelines</a></p>
+<h3 id="a10.02.03">A10.02.03 — Amdahl's law, locality, vectorization and GPUs</h3>
+<p>Amdahl's law gives the speedup limit set by the sequential part when the workload is fixed. With 10% sequential work, the ideal ceiling is 10 times, no matter how many workers. Locality and vectorization can improve speed within each worker. GPUs suit parallel work large enough to offset transfer and synchronization. Measure each phase, and vary sizes and data to find the saturation point.</p>
+<p><a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/">MIT 6.172</a> · <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/">NVIDIA CUDA</a></p>
+<h2 id="muc-worked-example">Worked example</h2>
+<p>Each second, the producer sends 1,000 jobs and the workers process 800. With an initially empty queue holding at most 600 jobs, the queue fills after about three seconds at steady rates. Raising the capacity to 1,200 only moves that point to about six seconds. To handle the load over the long term, you must change the intake rate or the processing rate, or decide which jobs can be rejected.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Build a race schedule, fix it with one primitive, then measure as contention increases. Bound the queue and cancel a request that has two subtasks. Confirm which work can still have effects after the parent stops.</p>
+<p><strong>Read with this chapter.</strong> <a href="a04.html">A04</a> · <a href="a06.html">A06</a> · <a href="a07.html">A07</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="a09.html">Previous · A09 — Languages, compilers, runtimes and ecosystems</a><a href="phan-b.html">Next · Part B — Building Application Software</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

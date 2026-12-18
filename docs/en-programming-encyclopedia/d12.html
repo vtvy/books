@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D12 — Travel, hospitality, events and real estate · Programming Encyclopedia · Self-study library, English edition">
+  <title>D12 — Travel, hospitality, events and real estate · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d12.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d12.01">D12.01 — Travel, hospitality and ticketing</a></li><li class="h3"><a href="#d12.01.01">D12.01.01 — Availability, hold, pricing, booking and cancellation</a></li><li class="h3"><a href="#d12.01.02">D12.01.02 — PMS, channel manager, room inventory and overbooking</a></li><li class="h3"><a href="#d12.01.03">D12.01.03 — Flight offers, orders, ticketing and check-in</a></li><li class="h2"><a href="#d12.02">D12.02 — PropTech, construction and building services</a></li><li class="h3"><a href="#d12.02.01">D12.02.01 — Listing, lease, occupancy and property management</a></li><li class="h3"><a href="#d12.02.02">D12.02.02 — BIM, asset handover and facility maintenance</a></li><li class="h2"><a href="#muc-holding-a-room-until-exactly-10-15">Holding a room until exactly 10:15</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D12 — Travel, hospitality, events and real estate</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://opentravel.org/specifications/">OpenTravel Specifications</a> · <a href="https://www.iata.org/en/programs/airline-distribution/retailing/ndc/">IATA NDC</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A guest holds a room at 10:00 but completes the booking after the deadline. One channel is still selling that room and sends a late booking. Similarly, an airfare can change between creating the offer and confirming the order. This chapter clarifies who may promise a seat or room, when, and under what conditions it is released.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Paper calendars shared through agents synchronize slowly. Time-based inventory and a channel manager reduce mismatches, but holds, reconciliation and cancellation policies are still required. In real estate, records persist through construction, handover and maintenance.</p>
+<h2 id="d12.01">D12.01 — Travel, hospitality and ticketing</h2>
+<p><strong>Section sources.</strong> <a href="https://opentravel.org/specifications/">OpenTravel Specifications</a> · <a href="https://www.iata.org/en/programs/airline-distribution/retailing/ndc/">IATA NDC</a></p>
+<p>A booking has its own status, separate from time-based inventory, the contract and payment.</p>
+<h3 id="d12.01.01">D12.01.01 — Availability, hold, pricing, booking and cancellation</h3>
+<p>Availability is the ability to sell by date, type and policy. A hold reserves a unit for a period with a TTL. A booking confirms based on locked-in facts, and a cancellation has a time and consequences. Two transactions holding the last unit must go through a check and an atomic update within the authoritative scope. When a hold expires after payment has been processed, there must be a verification or compensation branch; do not infer directly that the money is lost.</p>
+<p><a href="https://opentravel.org/specifications/">OpenTravel Specifications</a> · <a href="https://www.iata.org/en/programs/airline-distribution/retailing/ndc/">IATA NDC</a></p>
+<h3 id="d12.01.02">D12.01.02 — PMS, channel manager, room inventory and overbooking</h3>
+<p>The PMS manages rooms, stays and service status. The channel manager distributes availability and rates. Distinguish the number of physical rooms, rooms under maintenance, per-channel quotas and the number allowed to be oversold. If one channel synchronizes late, triage according to the priority policy instead of overwriting every source. Reconcile channel identifiers and changes over time.</p>
+<p><a href="https://opentravel.org/specifications/">OpenTravel Specifications</a> · <a href="https://www.iata.org/en/programs/airline-distribution/retailing/ndc/">IATA NDC</a></p>
+<h3 id="d12.01.03">D12.01.03 — Flight offers, orders, ticketing and check-in</h3>
+<p>An offer describes an option and a price with an expiry. An order records a commitment under confirmed conditions. Ticketing, if the mechanism uses tickets, handles the transport documents. Check-in happens close to the time of service and has its own data. When an offer expires, fetch the data again and inform the customer of the changed conditions; do not apply the new price to the old request as if it had been approved.</p>
+<p><a href="https://opentravel.org/specifications/">OpenTravel Specifications</a> · <a href="https://www.iata.org/en/programs/airline-distribution/retailing/ndc/">IATA NDC</a></p>
+<h2 id="d12.02">D12.02 — PropTech, construction and building services</h2>
+<p><strong>Section sources.</strong> <a href="https://technical.buildingsmart.org/standards/ifc/">buildingSMART IFC</a> · <a href="https://www.reso.org/data-dictionary/">RESO Data Dictionary</a></p>
+<p>Building management connects commercial records with assets and engineering data.</p>
+<h3 id="d12.02.01">D12.02.01 — Listing, lease, occupancy and property management</h3>
+<p>A listing publishes information about a property, and a lease records a tenancy relationship over a term. Occupancy shows the actual use, which can differ from both. When relisting, use a snapshot of the new description without losing the signed terms. Property management must coordinate money, complaints and access rights according to the contract and local rules.</p>
+<p><a href="https://technical.buildingsmart.org/standards/ifc/">buildingSMART IFC</a> · <a href="https://www.reso.org/data-dictionary/">RESO Data Dictionary</a></p>
+<h3 id="d12.02.02">D12.02.02 — BIM, asset handover and facility maintenance</h3>
+<p>BIM contains design objects and linked properties. Handing over the physical product needs asset IDs and matching data, and can use IFC in a compatible flow. Link each asset to maintenance work, schedules, spare parts and replacement history. A new machine in the same location may be a new asset rather than a renamed old asset. Record provenance at handover.</p>
+<p><a href="https://technical.buildingsmart.org/standards/ifc/">buildingSMART IFC</a> · <a href="https://www.reso.org/data-dictionary/">RESO Data Dictionary</a></p>
+<h2 id="muc-holding-a-room-until-exactly-10-15">Holding a room until exactly 10:15</h2>
+<p>The system holds the last room for A in the interval [10:00, 10:15). Assume the reference clock is the clock of the reservation service. B requests a hold at 10:14:59 and is rejected. At 10:15:00, the old hold expires if A has not confirmed. If the payment provider reports that it charged A after B successfully placed a hold, open a reconciliation flow for A before assigning the room. The room record lock and the payment reference have separate roles.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Trace two bookings competing for the last room and one expired flight offer. Build an IFC–asset–work order mapping for one piece of equipment.</p>
+<p><strong>Read with this chapter.</strong> <a href="b04.html">B04</a> · <a href="c01.html">C01</a> · <a href="d04.html">D04</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d11.html">Previous · D11 — GovTech, legal, education and libraries</a><a href="d13.html">Next · D13 — Telecommunications, utilities and urban infrastructure</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

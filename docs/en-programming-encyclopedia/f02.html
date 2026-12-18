@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F02 — Debugging, profiling, and end-to-end optimization · Programming Encyclopedia · Self-study library, English edition">
+  <title>F02 — Debugging, profiling, and end-to-end optimization · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/f02.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#f02.01">F02.01 — Diagnosis and controlled experiments</a></li><li class="h3"><a href="#f02.01.01">F02.01.01 — Reproduction, bisect, and debuggers</a></li><li class="h3"><a href="#f02.01.02">F02.01.02 — Benchmarks, warm-up, percentiles, and coordinated omission</a></li><li class="h3"><a href="#f02.01.03">F02.01.03 — CPU profiles, flame graphs, GC, and memory leaks</a></li><li class="h3"><a href="#f02.01.04">F02.01.04 — Web/mobile jank, DB plans, and end-to-end traces</a></li><li class="h2"><a href="#muc-reading-percentiles-when-one-request-hangs">Reading percentiles when one request hangs</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part F — Monographs and extended reference</p><h1>F02 — Debugging, profiling, and end-to-end optimization</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/">MIT Performance Engineering</a> · <a href="https://www.brendangregg.com/usemethod.html">Brendan Gregg — USE Method</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>An order-processing page becomes slow after a deploy. One group blames the DB; another blames the frontend. This chapter builds a baseline, isolates one hypothesis, and measures again to find where to fix.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Measuring total time captures a symptom, but optimizing by guesswork may only move the cost elsewhere. Debuggers, benchmarks, and traces help you split the problem by layer and repeat the measurement.</p>
+<h2 id="f02.01">F02.01 — Diagnosis and controlled experiments</h2>
+<p><strong>Section sources.</strong> <a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/">MIT Performance Engineering</a> · <a href="https://www.brendangregg.com/usemethod.html">Brendan Gregg — USE Method</a></p>
+<p>Choose a question, a tool, and a representative slice of data. Measure again under consistent conditions.</p>
+<h3 id="f02.01.01">F02.01.01 — Reproduction, bisect, and debuggers</h3>
+<p>A minimal reproduction keeps the size, state, and steps that trigger the failure. Git bisect finds the commit using a predicate that can be rerun. A debugger inspects the call stack, variables, and breakpoints, but it can change timing in concurrency bugs. Record unstable cases instead of assigning pass/fail at random. If a commit does not run, use the skip behavior with analysis.</p>
+<p><a href="https://git-scm.com/docs/git-bisect">Git Bisect</a> · <a href="https://sourceware.org/gdb/current/onlinedocs/gdb.html/">GDB Manual</a></p>
+<h3 id="f02.01.02">F02.01.02 — Benchmarks, warm-up, percentiles, and coordinated omission</h3>
+<p>A benchmark records offered load, achieved load, warm-up, sampling time, and percentiles. Coordinated omission can happen when the tool waits for a response before sending the next request, so it measures few requests exactly when the service is slow. Compare against a suitable arrival model. Measure with the same cache state, and look at p50, p95, and p99 instead of the average.</p>
+<p><a href="https://github.com/HdrHistogram/HdrHistogram">HdrHistogram</a> · <a href="https://openjdk.org/projects/code-tools/jmh/">OpenJDK JMH</a></p>
+<h3 id="f02.01.03">F02.01.03 — CPU profiles, flame graphs, GC, and memory leaks</h3>
+<p>A CPU profile shows where the CPU is busy. An off-CPU or lock profile shows waiting. A flame graph visualizes sampled stacks; the width reflects the share, not the sequence. GC can cause pauses or consume CPU. A heap profile checks retained references and the distribution by age. Distinguish stable growth after warm-up from a leak that grows without bound.</p>
+<p><a href="https://www.brendangregg.com/flamegraphs.html">Brendan Gregg — Flame Graphs</a> · <a href="https://go.dev/doc/diagnostics">Go Diagnostics</a></p>
+<h3 id="f02.01.04">F02.01.04 — Web/mobile jank, DB plans, and end-to-end traces</h3>
+<p>Jank can come from input, the main thread, layout, rendering, or images. A DB plan describes the query and its resources. An end-to-end trace links the phases through deadlines, latency, and parallel branches. Separate overlapping spans when you add them up, and set a budget from the user down to the query. Change one bottleneck, and then measure both the tail and resource usage.</p>
+<p><a href="https://developer.chrome.com/docs/devtools/performance/">Chrome DevTools Performance</a> · <a href="https://opentelemetry.io/docs/concepts/">OpenTelemetry Concepts</a></p>
+<h2 id="muc-reading-percentiles-when-one-request-hangs">Reading percentiles when one request hangs</h2>
+<p>Sort 100 response times in ascending order. With 99 at 10 ms and one at 2,010 ms, the average is 30 ms. With the nearest-rank method, p99 is still 10 ms. If the contract requires every request to finish within one second, the last request has already violated it. In reports, include the sample count, the percentile method, the number of timeouts, and the measurement window.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Build a baseline and a test for one page or API. Collect a trace, a CPU profile, and a suitable execution plan. Draw a conclusion supported by two signals, and run again after the change.</p>
+<p><strong>Read with this chapter.</strong> <a href="a10.html">A10</a> · <a href="b05.html">B05</a> · <a href="b06.html">B06</a> · <a href="b08.html">B08</a> · <a href="c04.html">C04</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="f01.html">Previous · F01 — Choosing languages, frameworks, and toolchains by problem</a><a href="f03.html">Next · F03 — Formats, serialization, and interoperability</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="B01 — Software Engineering Process and Collaboration · Programming Encyclopedia · Self-study library, English edition">
+  <title>B01 — Software Engineering Process and Collaboration · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/b01.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#b01.01">B01.01 — From needs to specification</a></li><li class="h3"><a href="#b01.01.01">B01.01.01 — Discovery, stakeholders, and functional requirements</a></li><li class="h3"><a href="#b01.01.02">B01.01.02 — Quality attributes, acceptance criteria, and traceability</a></li><li class="h3"><a href="#b01.01.03">B01.01.03 — Agile, feedback loops, and change management</a></li><li class="h2"><a href="#b01.02">B01.02 — Git, review, and project records</a></li><li class="h3"><a href="#b01.02.01">B01.02.01 — Objects, the commit graph, branches, merge, and rebase</a></li><li class="h3"><a href="#b01.02.02">B01.02.02 — Small commits, code review, and conflict management</a></li><li class="h3"><a href="#b01.02.03">B01.02.03 — README, ADR, RFC, and runbook</a></li><li class="h2"><a href="#muc-from-a-delegation-requirement-to-an-acceptance-case">From a delegation requirement to an acceptance case</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part B — Building Application Software</p><h1>B01 — Software Engineering Process and Collaboration</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a> · <a href="https://git-scm.com/book/en/v2">Pro Git — authors</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A manager asks for a leave-approval system that is &quot;fast and flexible&quot;. Two teams read this differently. The changes are merged into one large pull request, so the reviewer struggles to see where the teams disagree. We turn the requirement into scenarios with criteria, then organize the history so that the intent of each change can be traced.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Copying files and handing over at the end of a period is quick for a one-off delivery but loses provenance and feedback. Version control separates history, review, and integration. Needs and evidence are linked from the specification to the actions and the results.</p>
+<h2 id="b01.01">B01.01 — From needs to specification</h2>
+<p><strong>Section sources.</strong> <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<p>Discovery determines who needs a behavior and which scenarios prove its value.</p>
+<h3 id="b01.01.01">B01.01.01 — Discovery, stakeholders, and functional requirements</h3>
+<p>Talk to the requesters, the approvers, and support. Find the real obstacle: when the approver is on leave, requests get stuck. Write functional requirements in terms of input, permissions, state, and error branches. For example, a delegate handles requests created after the start date, within the scope of the department. Record what is still unknown and test a prototype instead of resolving it with a vague request ticket.</p>
+<p><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="b01.01.02">B01.01.02 — Quality attributes, acceptance criteria, and traceability</h3>
+<p>Quality attributes provide criteria for latency, reliability, or modifiability. State scenarios with a stimulus, an environment, and a response, for example 95% of read operations under 300 ms at 100 users with sample data. Keep requirement IDs linked to tests, logs, and release scope. When the numbers miss the target, know who approves and how this affects the decision.</p>
+<p><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="b01.01.03">B01.01.03 — Agile, feedback loops, and change management</h3>
+<p>Agile shortens the loop of predicting, trying, checking, and adjusting. A small increment lets users try delegation in one department before adding company-wide configuration. Record assumptions, results, and backlog changes. If the approval policy changes, keep the trace from the approved requirement and decide which rule applies to old data.</p>
+<p><a href="https://scrumguides.org/scrum-guide.html">Scrum Guide</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h2 id="b01.02">B01.02 — Git, review, and project records</h2>
+<p><strong>Section sources.</strong> <a href="https://git-scm.com/book/en/v2">Pro Git</a></p>
+<p>A good history keeps the reasons and helps you fix or revert a change.</p>
+<h3 id="b01.02.01">B01.02.01 — Objects, the commit graph, branches, merge, and rebase</h3>
+<p>Git stores objects, and each commit references a snapshot and its parents. A branch is a reference that can move forward. A merge can fast-forward or create a commit that joins branches, depending on the history and the options chosen. A rebase usually replays changes onto a new base and creates new commit IDs. Draw the DAG to predict the impact on other people who build on the old commits.</p>
+<p><a href="https://git-scm.com/book/en/v2">Pro Git</a></p>
+<h3 id="b01.02.02">B01.02.02 — Small commits, code review, and conflict management</h3>
+<p>A small commit groups changes with the same intent and can be reviewed on its own. Review focuses on contracts, tests, and deployment impact. A conflict shows that Git cannot combine changes automatically; a semantic conflict can still occur when Git merges cleanly. When one branch changes an enum and the other adds a policy, read the goals of both and run behavioral tests after the merge.</p>
+<p><a href="https://git-scm.com/book/en/v2">Pro Git</a></p>
+<h3 id="b01.02.03">B01.02.03 — README, ADR, RFC, and runbook</h3>
+<p>A README helps rebuild context quickly. An RFC records a proposal that needs feedback. An ADR records the chosen decision, the options, the reasons, and the conditions for revisiting it. A runbook records how on-call operators identify and handle failures. When you revise a decision, link the superseding record and update the guidance where it is used.</p>
+<p><a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">ADR — Michael Nygard</a> · <a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a></p>
+<h2 id="muc-from-a-delegation-requirement-to-an-acceptance-case">From a delegation requirement to an acceptance case</h2>
+<p>Lan delegates to Minh the approval of requests from the North team in the interval [09:00, 17:00). The two approvers share the same interface. So that both teams understand the same rule, record three observable outcomes: at 09:00 Minh can approve a North team request; at the same moment a South team request is rejected; and at exactly 17:00 the permission expires. In all three cases, the system records the identity of the actor. When the product owner wants to change the end time, the three examples show which contract to change and which conditions to keep.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Write three acceptance criteria for delegation, add one latency criterion under load, and draw the merge and rebase of a small DAG. Create a simulated conflict, then show that both intents still hold.</p>
+<p><strong>Read with this chapter.</strong> <a href="a06.html">A06</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="phan-b.html">Previous · Part B — Building Application Software</a><a href="b02.html">Next · B02 — Code Design, Domain Models, and Maintenance</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

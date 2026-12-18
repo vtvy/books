@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4. Video generated from images and from text · A Media Studio with AI Agents and MCP · Self-study library, English edition">
+  <title>4. Video generated from images and from text · A Media Studio with AI Agents and MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">A Media Studio with AI Agents and MCP</a></nav><a class="lang-switch" href="../xuong-media-ai/chuong-04.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h3"><a href="#muc-comfyui-in-a-larger-system">ComfyUI in a larger system</a></li><li class="h3"><a href="#muc-choose-the-method-per-shot">Choose the method per shot</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part II · Creating images, motion and sound</p><h1>4. Video generated from images and from text</h1></header>
+        <p>In this exercise, a video model works best when each shot has only one action. The still image has already locked the colours, the cat and the composition. The motion prompt describes what should change, by how much, and what the camera does. &quot;Reeds sway gently, the cat turns its head slowly, locked camera&quot; lets you check each detail. When you ask for running, camera rotation, a lighting change and a scene cut all at once, it is hard to trace the cause when the image drifts.</p>
+<pre><code class="language-powershell">$project = 'buoi-chieu-ben-ao'
+$base = Join-Path $PWD 'projects\buoi-chieu-ben-ao\source\cover-base.png'
+.\Run.cmd video --project $project --input $base --prompt 'Locked camera. Reeds sway gently and the cat turns its head slowly. Keep the cat markings and framing.' --width 432 --height 768 --frames 33 --steps 20 --seed 7
+</code></pre>
+<p>With <code>--input</code>, the CLI selects the workspace's Wan Fun Inpaint 1.3B preset. Leave out the image to use the Wan2.1 T2V 1.3B preset. The upstream Wan documentation describes the model family, while the CLI and the local deployment determine the available sizes, checkpoints and parameters. The preset runs at 16 FPS with <code>4n+1</code> frames in the range 5–81. By the usual frame-counting convention for video at 16 FPS, 33 frames are about 2.0625 seconds and 81 frames are about 5.0625 seconds. Use FFprobe to check the container duration when you place the clip on the timeline. <a href="https://github.com/Wan-Video/Wan2.1">Wan2.1 upstream</a> · <a href="https://ffmpeg.org/ffprobe.html">FFprobe</a></p>
+<p>If a trial at 432×768 runs into problems, make a lighter sample at 288×512 and keep 33 frames. Track the model load time, the sampling time and the post-sampling processing. In the sample run, the 432×768 job took about 5 minutes 26 seconds, even though the 20-step sampling bar finished after about 63 seconds. Wait until the queue confirms completion and the file exists. Detail drops when you reduce the size and scale up, so you can use 288×512 to review the motion first. Check the first, middle and last frames and watch at normal speed. If the fur patch drifts during the shot, reduce the amount of motion and reuse the first image. If the motion still fails after two attempts, replace the shot with a still image and a pan/zoom from the editor.</p>
+<h3 id="muc-comfyui-in-a-larger-system">ComfyUI in a larger system</h3>
+<p>When you integrate ComfyUI yourself, prepare the workflow in API format and choose in advance which nodes may be changed, such as the text prompt, seed and file name. <code>POST /prompt</code> takes the graph, validates it and returns a <code>prompt_id</code> when it enters the queue. You can track it over WebSocket or query <code>/history/{prompt_id}</code>. Treat an output file as complete only after the history has a matching result and the file exists. On a timeout, check <code>/queue</code> and <code>/history</code> before you resubmit. In this workspace, call <code>Run.cmd video</code> so the job goes through the existing presets, GPU lock and output routing. Use your knowledge of the API to understand state, read logs and design adapters later. <a href="https://docs.comfy.org/development/comfyui-server/comms_routes">ComfyUI Server API</a></p>
+<h3 id="muc-choose-the-method-per-shot">Choose the method per shot</h3>
+<p>Use real footage when you must show a place, a product, a person or an exact action. Use T2V when the illustration is new and does not need to match a source image. Use I2V when you need to keep the structure of an approved image. Use a still-image animatic for storyboards, or when AI motion breaks consistency. For 15 seconds, one generated shot of about 2 seconds next to two still segments is enough to learn the workflow and reduces the number of generation runs.</p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="chuong-03.html">Previous · 3. Key image, variants and thumbnails</a><a href="chuong-05.html">Next · 5. Voice-over, music and loudness</a></nav></article></main>
+  </div>
+  <footer class="site-footer">A Media Studio with AI Agents and MCP</footer>
+</body>
+</html>

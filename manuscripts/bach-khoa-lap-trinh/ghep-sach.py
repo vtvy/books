@@ -4,7 +4,6 @@ import json
 import re
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parent
 
 
@@ -29,11 +28,11 @@ def compile_book():
             items.append(f'- [{code} — {chapter["title"]}](#{anchor})')
             draft = read(chapter["manuscript"])
             outline = read(chapter["outline"])
-            sources = iter(re.findall(r"^\*\*Nguồn cấp mục\.\*\* .+$", outline, re.M))
+            sources = iter(re.findall(r"^\*\*Nguồn cấp mục\.\*\* .+$", outline, re.MULTILINE))
             chapter_source = next(x for x in outline.splitlines() if x.startswith("**Nguồn cấp chương."))
-            def add_sources(match):
+            def add_sources(match, sources=sources):
                 return match[0] + "\n\n" + next(sources)
-            draft = re.sub(r"^## " + code + r"\.\d+ — .+$", add_sources, draft, flags=re.M)
+            draft = re.sub(r"^## " + code + r"\.\d+ — .+$", add_sources, draft, flags=re.MULTILINE)
             if next(sources, None) is not None:
                 raise ValueError(f"Thừa nguồn cấp mục trong {code}")
             # Ghi chú cho người soát (Đợt rà, link đề cương) chỉ ở lại trong manuscript/.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E08 — Product engineering, ethics, and the Tech Lead role · Programming Encyclopedia · Self-study library, English edition">
+  <title>E08 — Product engineering, ethics, and the Tech Lead role · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/e08.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#e08.01">E08.01 — Product engineering and organization</a></li><li class="h3"><a href="#e08.01.01">E08.01.01 — Product outcomes, roadmapping, and measuring value</a></li><li class="h3"><a href="#e08.01.02">E08.01.02 — Estimation, build vs buy, vendor lock-in, and TCO</a></li><li class="h3"><a href="#e08.01.03">E08.01.03 — Ownership, mentoring, feedback, and team boundaries</a></li><li class="h2"><a href="#e08.02">E08.02 — Professional responsibility, open source, and sustainability</a></li><li class="h3"><a href="#e08.02.01">E08.02.01 — Licenses, copyright, open-source contribution, and governance</a></li><li class="h3"><a href="#e08.02.02">E08.02.02 — Bias, privacy, abuse, and accessibility in product decisions</a></li><li class="h3"><a href="#e08.02.03">E08.02.03 — Energy cost, device lifecycle, and software emissions</a></li><li class="h2"><a href="#muc-the-value-of-removing-repetitive-work">The value of removing repetitive work</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part E — Specialized platforms and professional responsibility</p><h1>E08 — Product engineering, ethics, and the Tech Lead role</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.acm.org/binaries/content/assets/about/acm-code-of-ethics-booklet.pdf">ACM Code of Ethics</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>The team has three requests: reduce checkout abandonment, replace a third-party service, and hand over operation of an API. The Tech Lead must prioritize with evidence, consider lifecycle cost, and identify who may be affected in unexpected ways.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Counting features captures output but says nothing about outcomes. Product engineering links hypotheses, experiments, and measurement. Ownership, ethics, and sustainability extend the decision criteria to impact and maintainability.</p>
+<h2 id="e08.01">E08.01 — Product engineering and organization</h2>
+<p><strong>Section sources.</strong> <a href="https://dora.dev/capabilities/">DORA Capabilities</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<p>Make decisions based on outcomes, assumptions, and a review date. Assign responsibility together with operational capability.</p>
+<h3 id="e08.01.01">E08.01.01 — Product outcomes, roadmapping, and measuring value</h3>
+<p>An outcome is a useful change in behavior or results, such as fewer checkout failures after the user starts. A roadmap describes hypotheses and priorities. Set metrics, baselines, and guardrails such as the refund rate. If adding retries raises the success rate but also raises duplicate charges, fix the design before you count it as a success.</p>
+<p><a href="https://dora.dev/capabilities/">DORA Capabilities</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="e08.01.02">E08.01.02 — Estimation, build vs buy, vendor lock-in, and TCO</h3>
+<p>An estimate records scope, a range, and unknowns. Build vs buy considers time, rights, integration, and the ability to switch vendors. TCO includes fees, staff, training, incidents, data, and the exit path. Record revisit conditions, such as cost crossing a threshold or the API no longer meeting needs. Do not let a single number hide unstated assumptions.</p>
+<p><a href="https://dora.dev/capabilities/">DORA Capabilities</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="e08.01.03">E08.01.03 — Ownership, mentoring, feedback, and team boundaries</h3>
+<p>Ownership defines which team is responsible for state, incidents, and changes. Mentoring uses real tasks with a clear scope and specific feedback. A handover needs a runbook, alerts, on-call rights, and a drill. The new team must show that it can handle common failures and knows whom to call when a dependency is lost; the old team provides support during the transition.</p>
+<p><a href="https://dora.dev/capabilities/">DORA Capabilities</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h2 id="e08.02">E08.02 — Professional responsibility, open source, and sustainability</h2>
+<p><strong>Section sources.</strong> <a href="https://www.acm.org/binaries/content/assets/about/acm-code-of-ethics-booklet.pdf">ACM Code of Ethics</a> · <a href="https://opensource.org/licenses">Open Source Initiative Licenses</a></p>
+<p>Obligations to users, the community, and the environment must be tied to specific technical choices.</p>
+<h3 id="e08.02.01">E08.02.01 — Licenses, copyright, open-source contribution, and governance</h3>
+<p>A license states the conditions for use, modification, and distribution as written in its text. Copyright and attribution are separate from whether code is public. Keep an inventory of components, licenses, changes, and distribution methods. An open-source contribution must follow the project's process and respect rights to the content and maintenance rights. When an obligation is unclear, get the original text and review it in context.</p>
+<p><a href="https://www.acm.org/binaries/content/assets/about/acm-code-of-ethics-booklet.pdf">ACM Code of Ethics</a> · <a href="https://opensource.org/licenses">Open Source Initiative Licenses</a></p>
+<h3 id="e08.02.02">E08.02.02 — Bias, privacy, abuse, and accessibility in product decisions</h3>
+<p>Bias concerns differences in impact between groups, privacy concerns the purpose and scope of data, and accessibility concerns the ability to use the product. Describe abuse cases by the harm to prevent. Test the journeys of affected groups separately, and record risks and trade-offs. Include a condition for stopping the experiment if signs of harm appear outside the assumptions.</p>
+<p><a href="https://www.acm.org/binaries/content/assets/about/acm-code-of-ethics-booklet.pdf">ACM Code of Ethics</a> · <a href="https://opensource.org/licenses">Open Source Initiative Licenses</a></p>
+<h3 id="e08.02.03">E08.02.03 — Energy cost, device lifecycle, and software emissions</h3>
+<p>Energy and emissions need a scope, a time frame, and a functional unit. Compare two options at the same volume of correct transactions and the same reliability. Account for device lifecycle and the share of shared resources according to the method. A cache may reduce CPU but increase the cost of RAM or stored data. Record assumptions so others can check them.</p>
+<p><a href="https://sci.greensoftware.foundation/">Software Carbon Intensity</a></p>
+<h2 id="muc-the-value-of-removing-repetitive-work">The value of removing repetitive work</h2>
+<p>An automation tool saves 4 minutes on average per task. At 300 tasks/month, the total time saved is 20 hours/month. If development takes 60 hours and maintenance takes 5 hours/month, the net benefit under these assumptions is 15 hours/month, and the break-even point comes after 4 months. Before approval, check the real task count, the errors that need rework, and whether the saved time can actually go to other work.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Write a decision memo for a provider replacement with success criteria, exit cost, a handover plan, and user impact. Choose one change that needs an experiment and set its guardrails.</p>
+<p><strong>Read with this chapter.</strong> <a href="b01.html">B01</a> · <a href="b02.html">B02</a> · <a href="c04.html">C04</a> · <a href="c06.html">C06</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="e07.html">Previous · E07 — Accessibility, internationalization, and safety-critical systems</a><a href="phan-f.html">Next · Part F — Monographs and extended reference</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

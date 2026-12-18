@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A08 — Theory of computation, optimization and numerical computing · Programming Encyclopedia · Self-study library, English edition">
+  <title>A08 — Theory of computation, optimization and numerical computing · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/a08.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#a08.01">A08.01 — Automata, computability and hardness</a></li><li class="h3"><a href="#a08.01.01">A08.01.01 — DFA/NFA, regex and CFG</a></li><li class="h3"><a href="#a08.01.02">A08.01.02 — Turing machines, reduction and undecidability</a></li><li class="h3"><a href="#a08.01.03">A08.01.03 — P, NP, NP-hard and NP-complete</a></li><li class="h2"><a href="#a08.02">A08.02 — Scientific computing and optimization</a></li><li class="h3"><a href="#a08.02.01">A08.02.01 — Error, conditioning, convergence and stability</a></li><li class="h3"><a href="#a08.02.02">A08.02.02 — Linear programming, convex optimization and constraints</a></li><li class="h3"><a href="#a08.02.03">A08.02.03 — Monte Carlo, event simulation and reproducibility</a></li><li class="h2"><a href="#muc-worked-example">Worked example</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part A — Foundations of computing</p><h1>A08 — Theory of computation, optimization and numerical computing</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT Theory of Computation</a> · <a href="https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/">MIT Numerical Analysis</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A team wants to check every configuration of a system, find an optimal schedule and forecast waiting times. Some problems cannot be solved in general, some can be solved but cost too much, and some results can be computed but are sensitive to error. This chapter separates these three boundaries.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>State machines describe a simple class of behavior; grammars and general machine models extend expressive power. Hardness analysis shows the limits on resources. Numerical computing and optimization add ways to use approximation and assess error.</p>
+<h2 id="a08.01">A08.01 — Automata, computability and hardness</h2>
+<p><strong>Section sources.</strong> <a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J</a></p>
+<p>Define the language, the machine model and the decision statement before comparing capabilities.</p>
+<h3 id="a08.01.01">A08.01.01 — DFA/NFA, regex and CFG</h3>
+<p>A DFA has exactly one transition for each symbol from each state; an NFA allows multiple branches and accepts if some path fits. The two models recognize the same class, the regular languages. Regular expressions in the formal sense correspond to that class, while some practical engines have extensions. Arbitrarily deep nesting of parentheses requires remembering the depth; a context-free grammar describes it with recursive rules and can be parsed with a suitable mechanism.</p>
+<p><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J</a></p>
+<h3 id="a08.01.02">A08.01.02 — Turing machines, reduction and undecidability</h3>
+<p>A Turing machine is an abstract model for analyzing computation and its limits. Undecidability means there is no decider that always halts and is correct for every instance. To prove that B is undecidable, you can transform an instance of a problem A already known to be undecidable into an instance of B. If B had a general solution, it would solve A, which is a contradiction. A practical subset can still be checked under specific assumptions or limits.</p>
+<p><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J</a></p>
+<h3 id="a08.01.03">A08.01.03 — P, NP, NP-hard and NP-complete</h3>
+<p>P contains the decision problems solvable in polynomial time. NP contains the decision problems whose certificates can be verified in polynomial time, by definition. NP-hard means every problem in NP reduces to that problem under a suitable reduction; NP-complete problems also belong to NP. The reduction goes from a problem known to be hard to the problem at hand, to transfer the hardness. For an optimal schedule, turn it into the question of whether a schedule exists that meets a minimum score, then design the certificate and the verifier.</p>
+<p><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J</a></p>
+<p>A problem that is solvable in a formal model can still produce results that are hard to use when the input data has errors. We move from the question of whether a solution exists to the quality of the computed number.</p>
+<h2 id="a08.02">A08.02 — Scientific computing and optimization</h2>
+<p><strong>Section sources.</strong> <a href="https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/">MIT 18.330</a> · <a href="https://web.stanford.edu/~boyd/cvxbook/">Boyd–Vandenberghe</a></p>
+<p>Separate the properties of the problem from the errors of the method and of the input model.</p>
+<h3 id="a08.02.01">A08.02.01 — Error, conditioning, convergence and stability</h3>
+<p>Conditioning describes how sensitive the true result is to a small change in the input. Stability asks how much an algorithm amplifies arithmetic error. An ill-conditioned problem can be hard even with a good method. Convergence says the approximate solution approaches the target under given conditions. Report the norm, the tolerance, the error measure and the stopping condition, and do not infer from a small residual that the solution is close if the system is ill-conditioned.</p>
+<p><a href="https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/">MIT 18.330</a></p>
+<h3 id="a08.02.02">A08.02.02 — Linear programming, convex optimization and constraints</h3>
+<p>Linear programming has a linear objective and linear constraints. Convex optimization is more general, with convex structure and the corresponding conditions. For example, choose the number of hours for two machines to minimize cost while meeting the output target. State the variables, units, bounds and objective explicitly. If the number of hours must be an integer, a continuous model may return an unusable solution. Make the difference clear before rounding.</p>
+<p><a href="https://web.stanford.edu/~boyd/cvxbook/">Boyd–Vandenberghe</a></p>
+<h3 id="a08.02.03">A08.02.03 — Monte Carlo, event simulation and reproducibility</h3>
+<p>Monte Carlo methods sample to estimate an expectation or a probability. Discrete-event simulation updates state when events arrive, such as a customer entering or a machine finishing. Record the distributions, the seed, the warm-up time and the number of replications. A seed reproduces a run; it does not prove the model is correct. Report the uncertainty interval and test sensitivity when the service-time assumption changes.</p>
+<p><a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/">MIT 18.05</a> · <a href="https://simpy.readthedocs.io/en/latest/">SimPy</a></p>
+<h2 id="muc-worked-example">Worked example</h2>
+<p>Take two packing machines that produce 3 and 5 parcels per hour, at costs of 4 and 6 units per hour respectively. To produce at least 8 parcels, let the non-negative hours be <code>x</code> and <code>y</code>, with the constraint <code>3x + 5y ≥ 8</code>. Assume output and rental price are both linear, both machines are available and they can be rented for fractions of an hour. The second machine is cheaper per parcel (<code>6/5</code> versus <code>4/3</code>), so every plan must cost at least <code>8 × 6/5 = 9.6</code>. Running the second machine for 1.6 hours reaches exactly that bound.</p>
+<p>If only whole hours can be rented, consider the cases by the second machine's hours. Without the second machine, you need at least three hours of the first machine, costing 12. With one hour of the second machine, 3 parcels are still missing, so add one hour of the first machine for a total of 10. With two or more hours of the second machine, that machine alone already costs at least 12. So the best integer plan is one hour on each machine.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Build a grammar for balanced parentheses, write the direction of an example reduction, then simulate a queue with two distributions that have the same mean. Report the error, the seed and the factors that change the result.</p>
+<p><strong>Read with this chapter.</strong> <a href="a02.html">A02</a> · <a href="a07.html">A07</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="a07.html">Previous · A07 — Data structures and algorithms</a><a href="a09.html">Next · A09 — Languages, compilers, runtimes and ecosystems</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

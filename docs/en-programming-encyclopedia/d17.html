@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D17 — Customer service, content management and marketing automation · Programming Encyclopedia · Self-study library, English edition">
+  <title>D17 — Customer service, content management and marketing automation · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d17.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d17.01">D17.01 — Support, content lifecycle and marketing operations</a></li><li class="h3"><a href="#d17.01.01">D17.01.01 — Tickets, triage, SLA, escalation and knowledge base</a></li><li class="h3"><a href="#d17.01.02">D17.01.02 — CMS/DAM, revisions, preview, approval and publishing</a></li><li class="h3"><a href="#d17.01.03">D17.01.03 — Segments, campaign workflows, unsubscribe and attribution</a></li><li class="h2"><a href="#muc-a-customer-leaves-the-list-after-the-campaign-is-queued">A customer leaves the list after the campaign is queued</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D17 — Customer service, content management and marketing automation</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://github.com/odoo/documentation/blob/19.0/content/applications/services/helpdesk.rst">Odoo Helpdesk</a> · <a href="https://www.drupal.org/docs/user_guide/en/index.html">Drupal User Guide</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A customer submits a request on the weekend, the on-call agent attaches a help article that is still a draft, and the marketing system is preparing to send a campaign to a customer who has just unsubscribed. All three flows must pin down their state and evidence at the moment of decision.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>A shared mailbox and static content pages have few steps, but permissions, assignments and history are easily confused. Ticketing, a CMS and marketing automation keep lifecycles and records so data can be checked over time.</p>
+<h2 id="d17.01">D17.01 — Support, content lifecycle and marketing operations</h2>
+<p><strong>Section sources.</strong> <a href="https://github.com/odoo/documentation/blob/19.0/content/applications/services/helpdesk.rst">Odoo Helpdesk</a> · <a href="https://www.drupal.org/docs/user_guide/en/index.html">Drupal User Guide</a></p>
+<p>Keep tickets, content and outgoing messages separate. Use versions and authoritative consent to coordinate them.</p>
+<h3 id="d17.01.01">D17.01.01 — Tickets, triage, SLA, escalation and knowledge base</h3>
+<p>A ticket records the issue, evidence, status, owner and priority. Triage assesses impact. The SLA states the start time, the calendar and paused states, such as waiting for the customer if the contract allows it. Escalation defines the recipient and the action. A knowledge base needs current articles, keywords and owners so the right article applies to each case.</p>
+<p><a href="https://github.com/odoo/documentation/blob/19.0/content/applications/services/helpdesk.rst">Odoo Helpdesk</a></p>
+<h3 id="d17.01.02">D17.01.02 — CMS/DAM, revisions, preview, approval and publishing</h3>
+<p>A CMS manages structure and revisions. A DAM manages files, rights, metadata and variants. Preview shows the selected version and needs access restrictions. Approval applies to a specific version, and publishing changes the version being served. When a draft is edited after approval, do not automatically publish the new version. Cache invalidation and rollback preserve the ability to restore a valid version with an audit trail.</p>
+<p><a href="https://www.drupal.org/docs/user_guide/en/index.html">Drupal User Guide</a></p>
+<h3 id="d17.01.03">D17.01.03 — Segments, campaign workflows, unsubscribe and attribution</h3>
+<p>A segment is the set of customers matching conditions at the time of selection. A workflow computes follow-up steps. Before sending, recheck consent or suppression according to the rules and channel. An unsubscribe must take effect within the applicable scope and be audited. Attribution sets the reference time, window and data permissions; conversions under an attribution model can differ from the actual number when identification is incomplete.</p>
+<p><a href="https://github.com/odoo/documentation/blob/19.0/content/applications/marketing/marketing_automation.rst">Odoo Marketing Automation</a> · <a href="https://www.rfc-editor.org/rfc/rfc8058">RFC 8058</a></p>
+<h2 id="muc-a-customer-leaves-the-list-after-the-campaign-is-queued">A customer leaves the list after the campaign is queued</h2>
+<p>At 09:00, the campaign selects 500 eligible addresses. At 09:10, 7 people unsubscribe. If the emails have not been sent yet, at 09:15 the system checks the latest suppression list before sending. Assuming no other changes, at most 493 addresses remain eligible. Record the number selected, the number excluded and the number sent successfully as three separate metrics; delivery failures can make the final number smaller than 493.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Trace an SLA across a weekend and a customer waiting period; test two revisions during publishing; confirm that a customer who unsubscribed after entering the segment is excluded before sending.</p>
+<p><strong>Read with this chapter.</strong> <a href="b05.html">B05</a> · <a href="c07.html">C07</a> · <a href="d01.html">D01</a> · <a href="e04.html">E04</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d16.html">Previous · D16 — Mobility, fleet management and public transport</a><a href="phan-e.html">Next · Part E — Specialized platforms and professional responsibility</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

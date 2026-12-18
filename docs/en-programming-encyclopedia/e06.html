@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E06 — Enterprise integration, low-code and business process automation · Programming Encyclopedia · Self-study library, English edition">
+  <title>E06 — Enterprise integration, low-code and business process automation · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/e06.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#e06.01">E06.01 — Data exchange and process orchestration</a></li><li class="h3"><a href="#e06.01.01">E06.01.01 — File batches, EDI, canonical models and mapping</a></li><li class="h3"><a href="#e06.01.02">E06.01.02 — ESB, iPaaS, choreography and orchestration</a></li><li class="h3"><a href="#e06.01.03">E06.01.03 — Low-code, RPA, human-in-the-loop workflows and connector governance</a></li><li class="h2"><a href="#muc-a-new-file-that-contains-an-old-order">A new file that contains an old order</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part E — Specialized platforms and professional responsibility</p><h1>E06 — Enterprise integration, low-code and business process automation</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://service.unece.org/trade/untdid/texts/d426_d.htm">UNECE UN/EDIFACT</a> · <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A partner sends an order file late and then resends it under a different code. An RPA process also runs into a screen where a button has changed. The system must determine which inputs it has received, which steps can be repeated and when a person needs to decide.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>File imports and macros give an immediate speedup but depend on formats and interfaces. EDI and contracts improve interaction. An ESB, iPaaS or workflow engine brings mapping, permissions and exceptions under clearer governance.</p>
+<h2 id="e06.01">E06.01 — Data exchange and process orchestration</h2>
+<p><strong>Section sources.</strong> <a href="https://service.unece.org/trade/untdid/texts/d426_d.htm">UNECE UN/EDIFACT</a> · <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a></p>
+<p>Identify the boundaries where data changes meaning. Record each receipt and the policy for handling unfinished work.</p>
+<h3 id="e06.01.01">E06.01.01 — File batches, EDI, canonical models and mapping</h3>
+<p>A file batch needs naming conventions, timestamps, encoding, a batch code and a checksum where appropriate. EDI defines message structure according to the standard and the partner profile. A canonical model helps many sources meet, but mapping must preserve units and required data. A missing file needs an alert, a late file needs a policy, and a resent file needs a business key or a violations table. Keep invalid data so it can be corrected with review.</p>
+<p><a href="https://service.unece.org/trade/untdid/texts/d426_d.htm">UNECE UN/EDIFACT</a> · <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a></p>
+<h3 id="e06.01.02">E06.01.02 — ESB, iPaaS, choreography and orchestration</h3>
+<p>An ESB and iPaaS provide integration or orchestration, depending on the platform. Choreography lets components react to events, while orchestration places the coordination flow in one place. Wherever you place retries, you must know whether the failure has already had an effect; also audit alerts and correlation IDs. When a technical rollback is impossible, use a business compensating action with proper authority and documentation. Do not hide core logic in too many connectors.</p>
+<p><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/">Azure Architecture Patterns</a> · <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a></p>
+<h3 id="e06.01.03">E06.01.03 — Low-code, RPA, human-in-the-loop workflows and connector governance</h3>
+<p>Low-code helps build workflows, and RPA operates a UI when another system has no suitable interface. A UI change can make a bot stop or select the wrong item. Check the state before acting, keep evidence and hand off to a person when uncertain. Connectors use least privilege and have a rotation schedule. A workflow with human steps needs on-call shifts, delegation, deadlines and history.</p>
+<p><a href="https://learn.microsoft.com/en-us/power-platform/guidance/coe/starter-kit">Microsoft Power Platform CoE</a> · <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a></p>
+<h2 id="muc-a-new-file-that-contains-an-old-order">A new file that contains an old order</h2>
+<p>File B2 arrives after B1 and has a different checksum because the partner added a line. B1 contains orders O1 and O2, and B2 contains O2 and O3. Deduplication by checksum will accept both files. At the business write step, a key on partner and order number lets the system accept O3 as new and reconcile O2. If O2 has a different quantity, route it to an amendment flow under the contract instead of ignoring every record with a duplicate number.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Write an order file contract that covers late delivery, code changes and resends. Compare choreography and orchestration for the same workflow, then simulate a connector failure after rotation.</p>
+<p><strong>Read with this chapter.</strong> <a href="b02.html">B02</a> · <a href="b04.html">B04</a> · <a href="c01.html">C01</a> · <a href="d01.html">D01</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="e05.html">Previous · E05 — Blockchain and quantum computing</a><a href="e07.html">Next · E07 — Accessibility, internationalization, and safety-critical systems</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

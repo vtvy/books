@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F06 — Specialized computing platforms and new deployment models · Programming Encyclopedia · Self-study library, English edition">
+  <title>F06 — Specialized computing platforms and new deployment models · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/f06.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#f06.01">F06.01 — Sandboxes, kernel instrumentation, and hardware design</a></li><li class="h3"><a href="#f06.01.01">F06.01.01 — WebAssembly, WASI, and plugin isolation</a></li><li class="h3"><a href="#f06.01.02">F06.01.02 — eBPF, the verifier, and kernel telemetry</a></li><li class="h3"><a href="#f06.01.03">F06.01.03 — FPGAs, HDLs, open ISAs, and acceleration</a></li><li class="h2"><a href="#muc-a-counter-that-loses-events">A counter that loses events</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part F — Monographs and extended reference</p><h1>F06 — Specialized computing platforms and new deployment models</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://webassembly.github.io/spec/core/">WebAssembly Core Specification</a> · <a href="https://riscv.org/specifications/">RISC-V Specifications</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>An application wants to run plugins from many platforms and to find why the kernel receives I/O slowly. Another component has a tight deadline. The three needs call for three different approaches to computation, isolation, or offload.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Native binaries are easy to use in a known environment. A sandbox improves portability, kernel telemetry provides signals close to the system, and programmable logic moves part of the work into hardware. Each layer must be checked against its resources and permission boundaries.</p>
+<h2 id="f06.01">F06.01 — Sandboxes, kernel instrumentation, and hardware design</h2>
+<p><strong>Section sources.</strong> <a href="https://webassembly.github.io/spec/core/">WebAssembly Core Specification</a> · <a href="https://riscv.org/specifications/">RISC-V Specifications</a></p>
+<p>Choose a mechanism by execution boundary, hardware, and verification conditions.</p>
+<h3 id="f06.01.01">F06.01.01 — WebAssembly, WASI, and plugin isolation</h3>
+<p>WebAssembly defines a module model and bounded execution. WASI provides system interfaces suited to the host, depending on the version. When a plugin only needs to read one directory, declare the capabilities it needs and limit CPU, memory, and deadline. Identify which hosts support the same spec. A sandbox is only as effective as its runtime, configuration, and exposed interfaces.</p>
+<p><a href="https://webassembly.github.io/spec/core/">WebAssembly Core Specification</a> · <a href="https://wasi.dev/">WASI</a></p>
+<h3 id="f06.01.02">F06.01.02 — eBPF, the verifier, and kernel telemetry</h3>
+<p>eBPF runs programs that pass the verifier, attached to suitable hook types. Use telemetry to measure time or count events. Choose map sizes, attach permissions, and exported data carefully. Watch for overhead if a hook fires very often. Run defensive drills in a lab environment, and do not rely on these signals to claim that no layer has remaining defects.</p>
+<p><a href="https://docs.kernel.org/bpf/">Linux BPF Documentation</a></p>
+<h3 id="f06.01.03">F06.01.03 — FPGAs, HDLs, open ISAs, and acceleration</h3>
+<p>An HDL describes circuits, and an FPGA lets you configure logic for a target. A hardware pipeline can increase throughput once it is full, but it needs timing closure, interfacing, and verification. An open ISA defines the instruction interface; it does not dictate the implementation. Compare it with parallel software processing on first-result latency, steady-state throughput, and integration cost.</p>
+<p><a href="https://docs.amd.com/r/en-US/ug892-vivado-design-flows-overview">AMD Vivado Design Flows</a> · <a href="https://riscv.org/specifications/">RISC-V Specifications</a></p>
+<h2 id="muc-a-counter-that-loses-events">A counter that loses events</h2>
+<p>The collector moves 980 records out of the buffer while the source records 1,000 events. If both counters cover the same time range, the buffer starts empty, and 12 records remain at the end, then 8 events remain to be explained. Compare them with the dropped-event counter and check the time boundaries before you use the numbers to infer system behavior.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Set permissions and a budget for a plugin, choose two kernel metrics for diagnosis, and compute the latency and throughput of a three-stage pipeline.</p>
+<p><strong>Read with this chapter.</strong> <a href="a03.html">A03</a> · <a href="a04.html">A04</a> · <a href="a09.html">A09</a> · <a href="a10.html">A10</a> · <a href="c03.html">C03</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="f05.html">Previous · F05 — Research computing, academic data, and life sciences</a><a href="f07.html">Next · F07 — Extended application domains and a method for adding new domains</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

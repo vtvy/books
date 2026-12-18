@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="10. A runnable local MCP lab · A Media Studio with AI Agents and MCP · Self-study library, English edition">
+  <title>10. A runnable local MCP lab · A Media Studio with AI Agents and MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">A Media Studio with AI Agents and MCP</a></nav><a class="lang-switch" href="../xuong-media-ai/chuong-10.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h3"><a href="#muc-run-the-sample-client-first">Run the sample client first</a></li><li class="h3"><a href="#muc-read-the-server-structure">Read the server structure</a></li><li class="h3"><a href="#muc-run-the-editing-agent-with-a-local-llm">Run the editing agent with a local LLM</a></li><li class="h3"><a href="#muc-connect-a-host-that-supports-stdio">Connect a host that supports stdio</a></li><li class="h3"><a href="#muc-move-from-reading-to-orchestration">Move from reading to orchestration</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · Agents and MCP</p><h1>10. A runnable local MCP lab</h1></header>
+        <h3 id="muc-run-the-sample-client-first">Run the sample client first</h3>
+<p>Work from <code>P:\videos</code>. Use a separate Python for the lab to keep the AIVE libraries stable. The library install step can read from a prepared wheelhouse. If you use the offline version, put the SDK wheels and their dependencies in <code>wheelhouse</code>, then use <code>--no-index --find-links .\wheelhouse</code> when you install. The initialize and job-reading steps below run locally.</p>
+<pre><code class="language-powershell">python -m venv .\ai-media-agents-book\lab\.venv
+$labPython = Join-Path $PWD 'ai-media-agents-book\lab\.venv\Scripts\python.exe'
+&amp; $labPython -m pip install -r .\ai-media-agents-book\lab\requirements.txt
+
+.\ai-media-agents-book\lab\smoke.ps1 -JobId smoke-cua-minh
+&amp; $labPython .\ai-media-agents-book\lab\mcp_check.py smoke-cua-minh
+</code></pre>
+<p>If you already ran <code>smoke-cua-minh</code> in Chapter 2, reuse that ID and skip the job creation line. The expected output shows <code>MCP 2025-11-25</code> with a 6-second, 640×360, <code>24/1</code> source that has audio. The script checks initialize, tools, the resource, the prompt, reading one page of scenes and the error for the ID <code>..</code>. The file <a href="lab/mcp_check.py">mcp_check.py</a> launches the server over stdin/stdout so you can see the whole call flow.</p>
+<h3 id="muc-read-the-server-structure">Read the server structure</h3>
+<p><a href="lab/mcp_server.py">mcp_server.py</a> registers two tools. <code>media_job_overview</code> reads the basic specs and reports which kinds of data you can ask for. <code>media_job_rows</code> fetches scenes, transcript or plan in pages, with <code>offset</code> starting at 0, <code>limit</code> at most 20, and <code>next_offset</code> to fetch the next part. The results have Pydantic types and a <code>time_base</code> field. Declaring the output type explicitly lets the SDK publish a schema and return <code>structuredContent</code>.</p>
+<pre><code class="language-json">{&quot;job_id&quot;: &quot;phong-van-01&quot;, &quot;artifact&quot;: &quot;transcript&quot;, &quot;offset&quot;: 0, &quot;limit&quot;: 8}
+</code></pre>
+<p>Create the <code>phong-van-01</code> job as in Chapter 6 so the tool has a real transcript. Read the overview first to learn which data is available. The server restricts the allowed ID and file names, checks the resolved path, limits each input file to 2 MB and truncates each returned text field at 600 characters. If a large file exceeds the limit, make a shorter job for the lab or design an indexed store for long transcripts. The text in a transcript is source data. When you build an agent, state clearly which parts are the user's instructions and which parts are recognized speech.</p>
+<h3 id="muc-run-the-editing-agent-with-a-local-llm">Run the editing agent with a local LLM</h3>
+<p><a href="lab/edit_agent.py">edit_agent.py</a> is a minimal host that comes with the book. Its client reads the specs and the first page of the transcript over MCP. If the job has scenes but no speech, the script uses the scenes page. The host takes up to eight candidates, keeps speech cues whole and passes them to <code>Run.cmd chat</code> so the LLM can choose an ID and give a reason. The host then looks up the timestamps by ID in the original list itself. This is an opening editing pass with limited data, suited to short clips.</p>
+<p>Wait for GPU jobs to finish before you run it. You can start with the smoke job to see the connection, then try the <code>phong-van-01</code> job with a real transcript.</p>
+<pre><code class="language-powershell">.\Run.cmd start --model moe
+&amp; $labPython .\ai-media-agents-book\lab\edit_agent.py smoke-cua-minh --max-seconds 3
+</code></pre>
+<p>For smoke, a valid result has <code>artifact</code> set to <code>scenes</code>, a range of <code>0–3</code> seconds and <code>status</code> set to <code>needs_review</code>. In this exercise the agent only knows the scene boundaries. For an interview, open the source at the returned timestamp and listen to the whole sentence before you add the segment to the plan. The decision about which tools to read is written as rules in the host. The model makes the candidate choice. The code stops after the proposal so you can edit or discard it before rendering.</p>
+<h3 id="muc-connect-a-host-that-supports-stdio">Connect a host that supports stdio</h3>
+<p>In the MCP configuration of your local host, create an entry named <code>aive-book</code>. Set command and args as shown below. How this object is wrapped depends on the host.</p>
+<pre><code class="language-json">{
+  &quot;command&quot;: &quot;P:/videos/ai-media-agents-book/lab/.venv/Scripts/python.exe&quot;,
+  &quot;args&quot;: [&quot;P:/videos/ai-media-agents-book/lab/mcp_server.py&quot;]
+}
+</code></pre>
+<p>Reload the configuration as the host's guide describes. Call <code>media_job_overview</code> with <code>smoke-cua-minh</code>, then ask it to read <code>plan</code>. The result should state the times clearly, based on the 6-second source and two clips totalling 3 seconds. If the host runs in a container or WSL, replace the <code>P:/...</code> paths with the location the host process actually sees. If the tools do not appear, try the sample client first, check that the interpreter has the <code>mcp</code> package and read the server's stderr. A host session may publish only tools and have no interface for resources.</p>
+<h3 id="muc-move-from-reading-to-orchestration">Move from reading to orchestration</h3>
+<p>The lab provides a read-only MCP for jobs. To extend it, add task-specific tools such as <code>prepare_edit_proposal</code> or <code>render_approved_plan</code>. Build an adapter with bounded parameters and validate the schema before calling any command. One contract style for render takes a <code>job_id</code>, the hash of the approved plan and an encoder from the list <code>cpu</code>, <code>amd</code>. The adapter maps these to paths and a versioned output itself, calls <code>Run.cmd</code> with a fixed command, and returns the ID and status. Avoid free-form command parameters. For a long-running process, use separate submit and status steps. When you try the extension, check that resubmitting the same ID does not create a duplicate render.</p>
+<p><strong>Exercise.</strong> Add an interview job and read its overview and the first transcript page. Ask the agent to propose two openings and cite its evidence. Fix one timestamp by hand. Run the corrected plan through <code>Run.cmd</code>, then look at the difference in <code>draft.mp4</code>.</p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="chuong-09.html">Previous · 9. MCP in the media studio</a><a href="chuong-11.html">Next · 11. Building a 15-second teaser end to end</a></nav></article></main>
+  </div>
+  <footer class="site-footer">A Media Studio with AI Agents and MCP</footer>
+</body>
+</html>

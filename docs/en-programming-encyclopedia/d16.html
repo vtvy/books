@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D16 — Mobility, fleet management and public transport · Programming Encyclopedia · Self-study library, English edition">
+  <title>D16 — Mobility, fleet management and public transport · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d16.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d16.01">D16.01 — Planning, telemetry and dispatch</a></li><li class="h3"><a href="#d16.01.01">D16.01.01 — Routes, stops, trips, schedules and service change notices</a></li><li class="h3"><a href="#d16.01.02">D16.01.02 — Shared mobility, availability and asset location</a></li><li class="h3"><a href="#d16.01.03">D16.01.03 — Vehicle routing, time windows and fleet dispatch</a></li><li class="h2"><a href="#muc-a-short-route-that-misses-an-appointment">A short route that misses an appointment</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D16 — Mobility, fleet management and public transport</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://gtfs.org/documentation/overview/">GTFS Documentation</a> · <a href="https://gbfs.org/">MobilityData GBFS</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>The current vehicle arrives ten minutes late, the next scheduled trip is still published as normal, and the dispatch team wants to reroute to meet service times. Users need the scheduled data and real-time estimates, each with a timestamp.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Static schedules support planning. Telemetry streams add predictions, and optimization uses fleet constraints. Each layer needs shared IDs, data freshness and clear responsibility.</p>
+<h2 id="d16.01">D16.01 — Planning, telemetry and dispatch</h2>
+<p><strong>Section sources.</strong> <a href="https://gtfs.org/documentation/overview/">GTFS Documentation</a> · <a href="https://gbfs.org/">MobilityData GBFS</a></p>
+<p>Keep the planned schedule and real-time data separate, and check freshness before publishing or dispatching.</p>
+<h3 id="d16.01.01">D16.01.01 — Routes, stops, trips, schedules and service change notices</h3>
+<p>A route is a line, a stop is a point, and a trip is a specific scheduled run. A real-time update must link to the correct trip and have a timestamp. A delay report that arrives after the trip has passed may no longer be useful. Keep the original schedule as the baseline and show the update time; if there is no real-time data, state clearly that the information is based on the schedule.</p>
+<p><a href="https://gtfs.org/documentation/overview/">GTFS Documentation</a></p>
+<h3 id="d16.01.02">D16.01.02 — Shared mobility, availability and asset location</h3>
+<p>Shared mobility provides information such as which vehicles or docks are available. A public feed needs the appropriate fields and freshness. Internal data with detailed locations, maintenance and operational evidence needs its own access scope. A vehicle reported at a station but under maintenance can count in the physical stock but not in the published available count.</p>
+<p><a href="https://gbfs.org/">MobilityData GBFS</a></p>
+<h3 id="d16.01.03">D16.01.03 — Vehicle routing, time windows and fleet dispatch</h3>
+<p>Vehicle routing optimizes for the number of vehicles, time, load and time windows. A route with fewer kilometers can violate service times. Record the objective, hard constraints, soft penalties and how time is calculated. Compare scenarios where a vehicle breaks down or a customer changes their time, and assess the amount of unserved work and the fairness of allocation.</p>
+<p><a href="https://developers.google.com/optimization/routing">Google OR-Tools Vehicle Routing</a></p>
+<h2 id="muc-a-short-route-that-misses-an-appointment">A short route that misses an appointment</h2>
+<p>A vehicle leaves the depot at 08:00. The route via A then B takes 10 minutes to reach A, 20 minutes to serve A and another 10 minutes to reach B. B only accepts arrivals before 08:30, so arriving at 08:40 is late. The route via B first takes 18 minutes and meets the window. If A accepts deliveries all morning and the remaining legs have enough time, the second option is feasible. Check hard constraints before comparing distances.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Create one schedule, one late update and three stops with time windows. Compare the option with the fewest kilometers against the on-time option.</p>
+<p><strong>Read with this chapter.</strong> <a href="d05.html">D05</a> · <a href="d13.html">D13</a> · <a href="e03.html">E03</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d15.html">Previous · D15 — Construction, field service and asset maintenance</a><a href="d17.html">Next · D17 — Customer service, content management and marketing automation</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

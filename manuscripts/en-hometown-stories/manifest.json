@@ -1,0 +1,1196 @@
+{
+  "chapters": [
+    {
+      "id": "bat-com-de-phan",
+      "title": "The Bowl Kept Back",
+      "group": "Family",
+      "cover": "bia/bat-com-de-phan.svg"
+    },
+    {
+      "id": "dem-ca-xom-mat-dien",
+      "title": "The Night the Whole Lane Lost Power",
+      "group": "Village",
+      "cover": "bia/dem-ca-xom-mat-dien.svg"
+    },
+    {
+      "id": "mua-dom-dom",
+      "title": "Firefly Summer",
+      "group": "Grandparents",
+      "cover": "bia/mua-dom-dom.svg"
+    },
+    {
+      "id": "gian-bep-cua-ngoai",
+      "title": "Grandma's Kitchen",
+      "group": "Grandparents",
+      "cover": "bia/gian-bep-cua-ngoai.svg"
+    },
+    {
+      "id": "chiec-xe-dap-cua-ba",
+      "title": "Dad's Bicycle",
+      "group": "Family",
+      "cover": "bia/chiec-xe-dap-cua-ba.svg"
+    },
+    {
+      "id": "meo-muop-di-lac",
+      "title": "The Tabby Who Got Lost",
+      "group": "Animals",
+      "cover": "bia/meo-muop-di-lac.svg"
+    },
+    {
+      "id": "mua-lua-cua-ba-ma",
+      "title": "Mum and Dad's Rice Season",
+      "group": "Family",
+      "cover": "bia/mua-lua-cua-ba-ma.svg"
+    },
+    {
+      "id": "cay-khe-cua-ba",
+      "title": "Grandma's Starfruit Tree",
+      "group": "Grandparents",
+      "cover": "bia/cay-khe-cua-ba.svg"
+    },
+    {
+      "id": "dan-kien-qua-suoi",
+      "title": "The Ants Cross the Stream",
+      "group": "Animals",
+      "cover": "bia/dan-kien-qua-suoi.svg"
+    },
+    {
+      "id": "con-dieu-hai-chi-em",
+      "title": "The Sister and Brother Kite",
+      "group": "Family",
+      "cover": "bia/con-dieu-hai-chi-em.svg"
+    },
+    {
+      "id": "qua-den-va-cay-oi",
+      "title": "The Crow and the Guava Tree",
+      "group": "Animals",
+      "cover": "bia/qua-den-va-cay-oi.svg"
+    },
+    {
+      "id": "bac-tu-hang-xom",
+      "title": "Uncle Tư Next Door",
+      "group": "Village",
+      "cover": "bia/bac-tu-hang-xom.svg"
+    },
+    {
+      "id": "con-vang",
+      "title": "Vàng",
+      "group": "Animals",
+      "cover": "bia/con-vang.svg"
+    },
+    {
+      "id": "ong-noi-va-chiec-xuong",
+      "title": "Grandpa and the Little Boat",
+      "group": "Grandparents",
+      "cover": "bia/ong-noi-va-chiec-xuong.svg"
+    },
+    {
+      "id": "ban-moi-cua-nu",
+      "title": "Nụ's New Friend",
+      "group": "School days",
+      "cover": "bia/ban-moi-cua-nu.svg"
+    },
+    {
+      "id": "co-trang-va-vac-xam",
+      "title": "The Egret and the Night Heron",
+      "group": "Animals",
+      "cover": "bia/co-trang-va-vac-xam.svg"
+    },
+    {
+      "id": "tieng-sao-lung-trau",
+      "title": "The Flute on the Buffalo's Back",
+      "group": "Village",
+      "cover": "bia/tieng-sao-lung-trau.svg"
+    },
+    {
+      "id": "noi-banh-chung",
+      "title": "The Rice Cake Pot on New Year's Eve",
+      "group": "Festivals and Tết",
+      "cover": "bia/noi-banh-chung.svg"
+    },
+    {
+      "id": "chiec-den-ong-sao",
+      "title": "The Star Lantern",
+      "group": "Festivals and Tết",
+      "cover": "bia/chiec-den-ong-sao.svg"
+    },
+    {
+      "id": "bu-nhin-va-chim-se",
+      "title": "The Straw Scarecrow and the Sparrows",
+      "group": "Animals",
+      "cover": "bia/bu-nhin-va-chim-se.svg"
+    },
+    {
+      "id": "chuyen-do-khong-lay-tien",
+      "title": "The Free Ferry Ride",
+      "group": "Village",
+      "cover": "bia/chuyen-do-khong-lay-tien.svg"
+    },
+    {
+      "id": "doi-dep-o-cua-lop",
+      "title": "The Sandals at the Classroom Door",
+      "group": "School days",
+      "cover": "bia/doi-dep-o-cua-lop.svg"
+    },
+    {
+      "id": "trang-vo-co-mui-oi",
+      "title": "The Page That Smelt of Guavas",
+      "group": "School days",
+      "cover": "bia/trang-vo-co-mui-oi.svg"
+    },
+    {
+      "id": "chiec-radio-cua-ong",
+      "title": "Grandpa's Radio",
+      "group": "Grandparents",
+      "cover": "bia/chiec-radio-cua-ong.svg"
+    },
+    {
+      "id": "goc-san-phoi-lua",
+      "title": "The Corner of the Drying Yard",
+      "group": "Village",
+      "cover": "bia/goc-san-phoi-lua.svg"
+    },
+    {
+      "id": "tieng-rao-qua-con-hem",
+      "title": "A Call Down the Alley",
+      "group": "Family",
+      "cover": "bia/tieng-rao-qua-con-hem.svg"
+    },
+    {
+      "id": "hat-muop-truoc-ngo",
+      "title": "The Gourd Seeds by the Lane",
+      "group": "Village",
+      "cover": "bia/hat-muop-truoc-ngo.svg"
+    },
+    {
+      "id": "buoi-dien-sau-tam-man",
+      "title": "Behind the Curtain",
+      "group": "Festivals and Tết",
+      "cover": "bia/buoi-dien-sau-tam-man.svg"
+    },
+    {
+      "id": "cai-can-cua-di-bay",
+      "title": "Auntie Bảy's Scales",
+      "group": "Village",
+      "cover": "bia/cai-can-cua-di-bay.svg"
+    },
+    {
+      "id": "chiec-ao-tren-day-phoi",
+      "title": "The Shirt on the Washing Line",
+      "group": "Family",
+      "cover": "bia/chiec-ao-tren-day-phoi.svg"
+    },
+    {
+      "id": "chu-ky-cua-ba",
+      "title": "Grandma's Signature",
+      "group": "Family",
+      "cover": "bia/chu-ky-cua-ba.svg"
+    },
+    {
+      "id": "con-duong-chua-co-ten",
+      "title": "The Road Not Yet Named",
+      "group": "Village",
+      "cover": "bia/con-duong-chua-co-ten.svg"
+    },
+    {
+      "id": "la-thu-trong-ngan-ban",
+      "title": "The Letter in the Desk Drawer",
+      "group": "School days",
+      "cover": "bia/la-thu-trong-ngan-ban.svg"
+    },
+    {
+      "id": "me-gom-dau-tien",
+      "title": "The First Firing",
+      "group": "Village",
+      "cover": "bia/me-gom-dau-tien.svg"
+    },
+    {
+      "id": "ngay-chiec-cau-duoc-noi-dai",
+      "title": "A Game with Two Paths",
+      "group": "Village",
+      "cover": "bia/ngay-chiec-cau-duoc-noi-dai.svg"
+    },
+    {
+      "id": "mua-nuoc-noi",
+      "title": "The Flood Season",
+      "group": "Family",
+      "cover": "bia/mua-nuoc-noi.svg"
+    },
+    {
+      "id": "vit-con-lac-bay",
+      "title": "The Duckling Who Wandered Off",
+      "group": "Animals",
+      "cover": "bia/vit-con-lac-bay.svg"
+    },
+    {
+      "id": "cay-bang-san-truong",
+      "title": "The Almond Tree in the Schoolyard",
+      "group": "School days",
+      "cover": "bia/cay-bang-san-truong.svg"
+    },
+    {
+      "id": "chiec-non-la-cua-me",
+      "title": "Mum's Conical Hat",
+      "group": "Family",
+      "cover": "bia/chiec-non-la-cua-me.svg"
+    },
+    {
+      "id": "con-trau-gia-ve-huu",
+      "title": "The Old Buffalo Retires",
+      "group": "Animals",
+      "cover": "bia/con-trau-gia-ve-huu.svg"
+    },
+    {
+      "id": "la-thu-gui-ba-ngoai-dao",
+      "title": "Letters to Dad on the Island",
+      "group": "Family",
+      "cover": "bia/la-thu-gui-ba-ngoai-dao.svg"
+    },
+    {
+      "id": "cai-gieng-dau-lang",
+      "title": "The Well at the Edge of the Village",
+      "group": "Village",
+      "cover": "bia/cai-gieng-dau-lang.svg"
+    },
+    {
+      "id": "phien-cho-tet-cua-be",
+      "title": "My Tết Market",
+      "group": "Festivals and Tết",
+      "cover": "bia/phien-cho-tet-cua-be.svg"
+    },
+    {
+      "id": "thuyen-giay-mua-mua",
+      "title": "Paper Boats in the Rainy Season",
+      "group": "Family",
+      "cover": "bia/thuyen-giay-mua-mua.svg"
+    },
+    {
+      "id": "ga-trong-gay-muon",
+      "title": "The Rooster Who Crowed Late",
+      "group": "Animals",
+      "cover": "bia/ga-trong-gay-muon.svg"
+    },
+    {
+      "id": "cay-da-dau-lang",
+      "title": "The Banyan at the Edge of the Village",
+      "group": "Village",
+      "cover": "bia/cay-da-dau-lang.svg"
+    },
+    {
+      "id": "chiec-o-xanh",
+      "title": "The Green Umbrella",
+      "group": "School days",
+      "cover": "bia/chiec-o-xanh.svg"
+    },
+    {
+      "id": "dem-giao-thua-o-que",
+      "title": "New Year's Eve in the Countryside",
+      "group": "Festivals and Tết",
+      "cover": "bia/dem-giao-thua-o-que.svg"
+    },
+    {
+      "id": "coi-xay-lua-cua-ong",
+      "title": "Grandpa's Rice Mill",
+      "group": "Grandparents",
+      "cover": "bia/coi-xay-lua-cua-ong.svg"
+    },
+    {
+      "id": "chu-ech-muon-hat",
+      "title": "The Frog Who Wanted to Sing",
+      "group": "Animals",
+      "cover": "bia/chu-ech-muon-hat.svg"
+    },
+    {
+      "id": "mam-com-chieu",
+      "title": "The Evening Meal",
+      "group": "Family",
+      "cover": "bia/mam-com-chieu.svg"
+    },
+    {
+      "id": "but-muc-tim",
+      "title": "The Purple Ink Pen",
+      "group": "School days",
+      "cover": "bia/but-muc-tim.svg"
+    },
+    {
+      "id": "tet-doan-ngo",
+      "title": "The Mid-Year Festival",
+      "group": "Festivals and Tết",
+      "cover": "bia/tet-doan-ngo.svg"
+    },
+    {
+      "id": "dan-ong-vuon-nhan",
+      "title": "The Bees in the Longan Orchard",
+      "group": "Animals",
+      "cover": "bia/dan-ong-vuon-nhan.svg"
+    },
+    {
+      "id": "ong-tho-sua-xe-dau-lang",
+      "title": "The Bicycle Mender at the Edge of the Village",
+      "group": "Village",
+      "cover": "bia/ong-tho-sua-xe-dau-lang.svg"
+    },
+    {
+      "id": "chiec-cap-sach-cua-anh",
+      "title": "My Brother's School Bag",
+      "group": "School days",
+      "cover": "bia/chiec-cap-sach-cua-anh.svg"
+    },
+    {
+      "id": "ba-ban-xoi-sang",
+      "title": "The Morning Sticky Rice Lady",
+      "group": "Village",
+      "cover": "bia/ba-ban-xoi-sang.svg"
+    },
+    {
+      "id": "de-men-truc-dem",
+      "title": "The Cricket on Night Watch",
+      "group": "Animals",
+      "cover": "bia/de-men-truc-dem.svg"
+    },
+    {
+      "id": "canh-mai-cua-ong",
+      "title": "Grandpa's Apricot Blossom",
+      "group": "Festivals and Tết",
+      "cover": "bia/canh-mai-cua-ong.svg"
+    },
+    {
+      "id": "chuyen-xe-lam-ve-que",
+      "title": "The Ride to Grandma's",
+      "group": "Grandparents",
+      "cover": "bia/chuyen-xe-lam-ve-que.svg"
+    },
+    {
+      "id": "cai-trong-truong-cu",
+      "title": "The Old School Drum",
+      "group": "School days",
+      "cover": "bia/cai-trong-truong-cu.svg"
+    },
+    {
+      "id": "con-meo-giu-chua",
+      "title": "The Pagoda Cat",
+      "group": "Animals",
+      "cover": "bia/con-meo-giu-chua.svg"
+    },
+    {
+      "id": "ngon-den-be-nho",
+      "title": "The Little Lamp",
+      "group": "School days",
+      "cover": "bia/ngon-den-be-nho.svg"
+    },
+    {
+      "id": "mua-gat-cua-xom-bien",
+      "title": "Harvest Time in the Fishing Village",
+      "group": "Village",
+      "cover": "bia/mua-gat-cua-xom-bien.svg"
+    },
+    {
+      "id": "chiec-gac-do-mua-lu",
+      "title": "The Loft by the Ferry in Flood Season",
+      "group": "Village",
+      "cover": "bia/chiec-gac-do-mua-lu.svg"
+    },
+    {
+      "id": "hu-tuong-cua-ba",
+      "title": "Grandma's Jar of Soybean Sauce",
+      "group": "Grandparents",
+      "cover": "bia/hu-tuong-cua-ba.svg"
+    },
+    {
+      "id": "cay-cau-khi-qua-kenh",
+      "title": "The Monkey Bridge",
+      "group": "School days",
+      "cover": "bia/cay-cau-khi-qua-kenh.svg"
+    },
+    {
+      "id": "chu-cho-cho-o-ben-xe",
+      "title": "The Dog Who Waited at the Bus Stop",
+      "group": "Animals",
+      "cover": "bia/chu-cho-cho-o-ben-xe.svg"
+    },
+    {
+      "id": "co-be-va-bay-vit-chay-dong",
+      "title": "The Girl and the Ducks in the Fields",
+      "group": "Animals",
+      "cover": "bia/co-be-va-bay-vit-chay-dong.svg"
+    },
+    {
+      "id": "tiem-cat-toc-dau-lang",
+      "title": "The Barber's at the Edge of the Village",
+      "group": "Village",
+      "cover": "bia/tiem-cat-toc-dau-lang.svg"
+    },
+    {
+      "id": "cho-noi-buoi-sang",
+      "title": "The Morning Floating Market",
+      "group": "Village",
+      "cover": "bia/cho-noi-buoi-sang.svg"
+    },
+    {
+      "id": "lu-nuoc-mua-nha-toi",
+      "title": "Our Rainwater Jar",
+      "group": "Family",
+      "cover": "bia/lu-nuoc-mua-nha-toi.svg"
+    },
+    {
+      "id": "chiec-vong-cua-ba",
+      "title": "Dad's Hammock",
+      "group": "Family",
+      "cover": "bia/chiec-vong-cua-ba.svg"
+    },
+    {
+      "id": "keo-co-ngay-hoi-lang",
+      "title": "Tug of War at the Village Festival",
+      "group": "Festivals and Tết",
+      "cover": "bia/keo-co-ngay-hoi-lang.svg"
+    },
+    {
+      "id": "chu-ve-sau-thay-ao",
+      "title": "The Cicada's New Coat",
+      "group": "Animals",
+      "cover": "bia/chu-ve-sau-thay-ao.svg"
+    },
+    {
+      "id": "toa-tau-cuoi-cung",
+      "title": "The Last Carriage",
+      "group": "Family",
+      "cover": "bia/toa-tau-cuoi-cung.svg"
+    },
+    {
+      "id": "cay-man-truoc-cua-so",
+      "title": "The Plum Tree by the Window",
+      "group": "Grandparents",
+      "cover": "bia/cay-man-truoc-cua-so.svg"
+    },
+    {
+      "id": "chuot-nhat-kho-thoc",
+      "title": "The Little Mouse in the Rice Store",
+      "group": "Animals",
+      "cover": "bia/chuot-nhat-kho-thoc.svg"
+    },
+    {
+      "id": "co-tho-may-dau-xom",
+      "title": "The Dressmaker at the Edge of the Hamlet",
+      "group": "Festivals and Tết",
+      "cover": "bia/co-tho-may-dau-xom.svg"
+    },
+    {
+      "id": "hai-sen-buoi-som",
+      "title": "Picking Lotuses at Dawn",
+      "group": "Family",
+      "cover": "bia/hai-sen-buoi-som.svg"
+    },
+    {
+      "id": "tieng-bua-ben-lo-ren",
+      "title": "The Hammer at the Forge",
+      "group": "Grandparents",
+      "cover": "bia/tieng-bua-ben-lo-ren.svg"
+    },
+    {
+      "id": "soi-coi-mau-cham",
+      "title": "The Indigo Sedge",
+      "group": "Grandparents",
+      "cover": "bia/soi-coi-mau-cham.svg"
+    },
+    {
+      "id": "cuon-sach-di-qua-lang",
+      "title": "The Book That Travelled Through the Village",
+      "group": "Village",
+      "cover": "bia/cuon-sach-di-qua-lang.svg"
+    },
+    {
+      "id": "vien-soi-tren-o-quan",
+      "title": "The Pebbles on the Board",
+      "group": "Family",
+      "cover": "bia/vien-soi-tren-o-quan.svg"
+    },
+    {
+      "id": "tieng-chuong-xe-kem",
+      "title": "The Ice-Cream Bell",
+      "group": "Village",
+      "cover": "bia/tieng-chuong-xe-kem.svg"
+    },
+    {
+      "id": "lang-lam-non-la",
+      "title": "The Hat-Making Village",
+      "group": "Village",
+      "cover": "bia/lang-lam-non-la.svg"
+    },
+    {
+      "id": "banh-trang-phoi-suong",
+      "title": "Rice Papers Dried in the Dew",
+      "group": "Village",
+      "cover": "bia/banh-trang-phoi-suong.svg"
+    },
+    {
+      "id": "ca-chep-tien-ong-tao",
+      "title": "A Carp for the Kitchen God",
+      "group": "Festivals and Tết",
+      "cover": "bia/ca-chep-tien-ong-tao.svg"
+    },
+    {
+      "id": "nong-tam-cua-ba",
+      "title": "Grandma's Silkworms",
+      "group": "Grandparents",
+      "cover": "bia/nong-tam-cua-ba.svg"
+    },
+    {
+      "id": "dem-bao-dat-nhau-di-tru",
+      "title": "The Night We Sheltered from the Storm Together",
+      "group": "Village",
+      "cover": "bia/dem-bao-dat-nhau-di-tru.svg"
+    },
+    {
+      "id": "bac-xich-lo-cuoi-pho",
+      "title": "The Cyclo Man at the End of the Street",
+      "group": "Village",
+      "cover": "bia/bac-xich-lo-cuoi-pho.svg"
+    },
+    {
+      "id": "qua-vai-dau-mua",
+      "title": "The First Lychees of the Season",
+      "group": "Grandparents",
+      "cover": "bia/qua-vai-dau-mua.svg"
+    },
+    {
+      "id": "dan-co-ve-to",
+      "title": "The Egrets Come Home to Roost",
+      "group": "Animals",
+      "cover": "bia/dan-co-ve-to.svg"
+    },
+    {
+      "id": "banh-sinh-nhat-dau-tien",
+      "title": "The First Birthday Cake",
+      "group": "Family",
+      "cover": "bia/banh-sinh-nhat-dau-tien.svg"
+    },
+    {
+      "id": "ruong-bac-thang-mua-nuoc-do",
+      "title": "When the Water Fills the Terraces",
+      "group": "Grandparents",
+      "cover": "bia/ruong-bac-thang-mua-nuoc-do.svg"
+    },
+    {
+      "id": "doi-guoc-moc-cua-ba",
+      "title": "Grandma's Wooden Clogs",
+      "group": "Grandparents",
+      "cover": "bia/doi-guoc-moc-cua-ba.svg"
+    },
+    {
+      "id": "ga-con-ra-khoi-vo",
+      "title": "The Chicks Hatch",
+      "group": "Animals",
+      "cover": "bia/ga-con-ra-khoi-vo.svg"
+    },
+    {
+      "id": "dam-cuoi-ruoc-dau-bang-xuong",
+      "title": "Fetching the Bride by Boat",
+      "group": "Festivals and Tết",
+      "cover": "bia/dam-cuoi-ruoc-dau-bang-xuong.svg"
+    },
+    {
+      "id": "cau-ca-ben-bo-ao",
+      "title": "An Afternoon's Fishing by the Pond",
+      "group": "Grandparents",
+      "cover": "bia/cau-ca-ben-bo-ao.svg"
+    },
+    {
+      "id": "khan-pieu-cho-phien",
+      "title": "The Headscarf on Market Day",
+      "group": "Family",
+      "cover": "bia/khan-pieu-cho-phien.svg"
+    },
+    {
+      "id": "gio-tre-qua-hang-rau",
+      "title": "The Bamboo Basket at the Market",
+      "group": "Grandparents",
+      "cover": "bia/gio-tre-qua-hang-rau.svg"
+    },
+    {
+      "id": "soi-day-qua-bong-nang",
+      "title": "The Rope Through the Sunlight",
+      "group": "School days",
+      "cover": "bia/soi-day-qua-bong-nang.svg"
+    },
+    {
+      "id": "chiec-tui-thu-qua-xom",
+      "title": "The Postbag Through the Hamlet",
+      "group": "Village",
+      "cover": "bia/chiec-tui-thu-qua-xom.svg"
+    },
+    {
+      "id": "ngon-doi-trong-vuon-thanh-long",
+      "title": "The Hill in the Dragon Fruit Garden",
+      "group": "Family",
+      "cover": "bia/ngon-doi-trong-vuon-thanh-long.svg"
+    },
+    {
+      "id": "cai-ro-cho-oc-nho",
+      "title": "The Basket and the Little Snail",
+      "group": "Animals",
+      "cover": "bia/cai-ro-cho-oc-nho.svg"
+    },
+    {
+      "id": "bac-tho-ho-xay-nha",
+      "title": "The Builder and the New House",
+      "group": "Village",
+      "cover": "bia/bac-tho-ho-xay-nha.svg"
+    },
+    {
+      "id": "cay-gao-thang-ba",
+      "title": "The Kapok Tree in March",
+      "group": "Village",
+      "cover": "bia/cay-gao-thang-ba.svg"
+    },
+    {
+      "id": "de-con-lac-nui",
+      "title": "The Little Goat Lost on the Mountain",
+      "group": "Animals",
+      "cover": "bia/de-con-lac-nui.svg"
+    },
+    {
+      "id": "lo-gach-ben-song",
+      "title": "The Brick Kiln by the River",
+      "group": "Village",
+      "cover": "bia/lo-gach-ben-song.svg"
+    },
+    {
+      "id": "ngay-mua-ba-ke-chuyen",
+      "title": "A Rainy Day of Grandma's Stories",
+      "group": "Grandparents",
+      "cover": "bia/ngay-mua-ba-ke-chuyen.svg"
+    },
+    {
+      "id": "nguoi-ganh-nuoc-thue",
+      "title": "The Water Carrier",
+      "group": "Village",
+      "cover": "bia/nguoi-ganh-nuoc-thue.svg"
+    },
+    {
+      "id": "con-song-can-mua-han",
+      "title": "The River in the Dry Season",
+      "group": "Village",
+      "cover": "bia/con-song-can-mua-han.svg"
+    },
+    {
+      "id": "bat-de-dem-he",
+      "title": "Cricket Hunting on a Summer Night",
+      "group": "School days",
+      "cover": "bia/bat-de-dem-he.svg"
+    },
+    {
+      "id": "meo-hoang-ve-nha-ba-tu",
+      "title": "The Stray Cat Comes to Granny Tư's",
+      "group": "Animals",
+      "cover": "bia/meo-hoang-ve-nha-ba-tu.svg"
+    },
+    {
+      "id": "chiec-ao-len-me-dan",
+      "title": "The Jumper Mum Knitted",
+      "group": "Family",
+      "cover": "bia/chiec-ao-len-me-dan.svg"
+    },
+    {
+      "id": "co-ban-che-ganh-dem",
+      "title": "The Night-Time Sweet Soup Seller",
+      "group": "Village",
+      "cover": "bia/co-ban-che-ganh-dem.svg"
+    },
+    {
+      "id": "chay-gia-gao-dem-trang",
+      "title": "The Rice Pestle on Moonlit Nights",
+      "group": "Grandparents",
+      "cover": "bia/chay-gia-gao-dem-trang.svg"
+    },
+    {
+      "id": "be-con-chao-doi",
+      "title": "A Calf Is Born",
+      "group": "Animals",
+      "cover": "bia/be-con-chao-doi.svg"
+    },
+    {
+      "id": "nhat-bong-lua-rot",
+      "title": "Gleaning the Fallen Rice",
+      "group": "Grandparents",
+      "cover": "bia/nhat-bong-lua-rot.svg"
+    },
+    {
+      "id": "co-giao-moi-ve-lang",
+      "title": "The New Teacher Comes to the Village",
+      "group": "School days",
+      "cover": "bia/co-giao-moi-ve-lang.svg"
+    },
+    {
+      "id": "chuyen-pha-sang-som",
+      "title": "The Early Morning Ferry",
+      "group": "Village",
+      "cover": "bia/chuyen-pha-sang-som.svg"
+    },
+    {
+      "id": "hop-phan-cua-co-giao",
+      "title": "The Teacher's Box of Chalk",
+      "group": "School days",
+      "cover": "bia/hop-phan-cua-co-giao.svg"
+    },
+    {
+      "id": "chim-sau-trong-vuon-cam",
+      "title": "The Sunbird in the Orange Grove",
+      "group": "Animals",
+      "cover": "bia/chim-sau-trong-vuon-cam.svg"
+    },
+    {
+      "id": "hai-rau-dai-ven-muong",
+      "title": "Picking Wild Greens by the Ditch",
+      "group": "Grandparents",
+      "cover": "bia/hai-rau-dai-ven-muong.svg"
+    },
+    {
+      "id": "ong-lang-thuoc-nam",
+      "title": "The Village Herbal Healer",
+      "group": "Village",
+      "cover": "bia/ong-lang-thuoc-nam.svg"
+    },
+    {
+      "id": "tran-bong-chan-dat",
+      "title": "The Barefoot Match",
+      "group": "School days",
+      "cover": "bia/tran-bong-chan-dat.svg"
+    },
+    {
+      "id": "tiem-tap-hoa-dau-lang",
+      "title": "The Shop at the Edge of the Village",
+      "group": "Village",
+      "cover": "bia/tiem-tap-hoa-dau-lang.svg"
+    },
+    {
+      "id": "cong-ban-qua-mua-lut",
+      "title": "Carrying a Friend Through the Floods",
+      "group": "School days",
+      "cover": "bia/cong-ban-qua-mua-lut.svg"
+    },
+    {
+      "id": "hat-giong-cua-ba",
+      "title": "Grandma's Seeds",
+      "group": "Grandparents",
+      "cover": "bia/hat-giong-cua-ba.svg"
+    },
+    {
+      "id": "anh-ve-chai-dau-ngo",
+      "title": "The Scrap Collector at the Top of the Lane",
+      "group": "Village",
+      "cover": "bia/anh-ve-chai-dau-ngo.svg"
+    },
+    {
+      "id": "vet-muoi-trang-tren-san",
+      "title": "White Streaks of Salt",
+      "group": "Family",
+      "cover": "bia/vet-muoi-trang-tren-san.svg"
+    },
+    {
+      "id": "chong-chong-ngoai-bo-de",
+      "title": "The Pinwheel on the Dyke",
+      "group": "Family",
+      "cover": "bia/chong-chong-ngoai-bo-de.svg"
+    },
+    {
+      "id": "mui-hoa-buoi-trong-vo",
+      "title": "The Pressed Pomelo Blossom",
+      "group": "Grandparents",
+      "cover": "bia/mui-hoa-buoi-trong-vo.svg"
+    },
+    {
+      "id": "dau-chan-con-cong",
+      "title": "Crab Tracks in the Sand",
+      "group": "Animals",
+      "cover": "bia/dau-chan-con-cong.svg"
+    },
+    {
+      "id": "goi-banh-it-mau-xanh",
+      "title": "The Little Green Dumpling",
+      "group": "Family",
+      "cover": "bia/goi-banh-it-mau-xanh.svg"
+    },
+    {
+      "id": "dem-ruoc-den-trung-thu",
+      "title": "The Mid-Autumn Lantern Parade",
+      "group": "Festivals and Tết",
+      "cover": "bia/dem-ruoc-den-trung-thu.svg"
+    },
+    {
+      "id": "mua-nhan-sau-vuon",
+      "title": "Longan Season in the Back Garden",
+      "group": "Grandparents",
+      "cover": "bia/mua-nhan-sau-vuon.svg"
+    },
+    {
+      "id": "mui-banh-mi-sang-som",
+      "title": "The Smell of Early-Morning Bread",
+      "group": "Family",
+      "cover": "bia/mui-banh-mi-sang-som.svg"
+    },
+    {
+      "id": "tieng-dan-bau-ben-he",
+      "title": "The Song of the Đàn Bầu",
+      "group": "Grandparents",
+      "cover": "bia/tieng-dan-bau-ben-he.svg"
+    },
+    {
+      "id": "ao-ca-cua-ong",
+      "title": "Grandpa's Fish Pond",
+      "group": "Grandparents",
+      "cover": "bia/ao-ca-cua-ong.svg"
+    },
+    {
+      "id": "cho-hoa-tet-cuoi-nam",
+      "title": "The Tết Flower Market",
+      "group": "Festivals and Tết",
+      "cover": "bia/cho-hoa-tet-cuoi-nam.svg"
+    },
+    {
+      "id": "coc-nuoc-mia-ven-duong",
+      "title": "A Glass of Sugarcane Juice by the Road",
+      "group": "Family",
+      "cover": "bia/coc-nuoc-mia-ven-duong.svg"
+    },
+    {
+      "id": "hai-mang-tren-doi",
+      "title": "Gathering Bamboo Shoots on the Hill",
+      "group": "Grandparents",
+      "cover": "bia/hai-mang-tren-doi.svg"
+    },
+    {
+      "id": "xe-dap-den-truong-mua",
+      "title": "Cycling to School in the Rain",
+      "group": "School days",
+      "cover": "bia/xe-dap-den-truong-mua.svg"
+    },
+    {
+      "id": "con-duong-dat-do",
+      "title": "The Red Dirt Road",
+      "group": "School days",
+      "cover": "bia/con-duong-dat-do.svg"
+    },
+    {
+      "id": "lo-gom-ben-song",
+      "title": "The Pottery Kiln by the River",
+      "group": "Village",
+      "cover": "bia/lo-gom-ben-song.svg"
+    },
+    {
+      "id": "dem-bat-dom-dom-tren-dong",
+      "title": "Catching Fireflies in the Fields at Night",
+      "group": "Family",
+      "cover": "bia/dem-bat-dom-dom-tren-dong.svg"
+    },
+    {
+      "id": "tiem-sua-xe-dap",
+      "title": "The Bicycle Repair Shop",
+      "group": "Village",
+      "cover": "bia/tiem-sua-xe-dap.svg"
+    },
+    {
+      "id": "mua-dua-hau-ven-song",
+      "title": "Watermelon Season by the River",
+      "group": "Family",
+      "cover": "bia/mua-dua-hau-ven-song.svg"
+    },
+    {
+      "id": "chieu-tha-dieu-tren-dong",
+      "title": "Flying a Kite in the Fields",
+      "group": "Family",
+      "cover": "bia/chieu-tha-dieu-tren-dong.svg"
+    },
+    {
+      "id": "banh-xe-nuoc-ben-muong",
+      "title": "The Water Wheel by the Ditch",
+      "group": "Grandparents",
+      "cover": "bia/banh-xe-nuoc-ben-muong.svg"
+    },
+    {
+      "id": "mua-mit-sau-he",
+      "title": "Jackfruit Season Behind the House",
+      "group": "Grandparents",
+      "cover": "bia/mua-mit-sau-he.svg"
+    },
+    {
+      "id": "co-ban-dau-hu-sang",
+      "title": "The Morning Tofu Seller",
+      "group": "Family",
+      "cover": "bia/co-ban-dau-hu-sang.svg"
+    },
+    {
+      "id": "chim-se-tren-mai-ngoi",
+      "title": "The Sparrows on the Tiled Roof",
+      "group": "Animals",
+      "cover": "bia/chim-se-tren-mai-ngoi.svg"
+    },
+    {
+      "id": "hoi-dua-thuyen-tren-song",
+      "title": "The Boat Race on the River",
+      "group": "Festivals and Tết",
+      "cover": "bia/hoi-dua-thuyen-tren-song.svg"
+    },
+    {
+      "id": "lo-than-cuoi-vuon",
+      "title": "The Charcoal Kiln at the Bottom of the Garden",
+      "group": "Grandparents",
+      "cover": "bia/lo-than-cuoi-vuon.svg"
+    },
+    {
+      "id": "vuon-rau-muong-cua-me",
+      "title": "Mum's Water Spinach Patch",
+      "group": "Family",
+      "cover": "bia/vuon-rau-muong-cua-me.svg"
+    },
+    {
+      "id": "tieng-chuong-chua-chieu",
+      "title": "The Pagoda Bell at Dusk",
+      "group": "Grandparents",
+      "cover": "bia/tieng-chuong-chua-chieu.svg"
+    },
+    {
+      "id": "dem-ke-chuyen-ben-den",
+      "title": "Stories by Lamplight",
+      "group": "Family",
+      "cover": "bia/dem-ke-chuyen-ben-den.svg"
+    },
+    {
+      "id": "cay-xoai-truoc-nha",
+      "title": "The Mango Tree by the House",
+      "group": "Family",
+      "cover": "bia/cay-xoai-truoc-nha.svg"
+    },
+    {
+      "id": "mam-ngu-qua-ngay-tet",
+      "title": "The Five-Fruit Tray for Tết",
+      "group": "Festivals and Tết",
+      "cover": "bia/mam-ngu-qua-ngay-tet.svg"
+    },
+    {
+      "id": "doi-dep-to-ong",
+      "title": "The Honeycomb Sandals",
+      "group": "Family",
+      "cover": "bia/doi-dep-to-ong.svg"
+    },
+    {
+      "id": "dem-hat-ru-em",
+      "title": "A Lullaby for the Baby",
+      "group": "Family",
+      "cover": "bia/dem-hat-ru-em.svg"
+    },
+    {
+      "id": "cho-phien-vung-cao",
+      "title": "Market Day in the Highlands",
+      "group": "Village",
+      "cover": "bia/cho-phien-vung-cao.svg"
+    },
+    {
+      "id": "ong-ban-kem-que",
+      "title": "The Old Ice Lolly Man",
+      "group": "Village",
+      "cover": "bia/ong-ban-kem-que.svg"
+    },
+    {
+      "id": "thuyen-thung-cua-ba",
+      "title": "Dad's Basket Boat",
+      "group": "Family",
+      "cover": "bia/thuyen-thung-cua-ba.svg"
+    },
+    {
+      "id": "quat-mo-dem-he",
+      "title": "The Palm-Sheath Fan on Summer Nights",
+      "group": "Grandparents",
+      "cover": "bia/quat-mo-dem-he.svg"
+    },
+    {
+      "id": "chiec-ghe-nho-cua-tho-moc",
+      "title": "The Carpenter's Little Stool",
+      "group": "Village",
+      "cover": "bia/chiec-ghe-nho-cua-tho-moc.svg"
+    },
+    {
+      "id": "con-ngua-go-cua-em",
+      "title": "The Wooden Horse",
+      "group": "Grandparents",
+      "cover": "bia/con-ngua-go-cua-em.svg"
+    },
+    {
+      "id": "lan-dau-cam-liem",
+      "title": "The First Time with a Sickle",
+      "group": "Family",
+      "cover": "bia/lan-dau-cam-liem.svg"
+    }
+  ],
+  "assets": [
+    "bia/bat-com-de-phan.svg",
+    "bia/dem-ca-xom-mat-dien.svg",
+    "bia/mua-dom-dom.svg",
+    "bia/gian-bep-cua-ngoai.svg",
+    "bia/chiec-xe-dap-cua-ba.svg",
+    "bia/meo-muop-di-lac.svg",
+    "bia/mua-lua-cua-ba-ma.svg",
+    "bia/cay-khe-cua-ba.svg",
+    "bia/dan-kien-qua-suoi.svg",
+    "bia/con-dieu-hai-chi-em.svg",
+    "bia/qua-den-va-cay-oi.svg",
+    "bia/bac-tu-hang-xom.svg",
+    "bia/con-vang.svg",
+    "bia/ong-noi-va-chiec-xuong.svg",
+    "bia/ban-moi-cua-nu.svg",
+    "bia/co-trang-va-vac-xam.svg",
+    "bia/tieng-sao-lung-trau.svg",
+    "bia/noi-banh-chung.svg",
+    "bia/chiec-den-ong-sao.svg",
+    "bia/bu-nhin-va-chim-se.svg",
+    "bia/chuyen-do-khong-lay-tien.svg",
+    "bia/doi-dep-o-cua-lop.svg",
+    "bia/trang-vo-co-mui-oi.svg",
+    "bia/chiec-radio-cua-ong.svg",
+    "bia/goc-san-phoi-lua.svg",
+    "bia/tieng-rao-qua-con-hem.svg",
+    "bia/hat-muop-truoc-ngo.svg",
+    "bia/buoi-dien-sau-tam-man.svg",
+    "bia/cai-can-cua-di-bay.svg",
+    "bia/chiec-ao-tren-day-phoi.svg",
+    "bia/chu-ky-cua-ba.svg",
+    "bia/con-duong-chua-co-ten.svg",
+    "bia/la-thu-trong-ngan-ban.svg",
+    "bia/me-gom-dau-tien.svg",
+    "bia/ngay-chiec-cau-duoc-noi-dai.svg",
+    "bia/mua-nuoc-noi.svg",
+    "bia/vit-con-lac-bay.svg",
+    "bia/cay-bang-san-truong.svg",
+    "bia/chiec-non-la-cua-me.svg",
+    "bia/con-trau-gia-ve-huu.svg",
+    "bia/la-thu-gui-ba-ngoai-dao.svg",
+    "bia/cai-gieng-dau-lang.svg",
+    "bia/phien-cho-tet-cua-be.svg",
+    "bia/thuyen-giay-mua-mua.svg",
+    "bia/ga-trong-gay-muon.svg",
+    "bia/cay-da-dau-lang.svg",
+    "bia/chiec-o-xanh.svg",
+    "bia/dem-giao-thua-o-que.svg",
+    "bia/coi-xay-lua-cua-ong.svg",
+    "bia/chu-ech-muon-hat.svg",
+    "bia/mam-com-chieu.svg",
+    "bia/but-muc-tim.svg",
+    "bia/tet-doan-ngo.svg",
+    "bia/dan-ong-vuon-nhan.svg",
+    "bia/ong-tho-sua-xe-dau-lang.svg",
+    "bia/chiec-cap-sach-cua-anh.svg",
+    "bia/ba-ban-xoi-sang.svg",
+    "bia/de-men-truc-dem.svg",
+    "bia/canh-mai-cua-ong.svg",
+    "bia/chuyen-xe-lam-ve-que.svg",
+    "bia/cai-trong-truong-cu.svg",
+    "bia/con-meo-giu-chua.svg",
+    "bia/ngon-den-be-nho.svg",
+    "bia/mua-gat-cua-xom-bien.svg",
+    "bia/chiec-gac-do-mua-lu.svg",
+    "bia/hu-tuong-cua-ba.svg",
+    "bia/cay-cau-khi-qua-kenh.svg",
+    "bia/chu-cho-cho-o-ben-xe.svg",
+    "bia/co-be-va-bay-vit-chay-dong.svg",
+    "bia/tiem-cat-toc-dau-lang.svg",
+    "bia/cho-noi-buoi-sang.svg",
+    "bia/lu-nuoc-mua-nha-toi.svg",
+    "bia/chiec-vong-cua-ba.svg",
+    "bia/keo-co-ngay-hoi-lang.svg",
+    "bia/chu-ve-sau-thay-ao.svg",
+    "bia/toa-tau-cuoi-cung.svg",
+    "bia/cay-man-truoc-cua-so.svg",
+    "bia/chuot-nhat-kho-thoc.svg",
+    "bia/co-tho-may-dau-xom.svg",
+    "bia/hai-sen-buoi-som.svg",
+    "bia/tieng-bua-ben-lo-ren.svg",
+    "bia/soi-coi-mau-cham.svg",
+    "bia/cuon-sach-di-qua-lang.svg",
+    "bia/vien-soi-tren-o-quan.svg",
+    "bia/tieng-chuong-xe-kem.svg",
+    "bia/lang-lam-non-la.svg",
+    "bia/banh-trang-phoi-suong.svg",
+    "bia/ca-chep-tien-ong-tao.svg",
+    "bia/nong-tam-cua-ba.svg",
+    "bia/dem-bao-dat-nhau-di-tru.svg",
+    "bia/bac-xich-lo-cuoi-pho.svg",
+    "bia/qua-vai-dau-mua.svg",
+    "bia/dan-co-ve-to.svg",
+    "bia/banh-sinh-nhat-dau-tien.svg",
+    "bia/ruong-bac-thang-mua-nuoc-do.svg",
+    "bia/doi-guoc-moc-cua-ba.svg",
+    "bia/ga-con-ra-khoi-vo.svg",
+    "bia/dam-cuoi-ruoc-dau-bang-xuong.svg",
+    "bia/cau-ca-ben-bo-ao.svg",
+    "bia/khan-pieu-cho-phien.svg",
+    "bia/gio-tre-qua-hang-rau.svg",
+    "bia/soi-day-qua-bong-nang.svg",
+    "bia/chiec-tui-thu-qua-xom.svg",
+    "bia/ngon-doi-trong-vuon-thanh-long.svg",
+    "bia/cai-ro-cho-oc-nho.svg",
+    "bia/bac-tho-ho-xay-nha.svg",
+    "bia/cay-gao-thang-ba.svg",
+    "bia/de-con-lac-nui.svg",
+    "bia/lo-gach-ben-song.svg",
+    "bia/ngay-mua-ba-ke-chuyen.svg",
+    "bia/nguoi-ganh-nuoc-thue.svg",
+    "bia/con-song-can-mua-han.svg",
+    "bia/bat-de-dem-he.svg",
+    "bia/meo-hoang-ve-nha-ba-tu.svg",
+    "bia/chiec-ao-len-me-dan.svg",
+    "bia/co-ban-che-ganh-dem.svg",
+    "bia/chay-gia-gao-dem-trang.svg",
+    "bia/be-con-chao-doi.svg",
+    "bia/nhat-bong-lua-rot.svg",
+    "bia/co-giao-moi-ve-lang.svg",
+    "bia/chuyen-pha-sang-som.svg",
+    "bia/hop-phan-cua-co-giao.svg",
+    "bia/chim-sau-trong-vuon-cam.svg",
+    "bia/hai-rau-dai-ven-muong.svg",
+    "bia/ong-lang-thuoc-nam.svg",
+    "bia/tran-bong-chan-dat.svg",
+    "bia/tiem-tap-hoa-dau-lang.svg",
+    "bia/cong-ban-qua-mua-lut.svg",
+    "bia/hat-giong-cua-ba.svg",
+    "bia/anh-ve-chai-dau-ngo.svg",
+    "bia/vet-muoi-trang-tren-san.svg",
+    "bia/chong-chong-ngoai-bo-de.svg",
+    "bia/mui-hoa-buoi-trong-vo.svg",
+    "bia/dau-chan-con-cong.svg",
+    "bia/goi-banh-it-mau-xanh.svg",
+    "bia/dem-ruoc-den-trung-thu.svg",
+    "bia/mua-nhan-sau-vuon.svg",
+    "bia/mui-banh-mi-sang-som.svg",
+    "bia/tieng-dan-bau-ben-he.svg",
+    "bia/ao-ca-cua-ong.svg",
+    "bia/cho-hoa-tet-cuoi-nam.svg",
+    "bia/coc-nuoc-mia-ven-duong.svg",
+    "bia/hai-mang-tren-doi.svg",
+    "bia/xe-dap-den-truong-mua.svg",
+    "bia/con-duong-dat-do.svg",
+    "bia/lo-gom-ben-song.svg",
+    "bia/dem-bat-dom-dom-tren-dong.svg",
+    "bia/tiem-sua-xe-dap.svg",
+    "bia/mua-dua-hau-ven-song.svg",
+    "bia/chieu-tha-dieu-tren-dong.svg",
+    "bia/banh-xe-nuoc-ben-muong.svg",
+    "bia/mua-mit-sau-he.svg",
+    "bia/co-ban-dau-hu-sang.svg",
+    "bia/chim-se-tren-mai-ngoi.svg",
+    "bia/hoi-dua-thuyen-tren-song.svg",
+    "bia/lo-than-cuoi-vuon.svg",
+    "bia/vuon-rau-muong-cua-me.svg",
+    "bia/tieng-chuong-chua-chieu.svg",
+    "bia/dem-ke-chuyen-ben-den.svg",
+    "bia/cay-xoai-truoc-nha.svg",
+    "bia/mam-ngu-qua-ngay-tet.svg",
+    "bia/doi-dep-to-ong.svg",
+    "bia/dem-hat-ru-em.svg",
+    "bia/cho-phien-vung-cao.svg",
+    "bia/ong-ban-kem-que.svg",
+    "bia/thuyen-thung-cua-ba.svg",
+    "bia/quat-mo-dem-he.svg",
+    "bia/chiec-ghe-nho-cua-tho-moc.svg",
+    "bia/con-ngua-go-cua-em.svg",
+    "bia/lan-dau-cam-liem.svg"
+  ]
+}

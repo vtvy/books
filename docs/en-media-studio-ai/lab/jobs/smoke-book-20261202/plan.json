@@ -1,0 +1,15 @@
+{
+  "title": "Synthetic editing exercise",
+  "clips": [
+    {
+      "start": 0.5,
+      "reason": "First interval",
+      "end": 2.0
+    },
+    {
+      "start": 3.0,
+      "reason": "Second interval",
+      "end": 4.5
+    }
+  ]
+}

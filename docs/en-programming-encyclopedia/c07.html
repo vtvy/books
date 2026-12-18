@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="C07 — Data engineering, BI and data governance · Programming Encyclopedia · Self-study library, English edition">
+  <title>C07 — Data engineering, BI and data governance · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/c07.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#c07.01">C07.01 — Batch, stream and analytical storage</a></li><li class="h3"><a href="#c07.01.01">C07.01.01 — ETL/ELT, orchestration, incremental and backfill</a></li><li class="h3"><a href="#c07.01.02">C07.01.02 — Event time, watermark, window and late data</a></li><li class="h3"><a href="#c07.01.03">C07.01.03 — Columnar format, partition, warehouse, OLAP and lakehouse</a></li><li class="h2"><a href="#c07.02">C07.02 — Analytical modeling and data governance</a></li><li class="h3"><a href="#c07.02.01">C07.02.01 — Fact, dimension, grain, SCD and semantic layer</a></li><li class="h3"><a href="#c07.02.02">C07.02.02 — Data catalog, lineage, data quality and data contract</a></li><li class="h3"><a href="#c07.02.03">C07.02.03 — CDC, PII masking and access control for analytical data</a></li><li class="h2"><a href="#muc-revenue-doubles-after-a-customer-changes-address">Revenue doubles after a customer changes address</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part C — Infrastructure, distributed systems, security and data</p><h1>C07 — Data engineering, BI and data governance</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://beam.apache.org/documentation/programming-guide/">Apache Beam Programming Guide</a> · <a href="https://openlineage.io/docs/">OpenLineage</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>The Monday morning report goes up when Sunday orders arrive late. After an address change, total revenue doubles. Find which information arrives late and which table has the wrong grain.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>File-based reports reuse existing processes but are hard to reproduce. A warehouse standardizes transformations. Streaming updates early and must handle lateness. Metadata, lineage and contracts explain how values are computed when sources change.</p>
+<h2 id="c07.01">C07.01 — Batch, stream and analytical storage</h2>
+<p><strong>Section sources.</strong> <a href="https://beam.apache.org/documentation/programming-guide/">Apache Beam</a> · <a href="https://iceberg.apache.org/spec/">Apache Iceberg Spec</a></p>
+<p>Separate when an event happens, when it is received and when it is published. Choose a design that can be rerun while still keeping history.</p>
+<h3 id="c07.01.01">C07.01.01 — ETL/ELT, orchestration, incremental and backfill</h3>
+<p>ETL transforms before loading; ELT loads data into the target and then transforms it. Orchestration runs jobs according to dependencies and retry policy. Incremental loads follow a checkpoint, while a backfill reprocesses the past. Use IDs to merge, or replace partitions explicitly. Run the same batch twice, then check counts, totals and side effects at the sink.</p>
+<p><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html">Apache Airflow Core Concepts</a></p>
+<h3 id="c07.01.02">C07.01.02 — Event time, watermark, window and late data</h3>
+<p>Event time is the timestamp of the event; processing time is when the system processes it. A window groups by interval. A watermark expresses progress according to the engine's mechanism. A late event can update an already published number or go to an exception flow. Define provisional reports, the cutoff and correction handling. Clock errors at the source need a separate policy.</p>
+<p><a href="https://beam.apache.org/documentation/programming-guide/">Apache Beam</a></p>
+<h3 id="c07.01.03">C07.01.03 — Columnar format, partition, warehouse, OLAP and lakehouse</h3>
+<p>A columnar format lets you read only the columns you need. Partition pruning reduces the files read if the filter is compatible, but too many small files increase overhead. A warehouse or OLAP engine provides analytical query capability. A lakehouse manages snapshots and schemas over files in a given format. Compare bytes scanned, files opened and update needs instead of choosing by platform name alone.</p>
+<p><a href="https://parquet.apache.org/docs/">Apache Parquet</a> · <a href="https://iceberg.apache.org/spec/">Apache Iceberg Spec</a></p>
+<h2 id="c07.02">C07.02 — Analytical modeling and data governance</h2>
+<p><strong>Section sources.</strong> <a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">Microsoft Star Schema</a> · <a href="https://openlineage.io/docs/">OpenLineage</a></p>
+<p>Each fact has a grain. Published data needs meaning, permissions and provenance.</p>
+<h3 id="c07.02.01">C07.02.01 — Fact, dimension, grain, SCD and semantic layer</h3>
+<p>A fact has a grain, such as one order line. A dimension describes attributes. An SCD keeps the history of attributes when they change. When you join an order line with two versions of a dimension, the total can double. Apply a rule of non-overlapping validity intervals and match on event time. The semantic layer defines measures, tax, currency, time and filters so that many reports can share them.</p>
+<p><a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">Microsoft Star Schema</a></p>
+<h3 id="c07.02.02">C07.02.02 — Data catalog, lineage, data quality and data contract</h3>
+<p>A catalog shows the owner and meaning. Lineage links datasets and jobs, down to columns if the tool supports it. Data quality checks validity, freshness and distribution. A data contract describes the schema, meaning and change policy. When a source switches from cents to VND while the numeric type stays the same, a type test does not catch it. Keep unit fixtures and a path for notifying consumers.</p>
+<p><a href="https://openlineage.io/docs/">OpenLineage</a> · <a href="https://bitol-io.github.io/open-data-contract-standard/">Open Data Contract Standard</a></p>
+<h3 id="c07.02.03">C07.02.03 — CDC, PII masking and access control for analytical data</h3>
+<p>CDC connects a snapshot with the changes after a specified point. Consumers use checkpoints and handle duplicates or out-of-order records depending on the source. Mask identifiers when downstream layers only need aggregate analysis. Enforce access restrictions at the raw, curated and published layers, and propagate retention or correction policies across the warehouse. Record the timestamp and source so the snapshot can be reproduced.</p>
+<p><a href="https://debezium.io/documentation/reference/stable/architecture.html">Debezium Architecture</a> · <a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a></p>
+<h2 id="muc-revenue-doubles-after-a-customer-changes-address">Revenue doubles after a customer changes address</h2>
+<p>Customer K has address A, valid before the 15th, and address B from the 15th. An order worth 100 is placed on the 14th. Joining on customer ID K alone yields two rows and a total of 200. Adding the condition that the order time falls within the validity interval returns exactly one row with A and a total of 100. When the order reaches the analytics store on the 16th, the load date serves latency tracking, while the 14th determines which address version this report must use.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Build three orders, two address versions and one late event. Run the backfill twice, compare totals per period, then trace one dashboard metric back to its source field.</p>
+<p><strong>Read with this chapter.</strong> <a href="b08.html">B08</a> · <a href="b09.html">B09</a> · <a href="c01.html">C01</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="c06.html">Previous · C06 — Infrastructure defense, supply chain security and privacy</a><a href="c08.html">Next · C08 — AI, data science and machine learning engineering</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

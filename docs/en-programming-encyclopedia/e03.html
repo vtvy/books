@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E03 — GIS, scientific computing and high-performance computing · Programming Encyclopedia · Self-study library, English edition">
+  <title>E03 — GIS, scientific computing and high-performance computing · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/e03.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#e03.01">E03.01 — Space, coordinates and map services</a></li><li class="h3"><a href="#e03.01.01">E03.01.01 — CRS, projections, vector, raster and unit errors</a></li><li class="h3"><a href="#e03.01.02">E03.01.02 — Spatial index, geofencing, routing and map tiles</a></li><li class="h3"><a href="#e03.01.03">E03.01.03 — GeoJSON, imagery, STAC and data publishing</a></li><li class="h2"><a href="#e03.02">E03.02 — Parallel computing and scientific reproducibility</a></li><li class="h3"><a href="#e03.02.01">E03.02.01 — MPI, OpenMP and HPC scheduling</a></li><li class="h3"><a href="#e03.02.02">E03.02.02 — Scientific data, checkpoint/restart and provenance</a></li><li class="h2"><a href="#muc-comparing-two-rasters-with-the-same-number-of-cells">Comparing two rasters with the same number of cells</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part E — Specialized platforms and professional responsibility</p><h1>E03 — GIS, scientific computing and high-performance computing</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.ogc.org/standards/">OGC Standards and Resources</a> · <a href="https://www.mpi-forum.org/docs/">MPI Forum Documents</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>An analyst needs to compute the area of a flooded region and compare images by date, while a processing pipeline running on many nodes returns results more slowly than predicted. This chapter connects spatial units, scientific formats and the cost of parallel communication.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Local data in files can be enough for a small area. Spatial standards support exchange and tell you what coordinates mean. With large data, parallelism across machines adds resources, but transfer and I/O can become bottlenecks.</p>
+<h2 id="e03.01">E03.01 — Space, coordinates and map services</h2>
+<p><strong>Section sources.</strong> <a href="https://ogcapi.ogc.org/features/">OGC API — Features</a> · <a href="https://postgis.net/docs/">PostGIS Manual</a></p>
+<p>Determine the CRS, units, footprint and queries before choosing an index or a display.</p>
+<h3 id="e03.01.01">E03.01.01 — CRS, projections, vector, raster and unit errors</h3>
+<p>A CRS describes how to interpret coordinates. Use a suitable system for area or distance calculations; degrees of longitude and latitude are not directly meters. Vector data holds points, lines and polygons; raster data holds a grid of values per cell. When you resample and reproject an image, record the resolution and method, because values and region areas can change.</p>
+<p><a href="https://ogcapi.ogc.org/features/">OGC API — Features</a> · <a href="https://postgis.net/docs/">PostGIS Manual</a></p>
+<h3 id="e03.01.02">E03.01.02 — Spatial index, geofencing, routing and map tiles</h3>
+<p>A spatial index reduces candidates by location or bounding box before the exact geometry check. Geofencing decides whether a point is inside an area according to a boundary policy. Routing considers the road network, weights and constraints, not just straight-line distance. Map tiles partition space by zoom level and cell; a correct tile does not by itself guarantee a correct CRS or correct data permissions.</p>
+<p><a href="https://ogcapi.ogc.org/features/">OGC API — Features</a> · <a href="https://postgis.net/docs/">PostGIS Manual</a></p>
+<h3 id="e03.01.03">E03.01.03 — GeoJSON, imagery, STAC and data publishing</h3>
+<p>GeoJSON standardizes how geometry and properties are represented, by convention. An image has an extent, multiple bands, a timestamp and a resolution. STAC describes items and assets so they can be found by place and time. A catalog needs coverage, versions and sources. When data is outdated or cloud-covered, keep quality attributes instead of displaying it as a complete observation.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc7946">RFC 7946</a> · <a href="https://stacspec.org/">STAC</a></p>
+<h2 id="e03.02">E03.02 — Parallel computing and scientific reproducibility</h2>
+<p><strong>Section sources.</strong> <a href="https://www.mpi-forum.org/docs/">MPI Forum Documents</a> · <a href="https://portal.hdfgroup.org/documentation/hdf5/latest/index.html">HDF5 Documentation</a></p>
+<p>Measure correctness and reproducibility together with scaling, checkpoints and data sources.</p>
+<h3 id="e03.02.01">E03.02.01 — MPI, OpenMP and HPC scheduling</h3>
+<p>MPI communicates between processes, OpenMP supports shared-memory parallelism, and the scheduler allocates nodes and resources per job. Strong scaling adds resources to a fixed problem; weak scaling keeps the work per worker roughly constant. Measure compute, communication and I/O. A problem with many boundary exchanges may not speed up in proportion to the raw core count.</p>
+<p><a href="https://www.mpi-forum.org/docs/">MPI Forum</a> · <a href="https://www.openmp.org/specifications/">OpenMP Specs</a></p>
+<h3 id="e03.02.02">E03.02.02 — Scientific data, checkpoint/restart and provenance</h3>
+<p>Formats such as HDF5 store data and structured metadata. A checkpoint needs consistent state, parameters and a reference point. A restart test shows how much the result differs, within a tolerance. Provenance records sources, seeds, compilers or libraries and run conditions. Compare hashes for deterministic outputs, while parallel floating-point computation may need an error criterion.</p>
+<p><a href="https://portal.hdfgroup.org/documentation/hdf5/latest/index.html">HDF5 Documentation</a> · <a href="https://www.w3.org/TR/prov-overview/">W3C PROV Overview</a></p>
+<h2 id="muc-comparing-two-rasters-with-the-same-number-of-cells">Comparing two rasters with the same number of cells</h2>
+<p>Both images have 100 × 100 cells. In the first image each cell is a 10 m square, and in the second a 20 m square, in the projected coordinate system used for the example. If all cells are valid, the corresponding areas are 1 and 4 km². Comparing only the number of flooded cells will misjudge the coverage. Convert to area units and check the mask of cells with missing data before comparing the two dates.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Use two coordinate layers for the same area, convert them to a suitable CRS, compute the area and select images by coverage. Compare strong and weak scaling of the pipeline and rerun from a checkpoint.</p>
+<p><strong>Read with this chapter.</strong> <a href="a08.html">A08</a> · <a href="a10.html">A10</a> · <a href="c07.html">C07</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="e02.html">Previous · E02 — Embedded, real-time, IoT and robotics</a><a href="e04.html">Next · E04 — Media, streaming, social networks and AdTech</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

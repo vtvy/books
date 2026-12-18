@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D14 — Agriculture, energy, conservation and specialized industries · Programming Encyclopedia · Self-study library, English edition">
+  <title>D14 — Agriculture, energy, conservation and specialized industries · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d14.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d14.01">D14.01 — AgriTech, FoodTech and energy</a></li><li class="h3"><a href="#d14.01.01">D14.01.01 — Precision agriculture, lab samples and farm logs</a></li><li class="h3"><a href="#d14.01.02">D14.01.02 — Food safety, cold chain and product traceability</a></li><li class="h3"><a href="#d14.01.03">D14.01.03 — Power grids, renewables, forecast and dispatch</a></li><li class="h2"><a href="#d14.02">D14.02 — ClimateTech, conservation and humanitarian data</a></li><li class="h3"><a href="#d14.02.01">D14.02.01 — Remote sensing, environmental observation and risk geography</a></li><li class="h3"><a href="#d14.02.02">D14.02.02 — Humanitarian registries, aggregation and access rights</a></li><li class="h2"><a href="#muc-the-gap-between-two-measurements">The gap between two measurements</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D14 — Agriculture, energy, conservation and specialized industries</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.ogc.org/standard/sensorthings/">OGC SensorThings</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A food lot loses its temperature data during transport. Meanwhile, an analysis team receives remote sensing images with wide coverage but few time points. We need to identify the source, coordinates, time and level of uncertainty before deciding.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Local logs keep facts per unit. Sensors and imagery extend coverage but create missing and non-standard data. Spatial models, traceability events and permission-controlled exchange let partners coordinate while keeping provenance.</p>
+<h2 id="d14.01">D14.01 — AgriTech, FoodTech and energy</h2>
+<p><strong>Section sources.</strong> <a href="https://www.ogc.org/standard/sensorthings/">OGC SensorThings</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a></p>
+<p>Use data in light of environmental conditions and observation limits. A business needs to know when the data is sufficient to make a decision.</p>
+<h3 id="d14.01.01">D14.01.01 — Precision agriculture, lab samples and farm logs</h3>
+<p>A farm log records the plot, time, activity, method and recorder. A lab sample or field measurement has a location, device and quality. An observation map is not a decision in itself. If two sensors disagree, check calibration, depth, time and the area each represents, then record the source and the reason for choosing the data used.</p>
+<p><a href="https://www.ogc.org/standard/sensorthings/">OGC SensorThings</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a></p>
+<h3 id="d14.01.02">D14.01.02 — Food safety, cold chain and product traceability</h3>
+<p>Cold chain tracking follows the lot, device, location, actor and handover times. Lost telemetry means the conditions are unknown; it does not confirm that they were still met. Narrow the traceability scope by lot and shipment, then hand it to the person responsible for assessment. The log stores the missing interval, the assumed conditions and the additional evidence. A recall considers the source lots and goods that were split or combined.</p>
+<p><a href="https://www.ogc.org/standard/sensorthings/">OGC SensorThings</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS</a></p>
+<h3 id="d14.01.03">D14.01.03 — Power grids, renewables, forecast and dispatch</h3>
+<p>Renewable energy forecasts depend on the weather and the state of assets. Dispatch chooses a schedule based on capacity, demand and the modeled limits. Compare the plan with actual figures and record them with the same timestamps. Separate forecast error from unavailable capacity or faulty telemetry. The book's example uses aggregate data and a simulated decision model.</p>
+<p><a href="https://www.eia.gov/opendata/">U.S. EIA Open Data</a> · <a href="https://www.openadr.org/specification">OpenADR Specifications</a></p>
+<h2 id="d14.02">D14.02 — ClimateTech, conservation and humanitarian data</h2>
+<p><strong>Section sources.</strong> <a href="https://ogcapi.ogc.org/features/">OGC API — Features</a> · <a href="https://centre.humdata.org/data-responsibility/">OCHA — data responsibility guidance</a></p>
+<p>Data on large areas or sensitive data needs checks on coverage, permissions and aggregation level before publication.</p>
+<h3 id="d14.02.01">D14.02.01 — Remote sensing, environmental observation and risk geography</h3>
+<p>A remote sensing image has a CRS, footprint, resolution, timestamp and quality. A layer with wide coverage but few usable images may not be enough to observe short-term changes. Compare time windows and extents before combining. Metadata lets others read the data correctly, especially when it combines several sensors and dates.</p>
+<p><a href="https://stacspec.org/">STAC</a> · <a href="https://ogcapi.ogc.org/features/">OGC API — Features</a></p>
+<h3 id="d14.02.02">D14.02.02 — Humanitarian registries, aggregation and access rights</h3>
+<p>A registry that supports humanitarian coordination has a purpose, a collection scope and access rights. Missing data may come from places with no survey; do not infer that there is no need. Aggregate by area and time to share within the permitted level, and consider the risk of identifying small groups. Keep the source, date and confidence limits in the published version.</p>
+<p><a href="https://centre.humdata.org/data-responsibility/">OCHA — data responsibility guidance</a> · <a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a></p>
+<h2 id="muc-the-gap-between-two-measurements">The gap between two measurements</h2>
+<p>A device in lot L3 reports 4°C at 09:00 and 4°C at 10:00. The gateway loses connection in between. The two endpoints are not enough to conclude that the temperature stayed at 4°C for the whole hour. Record the missing-data interval and identify the packages that traveled with the device during that interval. When the device syncs its locally stored data, check the measurement times and the sensor replacement schedule before updating the lot record.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Attach one lot to two locations and three measurements; identify the interval that lacks sufficient evidence. Compare two images by coverage and time. Create an aggregated regional publication.</p>
+<p><strong>Read with this chapter.</strong> <a href="c07.html">C07</a> · <a href="d05.html">D05</a> · <a href="d13.html">D13</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d13.html">Previous · D13 — Telecommunications, utilities and urban infrastructure</a><a href="d15.html">Next · D15 — Construction, field service and asset maintenance</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

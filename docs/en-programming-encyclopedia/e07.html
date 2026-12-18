@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E07 — Accessibility, internationalization, and safety-critical systems · Programming Encyclopedia · Self-study library, English edition">
+  <title>E07 — Accessibility, internationalization, and safety-critical systems · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/e07.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#e07.01">E07.01 — Accessibility and globalization</a></li><li class="h3"><a href="#e07.01.01">E07.01.01 — Assistive technologies, accessible interaction, and real-world testing</a></li><li class="h3"><a href="#e07.01.02">E07.01.02 — Locale, plurals, collation, RTL, and the translation pipeline</a></li><li class="h2"><a href="#e07.02">E07.02 — Safety-critical systems, assurance, and the system lifecycle</a></li><li class="h3"><a href="#e07.02.01">E07.02.01 — Hazards, fail-safe, fault trees, and traceability</a></li><li class="h3"><a href="#e07.02.02">E07.02.02 — Automotive, aviation, and configuration-controlled devices</a></li><li class="h2"><a href="#muc-a-list-that-changes-under-the-keyboard-cursor">A list that changes under the keyboard cursor</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part E — Specialized platforms and professional responsibility</p><h1>E07 — Accessibility, internationalization, and safety-critical systems</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> · <a href="https://www.nasa.gov/reference/systems-engineering-handbook/">NASA Systems Engineering Handbook</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A keyboard user cannot see the focus. A translation into an RTL language makes the order of controls hard to follow. At the same time, a device has a safe-stop procedure for the loss of one sensor. All three cases need testable requirements and matching evidence.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Designing for the first tester often misses accessibility, locales, or hazardous system cases. Standards, hazard models, and traceability turn that behavior into something to design and verify.</p>
+<h2 id="e07.01">E07.01 — Accessibility and globalization</h2>
+<p><strong>Section sources.</strong> <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> · <a href="https://cldr.unicode.org/">Unicode CLDR</a></p>
+<p>Test with several input modes and locales. The interface structure must keep its meaning under those conditions.</p>
+<h3 id="e07.01.01">E07.01.01 — Assistive technologies, accessible interaction, and real-world testing</h3>
+<p>Keyboard use needs a visible focus, complete operations, and a logical order. A screen reader reads the name, role, and state; dynamic changes need suitable announcements that do not become a nuisance. A reduced-motion preference affects non-essential animation. Test zoom levels, color, navigation flow, and real tasks. Automation finds some problems but does not see every experience defect.</p>
+<p><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></p>
+<h3 id="e07.01.02">E07.01.02 — Locale, plurals, collation, RTL, and the translation pipeline</h3>
+<p>The locale governs numbers, dates, units, plurals, and collation. RTL needs handling of layout order, mixed text, and directional icons. The translation pipeline stores the key, context, and version, and avoids joining sentence fragments in a fixed order. Test text expansion and fallback. Sorting and string comparison must follow business requirements instead of a binary default everywhere.</p>
+<p><a href="https://cldr.unicode.org/">Unicode CLDR</a> · <a href="https://www.w3.org/International/">W3C Internationalization</a></p>
+<h2 id="e07.02">E07.02 — Safety-critical systems, assurance, and the system lifecycle</h2>
+<p><strong>Section sources.</strong> <a href="https://www.nasa.gov/reference/systems-engineering-handbook/">NASA Systems Engineering Handbook</a></p>
+<p>In high-impact systems, link each hazard to requirements, technical conditions, and evidence.</p>
+<h3 id="e07.02.01">E07.02.01 — Hazards, fail-safe, fault trees, and traceability</h3>
+<p>A hazard is a condition that can cause harm; it is not the same as a bug. Fail-safe means entering a state that suits the failure context, and there may be several levels of target state. A fault tree goes from a top event to combinations of causes. Trace each hazard to requirements and tests, including delays, power failures, and stale data. Use simulation and an appropriate process for high-impact changes.</p>
+<p><a href="https://www.nasa.gov/reference/systems-engineering-handbook/">NASA Systems Engineering Handbook</a></p>
+<h3 id="e07.02.02">E07.02.02 — Automotive, aviation, and configuration-controlled devices</h3>
+<p>Automotive, aviation, and device domains have their own change lifecycles and configuration requirements. A baseline links source, parameters, build environment, and evidence. When you replace a module, review its dependency area, its assumptions, and the test cases that must run again. Choose standards documents that match the classification and scope. The examples discuss only process and evidence.</p>
+<p><a href="https://www.autosar.org/standards">AUTOSAR Standards</a> · <a href="https://www.nasa.gov/reference/systems-engineering-handbook/">NASA Systems Engineering Handbook</a></p>
+<h2 id="muc-a-list-that-changes-under-the-keyboard-cursor">A list that changes under the keyboard cursor</h2>
+<p>A user opens a dialog from the third row and then performs an action that removes that row. On close, trying to return focus to the old button can leave the keyboard user without a point of reference. Choose the button in the next remaining row, or the list heading if the list is empty. Test both cases with Tab and a screen reader. The label must describe the new item so the user knows which row the next action will affect.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Test one screen with a keyboard, a screen reader, and an RTL locale. Build a simulated hazard for lost sensor data, and link it to a controlled state and test conditions.</p>
+<p><strong>Read with this chapter.</strong> <a href="a03.html">A03</a> · <a href="b03.html">B03</a> · <a href="b05.html">B05</a> · <a href="c06.html">C06</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="e06.html">Previous · E06 — Enterprise integration, low-code and business process automation</a><a href="e08.html">Next · E08 — Product engineering, ethics, and the Tech Lead role</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

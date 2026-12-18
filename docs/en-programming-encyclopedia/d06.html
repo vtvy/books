@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D06 — Manufacturing, MES, quality, and asset management · Programming Encyclopedia · Self-study library, English edition">
+  <title>D06 — Manufacturing, MES, quality, and asset management · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d06.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d06.01">D06.01 — Production planning and execution</a></li><li class="h3"><a href="#d06.01.01">D06.01.01 — BOM, routing, work center, MRP, and capacity</a></li><li class="h3"><a href="#d06.01.02">D06.01.02 — Work order, WIP, consumption, scrap, and costing</a></li><li class="h3"><a href="#d06.01.03">D06.01.03 — QC, CAPA, maintenance, OEE, and genealogy</a></li><li class="h2"><a href="#muc-changing-the-bom-while-a-production-order-is-running">Changing the BOM while a production order is running</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D06 — Manufacturing, MES, quality, and asset management</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95</a> · <a href="https://github.com/odoo/documentation/blob/19.0/content/applications/inventory_and_mrp/manufacturing.rst">Odoo Manufacturing</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A factory is running order M01, but an engineer releases a new BOM and a worker reports that an input lot is defective. This chapter traces the path from material planning to the actual order and quality traceability.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Bill-of-material sheets and manual schedules can keep work on track for a small production line. MRP maps demand to materials and time. MES records what actually happens on the shop floor, which makes it possible to compare variances and trace sources with the ERP.</p>
+<h2 id="d06.01">D06.01 — Production planning and execution</h2>
+<p><strong>Section sources.</strong> <a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95</a> · <a href="https://github.com/odoo/documentation/blob/19.0/content/applications/inventory_and_mrp/manufacturing.rst">Odoo Manufacturing</a></p>
+<p>Each level of planning and execution keeps its own versions, quantities, and trail. Reconcile the levels through orders and lot codes.</p>
+<h3 id="d06.01.01">D06.01.01 — BOM, routing, work center, MRP, and capacity</h3>
+<p>A BOM lists components and quantities. A routing lists the sequence of operations. A work center represents a place and its processing capacity. MRP explodes demand through the BOM and considers stock, purchase orders, and lead time. Capacity planning checks workstations, people, and time. When BOM version 2 is released, keep version 1 for orders already committed according to policy, or create a change decision with an impact check. If every order always reads the latest BOM, you can no longer explain the material issued yesterday.</p>
+<p><a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95</a> · <a href="https://github.com/odoo/documentation/blob/19.0/content/applications/inventory_and_mrp/manufacturing.rst">Odoo Manufacturing</a></p>
+<h3 id="d06.01.02">D06.01.02 — Work order, WIP, consumption, scrap, and costing</h3>
+<p>A work order records the work to be done, its status, and actual quantities. WIP is the quantity or value between operations according to the model. If the plan is 10 kg, 11 kg are issued, finished goods use 9 kg, and scrap is 2 kg, record consumption and scrap by type, source, and shift. Costing compares standard rates, labor, or overhead with actual facts according to rules. When adjusting, keep the reported figures and the deltas to find the cause.</p>
+<p><a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95</a> · <a href="https://github.com/odoo/documentation/blob/19.0/content/applications/inventory_and_mrp/manufacturing.rst">Odoo Manufacturing</a></p>
+<h3 id="d06.01.03">D06.01.03 — QC, CAPA, maintenance, OEE, and genealogy</h3>
+<p>QC stores inspection samples and quarantine decisions. CAPA manages fixing root causes and preventing recurrence according to the process. Maintenance records schedules and incidents. OEE usually analyzes availability, performance, and quality with a defined formula, schedule, and assumptions. Genealogy links component lots, operations, and product lots. When a defect occurs, narrow the scope by movements and orders, then confirm the cases where data is insufficient instead of guessing which products are affected.</p>
+<p><a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS Standard</a></p>
+<h2 id="muc-changing-the-bom-while-a-production-order-is-running">Changing the BOM while a production order is running</h2>
+<p>M01 is released to produce 10 units using BOM v1, which needs 2 kg of material per unit. V2 reduces this to 1.8 kg. If M01 still follows v1 and actually uses 21 kg, the variance against the approved plan is +1 kg. Using v2 to recalculate would wrongly report +3 kg. Recording the version on the order lets you check why two reports give two numbers, and then determine whether a decision to change the order has been made.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Build an order using BOM v1, release v2, enter a scrap event, and find the outputs from a defective lot. Report planned, actual, and variance.</p>
+<p><strong>Read with this chapter.</strong> <a href="d01.html">D01</a> · <a href="d02.html">D02</a> · <a href="d05.html">D05</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d05.html">Previous · D05 — Warehouse, inventory, and logistics</a><a href="d07.html">Next · D07 — Fintech, payments, wallets, and reconciliation</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

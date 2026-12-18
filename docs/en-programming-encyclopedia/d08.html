@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D08 — Core banking, lending, and open banking · Programming Encyclopedia · Self-study library, English edition">
+  <title>D08 — Core banking, lending, and open banking · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d08.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d08.01">D08.01 — Accounts, deposits, and lending</a></li><li class="h3"><a href="#d08.01.01">D08.01.01 — Customer, account, product, deposit, and interest</a></li><li class="h3"><a href="#d08.01.02">D08.01.02 — Origination, underwriting, disbursement, and repayment</a></li><li class="h3"><a href="#d08.01.03">D08.01.03 — Delinquency, collections, restructuring, and write-off</a></li><li class="h2"><a href="#d08.02">D08.02 — Banking interoperability and reporting governance</a></li><li class="h3"><a href="#d08.02.01">D08.02.01 — Consent, account information, and payment initiation</a></li><li class="h3"><a href="#d08.02.02">D08.02.02 — Regulatory reporting, liquidity, and operational resilience</a></li><li class="h2"><a href="#muc-limit-approval-and-disbursement-at-two-points-in-time">Limit approval and disbursement at two points in time</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D08 — Core banking, lending, and open banking</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a> · <a href="https://standards.openbanking.org.uk/">Open Banking UK Standards</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A customer receives a credit limit of 100 million and plans a disbursement of 60 million. The bank channel returns a timeout while executing the order. A day later, the customer grants a third party permission to view balances. To protect money and data, the system stores the approval, disbursement, accounting effect, contract, and consent lifecycle separately.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Batch core banking prioritizes periodic processing. With many channels, you need online contracts, account information updated by status, and clear sharing permissions. A capability map helps separate ledgers and decision systems from channels. A migration must also preserve source identifiers and the time at which figures were calculated.</p>
+<h2 id="d08.01">D08.01 — Accounts, deposits, and lending</h2>
+<p><strong>Section sources.</strong> <a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a></p>
+<p>The product model describes what is allowed. The core records account status and executes confirmed schedules and journal entries.</p>
+<h3 id="d08.01.01">D08.01.01 — Customer, account, product, deposit, and interest</h3>
+<p>A customer is a person or organization with a relationship with the bank. A product describes template terms, while an account holds the contractual relationship with the customer and the applicable version of the terms. A deposit has an amount, a value date, a maturity date if any, and interest according to rules. Interest estimate data differs from posted interest entries. For an account with holds, the available balance differs from the book balance according to policy. If interest terms change, existing accounts can continue on the old version or move over according to the contract. Every difference must trace back to the applicable event and document.</p>
+<p><a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a></p>
+<h3 id="d08.01.02">D08.01.02 — Origination, underwriting, disbursement, and repayment</h3>
+<p>Origination receives the application and its purpose. Underwriting views only the data permitted by access rights, assesses according to policy, and then stores the decision and limits. An approval of 100 million can come with conditions. A disbursement of 60 million is a separate transaction, with pre-disbursement checks, a lock against repeated operations, and evidence. The repayment schedule separates principal, interest, fees, and dates according to the contract. When the customer pays, model the allocation order and the cases of prepayment or underpayment. Use a fixture that states the policy instead of generalizing from one example to every loan.</p>
+<p><a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a></p>
+<h3 id="d08.01.03">D08.01.03 — Delinquency, collections, restructuring, and write-off</h3>
+<p>Delinquency depends on the cutoff date, amounts due, amounts allocated, and tolerance or holiday rules if any. Collections tracks actions, promises to pay, and customer-protection constraints. Restructuring can change the schedule and terms from a given date, so keep the old schedule along with the reason. A write-off is a financial treatment according to policy; the related obligations still depend on law and the contract. When computing reports, do not infer from removal from one balance that the entire loan history has been deleted.</p>
+<p><a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a></p>
+<h2 id="d08.02">D08.02 — Banking interoperability and reporting governance</h2>
+<p><strong>Section sources.</strong> <a href="https://standards.openbanking.org.uk/">Open Banking UK Standards</a> · <a href="https://www.bis.org/committees/bcbs/standards">Basel Committee Standards</a></p>
+<p>Open APIs and reporting need data boundaries, provenance, and accountability. The standard mechanism of each market has its own scope.</p>
+<h3 id="d08.02.01">D08.02.01 — Consent, account information, and payment initiation</h3>
+<p>Open banking can allow information queries or payment initiation according to permissions. A consent stores the subject, the grantee, the scope, the accounts, the purpose, the validity period, and revocation events. The channel must check access rights at the time of use according to the profile. On revocation, define when new data stops, what happens to data already transferred, and the audit. For payment initiation, the permission to create an order and the rail's evidence of progress are separate objects. The UK standard gives an example of one ecosystem; a real implementation must choose the correct jurisdiction and version.</p>
+<p><a href="https://standards.openbanking.org.uk/">Open Banking UK Standards</a></p>
+<h3 id="d08.02.02">D08.02.02 — Regulatory reporting, liquidity, and operational resilience</h3>
+<p>A report needs to define the effective date, sources, transformations, and approver. Liquidity examines cash flows and available assets by scope and analysis horizon. When a report changes its definitions, store the version and the method of reconciling with the previous period. Operational resilience considers critical services, their dependencies, and how to recover during a disruption. Create a DR scenario for the money transfer channel and track the impact on orders with unknown outcomes. Data rules and reporting obligations can be concluded only after checking with the regulator and the applicable policy.</p>
+<p><a href="https://www.bis.org/committees/bcbs/standards">Basel Committee Standards</a></p>
+<h2 id="muc-limit-approval-and-disbursement-at-two-points-in-time">Limit approval and disbursement at two points in time</h2>
+<p>Application L1 is approved for a limit of 100 million, but only one disbursement request of 60 million is received. The channel loses the response after the core has recorded it. When the customer retries, the channel looks up the old disbursement ID to identify the 60 million amount instead of creating a new one. In the example, with no other transactions, total principal disbursed is 60 million. How much more can be drawn requires checking the contract conditions and active holds.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Draw loan file <code>L-01</code> and a timeline with approval of 100, disbursement of 60, one repayment, and one restructuring. State which loan schedule, ledger, and report each update goes into. Simulate a disbursement timeout and build a case where consent is revoked while the application is reading.</p>
+<p><strong>Read with this chapter.</strong> <a href="c05.html">C05</a> · <a href="d02.html">D02</a> · <a href="d07.html">D07</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d07.html">Previous · D07 — Fintech, payments, wallets, and reconciliation</a><a href="d09.html">Next · D09 — Insurance, securities, and market infrastructure</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D10 — HealthTech, medical records, and interoperability · Programming Encyclopedia · Self-study library, English edition">
+  <title>D10 — HealthTech, medical records, and interoperability · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d10.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d10.01">D10.01 — HIS/EHR, interoperability, and data meaning</a></li><li class="h3"><a href="#d10.01.01">D10.01.01 — Patient identity, encounter, observation, and order</a></li><li class="h3"><a href="#d10.01.02">D10.01.02 — FHIR resource, profile, bundle, and terminology binding</a></li><li class="h3"><a href="#d10.01.03">D10.01.03 — ICD, SNOMED CT, LOINC, and medical imaging</a></li><li class="h2"><a href="#d10.02">D10.02 — System coordination and data protection</a></li><li class="h3"><a href="#d10.02.01">D10.02.01 — Consent, provenance, audit, and context-based access</a></li><li class="h3"><a href="#d10.02.02">D10.02.02 — Laboratory, pharmacy, claims, and result provenance</a></li><li class="h2"><a href="#muc-a-result-corrected-after-it-was-sent">A result corrected after it was sent</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D10 — HealthTech, medical records, and interoperability</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://hl7.org/fhir/">HL7 FHIR</a> · <a href="https://www.dicomstandard.org/current">DICOM Standard</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A system sending results encounters two nearly identical patient IDs and one corrected result. The technical goal is to link the correct identity, version, and read permissions while keeping the trail, using synthetic data.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Paper records and local codes work within one facility. When data moves between EHR systems, laboratories, and payers, you need standard resources, terminology, profiles, and access rules. Exchange with correct syntax still needs shared meaning.</p>
+<h2 id="d10.01">D10.01 — HIS/EHR, interoperability, and data meaning</h2>
+<p><strong>Section sources.</strong> <a href="https://hl7.org/fhir/">HL7 FHIR</a></p>
+<p>Use resources and profiles according to the implementation case. Identifiers, statuses, and system vocabularies each have their own lifecycle.</p>
+<h3 id="d10.01.01">D10.01.01 — Patient identity, encounter, observation, and order</h3>
+<p>Patient identity holds identifiers with their issuing source. An encounter records an episode of care, an order records a request, and an observation records a result or measurement according to the model. Local codes can collide across facilities. Merge records according to policy and by authorized people, store the reason, and support undoing incorrect merges. Set up a simulated case with two patients who share a name and one visit attached to the wrong patient.</p>
+<p><a href="https://hl7.org/fhir/">HL7 FHIR</a></p>
+<h3 id="d10.01.02">D10.01.02 — FHIR resource, profile, bundle, and terminology binding</h3>
+<p>A FHIR resource gives a concept a structure. A profile constrains fields, cardinality, extensions, and terminology for a use case. A bundle groups resources by type and transactional meaning. An Observation that is valid JSON can still have the wrong unit or code system, or use a subject that does not fit the profile. Choose the release and implementation guide, then check syntax, constraints, and meaningful fixtures.</p>
+<p><a href="https://hl7.org/fhir/">HL7 FHIR</a></p>
+<h3 id="d10.01.03">D10.01.03 — ICD, SNOMED CT, LOINC, and medical imaging</h3>
+<p>ICD serves classification and statistics by version. SNOMED CT describes clinical terminology. LOINC identifies observations and laboratory tests within its scope. DICOM provides the standard for medical imaging data and exchange. Mapping between code systems needs a purpose, versions, and handling for approximate matches. Keep the mapping source, and do not replace a code with a similar-looking label without criteria.</p>
+<p><a href="https://hl7.org/fhir/terminologies.html">HL7 FHIR Terminologies</a> · <a href="https://www.dicomstandard.org/current">DICOM Standard</a></p>
+<h2 id="d10.02">D10.02 — System coordination and data protection</h2>
+<p><strong>Section sources.</strong> <a href="https://hl7.org/fhir/security.html">HL7 FHIR Security</a></p>
+<p>Audit, consent, and provenance answer different questions about the permissions and origin of data.</p>
+<h3 id="d10.02.01">D10.02.01 — Consent, provenance, audit, and context-based access</h3>
+<p>Consent represents conditions where applicable. Provenance records how a fact was created or modified. Audit records who accessed what and what they did. Access can also depend on role, treatment relationship, and purpose. Build a case where the responsible clinician can retrieve a result and a person outside the scope is denied. Logs contain the necessary codes and timestamps and avoid copying sensitive information beyond what is needed.</p>
+<p><a href="https://hl7.org/fhir/security.html">HL7 FHIR Security</a></p>
+<h3 id="d10.02.02">D10.02.02 — Laboratory, pharmacy, claims, and result provenance</h3>
+<p>A lab has a process of request, specimen collection, preliminary result, and confirmed or corrected result. Pharmacy and claims have their own decisions, identifiers, and statuses. Track results by source code and version and pass on updates. Do not overwrite in a way that makes readers believe the result never differed. When an external system is slow, define the pending status and how to notify.</p>
+<p><a href="https://hl7.org/fhir/workflow.html">FHIR Workflow</a> · <a href="https://hl7.org/fhir/financial-module.html">FHIR Financial Module</a></p>
+<h2 id="muc-a-result-corrected-after-it-was-sent">A result corrected after it was sent</h2>
+<p>In synthetic data, the laboratory issues result K7 version 1 to the records system and then sends a corrected version 2. A copy of v1 arrives late, after v2. The intake layer stores the history and checks the version order according to the source contract, so the screen shows the corrected version. During an audit, you can determine when the system still displayed the first version. Permission to view the history is evaluated together with the subject and the access context.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Trace an appointment, order, result, and correction with a synthetic Patient. Validate against the profile and create two cases: unauthorized access and duplicate identity.</p>
+<p><strong>Read with this chapter.</strong> <a href="b04.html">B04</a> · <a href="b08.html">B08</a> · <a href="c05.html">C05</a> · <a href="c06.html">C06</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d09.html">Previous · D09 — Insurance, securities, and market infrastructure</a><a href="d11.html">Next · D11 — GovTech, legal, education and libraries</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

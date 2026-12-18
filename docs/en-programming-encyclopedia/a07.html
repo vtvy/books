@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A07 — Data structures and algorithms · Programming Encyclopedia · Self-study library, English edition">
+  <title>A07 — Data structures and algorithms · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/a07.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#a07.01">A07.01 — Complexity and data structures</a></li><li class="h3"><a href="#a07.01.01">A07.01.01 — Big-O, worst/average/amortized cost and measurement</a></li><li class="h3"><a href="#a07.01.02">A07.01.02 — Arrays, lists, stacks, queues, deques and hash maps</a></li><li class="h3"><a href="#a07.01.03">A07.01.03 — Heaps, balanced trees, tries, B-trees and union–find</a></li><li class="h2"><a href="#a07.02">A07.02 — Algorithm design techniques</a></li><li class="h3"><a href="#a07.02.01">A07.02.01 — Sorting, searching and divide-and-conquer</a></li><li class="h3"><a href="#a07.02.02">A07.02.02 — BFS, DFS, topological sort, shortest paths and max flow</a></li><li class="h3"><a href="#a07.02.03">A07.02.03 — Backtracking, greedy algorithms and dynamic programming</a></li><li class="h3"><a href="#a07.02.04">A07.02.04 — Randomized, approximation and online algorithms</a></li><li class="h2"><a href="#muc-worked-example">Worked example</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part A — Foundations of computing</p><h1>A07 — Data structures and algorithms</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT 6.006</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A task management tool needs to look up tasks by ID, fetch the highest-priority task and order dependencies. As the data grows, the program slows down differently for each operation. We will ask about cost and prove correctness before choosing a structure.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>A linear scan has a low startup cost. Indexes, trees and hashing reduce the work of the dominant operation by storing extra structure. Choose a technique according to the assumptions about the data, the cost model and the output contract.</p>
+<h2 id="a07.01">A07.01 — Complexity and data structures</h2>
+<p><strong>Section sources.</strong> <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT 6.006</a></p>
+<p>Count operations first, measure afterwards. Choose a structure by workload: reads, writes, memory and ordering.</p>
+<h3 id="a07.01.01">A07.01.01 — Big-O, worst/average/amortized cost and measurement</h3>
+<p>Big-O describes an asymptotic upper bound within a model; it does not give milliseconds. Worst-case analysis considers the worst input, average-case needs a distribution, and amortized analysis considers a whole sequence. A dynamic array occasionally copies in O(n); if capacity grows geometrically, the total cost of adding n elements is still O(n) in the standard model. A benchmark needs large enough sizes, a warm-up and separate timing for allocation.</p>
+<p><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT 6.006</a></p>
+<h3 id="a07.01.02">A07.01.02 — Arrays, lists, stacks, queues, deques and hash maps</h3>
+<p>An array supports access by index and has good locality when contiguous. A linked list usually makes changing one link cheap once you have the node, but finding the node is still costly. A stack takes the newest element, a queue takes the oldest in FIFO order, and a deque supports both ends. A hash map is convenient for lookup by key and depends on the hash, the distribution and resizing. If you need ordered reads or range lookups, choose a structure that supports them directly instead of sorting again on every call.</p>
+<p><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT 6.006</a></p>
+<h3 id="a07.01.03">A07.01.03 — Heaps, balanced trees, tries, B-trees and union–find</h3>
+<p>A heap lets you take the highest-priority element and update it according to its rules; it does not return all elements in order in O(1). A balanced tree supports ordered lookup and range queries. A trie works with prefixes, at a cost that depends on key length and node memory. A B-tree gives each node many branches, so the tree is shallower and each block read (disk page) eliminates more keys. Union–find merges sets and checks connectivity, but does not by itself support deleting arbitrary edges. Choose based on which operations you really need.</p>
+<p><a href="https://algs4.cs.princeton.edu/home/">Princeton Algorithms — authors</a> · <a href="https://www.postgresql.org/docs/current/btree.html">PostgreSQL B-tree</a></p>
+<p>A data structure determines which operations are cheap. An algorithm must explain why performing those operations in the chosen order finds the answer.</p>
+<h2 id="a07.02">A07.02 — Algorithm design techniques</h2>
+<p><strong>Section sources.</strong> <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/">MIT 6.046J</a></p>
+<p>Correctness rests on invariants and conditions. Choose an algorithm whose input conditions are actually guaranteed.</p>
+<h3 id="a07.02.01">A07.02.01 — Sorting, searching and divide-and-conquer</h3>
+<p>In an array sorted in ascending order, the condition <code>a[i] &gt;= x</code> switches from false to true at most once. When searching for the first position that satisfies the condition, keep this invariant: every index before <code>lo</code> has a value less than <code>x</code>, and every valid index from <code>hi</code> onward has a value at least <code>x</code>. If <code>a[mid] &gt;= x</code>, set <code>hi = mid</code>. If it is smaller, set <code>lo = mid + 1</code>. When <code>[lo, hi)</code> is empty, return <code>lo</code>. The result equals the array length when no element satisfies the condition, including for an empty array. Test the boundaries and duplicate values. Merge sort splits in half and merges. Stability preserves the previous order among elements with equal new keys.</p>
+<p><a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/">MIT 6.046J</a> · <a href="https://docs.python.org/3/library/bisect.html#bisect.bisect_left">Python — bisect_left</a></p>
+<h3 id="a07.02.02">A07.02.02 — BFS, DFS, topological sort, shortest paths and max flow</h3>
+<p>BFS proceeds in layers and finds the path with the fewest edges in an unweighted graph or one with equal edge weights. DFS suits exploring and discovering structure. A topological sort exists if the graph is a DAG. With non-negative weights, Dijkstra minimizes the total weight; BFS may take a direct edge costing 10 instead of a 2-edge path with each edge costing 1. Max flow adds capacity and conservation to maximize the amount transferred between a source and a sink.</p>
+<p><a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/">MIT 6.046J</a></p>
+<h3 id="a07.02.03">A07.02.03 — Backtracking, greedy algorithms and dynamic programming</h3>
+<p>Backtracking tries choices and prunes a branch when it cannot be completed. A greedy algorithm makes local choices and needs an exchange proof to show it does not lose optimality. With coins 1, 3 and 4 and a target of 6, greedy picks 4+1+1, while 3+3 is better. Dynamic programming stores solutions to subproblems with a suitable state and transition relation, for example the fewest coins for each sum up to 6. Define the base case and the behavior when a sum cannot be made.</p>
+<p><a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/">MIT 6.046J</a></p>
+<h3 id="a07.02.04">A07.02.04 — Randomized, approximation and online algorithms</h3>
+<p>A randomized algorithm uses randomness, and its guarantees may hold in expectation or with some probability. An approximation algorithm states the gap to the optimum under proven conditions. An online algorithm must decide while the future is unknown, so it may be evaluated by competitive ratio or regret depending on the problem. A choice that turns out badly against an adversarial input is not necessarily wrong: check whether the algorithm was allowed to see the data and which benchmark it is compared with.</p>
+<p><a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/">MIT 6.046J</a></p>
+<h2 id="muc-worked-example">Worked example</h2>
+<p>Find the first position with a value ≥ 4 in <code>[1, 4, 4, 9]</code>. Initially <code>[lo, hi) = [0, 4)</code>. At index 2, the value 4 lets us set <code>hi = 2</code>. At 1, we again set <code>hi = 1</code>. At 0, the value 1 forces <code>lo = 1</code>. The two bounds meet at 1. Returning as soon as you first see a 4 would mistake index 2 for the first position.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Implement the boundary search and check it by brute force on small arrays. Compare BFS with Dijkstra on the example graph. Run an append benchmark and describe the number of resizes, then use a counterexample to refute a greedy algorithm.</p>
+<p><strong>Read with this chapter.</strong> <a href="a02.html">A02</a> · <a href="a06.html">A06</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="a06.html">Previous · A06 — Programming from your first program</a><a href="a08.html">Next · A08 — Theory of computation, optimization and numerical computing</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E02 — Embedded, real-time, IoT and robotics · Programming Encyclopedia · Self-study library, English edition">
+  <title>E02 — Embedded, real-time, IoT and robotics · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/e02.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#e02.01">E02.01 — Firmware and real-time systems</a></li><li class="h3"><a href="#e02.01.01">E02.01.01 — MCU, GPIO, UART, SPI, I²C, interrupts and DMA</a></li><li class="h3"><a href="#e02.01.02">E02.01.02 — RTOS, deadlines, priority inversion and watchdog</a></li><li class="h3"><a href="#e02.01.03">E02.01.03 — Bootloader, OTA, device identity and power budget</a></li><li class="h2"><a href="#e02.02">E02.02 — IoT, industrial systems and robotics</a></li><li class="h3"><a href="#e02.02.01">E02.02.01 — Edge, MQTT, QoS, provisioning and fleet management</a></li><li class="h3"><a href="#e02.02.02">E02.02.02 — PLC/SCADA, OPC UA, historian and OT monitoring</a></li><li class="h3"><a href="#e02.02.03">E02.02.03 — ROS 2, perception, localization, planning and control</a></li><li class="h2"><a href="#muc-how-long-does-the-buffer-last">How long does the buffer last?</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part E — Specialized platforms and professional responsibility</p><h1>E02 — Embedded, real-time, IoT and robotics</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://docs.freertos.org/">FreeRTOS Docs</a> · <a href="https://docs.ros.org/en/rolling/Concepts.html">ROS 2 Concepts</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A refrigeration device measures temperature, sends data to a backend and keeps controlling locally when the network is down. During a firmware update, the power fails. This chapter separates real-time behavior, device state and telemetry.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Polling on an MCU is easy to implement but uses CPU time and adds latency. Interrupts and an RTOS help respond to conditions. Networks and robotics move data through many components with different deadlines and safety assumptions.</p>
+<h2 id="e02.01">E02.01 — Firmware and real-time systems</h2>
+<p><strong>Section sources.</strong> <a href="https://docs.freertos.org/">FreeRTOS Docs</a> · <a href="https://docs.zephyrproject.org/latest/">Zephyr Documentation</a></p>
+<p>Design the data path and deadlines before choosing drivers, a scheduler or remote updates.</p>
+<h3 id="e02.01.01">E02.01.01 — MCU, GPIO, UART, SPI, I²C, interrupts and DMA</h3>
+<p>An MCU has a CPU, RAM, flash and peripherals. GPIO handles logic-level signals. UART is serial communication with framing, while SPI and I²C use different clock, addressing or chip-select mechanisms. An interrupt signals an event that needs service; DMA transfers blocks and spares the CPU byte-by-byte work. Calculate the sample rate and the work done in each handler. Move heavy work to a task, keep a buffer and raise an alert on overflow.</p>
+<p><a href="https://docs.freertos.org/">FreeRTOS Docs</a> · <a href="https://docs.zephyrproject.org/latest/">Zephyr Documentation</a></p>
+<h3 id="e02.01.02">E02.01.02 — RTOS, deadlines, priority inversion and watchdog</h3>
+<p>An RTOS schedules by policy and priority, and a deadline is a meaningful completion time. Priority inversion happens when a high-priority task waits for a lock held by a low-priority task, while a medium-priority task prevents the low-priority task from running. Shorten lock-holding regions or use a mechanism such as priority inheritance, depending on the platform. A watchdog detects a control process that stops reporting liveness; check the state after reset and make sure the conditions do not create a reset loop.</p>
+<p><a href="https://docs.freertos.org/">FreeRTOS Docs</a> · <a href="https://docs.zephyrproject.org/latest/">Zephyr Documentation</a></p>
+<h3 id="e02.01.03">E02.01.03 — Bootloader, OTA, device identity and power budget</h3>
+<p>The bootloader selects and verifies the image, by design. OTA downloads and switches versions over several steps. Use suitable partitions or a recovery path and a boot confirmation condition. If power fails midway, the system must determine which image can still boot. Device identity holds the permissions of each device. Measure battery use in sleep, transmit and update modes to decide the send interval.</p>
+<p><a href="https://docs.mcuboot.com/design.html">MCUboot Design</a> · <a href="https://docs.zephyrproject.org/latest/services/pm/index.html">Zephyr Power Management</a></p>
+<h2 id="e02.02">E02.02 — IoT, industrial systems and robotics</h2>
+<p><strong>Section sources.</strong> <a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html">OASIS MQTT</a> · <a href="https://docs.ros.org/en/rolling/Concepts.html">ROS 2 Concepts</a></p>
+<p>Keep control where the deadline can be met; use the network for reporting, coordination and management where appropriate.</p>
+<h3 id="e02.02.01">E02.02.01 — Edge, MQTT, QoS, provisioning and fleet management</h3>
+<p>The edge processes data locally and keeps a queue when the network is down. MQTT transmits through a broker, and QoS provides guarantees per session and between endpoints as defined in the spec. The application still needs IDs and timestamps to prevent duplicate effects, and must store enough data while offline. Provisioning binds identity and configuration; fleet management tracks versions, heartbeats and rollout by group.</p>
+<p><a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html">OASIS MQTT</a></p>
+<h3 id="e02.02.02">E02.02.02 — PLC/SCADA, OPC UA, historian and OT monitoring</h3>
+<p>A PLC handles local control; SCADA observes and coordinates at the corresponding scope. OPC UA has an information model and communication mechanisms used in industry. A historian stores time series. Keep telemetry and the control path separate by permissions, deadlines and risk assessment. If the connection to the central site is lost, determine which local functions keep running and how incidents are recorded.</p>
+<p><a href="https://reference.opcfoundation.org/">OPC Foundation Online Reference</a> · <a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">NIST OT Security</a></p>
+<h3 id="e02.02.03">E02.02.03 — ROS 2, perception, localization, planning and control</h3>
+<p>ROS 2 connects nodes through topics, services and actions. Perception interprets sensor data, localization estimates the pose, planning chooses a path or behavior, and control follows the commands. If a robot drifts off course, distinguish a wrong pose estimate from a controller that fails to track. Use a simulator and record the timestamp, frame and state at each layer before testing on hardware.</p>
+<p><a href="https://docs.ros.org/en/rolling/Concepts.html">ROS 2 Concepts</a> · <a href="https://docs.nav2.org/jazzy/getting_started/navigation_concepts/">Nav2 Concepts</a></p>
+<h2 id="muc-how-long-does-the-buffer-last">How long does the buffer last?</h2>
+<p>The device records one sample per second, and each encoded sample takes 32 bytes. The buffer reserved for the payload is 64 KiB, so it holds 2,048 samples, or 34 minutes 8 seconds. If the device stays offline longer, the firmware needs a policy for when the buffer is full. When the network returns, send each sample with a stable ID. Headers, metadata and storage overhead will shorten the actual duration if they share this memory region.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Draw the sensor→buffer→control→MQTT path. Build a trace of network loss and power loss during OTA. In simulation, corrupt one pose signal, then identify the responsible component.</p>
+<p><strong>Read with this chapter.</strong> <a href="a03.html">A03</a> · <a href="a04.html">A04</a> · <a href="a05.html">A05</a> · <a href="a10.html">A10</a> · <a href="c06.html">C06</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="e01.html">Previous · E01 — Computer graphics, games, simulation and XR</a><a href="e03.html">Next · E03 — GIS, scientific computing and high-performance computing</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

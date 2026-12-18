@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="5. Voice-over, music and loudness · A Media Studio with AI Agents and MCP · Self-study library, English edition">
+  <title>5. Voice-over, music and loudness · A Media Studio with AI Agents and MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">A Media Studio with AI Agents and MCP</a></nav><a class="lang-switch" href="../xuong-media-ai/chuong-05.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h3"><a href="#muc-bring-the-audio-to-a-common-starting-point">Bring the audio to a common starting point</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part II · Creating images, motion and sound</p><h1>5. Voice-over, music and loudness</h1></header>
+        <p>Put voice, music and ambient sound on separate tracks. Each track does one job. The voice carries the message. The music sets the pace. A little ambient sound can make the picture more convincing. For the teaser, start with voice and music, and add a third layer only if it helps tell the story.</p>
+<pre><code class="language-powershell">$project = 'buoi-chieu-ben-ao'
+.\Run.cmd music --project $project --prompt 'Quiet acoustic instrumental, sparse bamboo flute, soft plucked strings, slow evening mood, no vocals, gentle ending' --seconds 20 --seed 7
+.\Run.cmd speech --project $project --text 'Chiều xuống bên ao. Chú mèo đứng yên nghe gió qua bờ cỏ.' --voice thai-son
+</code></pre>
+<p>(The voice-over line means &quot;Evening falls by the pond. The cat stands still, listening to the wind across the grassy bank.&quot;)</p>
+<p>ACE-Step 1.5 is the music model in the existing preset and uses the Turbo AIO checkpoint. <code>--lyrics</code> takes input lyrics, but this exercise uses an instrumental to leave room for the voice-over. Listen from start to end to catch sustained tones that sound like singing, harsh endings and passages where the music blurs consonants. OmniVoice is a TTS system, and <code>thai-son</code> is a workspace preset. When you use a real person's reference voice, add it to the project only if you have the appropriate rights, and keep the consent record with the asset records. If a Vietnamese sentence stumbles, try writing numbers as words, adding punctuation for pauses or splitting the sentence, then listen to each version again. <a href="https://github.com/ACE-Music/ACE-Step-1.5">ACE-Step 1.5</a> · <a href="https://docs.comfy.org/tutorials/audio/ace-step/ace-step-v1-5">ACE-Step in ComfyUI</a> · <a href="https://github.com/k2-fsa/OmniVoice">OmniVoice</a></p>
+<h3 id="muc-bring-the-audio-to-a-common-starting-point">Bring the audio to a common starting point</h3>
+<pre><code class="language-powershell">$sourceMusic = Join-Path $PWD 'projects\buoi-chieu-ben-ao\source\music-base.flac'
+$cleanMusic = Join-Path $PWD 'projects\buoi-chieu-ben-ao\source\music-normalized.wav'
+.\Run.cmd enhance-audio --input $sourceMusic --output $cleanMusic
+</code></pre>
+<p>Copy the chosen music file to <code>music-base.flac</code> only if the output really is FLAC. If the source is WAV or MP3, use the real file name and extension. The workspace enhancement preset uses CPU DSP and two-pass loudness normalization targeting −18 LUFS and −1.5 dBTP, adds short fades and exports 48 kHz 24-bit PCM WAV. A per-track target is only a starting point. After mixing, measure the full export. LUFS measures perceived loudness by a standardized method, and dBTP is the estimated true peak. Very short integration windows, silence or a wide dynamic range can mean the readings need to be checked against your ears.</p>
+<pre><code class="language-powershell">ffmpeg -hide_banner -i $cleanMusic -af 'loudnorm=I=-18:TP=-1.5:LRA=7:print_format=json' -f null NUL
+</code></pre>
+<p>Read <code>input_i</code> and <code>input_tp</code> to see the input levels of the measurement. <code>loudnorm</code> can run a single pass as a probe. For deliberate two-pass normalization, take the measured values from the first pass to set up the second pass, or use the AIVE preset. If the voice gets lost in the music, lower the music track gain during speech. Bring the music back up gradually after the line. Start by trying a 10–15 dB reduction from the level at which the music sounds comfortable on its own, then adjust by ear. Check the true peak and clipping after export. <a href="https://ffmpeg.org/ffmpeg-filters.html#loudnorm">FFmpeg Filters · loudnorm</a></p>
+<p><strong>Exercise.</strong> Export two 15-second versions with the music at two levels. Have someone listen on a phone speaker and ask which lines they could hear. Choose the version by the clarity of the Vietnamese and the sense of pace, and record the settings you used.</p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="chuong-04.html">Previous · 4. Video generated from images and from text</a><a href="chuong-06.html">Next · 6. From source video to a reviewable cut</a></nav></article></main>
+  </div>
+  <footer class="site-footer">A Media Studio with AI Agents and MCP</footer>
+</body>
+</html>

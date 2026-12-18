@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E05 — Blockchain and quantum computing · Programming Encyclopedia · Self-study library, English edition">
+  <title>E05 — Blockchain and quantum computing · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/e05.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#e05.01">E05.01 — Distributed ledgers and smart contracts</a></li><li class="h3"><a href="#e05.01.01">E05.01.01 — Hash chains, consensus, finality and custody</a></li><li class="h3"><a href="#e05.01.02">E05.01.02 — Smart contracts, gas, oracles and upgrade control</a></li><li class="h3"><a href="#e05.01.03">E05.01.03 — Public, permissioned and privacy</a></li><li class="h2"><a href="#e05.02">E05.02 — The quantum computing model</a></li><li class="h3"><a href="#e05.02.01">E05.02.01 — Qubits, gates, measurement and quantum circuits</a></li><li class="h3"><a href="#e05.02.02">E05.02.02 — Noise, error correction and algorithmic limits</a></li><li class="h2"><a href="#muc-a-measurement-missed-in-a-circuit-test">A measurement missed in a circuit test</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part E — Specialized platforms and professional responsibility</p><h1>E05 — Blockchain and quantum computing</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://csrc.nist.gov/pubs/ir/8202/final">NIST Blockchain Overview</a> · <a href="https://quantum.cloud.ibm.com/learning/en">IBM Quantum Learning</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>One team wants to share a ledger among several organizations, and another team wants to try an optimization problem on a quantum computer. The two decisions rest on entirely different grounds. We use small examples to find the guarantees, costs and limits of each.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>A ledger maintained by one party can be auditable with a suitable design. A blockchain coordinates parties through a protocol and linked data. Quantum computing is a change in the model of computation, not the next step after blockchain.</p>
+<h2 id="e05.01">E05.01 — Distributed ledgers and smart contracts</h2>
+<p><strong>Section sources.</strong> <a href="https://csrc.nist.gov/pubs/ir/8202/final">NIST Blockchain Overview</a> · <a href="https://ethereum.org/en/developers/docs/">Ethereum Documentation</a></p>
+<p>Check the trust model and the source of value before choosing a consensus mechanism.</p>
+<h3 id="e05.01.01">E05.01.01 — Hash chains, consensus, finality and custody</h3>
+<p>A hash chain links content to the previous record and helps detect tampering within the established trust model. Consensus determines the accepted order or state according to the protocol. Finality expresses whether a confirmation can still change or is settled, under given conditions. Custody is the management of keys and operating permissions. Key loss, permission changes and the recovery path must be decided in advance.</p>
+<p><a href="https://csrc.nist.gov/pubs/ir/8202/final">NIST Blockchain Overview</a> · <a href="https://ethereum.org/en/developers/docs/">Ethereum Documentation</a></p>
+<h3 id="e05.01.02">E05.01.02 — Smart contracts, gas, oracles and upgrade control</h3>
+<p>A smart contract is a program that runs under the platform's mechanism. Gas measures or limits resources, depending on the system. An oracle brings in off-chain facts, so define update permissions, sources, freshness and how to handle missing data. For upgrades, specify invariants, authority, schedule and data migration. Also model the external layer that can update the oracle or custody.</p>
+<p><a href="https://csrc.nist.gov/pubs/ir/8202/final">NIST Blockchain Overview</a> · <a href="https://ethereum.org/en/developers/docs/">Ethereum Documentation</a></p>
+<h3 id="e05.01.03">E05.01.03 — Public, permissioned and privacy</h3>
+<p>Public and permissioned ledgers differ in participation conditions and governance. A shared ledger can expose metadata to participants or keep information longer than a centralized API design would. Compare the system with a database that has independent auditing, in terms of verification goals, change governance and data deletion. If everyone trusts a single party, the cost of decentralization must be justified by need.</p>
+<p><a href="https://csrc.nist.gov/pubs/ir/8202/final">NIST Blockchain Overview</a> · <a href="https://ethereum.org/en/developers/docs/">Ethereum Documentation</a></p>
+<h2 id="e05.02">E05.02 — The quantum computing model</h2>
+<p><strong>Section sources.</strong> <a href="https://quantum.cloud.ibm.com/learning/en">IBM Quantum Learning</a></p>
+<p>Read circuits through states and probabilities, then separate simulation results from hardware capability.</p>
+<h3 id="e05.02.01">E05.02.01 — Qubits, gates, measurement and quantum circuits</h3>
+<p>A qubit represents a quantum state, a gate transforms the state, and measurement produces outcomes from a distribution that depends on the measurement basis. A two-qubit circuit that applies H to the first qubit and then CNOT can prepare a state that gives correlated outcomes 00 or 11, under the standard ideal convention. Simulate many shots, compare the counts and record the bit order used by the simulator.</p>
+<p><a href="https://quantum.cloud.ibm.com/learning/en">IBM Quantum Learning</a></p>
+<h3 id="e05.02.02">E05.02.02 — Noise, error correction and algorithmic limits</h3>
+<p>Noise affects fidelity and the achievable circuit depth. Error correction encodes a logical qubit using many physical resources, depending on the scheme and threshold. Theoretical speedups often depend on the oracle, the input structure and the required precision. Count qubits, depth, shots and data preparation cost before concluding that an application benefits.</p>
+<p><a href="https://quantum.cloud.ibm.com/learning/en">IBM Quantum Learning</a></p>
+<h2 id="muc-a-measurement-missed-in-a-circuit-test">A measurement missed in a circuit test</h2>
+<p>Initialize two qubits in state 00, apply H to the first qubit, then CNOT with the second qubit as the target. In the ideal model, a measurement in the computational basis yields only 00 or 11, each with probability 1/2. If you report only the 0/1 ratio of each qubit separately, a generator of two independent bits can give the same marginal ratios. You must count the joint distribution to check the correlation. This measurement alone still does not distinguish the Bell state from a classical mixture of 00 and 11.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Compare two ledger options by trust and finality. Simulate a two-qubit circuit, build a probability histogram and repeat with a noise model with stated assumptions.</p>
+<p><strong>Read with this chapter.</strong> <a href="a08.html">A08</a> · <a href="c01.html">C01</a> · <a href="c05.html">C05</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="e04.html">Previous · E04 — Media, streaming, social networks and AdTech</a><a href="e06.html">Next · E06 — Enterprise integration, low-code and business process automation</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A01 — History of computing and computational thinking · Programming Encyclopedia · Self-study library, English edition">
+  <title>A01 — History of computing and computational thinking · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/a01.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#a01.01">A01.01 — A history of programmability</a></li><li class="h3"><a href="#a01.01.01">A01.01.01 — From mechanical computers to stored programs</a></li><li class="h3"><a href="#a01.01.02">A01.01.02 — Time-sharing, PCs and the Internet</a></li><li class="h2"><a href="#a01.02">A01.02 — Problem models and algorithms</a></li><li class="h3"><a href="#a01.02.01">A01.02.01 — Abstraction, decomposition and representation</a></li><li class="h3"><a href="#a01.02.02">A01.02.02 — Input, output, invariant and counterexample</a></li><li class="h2"><a href="#muc-worked-example">Worked example</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part A — Foundations of computing</p><h1>A01 — History of computing and computational thinking</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.computerhistory.org/timeline/">Computer History Museum</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>You need to settle room-booking disputes for a group. A handwritten calendar can settle each case, but if you want to hand the job to a machine, what must become data and what must become rules? The same question has run through many generations of computers.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Mechanical machines perform operations through physical arrangement. Machines configured with wires or plugboards can change jobs but need to be set up again. Programs stored in memory make the organization of instructions more flexible. Time-sharing, personal computers and networks widened who could run programs and how machines work together.</p>
+<h2 id="a01.01">A01.01 — A history of programmability</h2>
+<p><strong>Section sources.</strong> <a href="https://www.computerhistory.org/timeline/">Computer History Museum</a></p>
+<p>Read history through how programs are changed, how resources are allocated and how users are connected.</p>
+<h3 id="a01.01.01">A01.01.01 — From mechanical computers to stored programs</h3>
+<p>A gear or linkage mechanism describes a computation physically. With an electronic machine configured by connections, preparing a new job takes time to reset the controls and check the wiring. The stored-program architecture lets instructions be represented and kept in memory; the processor then fetches and decodes them one after another. From then on, changing an algorithm usually means changing instruction data rather than changing part of the hardware. History has many overlapping designs. Focus on differences in principle, because any &quot;first&quot; milestone depends on the device and the criteria.</p>
+<p><a href="https://www.computerhistory.org/timeline/">Computer History Museum</a></p>
+<h3 id="a01.01.02">A01.01.02 — Time-sharing, PCs and the Internet</h3>
+<p>Batch processing favors many jobs run in sequence, and users get results later. Time-sharing divides resources so that interactive sessions get a chance to be processed fairly quickly. The PC put the power to run and store programs in individual hands, and the Internet made it possible to send data between machines by protocol. Each step changed costs and bottlenecks: batch setup, waiting for a shared CPU, deployment across many devices, or latency and trust boundaries between machines. Many models coexist, because batch still suits work that needs no immediate response.</p>
+<p><a href="https://www.computerhistory.org/timeline/">Computer History Museum</a></p>
+<p>A booking rule can run by hand, on a personal computer or in a network service. Try writing the rule before choosing the machine that runs it.</p>
+<h2 id="a01.02">A01.02 — Problem models and algorithms</h2>
+<p><strong>Section sources.</strong> <a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a></p>
+<p>Computational thinking turns a need into a representation and rules that can be checked.</p>
+<h3 id="a01.02.01">A01.02.01 — Abstraction, decomposition and representation</h3>
+<p>Abstraction keeps enough detail for the decision. A booking calendar can be split into Room, Time Interval, Authorized Person and Booking. Decomposition divides the work into validating data, finding conflicts and recording decisions. Representation chooses the half-open interval <code>[start, end)</code> so that two back-to-back slots meet correctly at the boundary. State assumptions explicitly, such as each slot using one time zone and each room having a stable code. If a dashboard only needs utilization rates, the data side can use a separate aggregation and still trace back to the original calendar.</p>
+<p><a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a></p>
+<h3 id="a01.02.02">A01.02.02 — Input, output, invariant and counterexample</h3>
+<p>The input of a booking-check function consists of the room, the interval and the set of bookings that currently occupy it. The output can be acceptance or a structured rejection reason. The invariant is that no two confirmed bookings for the same room overlap. A counterexample is a 10–11 slot in the same room as a 10:30–11:30 slot; it refutes a rule that only checks for identical start times. An 11–12 slot next to 10–11 tests a valid boundary. A program can run without errors and still violate the specification, especially when two checks happen concurrently.</p>
+<p><a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a></p>
+<h2 id="muc-worked-example">Worked example</h2>
+<p>Room P has a booking 09:00–10:00. Under the half-open interval convention, two intervals intersect when the start of each is less than the end of the other. A request for 10:00–10:30 is accepted because 10:00 &lt; 10:00 is false. A request for 09:59–10:30 is rejected because both comparisons are true. When two people book at 10:00 at the same time, a correct comparison still needs a coordination mechanism at write time. B08 analyzes this case at the transaction layer.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Write a one-page specification for the booking calendar with four examples: back-to-back slots, an overlap in the middle of an interval, two different rooms and an invalid time. Use a short timeline to link three generations of machines to how much program loading changed.</p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="phan-a.html">Previous · Part A — Foundations of computing</a><a href="a02.html">Next · A02 — Discrete mathematics, logic and probability</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F01 — Choosing languages, frameworks, and toolchains by problem · Programming Encyclopedia · Self-study library, English edition">
+  <title>F01 — Choosing languages, frameworks, and toolchains by problem · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/f01.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#f01.01">F01.01 — Web and service ecosystems</a></li><li class="h3"><a href="#f01.01.01">F01.01.01 — Java/Spring, .NET/ASP.NET Core, and managed runtimes</a></li><li class="h3"><a href="#f01.01.02">F01.01.02 — Node.js, Deno, Bun, Express, and NestJS</a></li><li class="h3"><a href="#f01.01.03">F01.01.03 — Python, Django/FastAPI, Ruby on Rails, and Laravel</a></li><li class="h3"><a href="#f01.01.04">F01.01.04 — React, Vue, Angular, Svelte, and meta-frameworks</a></li><li class="h2"><a href="#f01.02">F01.02 — Specialized ecosystems</a></li><li class="h3"><a href="#f01.02.01">F01.02.01 — C/C++, Rust, and Zig for close-to-hardware code</a></li><li class="h3"><a href="#f01.02.02">F01.02.02 — Go, Erlang/Elixir, and concurrent systems</a></li><li class="h3"><a href="#f01.02.03">F01.02.03 — Haskell, OCaml, Scala, Clojure, and Prolog</a></li><li class="h3"><a href="#f01.02.04">F01.02.04 — R, Julia, MATLAB, Fortran, and scientific tools</a></li><li class="h2"><a href="#muc-choosing-a-runtime-for-a-data-import-command">Choosing a runtime for a data import command</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part F — Monographs and extended reference</p><h1>F01 — Choosing languages, frameworks, and toolchains by problem</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A team must choose a stack for three jobs: an I/O-heavy booking API, an import CLI, and an admin UI. Three groups each propose the technology they know. This chapter builds one comparison that uses the same data, operational criteria, and learning time.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Choosing by comfortable syntax helps you get started. When a product needs many environments and many teams, the runtime, tooling, deployment, integration, and long-term support decide the real cost.</p>
+<h2 id="f01.01">F01.01 — Web and service ecosystems</h2>
+<p><strong>Section sources.</strong> <a href="https://developer.mozilla.org/en-US/curriculum/">MDN Curriculum</a> · <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<p>Separate the runtime, framework, build, and execution environment. Evaluate them on the same use case.</p>
+<h3 id="f01.01.01">F01.01.01 — Java/Spring, .NET/ASP.NET Core, and managed runtimes</h3>
+<p>Spring Boot and ASP.NET Core provide configuration, DI, HTTP, and observability within their own ecosystems. Compare how they scope dependencies, their concurrency models, packaging configuration, and startup. Run the same API with one DB query, and measure CPU, RAM, latency, and how errors are traced. A managed runtime handles memory management, but GC, warm-up, and configuration still matter.</p>
+<p><a href="https://docs.spring.io/spring-boot/index.html">Spring Boot Reference</a> · <a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/">ASP.NET Core Fundamentals</a></p>
+<h3 id="f01.01.02">F01.01.02 — Node.js, Deno, Bun, Express, and NestJS</h3>
+<p>Node.js, Deno, and Bun are runtimes with different toolchains. Express or NestJS provides an application organization layer. Separate the event loop, workers, build, and package resolution. For I/O-heavy work, use a workload with a fixed backend delay, and check latency when a CPU-heavy task shares the process. Choose a framework by team structure, plugin set, type integration, and deployment support.</p>
+<p><a href="https://nodejs.org/docs/latest/api/">Node.js Documentation</a> · <a href="https://docs.nestjs.com/">NestJS Documentation</a></p>
+<h3 id="f01.01.03">F01.01.03 — Python, Django/FastAPI, Ruby on Rails, and Laravel</h3>
+<p>Django and Rails favor convention for business applications. FastAPI offers its own model for organizing Python APIs. Laravel belongs to the PHP ecosystem. Compare migrations, admin, validation, web workers, and async jobs. For a shift-scheduling system, test one CRUD screen, one heavy report, and one background job. Assess the libraries and on-call incident skills together with the speed of building the first version.</p>
+<p><a href="https://docs.djangoproject.com/en/stable/">Django Documentation</a> · <a href="https://guides.rubyonrails.org/">Rails Guides</a></p>
+<h3 id="f01.01.04">F01.01.04 — React, Vue, Angular, Svelte, and meta-frameworks</h3>
+<p>React organizes UI by components and state. Vue uses a reactivity model and templates. Angular provides an integrated system. Svelte moves much of the work to compile time, depending on the version. Meta-frameworks add routing and rendering options. Try the same UX with URL filters, a dialog, and a public page. Compare server rendering, JavaScript cost, accessibility testing, and onboarding for new developers.</p>
+<p><a href="https://react.dev/learn">React Learn</a> · <a href="https://vuejs.org/guide/introduction.html">Vue Guide</a></p>
+<h2 id="f01.02">F01.02 — Specialized ecosystems</h2>
+<p><strong>Section sources.</strong> <a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a></p>
+<p>A specialized stack pays off when the need fits and the team can maintain its contracts with the rest of the system.</p>
+<h3 id="f01.02.01">F01.02.01 — C/C++, Rust, and Zig for close-to-hardware code</h3>
+<p>C/C++ gives direct control over layout and runtime, depending on the toolchain. Rust enforces ownership constraints. Zig has its own model for managing allocators and targets. Run the same CLI that parses a file and uses a system library, and examine the binary, memory, interop, and SDK integration. Draw conclusions per OS and build target, because the choice can change when a device lacks full tool support.</p>
+<p><a href="https://docs.rust-embedded.org/book/">Rust Embedded Book</a> · <a href="https://ziglang.org/documentation/master/">Zig Language Reference</a></p>
+<h3 id="f01.02.02">F01.02.02 — Go, Erlang/Elixir, and concurrent systems</h3>
+<p>Go uses goroutines and channels to organize concurrency under its runtime model. Erlang/Elixir uses processes and supervision to keep failure boundaries and recovery. Build a worker pool with transient errors, and set mailbox or queue limits and restart behavior. Compare logging, correlation, and state ownership, and then choose based on how the team needs to operate the system.</p>
+<p><a href="https://go.dev/blog/pipelines">Go Pipelines</a> · <a href="https://www.erlang.org/doc/system/design_principles.html">Erlang Design Principles</a></p>
+<h3 id="f01.02.03">F01.02.03 — Haskell, OCaml, Scala, Clojure, and Prolog</h3>
+<p>Haskell, OCaml, and Scala offer different approaches to types and functional programming. Clojure uses data structures and dynamic typing within its ecosystem. Prolog expresses facts and rules. Pick one scheduling rule, and try to represent valid states, error results, and queries. Assess how readable the code is for the team and the tooling for change when production data changes.</p>
+<p><a href="https://www.haskell.org/onlinereport/haskell2010/">Haskell Language Report</a> · <a href="https://www.swi-prolog.org/pldoc/man?section=quickstart">SWI-Prolog Manual</a></p>
+<h3 id="f01.02.04">F01.02.04 — R, Julia, MATLAB, Fortran, and scientific tools</h3>
+<p>R and Julia have ecosystems for analysis or numerical computing. MATLAB has its own environment and toolboxes. Fortran appears in scientific computing code that must be maintained. Compare numerical libraries, runtime environments, FFI, and notebook reproducibility. Run the same matrix transformation with fixed data and tolerance. Separate numerical results from setup cost before you choose.</p>
+<p><a href="https://docs.julialang.org/en/v1/manual/getting-started/">Julia Manual</a> · <a href="https://cran.r-project.org/manuals.html">R Manuals</a></p>
+<h2 id="muc-choosing-a-runtime-for-a-data-import-command">Choosing a runtime for a data import command</h2>
+<p>A command runs every minute and takes 800 ms to start and 200 ms to process. If the process stays alive across 60 runs, the total time for the two steps drops from 60 seconds to 12.8 seconds, assuming the data and per-run processing cost stay the same. The decision also depends on memory between runs and on recovery when the process dies in the middle of a file. Put both costs in the test table before you choose a runtime.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Build a candidate matrix for the API, the CLI, and the UI. Each candidate uses the same fixtures and records the version, build, observability path, and handover constraints. Report one condition that would change the decision.</p>
+<p><strong>Read with this chapter.</strong> <a href="a09.html">A09</a> · <a href="b04.html">B04</a> · <a href="b05.html">B05</a> · <a href="b06.html">B06</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="phan-f.html">Previous · Part F — Monographs and extended reference</a><a href="f02.html">Next · F02 — Debugging, profiling, and end-to-end optimization</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

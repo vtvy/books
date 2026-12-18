@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="C06 — Infrastructure defense, supply chain security and privacy · Programming Encyclopedia · Self-study library, English edition">
+  <title>C06 — Infrastructure defense, supply chain security and privacy · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/c06.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#c06.01">C06.01 — Cloud, supply chain and change control</a></li><li class="h3"><a href="#c06.01.01">C06.01.01 — Cloud posture, segmentation, workload identity and mTLS</a></li><li class="h3"><a href="#c06.01.02">C06.01.02 — SBOM, signing, provenance and admission policy</a></li><li class="h3"><a href="#c06.01.03">C06.01.03 — Mobile, API and OT from a defensive control perspective</a></li><li class="h2"><a href="#c06.02">C06.02 — Investigation, response and privacy engineering</a></li><li class="h3"><a href="#c06.02.01">C06.02.01 — SOC, alert triage, forensics and evidence</a></li><li class="h3"><a href="#c06.02.02">C06.02.02 — Minimization, retention, consent and data deletion</a></li><li class="h3"><a href="#c06.02.03">C06.02.03 — Identity separation, differential privacy and trusted computation</a></li><li class="h2"><a href="#muc-from-an-alert-to-verifiable-evidence">From an alert to verifiable evidence</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part C — Infrastructure, distributed systems, security and data</p><h1>C06 — Infrastructure defense, supply chain security and privacy</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.nist.gov/cyberframework">NIST CSF</a> · <a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SSDF</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A new artifact goes into production together with a change in workload permissions. Around the same time, unusual access activity appears. The team must prove the build source, identify the policy that was applied and keep investigation data within the right scope.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Perimeter defense treats network location as a signal. With many workloads, build ecosystems and data stores, identity-based permissions, provenance and data lifecycle governance provide control at each boundary.</p>
+<h2 id="c06.01">C06.01 — Cloud, supply chain and change control</h2>
+<p><strong>Section sources.</strong> <a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SSDF</a> · <a href="https://slsa.dev/spec/">SLSA</a></p>
+<p>Verify the chain of source, build, registry and runtime. Set defensive conditions the system can verify.</p>
+<h3 id="c06.01.01">C06.01.01 — Cloud posture, segmentation, workload identity and mTLS</h3>
+<p>Cloud posture covers the current configuration, permissions and exposure. Segmentation limits flows. Workload identity identifies the calling software based on attestation and scope. mTLS protects the channel and authenticates both ends according to configuration; the application or policy still decides whether reading or writing is allowed. Test the case of a workload with the right identity but without permission on the resource.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST Zero Trust</a> · <a href="https://spiffe.io/docs/latest/spiffe-about/">SPIFFE</a></p>
+<h3 id="c06.01.02">C06.01.02 — SBOM, signing, provenance and admission policy</h3>
+<p>An SBOM lists components according to a schema. Provenance describes how an artifact was created and from which inputs. A signature verifies a claim or content against a trusted key. An admission policy checks the digest, signer and build conditions. Link the SBOM and the attestations to the digest of the actual artifact. Design how to proceed when a key source must be replaced or a release must be revoked.</p>
+<p><a href="https://spdx.github.io/spdx-spec/">SPDX Specification</a> · <a href="https://slsa.dev/spec/">SLSA</a></p>
+<h3 id="c06.01.03">C06.01.03 — Mobile, API and OT from a defensive control perspective</h3>
+<p>Mobile looks at data on the device and its lifecycle, APIs look at identity and per-object permissions, and OT adds physical safety requirements and limited tolerance for disruption. Each environment needs its own control scope and assessment. For OT, prefer monitoring and testing mechanisms in a suitable environment, confirmed together with the operations owner.</p>
+<p><a href="https://mas.owasp.org/MASVS/">OWASP MASVS</a> · <a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">NIST OT Security</a></p>
+<h2 id="c06.02">C06.02 — Investigation, response and privacy engineering</h2>
+<p><strong>Section sources.</strong> <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST Incident Response</a> · <a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a></p>
+<p>Design in advance how to triage, control access to evidence and handle sensitive data across copies.</p>
+<h3 id="c06.02.01">C06.02.01 — SOC, alert triage, forensics and evidence</h3>
+<p>A SOC groups alerts by asset, time and impact. The timeline records the source, clock accuracy, the collector and decisions. When copying evidence under proper authorization, store integrity checks and the chain of custody. Keep observations and interpretations in two separate fields so conclusions can still be revised when new data arrives.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST Incident Response</a> · <a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a></p>
+<h3 id="c06.02.02">C06.02.02 — Minimization, retention, consent and data deletion</h3>
+<p>Minimization reduces the fields collected. Retention sets how long data is kept and why. Consent, where it applies, has a scope, a collection time and withdrawal. Deletion must consider the source, caches, logs, analytics and backups. Each processing cycle records evidence, the status of locations not yet processed, who has authority to read the data and any retention required by regulation.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST Incident Response</a> · <a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a></p>
+<h3 id="c06.02.03">C06.02.03 — Identity separation, differential privacy and trusted computation</h3>
+<p>Pseudonymization reduces direct visibility of identity, but the mapping or combined sources can re-link it. Differential privacy gives a guarantee about the influence of one individual under a neighboring-dataset model and a budget. Trusted computation provides protection within a computation boundary under specific assumptions. Choose based on whether the goal is internal use or published data, the quality that must be preserved and the threat model.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/226/final">NIST Differential Privacy Guidelines</a> · <a href="https://confidentialcomputing.io/">Confidential Computing Consortium</a></p>
+<h2 id="muc-from-an-alert-to-verifiable-evidence">From an alert to verifiable evidence</h2>
+<p>At 09:01, workload W gains an additional read permission. At 09:04, the system logs a query from W. At 09:07, an alert appears. To determine which artifact ran the query, link the permission log with the workload identity, the deployment time and the container digest at 09:04. If you only know the digest running at investigation time, record the evidence gap explicitly. The sequence of three timestamps does not by itself prove the cause.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Build a matrix of workload permissions and policies with digest and provenance. Build a timeline for a permission change. Draw the lifecycle of an email address from the source and caches to the analytics store, and the deletion handling.</p>
+<p><strong>Read with this chapter.</strong> <a href="c02.html">C02</a> · <a href="c03.html">C03</a> · <a href="c05.html">C05</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="c05.html">Previous · C05 — Application security and identity management</a><a href="c07.html">Next · C07 — Data engineering, BI and data governance</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

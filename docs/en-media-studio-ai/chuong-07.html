@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="7. Vietnamese subtitles and the export · A Media Studio with AI Agents and MCP · Self-study library, English edition">
+  <title>7. Vietnamese subtitles and the export · A Media Studio with AI Agents and MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">A Media Studio with AI Agents and MCP</a></nav><a class="lang-switch" href="../xuong-media-ai/chuong-07.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h3"><a href="#muc-three-clocks-to-tell-apart">Three clocks to tell apart</a></li><li class="h3"><a href="#muc-srt-for-exchange-webvtt-for-the-web">SRT for exchange, WebVTT for the web</a></li><li class="h3"><a href="#muc-pre-handover-checklist">Pre-handover checklist</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part III · Editing from recorded footage</p><h1>7. Vietnamese subtitles and the export</h1></header>
+        <h3 id="muc-three-clocks-to-tell-apart">Three clocks to tell apart</h3>
+<p>The source clock runs on the video before cutting. The timeline clock runs on the edit. The subtitle clock must follow exactly what the viewer is watching. Take a sentence at seconds 13–14 in the previous chapter's example. The segment that contains it starts at source second 12.1 and sits at second 4.5 on the timeline. The sentence appears from 5.4 to 6.4 seconds. The formula is the timeline start of the segment plus the difference between the source timestamp and the in point.</p>
+<p>AIVE remaps subtitles to the cut segments. When a cue spans two cut points, check its content after remapping, because a sentence-level cue may still hold the whole sentence even though the audio keeps only part of it. Use <code>draft.srt</code> with the <code>draft.mp4</code> from the same render. Word-by-word subtitles need word-level timestamps or extra alignment. Faster-whisper has a <code>word_timestamps=True</code> option. Its upstream documentation describes its GPU environment, so test that backend separately before you add it to the current ROCm workflow. <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a></p>
+<h3 id="muc-srt-for-exchange-webvtt-for-the-web">SRT for exchange, WebVTT for the web</h3>
+<pre><code class="language-srt">1
+00:00:01,000 --&gt; 00:00:03,200
+Chiều xuống bên ao.
+
+2
+00:00:03,400 --&gt; 00:00:07,200
+Chú mèo đứng yên
+nghe gió qua bờ cỏ.
+</code></pre>
+<p>These are illustrative timestamps for the teaser exercise. The Vietnamese cues are the voice-over line from Chapter 5: &quot;Evening falls by the pond.&quot; and &quot;The cat stands still / listening to the wind across the grassy bank.&quot; Listen to the final take and update the timestamps to match the real speech. The SRT file in the example uses a comma before the milliseconds. WebVTT has a <code>WEBVTT</code> header, and its standard syntax uses a period to separate the milliseconds. A web stream can use WebVTT as a track the viewer can turn on or off. For vertical clips, break lines at meaningful phrases and check on a phone screen, because the platform's interface may cover text near the edges. <a href="https://www.w3.org/TR/webvtt1/">W3C WebVTT</a></p>
+<p>In Kdenlive, import through <strong>Sequence → Subtitles → Import Subtitle File</strong> in the documented version we checked. Choose the right encoding and check the letters ă, ơ, ư, đ and the tone marks. Make a review version with burned-in subtitles if you need to send something quickly. Keep a clean MP4 and a separate SRT for platforms that support subtitle tracks. Check the subtitles at the first sentence, the last sentence and at the cut between two segments. <a href="https://docs.kdenlive.org/en/effects_and_filters/subtitles.html">Kdenlive · Subtitles</a></p>
+<h3 id="muc-pre-handover-checklist">Pre-handover checklist</h3>
+<ul>
+<li>The picture has the right aspect ratio and the subject is not distorted. Transitions do not abruptly change colour or direction of motion.</li>
+<li>The voice track is clear on a phone. The music ends deliberately. The master plays from start to finish.</li>
+<li>Subtitles match the speech, Vietnamese diacritics are correct, timestamps fall within the clip duration and the text does not cover key information.</li>
+<li>The delivery package has the MP4, the cover image and the SRT. Version names make clear which file is the review copy and which is the deliverable.</li>
+<li>The manifest links each asset used to its source, prompt or original take.</li>
+</ul>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="chuong-06.html">Previous · 6. From source video to a reviewable cut</a><a href="chuong-08.html">Next · 8. Designing a stateful agent</a></nav></article></main>
+  </div>
+  <footer class="site-footer">A Media Studio with AI Agents and MCP</footer>
+</body>
+</html>

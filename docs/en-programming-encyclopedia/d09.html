@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D09 — Insurance, securities, and market infrastructure · Programming Encyclopedia · Self-study library, English edition">
+  <title>D09 — Insurance, securities, and market infrastructure · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d09.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d09.01">D09.01 — InsurTech and policy management</a></li><li class="h3"><a href="#d09.01.01">D09.01.01 — Quote, underwriting, policy, renewal, and premium</a></li><li class="h3"><a href="#d09.01.02">D09.01.02 — Claim, evidence, reserve, settlement, and reinsurance</a></li><li class="h2"><a href="#d09.02">D09.02 — Markets, investment, and post-trade</a></li><li class="h3"><a href="#d09.02.01">D09.02.01 — Order book, execution, trade capture, and market data</a></li><li class="h3"><a href="#d09.02.02">D09.02.02 — Clearing, settlement, custody, and corporate actions</a></li><li class="h3"><a href="#d09.02.03">D09.02.03 — Position, valuation, risk, and reconciliation</a></li><li class="h2"><a href="#muc-one-order-filled-twice">One order filled twice</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D09 — Insurance, securities, and market infrastructure</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.acord.org/standards-architecture">ACORD Standards</a> · <a href="https://www.fixtrading.org/standards/">FIX Trading Community</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>An insurance policy changes its coverage mid-term. In another system, a securities order for 100 units is only filled for 40. Both cases need to separate the intent, the effective rights or obligations, the supporting documents, and the cash effect.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Paper and batch files store individual records well but make it hard to track changes and reconcile continuously. Workflows, status ledgers, and message standards help all parties understand the same business operation by code, time, and scope.</p>
+<h2 id="d09.01">D09.01 — InsurTech and policy management</h2>
+<p><strong>Section sources.</strong> <a href="https://www.acord.org/standards-architecture">ACORD Standards</a></p>
+<p>Track policies and claims by version, time, and evidence.</p>
+<h3 id="d09.01.01">D09.01.01 — Quote, underwriting, policy, renewal, and premium</h3>
+<p>A quote is a proposal with assumptions and an expiry. Underwriting decides whether to accept the risk, on what conditions, and at what premium. A policy holds the benefits in force. An endorsement changes rights or terms from a given date, which differs from a renewal for a new term. A premium has a collection schedule and can be adjusted depending on the terms. Create a snapshot of benefits as of the date of the event instead of reading only the current policy type.</p>
+<p><a href="https://www.acord.org/standards-architecture">ACORD Standards</a></p>
+<h3 id="d09.01.02">D09.01.02 — Claim, evidence, reserve, settlement, and reinsurance</h3>
+<p>A claim receives the notice, evidence, and verification according to the policy. A reserve is an estimate of the obligation under the insurer's financial mechanism, with a change history. Settlement pays out according to the decision and documents. Reinsurance cedes part of the risk under a separate contract, with reporting and reconciliation capability. Claim data needs an audit trail, access scope, and reasons for changes.</p>
+<p><a href="https://www.acord.org/standards-architecture">ACORD Standards</a></p>
+<h2 id="d09.02">D09.02 — Markets, investment, and post-trade</h2>
+<p><strong>Section sources.</strong> <a href="https://www.fixtrading.org/standards/">FIX Standards</a> · <a href="https://www.iso20022.org/iso-20022-message-definitions">ISO 20022 Catalogue</a></p>
+<p>Track an order down to each fill, the post-trade obligations, and valuation.</p>
+<h3 id="d09.02.01">D09.02.01 — Order book, execution, trade capture, and market data</h3>
+<p>An order book holds orders according to market rules. An order for 100 can have a fill of 40 and then 35, with 25 remaining open or cancelled. An execution carries the ID and price of the fill. Trade capture holds confirmed trade data. Market data observes prices, orders, or levels by product. When reprocessing messages, prove that each execution affects the position only once, by the correct ID.</p>
+<p><a href="https://www.fixtrading.org/standards/">FIX Standards</a> · <a href="https://www.iso20022.org/iso-20022-message-definitions">ISO 20022 Catalogue</a></p>
+<h3 id="d09.02.02">D09.02.02 — Clearing, settlement, custody, and corporate actions</h3>
+<p>Clearing determines obligations or confirmations according to the market mechanism. Settlement exchanges cash and securities, and custody manages holdings and rights. Corporate actions such as dividends use their own dates and entitlement conditions. Reconcile results by trade ID, instrument ID, quantity, currency, and effective date, and record cases where settlement is not yet complete.</p>
+<p><a href="https://www.fixtrading.org/standards/">FIX Standards</a> · <a href="https://www.iso20022.org/iso-20022-message-definitions">ISO 20022 Catalogue</a></p>
+<h3 id="d09.02.03">D09.02.03 — Position, valuation, risk, and reconciliation</h3>
+<p>A position is the holding within a scope at a point in time. Valuation applies prices and exchange rates from chosen sources. Risk examines volatility, concentration, and assumptions. Two systems can report different figures because one uses the closing price and the other uses the last price before cutoff. Reconcile before adjusting figures: confirm the price version, trade date, settlement date, and currency.</p>
+<p><a href="https://www.bis.org/publications/principles-financial-market-infrastructures">CPMI-IOSCO PFMI</a></p>
+<h2 id="muc-one-order-filled-twice">One order filled twice</h2>
+<p>A buy order for 100 units has two independent executions: X1 buys 40 at 10, and X2 buys 35 at 12. Before fees, the filled quantity is 75 and the value is 820, with 25 still open. When X1 is resent, the operations team still sees two execution IDs and the same value of 820. On the settlement date, reconcile obligations on the 75 filled units. The 25 still open can be cancelled according to the market's process.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Draw quote–policy–claim–payment, and then order–execution–settlement for the 40/100 case. List the invariants for benefits in force, open orders, and settlement not yet due.</p>
+<p><strong>Read with this chapter.</strong> <a href="d02.html">D02</a> · <a href="d07.html">D07</a> · <a href="d08.html">D08</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d08.html">Previous · D08 — Core banking, lending, and open banking</a><a href="d10.html">Next · D10 — HealthTech, medical records, and interoperability</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

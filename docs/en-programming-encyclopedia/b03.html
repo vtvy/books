@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="B03 — Testing, Analysis, and Verification · Programming Encyclopedia · Self-study library, English edition">
+  <title>B03 — Testing, Analysis, and Verification · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/b03.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#b03.01">B03.01 — Testing by level and by risk</a></li><li class="h3"><a href="#b03.01.01">B03.01.01 — Unit, integration, E2E, and acceptance</a></li><li class="h3"><a href="#b03.01.02">B03.01.02 — Fixtures, mocks, fakes, stubs, and test data</a></li><li class="h3"><a href="#b03.01.03">B03.01.03 — Contract, load, stress, soak, and controlled chaos</a></li><li class="h2"><a href="#b03.02">B03.02 — Finding bugs that are hard to expose</a></li><li class="h3"><a href="#b03.02.01">B03.02.01 — Property-based testing, generators, and shrinking</a></li><li class="h3"><a href="#b03.02.02">B03.02.02 — Static analysis, sanitizers, coverage, and mutation testing</a></li><li class="h3"><a href="#b03.02.03">B03.02.03 — Specs, invariants, and model checking</a></li><li class="h2"><a href="#muc-six-execution-schedules-for-two-people-booking">Six execution schedules for two people booking</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part B — Building Application Software</p><h1>B03 — Testing, Analysis, and Verification</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>Two people confirming the same seat at the same time can make the system overbook. All unit tests pass, but the end-to-end test passes sometimes and fails sometimes even though the source code does not change. This chapter places each check at the right layer and turns a stateful bug into a model that can be reproduced.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Manual testing from a checklist suits exploration and observation. Automation checks repeated behavior. As state grows, property tests, contract tests, and model checking make clear the coverage that single examples cannot reach.</p>
+<h2 id="b03.01">B03.01 — Testing by level and by risk</h2>
+<p><strong>Section sources.</strong> <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<p>Choose the test layer that can catch the defect at a suitable cost and with a useful signal.</p>
+<h3 id="b03.01.01">B03.01.01 — Unit, integration, E2E, and acceptance</h3>
+<p>A unit test checks permission rules and small state transitions. An integration test uses a real DB, or a suitable equivalent, to check a transaction that wraps several operations. E2E describes user behavior across many layers and is easily affected by the environment. Acceptance confirms business expectations against criteria. Put the race case in integration tests to see isolation, and keep few E2E tests, for onboarding or critical scenarios.</p>
+<p><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="b03.01.02">B03.01.02 — Fixtures, mocks, fakes, stubs, and test data</h3>
+<p>A fixture creates the data that is truly needed. A stub returns a predefined response. A fake implements simplified behavior. A mock verifies interactions, as defined by the library. Pass the clock and randomness through ports so that tests do not wait in real time; reset state independently and avoid depending on test order. If a mock ignores a DB constraint, you need an integration test to check the real constraint.</p>
+<p><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering">IEEE SWEBOK</a></p>
+<h3 id="b03.01.03">B03.01.03 — Contract, load, stress, soak, and controlled chaos</h3>
+<p>A contract test confirms that the parties understand the schema and behavior in the same way. A load test examines the expected load, a stress test pushes past the limits, and a soak test runs for a long time to detect leaks. Chaos testing checks a fault-tolerance hypothesis in a controlled environment and scope. Each experiment needs thresholds, traffic, data, stop conditions, and recovery criteria. Keep the baseline close enough to the environment you compare against.</p>
+<p><a href="https://docs.pact.io/">Pact</a> · <a href="https://sre.google/workbook/table-of-contents/">Google SRE Workbook</a></p>
+<h2 id="b03.02">B03.02 — Finding bugs that are hard to expose</h2>
+<p><strong>Section sources.</strong> <a href="https://hypothesis.readthedocs.io/en/latest/">Hypothesis</a> · <a href="https://lamport.azurewebsites.net/tla/tla.html">TLA+ — Leslie Lamport</a></p>
+<p>Generate data and explore states to find real bugs, instead of treating test metrics as a guarantee.</p>
+<h3 id="b03.02.01">B03.02.01 — Property-based testing, generators, and shrinking</h3>
+<p>Property-based testing generates many inputs to try to refute a property. For encode/decode, choose values from the supported domain and state the canonicalization conditions. When a test fails, shrinking reduces the example to help find the cause. A generator must cover empty, boundary, nested, and long data, not only normal values. A correct property has to be stated first.</p>
+<p><a href="https://hypothesis.readthedocs.io/en/latest/">Hypothesis</a></p>
+<h3 id="b03.02.02">B03.02.02 — Static analysis, sanitizers, coverage, and mutation testing</h3>
+<p>Static analysis examines code without running it. A sanitizer tracks errors during execution, depending on its mechanism. Coverage tells you which parts ran, not whether the assertions detect wrong behavior. Mutation testing makes small changes to behavior and checks whether the tests fail. If you remove a <code>&lt;=</code> condition and the suite still passes, add a boundary case with an expected result instead of running more meaningless tests.</p>
+<p><a href="https://clang.llvm.org/docs/SanitizerCoverage.html">LLVM Sanitizer Coverage</a> · <a href="https://pitest.org/">PIT</a></p>
+<h3 id="b03.02.03">B03.02.03 — Specs, invariants, and model checking</h3>
+<p>A specification describes states, transitions, and invariants. A model checker explores the states of a model within its scope. For two people booking one seat, add separate check and write steps to expose the interleavings. A counterexample gives the order that causes the failure. A model that does not include latency or extra retries does not cover those problems by itself. Separate the safety property of no overbooking from the liveness property that processing eventually completes.</p>
+<p><a href="https://lamport.azurewebsites.net/tla/tla.html">TLA+ — Leslie Lamport</a></p>
+<h2 id="muc-six-execution-schedules-for-two-people-booking">Six execution schedules for two people booking</h2>
+<p>Call each person's two operations Read and Write. If we keep only each person's Read-before-Write order, there are six ways to interleave the two pairs. In the two schedules where one person finishes the whole pair first, the second person sees that the room is full. In the other four, both people read while the room is empty. If the write depends only on the value read and the system stores the two bookings independently, both bookings are accepted. Writing a test for a specific interleaving reproduces the bug without waiting for chance.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Write one case for each layer, use two DB sessions for the race, write a round-trip property, and find a counterexample for the booking model.</p>
+<p><strong>Read with this chapter.</strong> <a href="a06.html">A06</a> · <a href="a08.html">A08</a> · <a href="b01.html">B01</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="b02.html">Previous · B02 — Code Design, Domain Models, and Maintenance</a><a href="b04.html">Next · B04 — Backend, APIs, and Integration</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

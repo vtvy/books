@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="9. MCP in the media studio · A Media Studio with AI Agents and MCP · Self-study library, English edition">
+  <title>9. MCP in the media studio · A Media Studio with AI Agents and MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">A Media Studio with AI Agents and MCP</a></nav><a class="lang-switch" href="../xuong-media-ai/chuong-09.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h3"><a href="#muc-choose-the-transport-for-the-environment">Choose the transport for the environment</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · Agents and MCP</p><h1>9. MCP in the media studio</h1></header>
+        <p>MCP standardizes how a host connects to data sources and tools. The host is the application that manages the session and decides which data goes into the model's context. A client inside the host talks to a server. The server advertises its capabilities through the protocol. In this lab, the server reads metadata and transcripts from disk. AIVE and ComfyUI still do the rendering and generation. <a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP specification 2026-07-28</a></p>
+<pre><code class="language-text">Agent host / client thử nghiệm
+        │  MCP qua stdio
+        ▼
+Server aive-book ── đọc metadata, scenes, transcript, plan
+                              ▲
+                        Run.cmd tạo job
+                              │
+                      AIVE / FFmpeg / AI local
+</code></pre>
+<p>(The diagram reads: agent host / test client, connected over MCP via stdio to the aive-book server, which reads metadata, scenes, transcript and plan; <code>Run.cmd</code> creates the jobs using AIVE, FFmpeg and local AI.)</p>
+<ul>
+<li><strong>Tools</strong> suit operations with parameters, such as fetching eight transcript lines for a job. The host can call a tool within the conversation context. The schema helps check parameter names, types and ranges.</li>
+<li><strong>Resources</strong> provide context by URI. The lab has <code>aive://book/guide</code> to describe timestamp units and formats.</li>
+<li><strong>Prompts</strong> package reusable interaction templates. The lab publishes <code>review_opening</code>, which takes a job ID and suggests a procedure for checking the opening. A host that supports prompts can let the user choose this template explicitly. <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/prompts">MCP Prompts</a></li>
+</ul>
+<p>Support for each capability depends on the client. The lab uses a compatible path that has run with Python SDK 1.30.0 and protocol version 2025-11-25. The upstream documentation also describes the SDK 2.x branch and protocol 2026-07-28. When you switch versions, follow the matching guide and rerun the connection test, the tool list and the schema checks. <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools">MCP Tools</a> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/resources">MCP Resources</a> · <a href="https://py.sdk.modelcontextprotocol.io/v1/">Python SDK v1</a> · <a href="https://github.com/modelcontextprotocol/python-sdk/releases">SDK releases</a></p>
+<h3 id="muc-choose-the-transport-for-the-environment">Choose the transport for the environment</h3>
+<p>Use <code>stdio</code> when the host and the server are on the same machine. The client launches the process and exchanges messages over stdin/stdout. Write logs to stderr so that stdout carries only the protocol stream. When one server serves several clients over the network, Streamable HTTP is a different route that needs its own authentication, access control and session recovery setup. This exercise keeps every job on the local disk. <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">MCP Transports</a></p>
+<p>Check where the model runs. A local MCP server can still feed a transcript into a host that sends context to a remote service. The workspace procedure requires a local test client, or a host with a local model and local data processing. Keep returned text short, serve it in pages and return only the job ID when that is enough. Frames and large audio files go through internal paths or are viewed directly in a file browser, depending on the integration.</p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="chuong-08.html">Previous · 8. Designing a stateful agent</a><a href="chuong-10.html">Next · 10. A runnable local MCP lab</a></nav></article></main>
+  </div>
+  <footer class="site-footer">A Media Studio with AI Agents and MCP</footer>
+</body>
+</html>

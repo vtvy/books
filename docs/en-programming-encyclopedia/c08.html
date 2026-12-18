@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="C08 — AI, data science and machine learning engineering · Programming Encyclopedia · Self-study library, English edition">
+  <title>C08 — AI, data science and machine learning engineering · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/c08.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#c08.01">C08.01 — Classical models and experiment design</a></li><li class="h3"><a href="#c08.01.01">C08.01.01 — Heuristic, regression, classification, clustering and ranking</a></li><li class="h3"><a href="#c08.01.02">C08.01.02 — Feature, split, leakage, imbalance and calibration</a></li><li class="h3"><a href="#c08.01.03">C08.01.03 — A/B testing, causal inference and experiment design</a></li><li class="h2"><a href="#c08.02">C08.02 — Deep learning and model operations</a></li><li class="h3"><a href="#c08.02.01">C08.02.01 — Tensor, backprop, optimizer, CNN and sequence model</a></li><li class="h3"><a href="#c08.02.02">C08.02.02 — Computer vision, NLP, speech and recommender</a></li><li class="h3"><a href="#c08.02.03">C08.02.03 — Feature store, registry, serving, drift and rollback</a></li><li class="h2"><a href="#muc-choose-the-threshold-by-intervention-capacity">Choose the threshold by intervention capacity</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part C — Infrastructure, distributed systems, security and data</p><h1>C08 — AI, data science and machine learning engineering</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn User Guide</a> · <a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google Rules of ML</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A delivery board must flag 20 orders at risk of delay so staff can intervene. False flags waste time; misses leave customers waiting. Choose the objective, the data and the rollback mechanism before deployment.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Hand-written rules are easy to explain and serve as a baseline. Learned models can exploit more data but bring the risk of leakage and distribution shift. Moving from experiment to operation needs snapshots, evaluation and monitoring.</p>
+<h2 id="c08.01">C08.01 — Classical models and experiment design</h2>
+<p><strong>Section sources.</strong> <a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn User Guide</a></p>
+<p>Design the measurement to answer the decision problem. Before comparing models, check the data and how labels are obtained.</p>
+<h3 id="c08.01.01">C08.01.01 — Heuristic, regression, classification, clustering and ranking</h3>
+<p>A heuristic selects by a rule, such as orders without stock after a cutoff time. Regression predicts a quantity, classification predicts a label, clustering finds groups and ranking orders by relevance. With capacity to handle 20 cases, Precision@20 and the recall of late cases can be more useful than accuracy over the whole set. Compare the model and the baseline on the same test dataset.</p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn User Guide</a></p>
+<h3 id="c08.01.02">C08.01.02 — Feature, split, leakage, imbalance and calibration</h3>
+<p>Leakage occurs when a feature or a split reveals information that is not available at prediction time. Do not use the actual delivery time to predict before delivery. Split by time, or by group if there are repeated observations. Imbalance makes average metrics misleading. Calibration checks whether predicted probabilities match frequencies within appropriate groups, while the threshold depends on the cost of errors.</p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn User Guide</a></p>
+<h3 id="c08.01.03">C08.01.03 — A/B testing, causal inference and experiment design</h3>
+<p>An A/B test uses controlled assignment and defines the unit, metrics, window and guardrails. If the same warehouse serves both groups, effects can spill over between groups through shared resources. Consider cluster randomization. Observational correlation is still subject to confounding. State the identification assumptions, exclusion conditions and how you handle sample ratio mismatch before drawing conclusions.</p>
+<p><a href="https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/">Microsoft Experimentation Platform</a> · <a href="https://miguelhernan.org/whatifbook">Hernán–Robins Causal Inference</a></p>
+<h2 id="c08.02">C08.02 — Deep learning and model operations</h2>
+<p><strong>Section sources.</strong> <a href="https://docs.pytorch.org/tutorials/">PyTorch Tutorials</a> · <a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google Rules of ML</a></p>
+<p>Models must be reproducible, deployed under control and measured again when conditions change.</p>
+<h3 id="c08.02.01">C08.02.01 — Tensor, backprop, optimizer, CNN and sequence model</h3>
+<p>A tensor represents a multidimensional array. The forward pass computes predictions and loss. Backprop computes gradients with the chain rule. An optimizer uses gradients to update parameters. A CNN exploits local structure; sequence models have ways to capture order-dependent relationships. When training loss falls but validation gets worse, check for overfitting, the data split and regularization. Report shapes, seeds and normalization rules.</p>
+<p><a href="https://docs.pytorch.org/tutorials/">PyTorch Tutorials</a></p>
+<h3 id="c08.02.02">C08.02.02 — Computer vision, NLP, speech and recommender</h3>
+<p>Vision can work with image regions; speech uses audio and transcripts; NLP works with text in units of tokens or passages. A recommender must account for feedback that changes because of its own recommendations. Cold start can use metadata or popular items. Measure per group, and redefine an offline metric if it does not reflect what users need.</p>
+<p><a href="https://docs.pytorch.org/tutorials/">PyTorch Tutorials</a> · <a href="https://developers.google.com/machine-learning/recommendation">Google Recommendation Systems</a></p>
+<h3 id="c08.02.03">C08.02.03 — Feature store, registry, serving, drift and rollback</h3>
+<p>A feature store manages online and offline features over time. A registry keeps versions, data, parameters and results. Serving measures latency and behavior. Drift must be quantified, taking delayed labels into account. A new model can run in shadow or canary mode. Define the conditions for reverting to the baseline, and ensure features and schemas stay compatible.</p>
+<p><a href="https://docs.feast.dev/">Feast</a> · <a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google Rules of ML</a></p>
+<h2 id="muc-choose-the-threshold-by-intervention-capacity">Choose the threshold by intervention capacity</h2>
+<p>One shift can handle 20 orders. Among the 20 orders the model ranks highest, 8 are actually delivered late. The total number of late orders in the evaluation set is 10. Precision@20 is 8/20 = 40%, and recall@20 is 8/10 = 80%. If you change the model, keep the same feature cutoff time and label list. Otherwise, the change may reflect future information leaking into the data.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Predict late delivery with a time split, a rule baseline and a top 20. In the lab, deliberately try a column known only after delivery to see the leakage, then remove it and report the results again for two data groups.</p>
+<p><strong>Read with this chapter.</strong> <a href="a02.html">A02</a> · <a href="b03.html">B03</a> · <a href="c07.html">C07</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="c07.html">Previous · C07 — Data engineering, BI and data governance</a><a href="c09.html">Next · C09 — LLMs, text generation systems and tool-using AI applications</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

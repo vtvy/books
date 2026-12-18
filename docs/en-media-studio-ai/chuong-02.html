@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2. Setting up the local studio · A Media Studio with AI Agents and MCP · Self-study library, English edition">
+  <title>2. Setting up the local studio · A Media Studio with AI Agents and MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">A Media Studio with AI Agents and MCP</a></nav><a class="lang-switch" href="../xuong-media-ai/chuong-02.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h3"><a href="#muc-the-built-in-cpu-smoke-test">The built-in CPU smoke test</a></li><li class="h3"><a href="#muc-file-layout-for-the-running-project">File layout for the running project</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part I · Designing the workflow</p><h1>2. Setting up the local studio</h1></header>
+        <p>Open PowerShell in <code>P:\videos</code>. Every AIVE command in this book runs through <code>Run.cmd</code>. The launcher switches the internal working directory to <code>ai-video-editor</code>, so pass absolute paths for files and jobs. <code>Join-Path $PWD ...</code> builds a path from the root when you are in the right folder. Put each experiment in its own folder to keep the sources and make it easy to go back.</p>
+<pre><code class="language-powershell">Set-Location P:\videos
+.\Run.cmd --help
+.\Run.cmd doctor
+.\Run.cmd projects
+</code></pre>
+<p>On 2 December 2026, <code>doctor</code> found FFmpeg, FFprobe, Kdenlive 26.08.3 and an AMD RX 9060 XT device with about 16 GB of VRAM. The probe found files for <code>9b</code>, <code>27b</code>, <code>moe</code>, Whisper ROCm, FLUX Klein, Wan, ACE-Step and other image models. At the time of the check, ComfyUI on 8189 was off. For a newly downloaded model, compare its size and SHA-256 with a trusted release before you try to load it. <code>doctor</code> checks that the files are present.</p>
+<p>The root configuration is <code>workspace.toml</code>. The local ComfyUI port is 8189 and the LLM port is 8766. The stories workspace uses 8188 and 8765. To find out whether ComfyUI is ready to take jobs, check <code>.\Run.cmd comfy status</code>. If the service is running, open <code>http://127.0.0.1:8189/queue</code> to see the jobs before you use a command that may switch services. Keep stories in the GPU usage schedule as well. ComfyUI custom nodes are disabled in this workspace, so check the nodes and models of any workflow downloaded from the web before you use it.</p>
+<p><code>9b</code> is the starting point for trials. <code>moe</code> has a projector for image input and has its own measurements in the workspace notes. <code>27b</code> also has a projector file, but older measurements show that it loads and generates more slowly on this machine. Measure again for the specific task. For transcripts, the criterion can be keeping timestamps and the number of complete sentences. For vision, use three frames with details you already know. Quantization, context, VRAM and load time all affect the result. On a different machine, start with a small sample. <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></p>
+<h3 id="muc-the-built-in-cpu-smoke-test">The built-in CPU smoke test</h3>
+<p>The smoke test generates a 640×360, 24 FPS, 6-second clip with a test tone. Two segments, <code>0.5–2.0</code> and <code>3.0–4.5</code>, make a 3-second edit. The script runs analyze, writes a manual plan, renders, exports and checks the two streams and the two timeline files. Use a new ID when you run it again.</p>
+<pre><code class="language-powershell">.\ai-media-agents-book\lab\smoke.ps1 -JobId smoke-cua-minh
+</code></pre>
+<p>Open <code>ai-media-agents-book\lab\jobs\smoke-cua-minh\draft.mp4</code> and look at the two cut points. This test isolates path, FFmpeg and schema errors before you bring in ASR, an LLM or an image generation model. In PowerShell 7, <code>Set-Content -Encoding utf8</code> writes UTF-8 that suits the AIVE loader. In Windows PowerShell 5.1, when you create JSON by hand, save it as UTF-8 without BOM in a text editor. The lab script uses a UTF-8 writer without BOM on its own.</p>
+<h3 id="muc-file-layout-for-the-running-project">File layout for the running project</h3>
+<pre><code class="language-powershell">.\Run.cmd projects
+# Run the line below when the ID is not in the list yet.
+.\Run.cmd project-new buoi-chieu-ben-ao --name 'Một buổi chiều bên ao'
+</code></pre>
+<p>A project has <code>source</code>, <code>assets</code>, <code>cache</code> and <code>output</code>. Keep the original videos, reference images and usage-rights notes in <code>source</code>. AIVE stores variants and per-job generation details in <code>assets</code>. Copy approved assets under easy-to-recognize names into a separate working folder. Put versioned deliverables in <code>output</code>. If you change the input/output overrides in <code>workspace.toml</code>, reread the manifest and logs before you apply the sample paths.</p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="chuong-01.html">Previous · 1. From idea to handover criteria</a><a href="chuong-03.html">Next · 3. Key image, variants and thumbnails</a></nav></article></main>
+  </div>
+  <footer class="site-footer">A Media Studio with AI Agents and MCP</footer>
+</body>
+</html>

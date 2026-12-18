@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D05 — Warehouse, inventory, and logistics · Programming Encyclopedia · Self-study library, English edition">
+  <title>D05 — Warehouse, inventory, and logistics · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d05.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d05.01">D05.01 — WMS, inventory ledger, and traceability</a></li><li class="h3"><a href="#d05.01.01">D05.01.01 — Warehouse, zone, bin, barcode, lot, and serial</a></li><li class="h3"><a href="#d05.01.02">D05.01.02 — Receiving, QC, putaway, pick/pack/ship, and FEFO</a></li><li class="h3"><a href="#d05.01.03">D05.01.03 — Cycle count, transfer, adjustment, returns, and recall</a></li><li class="h2"><a href="#d05.02">D05.02 — Supply chain, carriers, and delivery</a></li><li class="h3"><a href="#d05.02.01">D05.02.01 — Demand/supply planning, lead time, and safety stock</a></li><li class="h3"><a href="#d05.02.02">D05.02.02 — ASN, carrier routing, cross-dock, and proof of delivery</a></li><li class="h3"><a href="#d05.02.03">D05.02.03 — Last-mile, reverse logistics, and exception management</a></li><li class="h2"><a href="#muc-reconciling-three-numbers-on-the-same-shelf">Reconciling three numbers on the same shelf</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D05 — Warehouse, inventory, and logistics</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS Standard</a> · <a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/warehouse-management-overview">Microsoft Warehouse Management</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A warehouse receives a lot of 100 boxes: 20 are awaiting inspection, 15 are reserved for an order, and some are being prepared for transfer. The manager asks how much is physically in the warehouse, how much can be sold, and which customer received a box from a lot under recall. Each question uses different statuses and facts.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>An end-of-shift count can be enough when one person changes stock. When many orders draw on the same quantity, updating a single total column loses information about location, time, and source. A WMS records movements and statuses that can be reconciled. When tracing across partners is needed, an event-sharing standard helps everyone understand the same movement across many systems.</p>
+<h2 id="d05.01">D05.01 — WMS, inventory ledger, and traceability</h2>
+<p><strong>Section sources.</strong> <a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/warehouse-management-overview">Microsoft Warehouse Management</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS Standard</a></p>
+<p>A WMS tracks the physical location and usage conditions of materials. The inventory ledger describes changes and keeps a trail of adjustments.</p>
+<h3 id="d05.01.01">D05.01.01 — Warehouse, zone, bin, barcode, lot, and serial</h3>
+<p>A warehouse consists of areas, zones, and bins. A SKU tells you the item type. A lot identifies a group with a shared history, and a serial identifies a single unit. A barcode is a way of encoding information, so be clear whether the code carries a product ID, lot, serial, or location. Physical stock is what is actually present within the scope under consideration. With a fixture of 100 boxes, 20 quarantined and 15 reserved for an order from the eligible group, 65 remain available for new allocation if there are no other constraints. Goods in transit can sit in a separate logical location. A report always needs a scope, a point in time, and a formula.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/warehouse-management-overview">Microsoft Warehouse Management</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS Standard</a></p>
+<h3 id="d05.01.02">D05.01.02 — Receiving, QC, putaway, pick/pack/ship, and FEFO</h3>
+<p>On receipt, check the PO or ASN, quantity, lot, expiry date, and condition. QC can place a lot in quarantine until a decision is made. Putaway moves goods to a bin with suitable conditions. When issuing, FEFO chooses the earliest expiry among goods that are eligible under policy. Quarantined goods, or goods that do not meet the required remaining shelf life, are not allocated even if they expire earlier. Pick is separate from pack and ship, so you can explain a carton that is in the packing area but not yet handed over. Record the person or task identifier and device markers at the points where they are needed.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/warehouse-management-overview">Microsoft Warehouse Management</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS Standard</a></p>
+<h3 id="d05.01.03">D05.01.03 — Cycle count, transfer, adjustment, returns, and recall</h3>
+<p>A cycle count captures the state at a point in time or sets rules for handling concurrent movements. If the ledger shows 12 but the count finds 11, the adjustment needs a reason, an approver, and evidence, and the old figure must be kept. A transfer has a dispatch, an in-transit stage, and a receipt, and differences can arise. A return needs a lot and quality check before the goods go back into sellable stock. For a recall, trace backward to the receiving source and forward to where goods were shipped, and record the scope where data is missing. An adjustment event can change quantities but must still preserve the traceability history.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/warehouse-management-overview">Microsoft Warehouse Management</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS Standard</a></p>
+<h2 id="d05.02">D05.02 — Supply chain, carriers, and delivery</h2>
+<p><strong>Section sources.</strong> <a href="https://www.ascm.org/corporate-transformation/standards-tools/scor-ds/">ASCM SCOR Digital Standard</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS Standard</a></p>
+<p>Logistics connects the warehouse with transport, customers, and partners. A handoff needs enough data to confirm the handover and handle exceptions.</p>
+<h3 id="d05.02.01">D05.02.01 — Demand/supply planning, lead time, and safety stock</h3>
+<p>A forecast estimates demand from the past and from future conditions. Orders are a different signal from forecasts. Lead time measures how long supply takes to arrive and become ready. Safety stock absorbs variability according to service level and holding cost. If average demand is 10 per day, lead time is 5 days, and the exercise uses a fixed buffer of 20, the simulated reorder point is 70. Real data must be checked for stockouts that hide demand signals, forecast bias, seasonality, and receiving time after inspection.</p>
+<p><a href="https://www.ascm.org/corporate-transformation/standards-tools/scor-ds/">ASCM SCOR Digital Standard</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS Standard</a></p>
+<h3 id="d05.02.02">D05.02.02 — ASN, carrier routing, cross-dock, and proof of delivery</h3>
+<p>An ASN states what is expected and when it will arrive, so the warehouse can prepare receiving docks and inspection. Carrier routing is based on load, location, committed time, and vehicle constraints. Cross-dock moves goods from receiving to another handover with little or no bin storage, but it still needs confirmation of source and destination. Proof of delivery is evidence of delivery within the scope of the contract, and it can be missing or disputed. When scan data and the carrier report differ, keep observations by source and use a handling process instead of overwriting directly.</p>
+<p><a href="https://www.ascm.org/corporate-transformation/standards-tools/scor-ds/">ASCM SCOR Digital Standard</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS Standard</a></p>
+<h3 id="d05.02.03">D05.02.03 — Last-mile, reverse logistics, and exception management</h3>
+<p>Last-mile connects transport with the final recipient, where many real-world statuses occur, such as a wrong address, an absent customer, or a damaged parcel. Create failure events with a timestamp, a cause, and a next action. Reverse logistics tracks goods moving backward, the responsible party, inspection, and stock after inspection. If a carrier sends a delivery status twice, the inventory movement or the return order must guard against a repeated effect. Separate customer notifications from internal events, with sync rules for statuses that arrive late.</p>
+<p><a href="https://www.ascm.org/corporate-transformation/standards-tools/scor-ds/">ASCM SCOR Digital Standard</a> · <a href="https://ref.gs1.org/standards/epcis/">GS1 EPCIS Standard</a></p>
+<h2 id="muc-reconciling-three-numbers-on-the-same-shelf">Reconciling three numbers on the same shelf</h2>
+<p>Receive 100 boxes, hold 20 boxes for inspection, and reserve 15 passed boxes for order A. Available stock is 65. When 10 boxes ship to A, physical stock is 90, the amount reserved for A is 5, and available stock is still 65. The customer returns 2 boxes that need inspection. Physical stock rises to 92, the awaiting-inspection group rises to 22, and available stays at 65. The return trail explains why the shelf count rose while the sales screen did not.</p>
+<p><strong>Table D05-1. Box counts after each transaction.</strong> Each box belongs to exactly one of three groups: available, reserved for an order, or awaiting inspection.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>After transaction</th>
+<th style="text-align:right">Physical</th>
+<th style="text-align:right">Awaiting inspection</th>
+<th style="text-align:right">Reserved for A</th>
+<th style="text-align:right">Available</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Receive lot and quarantine 20</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">80</td>
+</tr>
+<tr>
+<td>Reserve 15 for A</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">65</td>
+</tr>
+<tr>
+<td>Ship 10 from the reserved part</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">65</td>
+</tr>
+<tr>
+<td>Receive 2 back into the inspection group</td>
+<td style="text-align:right">92</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">65</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Draw the ledger for receiving 100, quarantining 20, reserving 15, shipping 10, and the return of 2 from the shipped group. Present the physical and available quantities and the statuses at each point. Build a transfer case with missing goods and a recall case that can trace the customer, the warehouse, and the source document.</p>
+<p><strong>Read with this chapter.</strong> <a href="b08.html">B08</a> · <a href="d01.html">D01</a> · <a href="d04.html">D04</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d04.html">Previous · D04 — E-commerce, marketplace, POS, and subscription</a><a href="d06.html">Next · D06 — Manufacturing, MES, quality, and asset management</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

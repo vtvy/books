@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D04 — E-commerce, marketplace, POS, and subscription · Programming Encyclopedia · Self-study library, English edition">
+  <title>D04 — E-commerce, marketplace, POS, and subscription · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d04.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d04.01">D04.01 — Catalog, pricing, and the buying experience</a></li><li class="h3"><a href="#d04.01.01">D04.01.01 — Product, variant, taxonomy, PIM, and search</a></li><li class="h3"><a href="#d04.01.02">D04.01.02 — Pricing, promotion, cart, and tax quote</a></li><li class="h3"><a href="#d04.01.03">D04.01.03 — Checkout, reservation, order, and fulfillment</a></li><li class="h2"><a href="#d04.02">D04.02 — Retail operations and commerce models</a></li><li class="h3"><a href="#d04.02.01">D04.02.01 — POS, omnichannel, return, and exchange</a></li><li class="h3"><a href="#d04.02.02">D04.02.02 — Marketplace, supplier payout, fee, and dispute</a></li><li class="h3"><a href="#d04.02.03">D04.02.03 — Subscription, proration, usage, and dunning</a></li><li class="h2"><a href="#muc-splitting-a-discount-when-the-customer-returns-one-item">Splitting a discount when the customer returns one item</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D04 — E-commerce, marketplace, POS, and subscription</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a> · <a href="https://ref.gs1.org/standards/">GS1 Standards</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A customer sees a shirt in two sizes and buys size M on the web. The goods are promised from two locations. After the first part is delivered, the customer wants to exchange at the counter. The shop must keep the price at purchase time, know which order is being served, and refund exactly what was collected. This chapter connects catalog, inventory, payment, and sales channels through one order.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>A local POS serves a counter and one warehouse. An online store also needs search, quoting, and checkout. With many channels, the order management system must allocate delivery promises and reconcile inventory. Marketplaces and subscriptions add their own financial relationships, with many parties or many periods.</p>
+<h2 id="d04.01">D04.01 — Catalog, pricing, and the buying experience</h2>
+<p><strong>Section sources.</strong> <a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a></p>
+<p>The catalog organizes what can be searched, displayed, or sold. Checkout establishes a commitment based on the price version, the stock allowance, and the payment result.</p>
+<h3 id="d04.01.01">D04.01.01 — Product, variant, taxonomy, PIM, and search</h3>
+<p>A product represents an item the way customers search for it. A variant represents a configuration such as size and color. A SKU identifies a unit whose inventory can be managed in the business model. A channel listing can have a different title, images, selling country, or language even for the same SKU. PIM holds descriptions and master data useful to channels. The search index can be built from PIM and selling prices and updated with a delay. Before checkout, confirm stock and price at the authoritative source instead of relying entirely on search results.</p>
+<p><a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a></p>
+<h3 id="d04.01.02">D04.01.02 — Pricing, promotion, cart, and tax quote</h3>
+<p>A cart is an intent that can still change, while a quote has assumptions and an expiry. A promotion has an application order, conditions, and a way to split the discount across lines. Tax can depend on address, product group, and regulations, so the quote result must state its source facts. When the order is confirmed, store a snapshot of quantity, unit price, discount, tax, and currency unit. When the customer changes the address or the quote expires, show the price change before committing. If a product covered by a shared discount is returned, calculate according to the recorded allocation for reconciliation.</p>
+<p><a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a></p>
+<h3 id="d04.01.03">D04.01.03 — Checkout, reservation, order, and fulfillment</h3>
+<p>Checkout checks delivery details, creates a reservation with a TTL, confirms the payment intent, and creates the appropriate order status. Work that spans several systems can complete separately. If the PSP has confirmed but the reservation has expired, the system should enter an operational branch with a clear owner, recheck stock, or refund according to policy. The OMS assigns fulfillment work by warehouse, availability, cost, and deadline. Use different identifiers for the order, the payment acceptance, and the shipment so that partial completion can still be explained.</p>
+<p><a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a></p>
+<h2 id="d04.02">D04.02 — Retail operations and commerce models</h2>
+<p><strong>Section sources.</strong> <a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a> · <a href="https://docs.stripe.com/billing">Stripe Billing</a></p>
+<p>Sales channels create different experiences. Keep a common data standard for orders, returns, and obligations so that outcomes can be traced across all channels.</p>
+<h3 id="d04.02.01">D04.02.01 — POS, omnichannel, return, and exchange</h3>
+<p>POS handles the counter, cash, devices, and the possibility of interrupted transactions. Omnichannel allows buying and returning through several channels if policy allows. It also makes clear which system receives returned goods and which system issues the refund. For an in-store return of an online order, link the original line, the return location, the inspection status, and the decision whether to put the item back into sellable stock. An exchange can be modeled as a return plus a new order, or as a dedicated process, but both the price difference and the stock movement need a record.</p>
+<p><a href="https://shopify.dev/docs/api/admin-graphql">Shopify Admin GraphQL</a> · <a href="https://docs.stripe.com/billing">Stripe Billing</a></p>
+<h3 id="d04.02.02">D04.02.02 — Marketplace, supplier payout, fee, and dispute</h3>
+<p>A marketplace holds the relationship between buyer, platform, and seller. Collecting 100,000 does not mean paying all 100,000 to the seller. Store the gross amount, fees, holds, refunds, and payout obligations under the contract. A failed shipment can delay or change a payout, and a dispute adds its own controls. The reconciliation table uses the order ID, seller ID, currency, payout ID, and period. If several sellers share one cart, split the lines and determine who bears fees or refunds before finalizing the status.</p>
+<p><a href="https://docs.stripe.com/connect">Stripe Connect</a></p>
+<h3 id="d04.02.03">D04.02.03 — Subscription, proration, usage, and dunning</h3>
+<p>A subscription separates the plan lifecycle, invoices, and payment attempts. With a 30-day fixture and an upgrade from 100 to 160 with exactly 15 days left, a daily proration convention gives a difference of 30, before tax and other adjustments. A real system must fix the time, period, rounding method, discount, and the moment feature entitlements apply. Usage-based billing needs events with an ID, a version, and a cutoff. Dunning is the process of tracking and retrying collection, and it can affect entitlements according to published policy.</p>
+<p><a href="https://docs.stripe.com/billing">Stripe Billing</a></p>
+<h2 id="muc-splitting-a-discount-when-the-customer-returns-one-item">Splitting a discount when the customer returns one item</h2>
+<p>An order has two lines priced at 60,000 and 40,000 VND. Under a simulated policy, a 10,000 VND voucher is allocated by value, giving 6,000 and 4,000 VND. The customer paid 54,000 and 36,000 VND for the respective lines. When the second line is returned at the counter, staff look up the order snapshot and propose a refund of 36,000 VND. Today's counter price and the condition of the returned item are recorded separately.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Trace <code>ORD-01</code> across catalog, price, reservation, fulfillment, and refund. Create a case where the item runs out after payment and is exchanged at the POS. At each step, record the source of the status and which fields are in the snapshot. Work through a mid-period plan upgrade and explain each invoice line.</p>
+<p><strong>Read with this chapter.</strong> <a href="b04.html">B04</a> · <a href="b05.html">B05</a> · <a href="d01.html">D01</a> · <a href="d02.html">D02</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d03.html">Previous · D03 — HRM, shifts, and payroll</a><a href="d05.html">Next · D05 — Warehouse, inventory, and logistics</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

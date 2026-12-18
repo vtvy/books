@@ -674,7 +674,7 @@ Conditioning mô tả mức nhạy của kết quả thật khi input đổi nh�
 
 ### A08.02.02 — Linear programming, convex optimization và constraints
 
-Linear programming có mục tiêu và ràng buộc tuyến tính. Convex optimization tổng quát hơn với cấu trúc lồi và các điều kiện tương ứng. Ví dụ chọn số giờ cho hai máy sao cho chi phí thấp nhất mà đủ sản lượng. Khai rõ biến, đơn vị, giới hạn và mục tiêu. Nếu số xe phải nguyên, mô hình liên tục có thể trả một nghiệm không dùng được. Làm rõ khác biệt trước khi tròn.
+Linear programming có mục tiêu và ràng buộc tuyến tính. Convex optimization tổng quát hơn với cấu trúc lồi và các điều kiện tương ứng. Ví dụ chọn số giờ cho hai máy sao cho chi phí thấp nhất mà đủ sản lượng. Khai rõ biến, đơn vị, giới hạn và mục tiêu. Nếu số giờ phải nguyên, mô hình liên tục có thể trả một nghiệm không dùng được. Làm rõ khác biệt trước khi tròn.
 
 [Boyd–Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/)
 
@@ -2355,7 +2355,7 @@ Bank statement chứa chuyển động theo góc nhìn ngân hàng. Đối soát
 
 ### D02.02.02 — Budget, commitment, cost center và budget-vs-actual
 
-Budget là hạn mức hoặc kế hoạch theo kỳ và chiều như cost center. Commitment là nghĩa vụ đã đặt hoặc giữ ngân sách, actual là khoản đã ghi theo nguồn dữ liệu báo cáo. Với PO 100, nhận và ghi actual 60, nếu commitment ban đầu là 100 và được giải phóng theo phần đã ghi, phần cam kết mở còn 40. Báo cáo cộng actual và cam kết mở theo chính sách để tránh cộng trùng. Khi đổi cost center hoặc giải phóng PO, giữ dự liệu về thời điểm hiệu lực. Người sử dụng phải biết số nào cập nhật ngay và số nào chỉ chốt khi cuối kỳ.
+Budget là hạn mức hoặc kế hoạch theo kỳ và chiều như cost center. Commitment là nghĩa vụ đã đặt hoặc giữ ngân sách, actual là khoản đã ghi theo nguồn dữ liệu báo cáo. Với PO 100, nhận và ghi actual 60, nếu commitment ban đầu là 100 và được giải phóng theo phần đã ghi, phần cam kết mở còn 40. Báo cáo cộng actual và cam kết mở theo chính sách để tránh cộng trùng. Khi đổi cost center hoặc giải phóng PO, giữ dữ liệu về thời điểm hiệu lực. Người sử dụng phải biết số nào cập nhật ngay và số nào chỉ chốt khi cuối kỳ.
 
 [Odoo Accounting](https://github.com/odoo/documentation/blob/19.0/content/applications/finance/accounting.rst) · [OpenStax Managerial Accounting](https://openstax.org/details/books/principles-managerial-accounting)
 

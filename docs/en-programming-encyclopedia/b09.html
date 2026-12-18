@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="B09 — NoSQL, Search, and Specialized Data Stores · Programming Encyclopedia · Self-study library, English edition">
+  <title>B09 — NoSQL, Search, and Specialized Data Stores · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/b09.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#b09.01">B09.01 — Key-value, document, and wide-column</a></li><li class="h3"><a href="#b09.01.01">B09.01.01 — Key-value caches, TTL, eviction, and invalidation</a></li><li class="h3"><a href="#b09.01.02">B09.01.02 — Documents, aggregate embedding, and queries</a></li><li class="h3"><a href="#b09.01.03">B09.01.03 — Wide-column, partition keys, LSM, and compaction</a></li><li class="h2"><a href="#b09.02">B09.02 — Graph, search, time series, and vector</a></li><li class="h3"><a href="#b09.02.01">B09.02.01 — Graph models and traversal</a></li><li class="h3"><a href="#b09.02.02">B09.02.02 — Inverted indexes, BM25, analyzers, and relevance</a></li><li class="h3"><a href="#b09.02.03">B09.02.03 — Time series, retention, downsampling, and cardinality</a></li><li class="h3"><a href="#b09.02.04">B09.02.04 — ANN vector search, hybrid search, and recall@k</a></li><li class="h2"><a href="#muc-measuring-search-quality-on-one-query">Measuring search quality on one query</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part B — Building Application Software</p><h1>B09 — NoSQL, Search, and Specialized Data Stores</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html">AWS Database Decision Guide</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A product page needs fast reads, synonym search, and a display of sensor history. A relational database holds the authoritative transaction records. This chapter examines which workloads justify a specialized store and how to manage copies, freshness, and failures.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Files or a single shared DB simplify operations, but search, caching, and time-series workloads have different characteristics. A specialized store chooses its data model and indexes by workload, and brings new responsibilities for synchronization, backup, and access management.</p>
+<h2 id="b09.01">B09.01 — Key-value, document, and wide-column</h2>
+<p><strong>Section sources.</strong> <a href="https://redis.io/docs/latest/develop/data-types/">Redis Data Types</a> · <a href="https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/">Apache Cassandra Data Modeling</a></p>
+<p>Start from the access pattern, size, write ratio, and consistency model.</p>
+<h3 id="b09.01.01">B09.01.01 — Key-value caches, TTL, eviction, and invalidation</h3>
+<p>A key-value store looks up by key and suits caching when the source of truth is clear. TTL limits age, eviction frees memory, and invalidation keeps up with changes to the required degree. Many concurrent requests after expiry can cause a stampede. Test cache misses on a hot key and apply request coalescing for refreshes or TTL jitter, according to the design. Define whether to serve stale data when the source fails.</p>
+<p><a href="https://redis.io/docs/latest/develop/reference/eviction/">Redis Eviction</a></p>
+<h3 id="b09.01.02">B09.01.02 — Documents, aggregate embedding, and queries</h3>
+<p>Embedding in a document is convenient when the data is usually read and modified as an aggregate of bounded size. A reference suits data with an independent lifecycle or many-to-many relationships. Compare read volume and write amplification when shared data changes. Indexes for field queries should be chosen from the workload. A document that becomes fragmented after growing can slow reads, depending on the chosen system.</p>
+<p><a href="https://www.mongodb.com/docs/manual/data-modeling/">MongoDB Data Modeling</a></p>
+<h3 id="b09.01.03">B09.01.03 — Wide-column, partition keys, LSM, and compaction</h3>
+<p>In a wide-column store, choose the partition key by how data is read. If one tenant produces most of the data, a partition can become hot. An LSM tree batches writes and then compacts structures, which increases the bytes written or affects reads. Monitor partition size, skew, and compaction. A system suited to keyed appends still needs a strategy for rolling over to a new day and for cleanup.</p>
+<p><a href="https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html">Apache Cassandra Storage Engine</a></p>
+<h2 id="b09.02">B09.02 — Graph, search, time series, and vector</h2>
+<p><strong>Section sources.</strong> <a href="https://neo4j.com/docs/cypher-manual/current/">Neo4j Cypher Manual</a> · <a href="https://www.elastic.co/docs/reference/elasticsearch">Elasticsearch Reference</a></p>
+<p>Each index serves its own queries and scoring method. Compare against a correct baseline before optimizing.</p>
+<h3 id="b09.02.01">B09.02.01 — Graph models and traversal</h3>
+<p>A graph model stores nodes, edges, and properties. Whether a multi-hop path query is fast or slow depends on fan-out and filters. If a node has millions of edges, an unbounded traversal may not be suitable. Choose the traversal direction, depth, edge types, and permissions according to need. Compare with a relational query on a small graph to understand the real value.</p>
+<p><a href="https://neo4j.com/docs/cypher-manual/current/">Neo4j Cypher Manual</a></p>
+<h3 id="b09.02.02">B09.02.02 — Inverted indexes, BM25, analyzers, and relevance</h3>
+<p>An inverted index maps tokens to documents. The analyzer decides tokenization, normalization, and variants. BM25 ranks by term matching under specific conditions, which differs from facet filters or business ranking. Compare using queries with Vietnamese names, typos, and synonyms. Judge relevance on a labeled set instead of only looking at the scores the engine produces.</p>
+<p><a href="https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-queries">Elasticsearch Full Text Queries</a></p>
+<h3 id="b09.02.03">B09.02.03 — Time series, retention, downsampling, and cardinality</h3>
+<p>Time series are indexed by timestamp and labels. Retention limits the data, and downsampling keeps summarized results for long periods. Labels such as device ID or request ID can create a high number of series. Compute the number of combinations and choose only the dimensions you truly need. When aggregating, do not average percentiles; keep statistics or structures that are sufficient for the goal.</p>
+<p><a href="https://prometheus.io/docs/prometheus/latest/storage/">Prometheus Storage</a></p>
+<h3 id="b09.02.04">B09.02.04 — ANN vector search, hybrid search, and recall@k</h3>
+<p>ANN finds approximate nearest neighbors by vector, trading recall against latency and resources. Measure recall@k against the exact nearest results or against the chosen ground truth. Hybrid search combines keywords and vectors through a scoring mechanism. Permission and group filters must be applied at the right point relative to the top K. Evaluate by query group and measure separately when the data grows or the embedding changes.</p>
+<p><a href="https://github.com/pgvector/pgvector">pgvector</a> · <a href="https://www.elastic.co/docs/solutions/search/vector/knn">Elasticsearch kNN</a></p>
+<h2 id="muc-measuring-search-quality-on-one-query">Measuring search quality on one query</h2>
+<p>Suppose the exact search returns the three nearest IDs A, B, C. The approximate index returns B, D, A. Two IDs are shared, so recall@3 against the ground-truth set is 2/3. Measure again after raising the index's search level, keeping the vectors, filters, and data set the same. If the query is per tenant, the ground-truth set must also be filtered by the same tenant. Using a system-wide ground-truth set mixes access-control errors with the algorithm's error.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Choose three workloads and describe the index, the authoritative source, freshness, cost, and the recovery protocol. Set up a cache stampede case and evaluate search against a labeled set.</p>
+<p><strong>Read with this chapter.</strong> <a href="a07.html">A07</a> · <a href="b08.html">B08</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="b08.html">Previous · B08 — Relational Databases and SQL</a><a href="phan-c.html">Next · Part C — Infrastructure, distributed systems, security and data</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

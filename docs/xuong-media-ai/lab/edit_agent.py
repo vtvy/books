@@ -12,7 +12,6 @@ from tempfile import TemporaryDirectory
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-
 LAB = Path(__file__).resolve().parent
 WORKSPACE = LAB.parents[1]
 SYSTEM = (
@@ -25,23 +24,22 @@ SYSTEM = (
 
 async def evidence(job_id: str) -> tuple[dict, dict]:
     local = StdioServerParameters(command=sys.executable, args=[str(LAB / "mcp_server.py")])
-    async with stdio_client(local) as (reader, writer):
-        async with ClientSession(reader, writer) as client:
-            await client.initialize()
-            result = await client.call_tool("media_job_overview", {"job_id": job_id})
+    async with stdio_client(local) as (reader, writer), ClientSession(reader, writer) as client:
+        await client.initialize()
+        result = await client.call_tool("media_job_overview", {"job_id": job_id})
+        if result.isError or result.structuredContent is None:
+            raise ValueError(f"Could not read job {job_id}: {result.content}")
+        overview = result.structuredContent
+        for artifact in ("transcript", "scenes"):
+            if artifact not in overview["available"]:
+                continue
+            result = await client.call_tool(
+                "media_job_rows", {"job_id": job_id, "artifact": artifact, "limit": 8}
+            )
             if result.isError or result.structuredContent is None:
-                raise ValueError(f"Could not read job {job_id}: {result.content}")
-            overview = result.structuredContent
-            for artifact in ("transcript", "scenes"):
-                if artifact not in overview["available"]:
-                    continue
-                result = await client.call_tool(
-                    "media_job_rows", {"job_id": job_id, "artifact": artifact, "limit": 8}
-                )
-                if result.isError or result.structuredContent is None:
-                    raise ValueError(f"Could not read {artifact}: {result.content}")
-                if result.structuredContent["rows"]:
-                    return overview, result.structuredContent
+                raise ValueError(f"Could not read {artifact}: {result.content}")
+            if result.structuredContent["rows"]:
+                return overview, result.structuredContent
     raise ValueError("The job has no transcript segments or scenes.")
 
 
@@ -88,7 +86,7 @@ def propose(job_id: str, max_seconds: float) -> dict:
         raw = raw.partition("\n")[2].removesuffix("```").strip()
     answer = json.loads(raw)
     if not isinstance(answer, dict):
-        raise ValueError("The model did not return a JSON object.")
+        raise ValueError("The model did not return a JSON object.")  # noqa: TRY004 - bad model output, handled in main()
     selected, reason = answer.get("candidate_id"), answer.get("reason")
     if type(selected) is not int or selected not in candidates:
         raise ValueError("The model selected an ID outside the candidate list.")

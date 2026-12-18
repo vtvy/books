@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F05 — Research computing, academic data, and life sciences · Programming Encyclopedia · Self-study library, English edition">
+  <title>F05 — Research computing, academic data, and life sciences · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/f05.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#f05.01">F05.01 — Research data and reproducible computation</a></li><li class="h3"><a href="#f05.01.01">F05.01.01 — Workflows, containers, provenance, and dataset versioning</a></li><li class="h3"><a href="#f05.01.02">F05.01.02 — Metadata, DOIs, repositories, and sharing terms</a></li><li class="h3"><a href="#f05.01.03">F05.01.03 — Reference data, formats, and statistical analysis</a></li><li class="h2"><a href="#muc-reproducing-a-mean-after-a-data-correction">Reproducing a mean after a data correction</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part F — Monographs and extended reference</p><h1>F05 — Research computing, academic data, and life sciences</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/dms">NIH Data Sharing</a> · <a href="https://www.commonwl.org/v1.2/">Common Workflow Language</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>Another group wants to rerun an analysis from a published dataset, but the files have changed and the notebook does not record library versions. This chapter preserves inputs, methods, metadata, and interpretability, using synthetic data.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Personal files and notebooks support exploration. Workflows and repositories let you rerun with pinned versions and know which results depend on which data. Reproduction also requires understanding the measurement assumptions.</p>
+<h2 id="f05.01">F05.01 — Research data and reproducible computation</h2>
+<p><strong>Section sources.</strong> <a href="https://www.commonwl.org/v1.2/">Common Workflow Language</a> · <a href="https://schema.datacite.org/">DataCite Metadata Schema</a></p>
+<p>Record just enough to rerun, cross-check data, and comply with sharing terms.</p>
+<h3 id="f05.01.01">F05.01.01 — Workflows, containers, provenance, and dataset versioning</h3>
+<p>A workflow describes jobs, inputs, outputs, and dependencies. A container can package the environment, but data and parameters still need identifiers. Dataset versioning keeps snapshots or digests. Provenance records sources, transformations, tools, and times. When you rerun on another machine, check hashes if the process is deterministic, or use a tolerance for arithmetic that differs across platforms.</p>
+<p><a href="https://www.commonwl.org/v1.2/">Common Workflow Language</a> · <a href="https://schema.datacite.org/">DataCite Metadata Schema</a></p>
+<h3 id="f05.01.02">F05.01.02 — Metadata, DOIs, repositories, and sharing terms</h3>
+<p>Metadata describes authors, dates, methods, formats, versions, and the license. A DOI points to an object through its resolution mechanism; you still need to check whether the DOI leads to a specific version or a general landing page. A repository applies access rights, embargoes, and citation information. Check whether an independent reader can find the units of measurement and the terms of use.</p>
+<p><a href="https://www.commonwl.org/v1.2/">Common Workflow Language</a> · <a href="https://schema.datacite.org/">DataCite Metadata Schema</a></p>
+<h3 id="f05.01.03">F05.01.03 — Reference data, formats, and statistical analysis</h3>
+<p>Reference data has versions and conditions of use. Check fields, units, missing-value codes, sources, and collection methods before you choose an analysis. The example uses synthetic data to test statistics across different groups and missingness, and records independence or distribution assumptions. The sharing policy separates public information from what is for internal use only.</p>
+<p><a href="https://www.ncbi.nlm.nih.gov/geo/">NCBI GEO</a> · <a href="https://www.grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/dms">NIH Data Sharing</a></p>
+<h2 id="muc-reproducing-a-mean-after-a-data-correction">Reproducing a mean after a data correction</h2>
+<p>Three measurements give 4, 5, and 9 mg. The mean is 6 mg. When the lab corrects the last value to 6 mg, the new mean is 5 mg. Store the input table version, units, rounding rule, and computation code for each publication. Readers can then reproduce both results and trace the difference to the exact measurement.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Create a two-step workflow with simulated data, a version manifest, and metadata. Rerun it and record the result criteria. Ask another person to try to find the units and the transformations.</p>
+<p><strong>Read with this chapter.</strong> <a href="c07.html">C07</a> · <a href="e03.html">E03</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="f04.html">Previous · F04 — SaaS, enterprise onboarding, and system migration</a><a href="f06.html">Next · F06 — Specialized computing platforms and new deployment models</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

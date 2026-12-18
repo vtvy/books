@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="C05 — Application security and identity management · Programming Encyclopedia · Self-study library, English edition">
+  <title>C05 — Application security and identity management · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/c05.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#c05.01">C05.01 — Threat modeling and secure development</a></li><li class="h3"><a href="#c05.01.01">C05.01.01 — Asset, trust boundary, abuse case and risk</a></li><li class="h3"><a href="#c05.01.02">C05.01.02 — Input validation, output encoding and session management</a></li><li class="h3"><a href="#c05.01.03">C05.01.03 — Vulnerability class, triage and remediation</a></li><li class="h2"><a href="#c05.02">C05.02 — Identity, authorization and applied cryptography</a></li><li class="h3"><a href="#c05.02.01">C05.02.01 — Passwords, MFA, passkeys and account recovery</a></li><li class="h3"><a href="#c05.02.02">C05.02.02 — Session, OAuth, OpenID Connect and federation</a></li><li class="h3"><a href="#c05.02.03">C05.02.03 — RBAC, ABAC, ReBAC and least privilege</a></li><li class="h3"><a href="#c05.02.04">C05.02.04 — Hash, MAC, signatures, encryption and key management</a></li><li class="h2"><a href="#muc-approval-rights-tied-to-each-store">Approval rights tied to each store</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part C — Infrastructure, distributed systems, security and data</p><h1>C05 — Application security and identity management</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://asvs.owasp.org/">OWASP ASVS</a> · <a href="https://pages.nist.gov/800-63-4/">NIST Digital Identity Guidelines</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>An order application opens a refund administration page for many stores. Staff must work within their assigned scope. When a user changes role or requests account recovery, permissions may change. The goal of this chapter is to record the assets, the data paths and the evidence that each layer enforces its controls, then test the cases the system must reject.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>When an application is small and has only one team, the internal network or shared permissions may be treated as the boundary. When the system exposes APIs, connects to vendors and serves many tenants, identity, per-object permissions and proof that a request is valid must be verified at each appropriate layer. The step forward is to turn protection requirements into contracts and tests that run with each change.</p>
+<h2 id="c05.01">C05.01 — Threat modeling and secure development</h2>
+<p><strong>Section sources.</strong> <a href="https://owasp.org/www-community/Threat_Modeling">OWASP Threat Modeling</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></p>
+<p>A threat model starts from what must be protected and from data flows, then uses defensive testing to confirm the rejection conditions.</p>
+<h3 id="c05.01.01">C05.01.01 — Asset, trust boundary, abuse case and risk</h3>
+<p>Assets include money, personal information and the ability to change permissions. Draw the components: browser, API, session store, payment system and approver. Mark the points where data changes control scope. Describe each abuse case as an impact to prevent, for example a refund for an order outside the employee's store, then record the control and its evidence. Choose the order of treatment by severity, likelihood, blast radius and detection effectiveness. Refresh the model when a boundary or the permission-granting mechanism changes.</p>
+<p><a href="https://owasp.org/www-community/Threat_Modeling">OWASP Threat Modeling</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></p>
+<h3 id="c05.01.02">C05.01.02 — Input validation, output encoding and session management</h3>
+<p>Validation checks type, size, structure and business conditions before use. Output encoding depends on where the data goes; for example, HTML text needs different handling from a URL. Use the rendering APIs and framework middleware according to their contracts, and keep server-side control over real actions. Session management covers creation, renewal, revocation and cookie protection based on sound configuration. Useful defensive test cases include wrongly typed data, revoked sessions and cookies handled within the correct scope.</p>
+<p><a href="https://owasp.org/www-community/Threat_Modeling">OWASP Threat Modeling</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></p>
+<h3 id="c05.01.03">C05.01.03 — Vulnerability class, triage and remediation</h3>
+<p>Classifying vulnerabilities by cause helps you avoid fixing only the visible path. Authorization flaws usually need object-level control at many entry points. For outdated libraries, you need to know whether the component is actually used and how exposed it is. Misconfigurations need checks on how configuration is deployed, drift tracking and verification after changes. A triage ticket records the asset, conditions, impact, owner, fix and regression evidence. Protect logs and incident information by role when coordinating.</p>
+<p><a href="https://owasp.org/www-community/Threat_Modeling">OWASP Threat Modeling</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></p>
+<h2 id="c05.02">C05.02 — Identity, authorization and applied cryptography</h2>
+<p><strong>Section sources.</strong> <a href="https://pages.nist.gov/800-63-4/">NIST Digital Identity Guidelines</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></p>
+<p>Separate three questions: how the user proves identity, what the software is allowed to do, and at which boundary the data is protected.</p>
+<h3 id="c05.02.01">C05.02.01 — Passwords, MFA, passkeys and account recovery</h3>
+<p>Passwords must be stored with a dedicated password hashing mechanism and a verified configuration. MFA adds a protection factor, while passkeys use public keys within the scope of a supporting device or ecosystem and are bound to the relying party. The recovery process must have a level of verification that matches the system's assurance requirements. Trace an email change, a lost passkey and session revocation. Determine which factors remain valid, where alerts go and which sensitive actions require reauthentication.</p>
+<p><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST Authentication</a> · <a href="https://www.w3.org/TR/webauthn-3/">W3C WebAuthn</a></p>
+<h3 id="c05.02.02">C05.02.02 — Session, OAuth, OpenID Connect and federation</h3>
+<p>An application session records the link between one sign-in and later requests. OAuth provides a way to delegate access according to configuration. OpenID Connect adds a layer of identity authentication information through a provider. When an API receives a token, check the signature, issuer, audience, expiry and the conditions of the supported profile. A token meant for another client or service does not become valid access evidence for this API. Federation shifts part of the authentication responsibility to the IdP, but the application still needs its own permission model and handling for users who leave the organization.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9700">RFC 9700</a> · <a href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect Core</a></p>
+<h3 id="c05.02.03">C05.02.03 — RBAC, ABAC, ReBAC and least privilege</h3>
+<p>RBAC attaches permissions to roles. ABAC considers attributes such as branch, transaction amount and working hours. ReBAC expresses relationships such as membership in the group that owns a resource. Model the refund operation with subject, action, resource and conditions. Separate view permission from approval permission, check permissions at the API for every resource, set effective times and read permission changes within an acceptable delay. Test the case of one person with two roles, or one who has just moved to another unit.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final">NIST ABAC</a> · <a href="https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/">Google Zanzibar paper</a></p>
+<h3 id="c05.02.04">C05.02.04 — Hash, MAC, signatures, encryption and key management</h3>
+<p>An unkeyed hash helps identify content in a suitable usage model, but a hash sent along with the data does not prove the sender when both can be replaced. A MAC verifies integrity with a shared key. A signature uses a private key and is verified with a public key. Encryption preserves confidentiality, and integrity must also be designed in, depending on the primitive and protocol. Use vetted libraries and track key ID, rotation, key custody scope, revocability and data that must be re-encrypted. The test assumption is that an old key still verifies correctly during the transition period if the policy allows it.</p>
+<p><a href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final">NIST Key Management</a> · <a href="https://developers.google.com/tink">Google Tink</a></p>
+<h2 id="muc-approval-rights-tied-to-each-store">Approval rights tied to each store</h2>
+<p>Lan has refund approval rights at store A. Order O8 belongs to store B. The system authenticates Lan's session successfully, then looks up the owner of O8 and checks permissions by store. The expected result is a rejection, an unchanged balance and a log entry with the reason code. Repeat the test after granting rights at B and after revoking them, to measure the delay before permissions take effect.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Draw the data flow and the matrix for viewing orders, requesting refunds, approving and confirming. Test cross-tenant permissions, permissions after session revocation, and the case where one person can both propose and approve. Confirm that the audit keeps all timestamps, identities and decision codes.</p>
+<p><strong>Read with this chapter.</strong> <a href="a05.html">A05</a> · <a href="b02.html">B02</a> · <a href="b04.html">B04</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="c04.html">Previous · C04 — SRE, observability and incident recovery</a><a href="c06.html">Next · C06 — Infrastructure defense, supply chain security and privacy</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

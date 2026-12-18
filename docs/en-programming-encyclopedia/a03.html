@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A03 — Data representation and computer architecture · Programming Encyclopedia · Self-study library, English edition">
+  <title>A03 — Data representation and computer architecture · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/a03.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#a03.01">A03.01 — Numbers, text and time</a></li><li class="h3"><a href="#a03.01.01">A03.01.01 — Bytes, two’s complement, endianness and overflow</a></li><li class="h3"><a href="#a03.01.02">A03.01.02 — IEEE 754, fixed-point and error</a></li><li class="h3"><a href="#a03.01.03">A03.01.03 — Unicode, UTF-8, normalization and graphemes</a></li><li class="h3"><a href="#a03.01.04">A03.01.04 — Instants, time zones, local calendars and DST</a></li><li class="h2"><a href="#a03.02">A03.02 — CPU, ISA and memory</a></li><li class="h3"><a href="#a03.02.01">A03.02.01 — Logic gates, registers, ISA and assembly</a></li><li class="h3"><a href="#a03.02.02">A03.02.02 — Pipelines, branch prediction and cache locality</a></li><li class="h3"><a href="#a03.02.03">A03.02.03 — Multiple cores, SIMD, GPUs and DMA</a></li><li class="h2"><a href="#muc-worked-example">Worked example</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part A — Foundations of computing</p><h1>A03 — Data representation and computer architecture</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/">MIT Computation Structures</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A file stores the number 256, the name &quot;Hòa&quot; and a meeting at 09:00. The machine reads the bytes wrongly, the name comparison misses a duplicate and the meeting shifts time across DST. These are three representation errors. The second part connects how data is represented with how the CPU accesses it.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Logic gates make it possible to build arithmetic and registers. Instructions and programs hide hardware details. As CPUs became faster than memory access and programs needed to do more work, caches, pipelines, vector units and multiple cores improved throughput, each with its own trade-offs.</p>
+<h2 id="a03.01">A03.01 — Numbers, text and time</h2>
+<p><strong>Section sources.</strong> <a href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html">Goldberg — Floating-point</a> · <a href="https://www.unicode.org/versions/Unicode17.0.0/">Unicode Core Specification</a></p>
+<p>Separate a value from its encoding. When moving between systems, do not rely on default assumptions about numbers, text or time.</p>
+<h3 id="a03.01.01">A03.01.01 — Bytes, two’s complement, endianness and overflow</h3>
+<p>A byte is a group of bits. For the two bytes <code>01 00</code>, big-endian order represents 256 and little-endian represents 1 when read as an unsigned integer. In 8-bit two's complement, <code>11111111</code> encodes −1; the same sequence is 255 when unsigned. A width limit creates overflow. The result in a language depends on the type and the checking mode, so avoid assuming that every integer addition wraps around.</p>
+<p><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/">MIT Computation Structures</a></p>
+<h3 id="a03.01.02">A03.01.02 — IEEE 754, fixed-point and error</h3>
+<p>Floating-point represents values with an exponent and a significand, with finite precision. 0.1 cannot be represented exactly as a finite binary fraction. Repeated addition can accumulate error and is not always associative. Fixed-point, or a small unit such as cents, is useful when the scale is fixed; you still need to handle rounding, overflow and currency. Decimal types also have their own precision and rounding policy.</p>
+<p><a href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html">Goldberg — Floating-point</a></p>
+<h3 id="a03.01.03">A03.01.03 — Unicode, UTF-8, normalization and graphemes</h3>
+<p>Unicode defines code points. UTF-8 encodes a code point as one or more bytes. The same Vietnamese letter form can be built from a precomposed character or from a base character plus combining marks. Choose a normalization form according to the lookup purpose, and keep the original data when needed. A grapheme is close to the unit a user sees, so cutting UI text by bytes can split a string, and cutting by code points can also split off a diacritic or a composite emoji.</p>
+<p><a href="https://www.unicode.org/versions/Unicode17.0.0/">Unicode Core Specification</a></p>
+<h3 id="a03.01.04">A03.01.04 — Instants, time zones, local calendars and DST</h3>
+<p>An instant is a point in time. A local date and time need a time zone to be mapped, and can fall into a skipped or repeated period in a DST region. A weekly meeting at 09:00 needs to store the rule, the regional time zone and what to do when the time does not exist or occurs twice. If you only store the current offset, the time can shift when the region's rules change. For a transaction log, recording the instant together with the relevant time zone supports both display and investigation.</p>
+<p><a href="https://www.iana.org/time-zones">IANA Time Zone Database</a> · <a href="https://www.rfc-editor.org/rfc/rfc5545">RFC 5545</a></p>
+<p>Representation conventions say what the bytes mean. Hardware determines the cost of moving and processing those bytes. We will follow one addition through both layers.</p>
+<h2 id="a03.02">A03.02 — CPU, ISA and memory</h2>
+<p><strong>Section sources.</strong> <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/">MIT Computation Structures</a></p>
+<p>Read from instructions down to registers and memory, then find the speed limit for a given workload.</p>
+<h3 id="a03.02.01">A03.02.01 — Logic gates, registers, ISA and assembly</h3>
+<p>Logic gates perform operations on bits. Registers hold state that can be read and updated on each clock cycle. The ISA is the visible architectural interface: instructions, registers and behavior. Assembly expresses instructions at a level close to the ISA. Trace one load instruction, one addition and one store instruction. The same ISA can have many microarchitectures with different pipelines.</p>
+<p><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/">MIT Computation Structures</a></p>
+<h3 id="a03.02.02">A03.02.02 — Pipelines, branch prediction and cache locality</h3>
+<p>A pipeline overlaps instruction stages. Dependencies or branch mispredictions can reduce throughput. A cache keeps data close to the CPU. Spatial and temporal locality make repeated or sequential access efficient. Traversing a row-major array row by row usually works with contiguous data more than traversing column by column, even with the same number of operations. Measure with data sizes larger than the cache, and record the machine's cache and pipeline.</p>
+<p><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/">MIT Computation Structures</a></p>
+<h3 id="a03.02.03">A03.02.03 — Multiple cores, SIMD, GPUs and DMA</h3>
+<p>Multiple cores run multiple threads, SIMD performs the same operation across many lanes, and a GPU uses many parallel elements according to the platform's model. DMA lets a device exchange data with memory without software handling each byte. When adding GPUs does not reduce total time, measure host–device transfer, synchronization and kernels. The speedup depends on the data structure and the bottleneck.</p>
+<p><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/">NVIDIA CUDA Programming Guide</a> · <a href="https://docs.kernel.org/core-api/dma-api-howto.html">Linux DMA API</a></p>
+<h2 id="muc-worked-example">Worked example</h2>
+<p>A packet stores a quantity as two unsigned bytes in big-endian order. On receiving <code>01 00</code>, multiply the first byte by 256 and add the second byte to get 256. Read as little-endian, the same packet gives 1. Both values are in the valid range, so neither type checks nor overflow checks detect the error. An interchange fixture must record both the byte sequence and the expected result.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Decode bytes both ways, compare two representations of one name, and identify the two DST cases. Benchmark row versus column traversal on a large enough array, recording the layout, size and machine.</p>
+<p><strong>Read with this chapter.</strong> <a href="a01.html">A01</a> · <a href="a02.html">A02</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="a02.html">Previous · A02 — Discrete mathematics, logic and probability</a><a href="a04.html">Next · A04 — Operating systems, Unix and storage</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

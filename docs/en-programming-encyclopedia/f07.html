@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F07 — Extended application domains and a method for adding new domains · Programming Encyclopedia · Self-study library, English edition">
+  <title>F07 — Extended application domains and a method for adding new domains · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/f07.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#f07.01">F07.01 — Services, community activities, and content</a></li><li class="h3"><a href="#f07.01.01">F07.01.01 — Sports, tournaments, and wearables</a></li><li class="h3"><a href="#f07.01.02">F07.01.02 — Donations, nonprofits, and aid</a></li><li class="h3"><a href="#f07.01.03">F07.01.03 — Journalism, publishing, content rights, and culture</a></li><li class="h2"><a href="#f07.02">F07.02 — Method for writing domain profiles</a></li><li class="h3"><a href="#f07.02.01">F07.02.01 — Actors, capabilities, processes, documents, and invariants</a></li><li class="h3"><a href="#f07.02.02">F07.02.02 — Domain standards, legal scope, and real versus synthetic data</a></li><li class="h2"><a href="#muc-specifying-capacity-for-a-community-class">Specifying capacity for a community class</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part F — Monographs and extended reference</p><h1>F07 — Extended application domains and a method for adding new domains</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/">W3C DCAT</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A group wants to apply the book's model to a tournament management system, an aid channel, and a newsroom archive. Each domain has different identifiers, evidence, and publication obligations. This chapter provides a repeatable survey template.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Automating one task shows a local benefit. A domain model links actors, processes, and exchange standards so that authors do not confuse vendor documentation with law or with every possible implementation.</p>
+<h2 id="f07.01">F07.01 — Services, community activities, and content</h2>
+<p><strong>Section sources.</strong> <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://www.w3.org/TR/activitystreams-core/">W3C ActivityStreams</a></p>
+<p>For each domain, choose the scenarios, data sources, and retention reasons.</p>
+<h3 id="f07.01.01">F07.01.01 — Sports, tournaments, and wearables</h3>
+<p>A tournament has teams, fixtures, provisional results, and confirmed results. Wearables produce measurement samples with a method, a device, and a timestamp. When a score is corrected, emit an update event instead of losing the previously published record. Define latency and personal data rights, and distinguish activity-tracking data from official results.</p>
+<p><a href="https://developer.garmin.com/fit/protocol/">Garmin FIT Protocol</a> · <a href="https://iptc.org/standards/sportsml-g2/">IPTC SportsML</a></p>
+<h3 id="f07.01.02">F07.01.02 — Donations, nonprofits, and aid</h3>
+<p>A nonprofit has funding commitments, disbursement conditions, activities, and reports. A commitment does not mean the money has been transferred. Record the source, currency, date, and restricted purpose. Public reports can publish aggregates and reconciled amounts, and avoid splitting details about aid recipients too finely.</p>
+<p><a href="https://iatistandard.org/en/iati-standard/">IATI Standard</a></p>
+<h3 id="f07.01.03">F07.01.03 — Journalism, publishing, content rights, and culture</h3>
+<p>Newsrooms and cultural archives hold works, editions, revisions, images, and usage rights. A revision has a reason, a source, and a time. Distribution rights differ by region, channel, and period. When an image is replaced, trace the new asset, the current article, and the version that was quoted. Metadata supports interoperability between archives and viewers.</p>
+<p><a href="https://iptc.org/standards/newsml-g2/">IPTC NewsML-G2</a> · <a href="https://iiif.io/api/presentation/3.0/">IIIF Presentation API</a></p>
+<h2 id="f07.02">F07.02 — Method for writing domain profiles</h2>
+<p><strong>Section sources.</strong> <a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/">W3C DCAT</a></p>
+<p>When you add a domain, describe its boundaries and conditions before assigning a chapter code.</p>
+<h3 id="f07.02.01">F07.02.01 — Actors, capabilities, processes, documents, and invariants</h3>
+<p>An actor is a party that acts. A capability is a business ability. A process describes coordination, a document holds evidence, and an invariant states what must always hold. In the tournament example, the referee confirms the result according to the rules, the system publishes on schedule, and a match has only one effective official result. Write down exceptions and authoritative data sources before you draw diagrams.</p>
+<p><a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/">W3C DCAT</a></p>
+<h3 id="f07.02.02">F07.02.02 — Domain standards, legal scope, and real versus synthetic data</h3>
+<p>An exchange standard describes a format or protocol. Illustrative documentation shows one way of doing things. A legal instrument has a scope, an authority, and an effective period. When an example needs data, use synthetic fixtures with public assumptions, and do not copy real personal information. If a law or term is not yet settled, add a local review checkpoint.</p>
+<p><a href="https://www.omg.org/spec/BPMN/">OMG BPMN</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/">W3C DCAT</a></p>
+<h2 id="muc-specifying-capacity-for-a-community-class">Specifying capacity for a community class</h2>
+<p>A room has 20 seats and 19 confirmed attendees. When two people register at the same time, the allocation rule gives the last seat to one of them and puts the other on the waiting list. Ask the coordinator about priority rights, the hold period, and how cancellations are handled. The answers define the states and the review order that the author must include in the domain profile.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Choose a local domain, and describe 5 actors, 3 documents, 2 invariants, and one exception. Create a source list that separates law, exchange standards, and vendor material.</p>
+<p><strong>Read with this chapter.</strong> <a href="d01.html">D01</a> · <a href="d11.html">D11</a> · <a href="d14.html">D14</a> · <a href="e04.html">E04</a> · <a href="e06.html">E06</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="f06.html">Previous · F06 — Specialized computing platforms and new deployment models</a><a href="f08.html">Next · F08 — Advanced algorithms and data structures by workload</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

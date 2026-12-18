@@ -9,7 +9,7 @@
 </head>
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
-  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav></header>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Bách khoa lập trình</a></nav><a class="lang-switch" href="../en-programming-encyclopedia/a08.html" lang="en" aria-label="Read this page in English">English</a></header>
   <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#a08.01">A08.01 — Automata, khả năng tính được và độ khó</a></li><li class="h3"><a href="#a08.01.01">A08.01.01 — DFA/NFA, regex và CFG</a></li><li class="h3"><a href="#a08.01.02">A08.01.02 — Turing machine, reduction và undecidability</a></li><li class="h3"><a href="#a08.01.03">A08.01.03 — P, NP, NP-hard và NP-complete</a></li><li class="h2"><a href="#a08.02">A08.02 — Tính toán khoa học và tối ưu</a></li><li class="h3"><a href="#a08.02.01">A08.02.01 — Sai số, conditioning, hội tụ và stability</a></li><li class="h3"><a href="#a08.02.02">A08.02.02 — Linear programming, convex optimization và constraints</a></li><li class="h3"><a href="#a08.02.03">A08.02.03 — Monte Carlo, mô phỏng sự kiện và reproducibility</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter" aria-labelledby="tieu-de">
           <header class="chapter-header"><p class="eyebrow">Chương A08</p><h1 id="tieu-de">Lý thuyết tính toán, tối ưu và tính toán số</h1></header>
@@ -38,7 +38,7 @@
 <p>Conditioning mô tả mức nhạy của kết quả thật khi input đổi nhỏ. Stability hỏi thuật toán khuếch đại sai số số học ra sao. Một bài nhạy có thể khó dù phương pháp tốt. Hội tụ nói nghiệm xấp xỉ tiến tới đích theo điều kiện. Báo norm, tolerance, thước đo sai số và điều kiện dừng, không suy từ residual nhỏ ra nghiệm gần nếu hệ có condition xấu.</p>
 <p><a href="https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/">MIT 18.330</a></p>
 <h3 id="a08.02.02">A08.02.02 — Linear programming, convex optimization và constraints</h3>
-<p>Linear programming có mục tiêu và ràng buộc tuyến tính. Convex optimization tổng quát hơn với cấu trúc lồi và các điều kiện tương ứng. Ví dụ chọn số giờ cho hai máy sao cho chi phí thấp nhất mà đủ sản lượng. Khai rõ biến, đơn vị, giới hạn và mục tiêu. Nếu số xe phải nguyên, mô hình liên tục có thể trả một nghiệm không dùng được. Làm rõ khác biệt trước khi tròn.</p>
+<p>Linear programming có mục tiêu và ràng buộc tuyến tính. Convex optimization tổng quát hơn với cấu trúc lồi và các điều kiện tương ứng. Ví dụ chọn số giờ cho hai máy sao cho chi phí thấp nhất mà đủ sản lượng. Khai rõ biến, đơn vị, giới hạn và mục tiêu. Nếu số giờ phải nguyên, mô hình liên tục có thể trả một nghiệm không dùng được. Làm rõ khác biệt trước khi tròn.</p>
 <p><a href="https://web.stanford.edu/~boyd/cvxbook/">Boyd–Vandenberghe</a></p>
 <h3 id="a08.02.03">A08.02.03 — Monte Carlo, mô phỏng sự kiện và reproducibility</h3>
 <p>Monte Carlo lấy mẫu để ước lượng kỳ vọng hoặc xác suất. Mô phỏng sự kiện rời rạc cập nhật khi sự kiện đến, như khách vào hoặc máy xong. Ghi phân bố, seed, thời gian warm-up và số lần lặp. Seed tái lập một run chứ không chứng minh mô hình đúng. Báo khoảng bất định và thử sensitivity khi giả định thời gian phục vụ thay đổi.</p>

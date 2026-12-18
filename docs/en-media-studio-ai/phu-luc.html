@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sources and verification notes · A Media Studio with AI Agents and MCP · Self-study library, English edition">
+  <title>Sources and verification notes · A Media Studio with AI Agents and MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">A Media Studio with AI Agents and MCP</a></nav><a class="lang-switch" href="../xuong-media-ai/phu-luc.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-a-source-trail-by-layer">A. Source trail by layer</a></li><li class="h2"><a href="#muc-b-verification-on-p-videos">B. Verification on P:\videos</a></li><li class="h2"><a href="#muc-c-quick-glossary">C. Quick glossary</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Appendix</p><h1>Sources and verification notes</h1></header>
+        <h2 id="muc-a-source-trail-by-layer">A. Source trail by layer</h2>
+<ul>
+<li><strong>Local commands and configuration.</strong> Checked against the workspace README <em>(in the original workspace)</em>, the AIVE README <em>(in the original workspace)</em>, the media-services README <em>(in the original workspace)</em>, the course notes <em>(in the original workspace)</em>, the Run.cmd launcher <em>(in the original workspace)</em>, the CLI <em>(in the original workspace)</em>, the pipeline logic <em>(in the original workspace)</em> and workspace.toml <em>(in the original workspace)</em>. Where an older README example differs from the running code, the book uses the parameters from the current CLI and absolute paths through the launcher.</li>
+<li><strong>MCP.</strong> The latest specification for direction, the lab's protocol version of the specification to understand the test results, and SDK v1 for the code. <a href="https://modelcontextprotocol.io/specification/2026-07-28">Specification 2026-07-28</a> · <a href="https://modelcontextprotocol.io/specification/2025-11-25">Specification 2025-11-25</a> · <a href="https://py.sdk.modelcontextprotocol.io/v1/">SDK v1</a> · <a href="https://github.com/modelcontextprotocol/python-sdk/releases">Release history</a>.</li>
+<li><strong>Media generation.</strong> API routes to understand the queue, and the model projects to define the supported scope. Sizes, FPS and presets on the machine come from AIVE. <a href="https://docs.comfy.org/development/comfyui-server/comms_routes">ComfyUI Server API</a> · <a href="https://docs.comfy.org/tutorials/flux/flux-2-klein">FLUX.2 Klein</a> · <a href="https://github.com/Wan-Video/Wan2.1">Wan2.1</a> · <a href="https://github.com/ACE-Music/ACE-Step-1.5">ACE-Step 1.5</a> · <a href="https://github.com/k2-fsa/OmniVoice">OmniVoice</a>.</li>
+<li><strong>ASR, processing and handover.</strong> Official repositories or tool documentation for ASR, filters, probing and subtitles. <a href="https://github.com/openai/whisper">Whisper</a> · <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> · <a href="https://ffmpeg.org/ffmpeg-filters.html">FFmpeg Filters</a> · <a href="https://ffmpeg.org/ffprobe.html">FFprobe</a> · <a href="https://docs.kdenlive.org/en/effects_and_filters/subtitles.html">Kdenlive Subtitles</a> · <a href="https://www.w3.org/TR/webvtt1/">WebVTT</a>.</li>
+</ul>
+<h2 id="muc-b-verification-on-p-videos">B. Verification on P:\videos</h2>
+<ul>
+<li>Ran <code>Run.cmd --help</code>, <code>doctor</code> and <code>projects</code> and checked the parameters against the source code. Old commands in the READMEs were changed to use the root launcher.</li>
+<li>Ran smoke with the ID <code>smoke-book-20261202</code>. The source clip is 6 seconds; the 3-second draft has audio and video. The files <code>timeline.mlt</code> and <code>timeline-fcp7.xml</code> were created.</li>
+<li>The MCP client ran with SDK 1.30.0. Checked the 2025-11-25 handshake, two tools, the resource, the prompt, the overview, scene paging and rejection of a malformed ID.</li>
+<li>The status of the media generation exercises and the teaser is recorded in the <a href="kiem-chung.html">sample run log</a>. Importing FCP7 XML into Resolve has not been tested.</li>
+</ul>
+<h2 id="muc-c-quick-glossary">C. Quick glossary</h2>
+<ul>
+<li><strong>ASR</strong> recognizes speech and produces a timed transcript.</li>
+<li><strong>TTS</strong> synthesizes a voice from text.</li>
+<li><strong>LLM</strong> processes text for planning and explanation. A <strong>VLM</strong> also takes images or other visual data, depending on the model.</li>
+<li><strong>I2V and T2V</strong> create motion from a reference image or from text.</li>
+<li><strong>FPS</strong> is the number of frames per second. A 33-frame clip at 16 FPS lasts about 2.06 seconds.</li>
+<li><strong>Timebase</strong> describes the unit system for time. The AIVE <code>start</code> and <code>end</code> fields in this book use source seconds, while an FFprobe stream time base can be a fraction measured in ticks.</li>
+<li><strong>Codec and container</strong> are, respectively, how a track is encoded and the packaging format. An MP4 file can contain H.264 and AAC.</li>
+<li><strong>Provenance</strong> is the record of an asset's origin and how it was made, from the model version or original video to the parameters and edits.</li>
+</ul>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="chuong-12.html">Previous · 12. Scaling up to a repeatable workflow</a><a href="kiem-chung.html">Next · Sample run log</a></nav></article></main>
+  </div>
+  <footer class="site-footer">A Media Studio with AI Agents and MCP</footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D11 — GovTech, legal, education and libraries · Programming Encyclopedia · Self-study library, English edition">
+  <title>D11 — GovTech, legal, education and libraries · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d11.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d11.01">D11.01 — Public services, records and open data</a></li><li class="h3"><a href="#d11.01.01">D11.01.01 — Identity, records, signatures and approval</a></li><li class="h3"><a href="#d11.01.02">D11.01.02 — Open data, licensing and records retention</a></li><li class="h3"><a href="#d11.01.03">D11.01.03 — LegalTech, evidence, retention and electronic contracts</a></li><li class="h2"><a href="#d11.02">D11.02 — EdTech, libraries and knowledge publishing</a></li><li class="h3"><a href="#d11.02.01">D11.02.01 — SIS, LMS, roster and assessment</a></li><li class="h3"><a href="#d11.02.02">D11.02.02 — LTI, xAPI, credentials and learning interoperability</a></li><li class="h3"><a href="#d11.02.03">D11.02.03 — Catalog, metadata, lending rights and digital preservation</a></li><li class="h2"><a href="#muc-separating-the-signed-version-from-the-version-being-edited">Separating the signed version from the version being edited</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D11 — GovTech, legal, education and libraries</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://www.oecd.org/en/topics/digital-government.html">OECD Digital Government</a> · <a href="https://www.1edtech.org/standards">1EdTech Standards</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A person submits a public-service application and needs to check the signed version after editing one field. At the same time, a school wants to connect an external assignment tool to its gradebook, and a library needs to publish metadata. All of these systems exchange records, but they have different authorities and lifecycles.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Paper counters and internal ledgers can handle cases directly, but they are hard to audit and hard to connect. Digital services keep versioned records and use exchange standards and catalogs. They also need permissions and retention policies.</p>
+<h2 id="d11.01">D11.01 — Public services, records and open data</h2>
+<p><strong>Section sources.</strong> <a href="https://www.oecd.org/en/topics/digital-government.html">OECD Digital Government</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/">W3C DCAT</a></p>
+<p>Public services and legal systems must link evidence to the current process.</p>
+<h3 id="d11.01.01">D11.01.01 — Identity, records, signatures and approval</h3>
+<p>Identity ties a record to a person or organization and to permissions. On submission, keep the version, the receipt time and a tracking code. An edit after submission may create a new version or trigger a request for additional documents, depending on the process. A signature is bound to content and evidence, while approval is a decision made by someone with authority. A revocation needs a clear reason, actor and timestamp.</p>
+<p><a href="https://www.oecd.org/en/topics/digital-government.html">OECD Digital Government</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/">W3C DCAT</a></p>
+<h3 id="d11.01.02">D11.01.02 — Open data, licensing and records retention</h3>
+<p>Open data can be shared if its classification and terms allow it. A catalog records the source, update version, frequency and license. Records retention defines the retention period, versions and traceability. A dataset whose schema has changed needs a changelog so that consumers understand the change. Assess the risk of re-identification before publishing sensitive aggregate information.</p>
+<p><a href="https://www.oecd.org/en/topics/digital-government.html">OECD Digital Government</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/">W3C DCAT</a></p>
+<h3 id="d11.01.03">D11.01.03 — LegalTech, evidence, retention and electronic contracts</h3>
+<p>A signing flow records who was invited, who has signed and the outcome. An evidence package needs the content, timestamps, attestations and enough history to verify it within the applicable scope. Retention defines the storage location, access rights, timing and any hold requirements related to disputes. Keep contract status separate from signing status, because each case can have other conditions for the contract to take effect.</p>
+<p><a href="https://uncitral.un.org/en/texts/ecommerce">UNCITRAL Electronic Commerce</a></p>
+<h2 id="d11.02">D11.02 — EdTech, libraries and knowledge publishing</h2>
+<p><strong>Section sources.</strong> <a href="https://www.1edtech.org/standards">1EdTech Standards</a> · <a href="https://www.loc.gov/marc/">Library of Congress MARC</a></p>
+<p>Education and libraries must distinguish official records, learning telemetry and content rights.</p>
+<h3 id="d11.02.01">D11.02.01 — SIS, LMS, roster and assessment</h3>
+<p>The SIS holds learner records, classes, enrollments and official grades, by design. The LMS coordinates lessons, submissions and activities. The roster synchronizes class data. Assessment covers attempts, rubrics and permission to update grades. Auto-graded scores can go into a review queue before they are recorded. Keep data used for learning separate from retrospective behavior analysis, according to the privacy policy.</p>
+<p><a href="https://www.1edtech.org/standards">1EdTech Standards</a></p>
+<h3 id="d11.02.02">D11.02.02 — LTI, xAPI, credentials and learning interoperability</h3>
+<p>LTI supports integrating learning tools with a launch and versioned context. xAPI represents learning-experience events in a structured form. A credential describes an achievement by issuer and evidence. Trace the launch, the grading and the passback of results, then test a resubmission. Define how to handle cases where the roster or an external application uses a different ID.</p>
+<p><a href="https://www.1edtech.org/standards/lti">1EdTech LTI</a> · <a href="https://github.com/adlnet/xAPI-Spec">ADL xAPI</a></p>
+<h3 id="d11.02.03">D11.02.03 — Catalog, metadata, lending rights and digital preservation</h3>
+<p>A library catalog holds metadata such as author, edition and subject. A digital copy has reading or lending rights according to its license and term information. Ingest checks the format, metadata and traceability. Revoke lending rights according to the contract, but keep the provenance of access grants. For revised copies, keep the edition identifier and the file version for citation.</p>
+<p><a href="https://www.loc.gov/marc/">Library of Congress MARC</a> · <a href="https://www.w3.org/TR/epub-33/">W3C EPUB</a></p>
+<h2 id="muc-separating-the-signed-version-from-the-version-being-edited">Separating the signed version from the version being edited</h2>
+<p>Application H6 is submitted with document v1 and signing evidence bound to the content of v1. The applicant adds one page, creating v2. The system stores the supersession relationship and applies the approval process to the version under review. A reviewer who opens v2 sees the signing status that belongs to v2. Tracing back from the old signature must find exactly the content of v1. The actual validity requirements depend on the type of application and the receiving agency.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Design the lifecycle of a public-service application that is edited and re-signed. Add an example of an LTI launch and grade reporting, then design metadata for a public dataset.</p>
+<p><strong>Read with this chapter.</strong> <a href="b02.html">B02</a> · <a href="b04.html">B04</a> · <a href="c05.html">C05</a> · <a href="c06.html">C06</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d10.html">Previous · D10 — HealthTech, medical records, and interoperability</a><a href="d12.html">Next · D12 — Travel, hospitality, events and real estate</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

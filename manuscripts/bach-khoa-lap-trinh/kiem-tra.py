@@ -8,7 +8,6 @@ from bisect import bisect_left
 from datetime import datetime
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parent
 
 
@@ -26,11 +25,11 @@ def check_book():
         code = c["id"]
         for level, key in [(2, "sections"), (3, "topics")]:
             pattern = code + (r"\.\d{2}" * (level - 1)) + r"(?![.\d])"
-            ids = re.findall("^" + "#" * level + " (" + pattern + ")", source, re.M)
-            expected = re.findall(r"^(?:## |‐ |\- \*\*)(" + pattern + ")", outline, re.M)
+            ids = re.findall("^" + "#" * level + " (" + pattern + ")", source, re.MULTILINE)
+            expected = re.findall(r"^(?:## |‐ |\- \*\*)(" + pattern + ")", outline, re.MULTILINE)
             assert len(ids) == c[key] and ids == expected, (code, key, ids, expected)
-        for block in re.split(r"^### ", source, flags=re.M)[1:]:
-            text = re.split(r"^## ", block, maxsplit=1, flags=re.M)[0]
+        for block in re.split(r"^### ", source, flags=re.MULTILINE)[1:]:
+            text = re.split(r"^## ", block, maxsplit=1, flags=re.MULTILINE)[0]
             assert 1 <= text.count("](http") <= 2, block[:40]
     assert book.count("```") % 2 == 0
 

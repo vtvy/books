@@ -1,0 +1,86 @@
+{
+  "chapters": [
+    {
+      "id": "chuong-01",
+      "title": "1. From idea to handover criteria",
+      "group": "Part I · Designing the workflow"
+    },
+    {
+      "id": "chuong-02",
+      "title": "2. Setting up the local studio",
+      "group": "Part I · Designing the workflow"
+    },
+    {
+      "id": "chuong-03",
+      "title": "3. Key image, variants and thumbnails",
+      "group": "Part II · Creating images, motion and sound"
+    },
+    {
+      "id": "chuong-04",
+      "title": "4. Video generated from images and from text",
+      "group": "Part II · Creating images, motion and sound"
+    },
+    {
+      "id": "chuong-05",
+      "title": "5. Voice-over, music and loudness",
+      "group": "Part II · Creating images, motion and sound"
+    },
+    {
+      "id": "chuong-06",
+      "title": "6. From source video to a reviewable cut",
+      "group": "Part III · Editing from recorded footage"
+    },
+    {
+      "id": "chuong-07",
+      "title": "7. Vietnamese subtitles and the export",
+      "group": "Part III · Editing from recorded footage"
+    },
+    {
+      "id": "chuong-08",
+      "title": "8. Designing a stateful agent",
+      "group": "Part IV · Agents and MCP"
+    },
+    {
+      "id": "chuong-09",
+      "title": "9. MCP in the media studio",
+      "group": "Part IV · Agents and MCP"
+    },
+    {
+      "id": "chuong-10",
+      "title": "10. A runnable local MCP lab",
+      "group": "Part IV · Agents and MCP"
+    },
+    {
+      "id": "chuong-11",
+      "title": "11. Building a 15-second teaser end to end",
+      "group": "Part V · Completing the project"
+    },
+    {
+      "id": "chuong-12",
+      "title": "12. Scaling up to a repeatable workflow",
+      "group": "Part V · Completing the project"
+    },
+    {
+      "id": "phu-luc",
+      "title": "Sources and verification notes",
+      "group": "Appendix"
+    },
+    {
+      "id": "kiem-chung",
+      "title": "Sample run log",
+      "group": "Appendix"
+    }
+  ],
+  "assets": [
+    "lab/mcp_check.py",
+    "lab/mcp_server.py",
+    "lab/edit_agent.py",
+    "lab/assemble_teaser.py",
+    "lab/smoke.ps1",
+    "lab/requirements.txt",
+    "lab/jobs/smoke-book-20261202/plan.json",
+    "lab/jobs/teaser-book-20261202/plan.json",
+    "lab/jobs/teaser-book-20261202/plan-model.json",
+    "lab/jobs/teaser-book-20261202/agent-proposal.json"
+  ]
+}

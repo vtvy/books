@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="6. From source video to a reviewable cut · A Media Studio with AI Agents and MCP · Self-study library, English edition">
+  <title>6. From source video to a reviewable cut · A Media Studio with AI Agents and MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">A Media Studio with AI Agents and MCP</a></nav><a class="lang-switch" href="../xuong-media-ai/chuong-06.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h3"><a href="#muc-choose-your-material-and-do-a-short-run-through">Choose your material and do a short run-through</a></li><li class="h3"><a href="#muc-add-visual-context-and-make-a-plan">Add visual context and make a plan</a></li><li class="h3"><a href="#muc-render-and-hand-over-to-the-editor">Render and hand over to the editor</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part III · Editing from recorded footage</p><h1>6. From source video to a reviewable cut</h1></header>
+        <h3 id="muc-choose-your-material-and-do-a-short-run-through">Choose your material and do a short run-through</h3>
+<p>Use a 30–90-second clip that you own, with Vietnamese speech. If you record a new one, say three sentences: an opening, one detail and a closing line. Leave a short pause between sentences so the cut points are easy to see. Copy the clip to the project as <code>source\quay-thu.mp4</code>. Choose a new job ID and build it step by step.</p>
+<pre><code class="language-powershell">$source = Join-Path $PWD 'projects\buoi-chieu-ben-ao\source\quay-thu.mp4'
+$job = Join-Path $PWD 'ai-media-agents-book\lab\jobs\phong-van-01'
+.\Run.cmd analyze $source --output $job
+.\Run.cmd transcribe $job --language vi
+</code></pre>
+<p>Stop at any step that fails and read the log before you run the next one. <code>metadata.json</code> holds the specs and the SHA-256, <code>scenes.json</code> stores scene boundaries, <code>frames.json</code> points to the representative images, and <code>audio.wav</code> is 16 kHz mono audio when the source has sound. The scene detector may treat a flash or a fast pan as a scene change. Check important positions by opening the video and the two frames around the timestamp. The current analysis flow keeps at most 24 representative frames. An action that happens between frames can still be missing from the visual summary.</p>
+<p><code>transcribe</code> creates <code>transcript.json</code>, usually with an ASR file or log depending on the backend. Pick three phrases that must be right, such as place names, people's names and figures. Listen again around each timestamp. If background noise drowns the speech, use a cleaner recording or fix the transcript in the edited version. For clips with quiet speech, listen carefully to silent stretches to catch passages that the ASR filled in on its own. Whisper is a multilingual speech recognition system. How well its models handle Vietnamese must be tested on the specific voice, background music and microphone. <a href="https://github.com/openai/whisper">Whisper upstream</a></p>
+<h3 id="muc-add-visual-context-and-make-a-plan">Add visual context and make a plan</h3>
+<p>ROCm ASR switches the GPU service, so start the LLM after the transcript step. This exercise uses <code>moe</code> because it already has a projector in the workspace configuration. <code>describe</code> needs the server to be running. If the target is an interview with little visual change, you can skip <code>describe</code> and use the transcript. <code>plan</code> uses both when they are available.</p>
+<pre><code class="language-powershell">.\Run.cmd start --model moe
+.\Run.cmd describe $job
+.\Run.cmd plan $job --brief 'Chọn một đoạn kể chuyện trọn ý bằng tiếng Việt, giữ câu hoàn chỉnh, mở sớm bằng chi tiết đáng nhớ, tối đa 20 giây' --max-seconds 20
+Get-Content -Raw (Join-Path $job 'plan.json')
+</code></pre>
+<p>(The Vietnamese brief asks the model to &quot;choose one complete storytelling passage in Vietnamese, keep sentences whole, open early with a memorable detail, at most 20 seconds&quot;.)</p>
+<p>The LLM receives timestamped text and frame descriptions split into small groups. For long passages, AIVE collects proposals per group and then checks them again against the set of valid ranges. <code>plan-requests</code> keeps the responses, and <code>plan-provenance.json</code> records the model, the brief and the sources used. If <code>plan</code> cannot find a reasonable long segment when it only has sparse frame timestamps, set the in/out points by hand from the video or add a source with a transcript. A picture-only source needs the editor to confirm both the action and the cutting rhythm.</p>
+<p>Below is an example of the real AIVE schema, in source seconds. Copy these numbers only if they fall inside your video.</p>
+<pre><code class="language-json">{
+  &quot;title&quot;: &quot;Đường xuống bờ ao&quot;,
+  &quot;clips&quot;: [
+    {&quot;start&quot;: 2.4, &quot;end&quot;: 6.9, &quot;reason&quot;: &quot;Mở đề trọn câu&quot;},
+    {&quot;start&quot;: 12.1, &quot;end&quot;: 19.3, &quot;reason&quot;: &quot;Chi tiết và câu kết&quot;}
+  ]
+}
+</code></pre>
+<p>(The title means &quot;The path down to the pond bank&quot;; the reasons are &quot;Opening, complete sentence&quot; and &quot;Detail and closing line&quot;.)</p>
+<p>The two segments total 11.7 seconds. The second segment starts at second 4.5 of the edit and takes its picture from second 12.1 of the source. Cutting tight against a consonant makes a sentence hard to understand even when the schema is valid. Add a short handle if the sentence and the total duration allow it. After editing by hand, add up the durations again. The <code>--max-seconds</code> limit is checked when the plan is made, while render checks the schema and the source bounds. When you work in a team, save the approved <code>plan.json</code> along with the reviewer and the date.</p>
+<p>When testing the pipeline on the book's teaser, the model chose 0.00–4.98 seconds from the ASR segment. The word-aligned timestamps of the take showed that the last word ran to about 5.08 seconds after assembly. The out point was moved to 5.35 seconds before rendering. The exported file measured 5.375 seconds once the picture was quantized to frames at 24 FPS. Check the audio and subtitles again after changing a cut point. <a href="lab/jobs/teaser-book-20261202/plan-model.json">Model-generated plan</a> · <a href="lab/jobs/teaser-book-20261202/plan.json">Corrected plan</a> · The cut <em>(in the original workspace)</em></p>
+<h3 id="muc-render-and-hand-over-to-the-editor">Render and hand over to the editor</h3>
+<pre><code class="language-powershell">.\Run.cmd render $job
+.\Run.cmd export $job
+$draft = Join-Path $job 'draft.mp4'
+ffprobe -v error -show_entries 'format=duration:stream=codec_type,codec_name,width,height,avg_frame_rate' -of json $draft
+</code></pre>
+<p>Render uses CPU x264 by default. To try AMF, output to a new name with <code>--encoder amd --output (Join-Path $job 'draft-amd-v1.mp4')</code>. Compare the quality of small text and hair detail, not just the speed. AMF speeds up H.264 encoding, but the speed of the whole pipeline depends on decoding, filters and the disk. When you render the same job again with a new MP4 name, <code>draft.srt</code> and the timeline in the job may be regenerated. Copy each version's package before you edit the plan, so each video stays paired with the right subtitles.</p>
+<p>Use <code>draft.mp4</code> for immediate playback. According to the workspace documentation, <code>timeline.mlt</code> can be used as a library clip in Kdenlive. To adjust each cut point, open the source and rebuild from <code>plan.json</code>, or try the timeline exchange route on a short test. <code>timeline-fcp7.xml</code> is created in the CPU smoke test. Importing that file into Resolve still needs to be verified on this machine, especially relinking, frame rate and cut points.</p>
+<p><strong>Exercise.</strong> Compare two versions with the same total duration. One follows the model's selection. The other is your own rearrangement. Ask a viewer to sum up the message in one sentence, then note which segment helped them understand it better.</p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="chuong-05.html">Previous · 5. Voice-over, music and loudness</a><a href="chuong-07.html">Next · 7. Vietnamese subtitles and the export</a></nav></article></main>
+  </div>
+  <footer class="site-footer">A Media Studio with AI Agents and MCP</footer>
+</body>
+</html>

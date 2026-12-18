@@ -1,0 +1,1 @@
+Choose a story by theme. This edition has 170 short stories about family, village life, grandparents, animals, school days and festivals in rural Vietnam, each with an illustrated cover. They are English translations of *Tủ Truyện Quê Em*; Vietnamese names and a few everyday words are kept, with a short gloss the first time they appear.

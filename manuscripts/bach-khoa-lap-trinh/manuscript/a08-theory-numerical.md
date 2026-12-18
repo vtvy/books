@@ -44,7 +44,7 @@ Conditioning mô tả mức nhạy của kết quả thật khi input đổi nh�
 
 ### A08.02.02 — Linear programming, convex optimization và constraints
 
-Linear programming có mục tiêu và ràng buộc tuyến tính. Convex optimization tổng quát hơn với cấu trúc lồi và các điều kiện tương ứng. Ví dụ chọn số giờ cho hai máy sao cho chi phí thấp nhất mà đủ sản lượng. Khai rõ biến, đơn vị, giới hạn và mục tiêu. Nếu số xe phải nguyên, mô hình liên tục có thể trả một nghiệm không dùng được. Làm rõ khác biệt trước khi tròn.
+Linear programming có mục tiêu và ràng buộc tuyến tính. Convex optimization tổng quát hơn với cấu trúc lồi và các điều kiện tương ứng. Ví dụ chọn số giờ cho hai máy sao cho chi phí thấp nhất mà đủ sản lượng. Khai rõ biến, đơn vị, giới hạn và mục tiêu. Nếu số giờ phải nguyên, mô hình liên tục có thể trả một nghiệm không dùng được. Làm rõ khác biệt trước khi tròn.
 
 [Boyd–Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/)
 

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E01 — Computer graphics, games, simulation and XR · Programming Encyclopedia · Self-study library, English edition">
+  <title>E01 — Computer graphics, games, simulation and XR · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/e01.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#e01.01">E01.01 — Geometry, rendering and GPU</a></li><li class="h3"><a href="#e01.01.01">E01.01.01 — 2D/3D vectors, transforms, camera and projection</a></li><li class="h3"><a href="#e01.01.02">E01.01.02 — Rasterization, shaders, textures, lighting and ray tracing</a></li><li class="h3"><a href="#e01.01.03">E01.01.03 — Asset pipeline, animation, audio and frame profiling</a></li><li class="h2"><a href="#e01.02">E01.02 — Game engines, multiplayer and XR</a></li><li class="h3"><a href="#e01.02.01">E01.02.01 — Game loop, fixed timestep, collision and ECS</a></li><li class="h3"><a href="#e01.02.02">E01.02.02 — Replication, prediction, reconciliation and matchmaking</a></li><li class="h3"><a href="#e01.02.03">E01.02.03 — AR/VR, spatial tracking, input and comfort</a></li><li class="h2"><a href="#muc-separating-the-simulation-rate-from-the-frame-rate">Separating the simulation rate from the frame rate</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part E — Specialized platforms and professional responsibility</p><h1>E01 — Computer graphics, games, simulation and XR</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://docs.vulkan.org/guide/latest/">Khronos Vulkan Guide</a> · <a href="https://docs.godotengine.org/en/stable/">Godot Documentation</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>In a 3D scene, an object passes through the floor, the camera rotates, and the audio stutters while a texture loads. In networked play, two machines see a character in slightly different positions. This chapter separates the display frame, the simulation state, network transmission and input.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>CPU-computed pixels and a fixed drawing pipeline suit simple scenes. GPUs and shaders open many programmable stages. An engine connects rendering with assets, physics, audio and networking. Each layer has its own speed and cost.</p>
+<h2 id="e01.01">E01.01 — Geometry, rendering and GPU</h2>
+<p><strong>Section sources.</strong> <a href="https://docs.vulkan.org/guide/latest/">Khronos Vulkan Guide</a></p>
+<p>Trace geometry through to pixels and identify the data that passes through each stage.</p>
+<h3 id="e01.01.01">E01.01.01 — 2D/3D vectors, transforms, camera and projection</h3>
+<p>A vector represents a position or a direction. The model transform places an object from its local space into world space. The view transform moves points into camera space. Projection converts to clip space; after the perspective divide and the viewport transform, we get screen coordinates according to the platform's conventions. Keep track of multiplication order, handedness and units. A rotating camera can make an object move on screen even though its world coordinates do not change.</p>
+<p><a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">Khronos glTF Specification</a></p>
+<h3 id="e01.01.02">E01.01.02 — Rasterization, shaders, textures, lighting and ray tracing</h3>
+<p>Rasterization turns primitives into candidate fragments; shaders compute their part of the data according to the pipeline. Textures sample materials or other data, and lighting uses environment and surface parameters according to a model. Ray tracing follows interactions through rays and acceleration structures. Compare fidelity against scene-building cost, sample count, noise and frame time. Many systems combine these methods.</p>
+<p><a href="https://docs.vulkan.org/guide/latest/">Khronos Vulkan Guide</a></p>
+<h3 id="e01.01.03">E01.01.03 — Asset pipeline, animation, audio and frame profiling</h3>
+<p>The asset pipeline imports, converts, compresses and distributes data. Animation interpolates poses or drives states; audio has its own cadence and buffer. When frames start to slow down as a texture loads, separate the time for reading, decompression, upload and waiting on the GPU. CPU and GPU profiles can point to different areas; measure with a warm cache and with new assets.</p>
+<p><a href="https://docs.godotengine.org/en/stable/">Godot Documentation</a> · <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">Khronos glTF Specification</a></p>
+<h2 id="e01.02">E01.02 — Game engines, multiplayer and XR</h2>
+<p><strong>Section sources.</strong> <a href="https://docs.godotengine.org/en/stable/">Godot Documentation</a> · <a href="https://www.khronos.org/openxr/">Khronos OpenXR</a></p>
+<p>The simulation rate, the frame rate and the network update rate can differ. Choose a model in which the divergence stays controllable.</p>
+<h3 id="e01.02.01">E01.02.01 — Game loop, fixed timestep, collision and ECS</h3>
+<p>The game loop reads input, updates the simulation and renders. A fixed timestep gives physics a stable time step; rendering can interpolate between simulation states. Collision works with proxy shapes and a broad/narrow phase, depending on the engine. ECS organizes state and logic into components and systems to separate storage from processing. Test the behavior when a frame takes too long and the number of catch-up steps is capped.</p>
+<p><a href="https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html">Godot Idle and Physics Processing</a> · <a href="https://docs.unity3d.com/Packages/com.unity.entities@1.0/manual/index.html">Unity Entities</a></p>
+<h3 id="e01.02.02">E01.02.02 — Replication, prediction, reconciliation and matchmaking</h3>
+<p>An authoritative server decides the shared state according to the model. Client prediction can respond before the server's reply arrives. Reconciliation applies the confirmed result and then replays pending inputs, by design. Replication chooses the state, rate and area of interest. Matchmaking chooses session conditions such as latency, skill and wait time. Build an example in which the server returns stale state to see why input order must be preserved.</p>
+<p><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine">Unreal Engine Networking Overview</a></p>
+<h3 id="e01.02.03">E01.02.03 — AR/VR, spatial tracking, input and comfort</h3>
+<p>AR/VR uses head, hand or environment tracking across several coordinate systems. Keep a frame budget that suits the device and reduce behavior that can cause discomfort. When tracking is lost, pause or degrade the experience to a safe level for the application, and make the state clear. Input must consider the device, alternative interactions and permission to access sensors.</p>
+<p><a href="https://www.khronos.org/openxr/">Khronos OpenXR</a></p>
+<h2 id="muc-separating-the-simulation-rate-from-the-frame-rate">Separating the simulation rate from the frame rate</h2>
+<p>An object moves at a constant 6 m/s. The simulation runs at 60 steps per second, and each step adds 0.1 m. If the application can only render 30 frames per second but still runs both simulation steps between two frames, the object travels 6 m after one second. If it accidentally updates exactly one step per frame, the object travels only 3 m. The bug looks like a graphics speed problem, but it comes from where the state update is placed.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Trace one point from model space to the screen. Capture a frame profile with asset loading, enable a fixed timestep and simulate network latency. Record the steps that exceed the budget and a tracking-loss scenario.</p>
+<p><strong>Read with this chapter.</strong> <a href="a02.html">A02</a> · <a href="a03.html">A03</a> · <a href="a10.html">A10</a> · <a href="b07.html">B07</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="phan-e.html">Previous · Part E — Specialized platforms and professional responsibility</a><a href="e02.html">Next · E02 — Embedded, real-time, IoT and robotics</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

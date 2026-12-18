@@ -1,0 +1,354 @@
+{
+  "chapters": [
+    {
+      "id": "phan-a",
+      "title": "Part A — Foundations of computing",
+      "group": "Part A — Foundations of computing"
+    },
+    {
+      "id": "a01",
+      "title": "A01 — History of computing and computational thinking",
+      "group": "Part A — Foundations of computing"
+    },
+    {
+      "id": "a02",
+      "title": "A02 — Discrete mathematics, logic and probability",
+      "group": "Part A — Foundations of computing"
+    },
+    {
+      "id": "a03",
+      "title": "A03 — Data representation and computer architecture",
+      "group": "Part A — Foundations of computing"
+    },
+    {
+      "id": "a04",
+      "title": "A04 — Operating systems, Unix and storage",
+      "group": "Part A — Foundations of computing"
+    },
+    {
+      "id": "a05",
+      "title": "A05 — Computer networks and Internet protocols",
+      "group": "Part A — Foundations of computing"
+    },
+    {
+      "id": "a06",
+      "title": "A06 — Programming from your first program",
+      "group": "Part A — Foundations of computing"
+    },
+    {
+      "id": "a07",
+      "title": "A07 — Data structures and algorithms",
+      "group": "Part A — Foundations of computing"
+    },
+    {
+      "id": "a08",
+      "title": "A08 — Theory of computation, optimization and numerical computing",
+      "group": "Part A — Foundations of computing"
+    },
+    {
+      "id": "a09",
+      "title": "A09 — Languages, compilers, runtimes and ecosystems",
+      "group": "Part A — Foundations of computing"
+    },
+    {
+      "id": "a10",
+      "title": "A10 — Concurrency, parallelism and computational performance",
+      "group": "Part A — Foundations of computing"
+    },
+    {
+      "id": "phan-b",
+      "title": "Part B — Building Application Software",
+      "group": "Part B — Building Application Software"
+    },
+    {
+      "id": "b01",
+      "title": "B01 — Software Engineering Process and Collaboration",
+      "group": "Part B — Building Application Software"
+    },
+    {
+      "id": "b02",
+      "title": "B02 — Code Design, Domain Models, and Maintenance",
+      "group": "Part B — Building Application Software"
+    },
+    {
+      "id": "b03",
+      "title": "B03 — Testing, Analysis, and Verification",
+      "group": "Part B — Building Application Software"
+    },
+    {
+      "id": "b04",
+      "title": "B04 — Backend, APIs, and Integration",
+      "group": "Part B — Building Application Software"
+    },
+    {
+      "id": "b05",
+      "title": "B05 — Web Frontend, Browsers, and User Experience",
+      "group": "Part B — Building Application Software"
+    },
+    {
+      "id": "b06",
+      "title": "B06 — Native Mobile, Cross-Platform, and Release",
+      "group": "Part B — Building Application Software"
+    },
+    {
+      "id": "b07",
+      "title": "B07 — HCI, Desktop, CLI, and Developer Tools",
+      "group": "Part B — Building Application Software"
+    },
+    {
+      "id": "b08",
+      "title": "B08 — Relational Databases and SQL",
+      "group": "Part B — Building Application Software"
+    },
+    {
+      "id": "b09",
+      "title": "B09 — NoSQL, Search, and Specialized Data Stores",
+      "group": "Part B — Building Application Software"
+    },
+    {
+      "id": "phan-c",
+      "title": "Part C — Infrastructure, distributed systems, security and data",
+      "group": "Part C — Infrastructure, distributed systems, security and data"
+    },
+    {
+      "id": "c01",
+      "title": "C01 — Distributed systems and system design",
+      "group": "Part C — Infrastructure, distributed systems, security and data"
+    },
+    {
+      "id": "c02",
+      "title": "C02 — DevOps, CI/CD, infrastructure as code and platform engineering",
+      "group": "Part C — Infrastructure, distributed systems, security and data"
+    },
+    {
+      "id": "c03",
+      "title": "C03 — Cloud, containers and multi-region operations",
+      "group": "Part C — Infrastructure, distributed systems, security and data"
+    },
+    {
+      "id": "c04",
+      "title": "C04 — SRE, observability and incident recovery",
+      "group": "Part C — Infrastructure, distributed systems, security and data"
+    },
+    {
+      "id": "c05",
+      "title": "C05 — Application security and identity management",
+      "group": "Part C — Infrastructure, distributed systems, security and data"
+    },
+    {
+      "id": "c06",
+      "title": "C06 — Infrastructure defense, supply chain security and privacy",
+      "group": "Part C — Infrastructure, distributed systems, security and data"
+    },
+    {
+      "id": "c07",
+      "title": "C07 — Data engineering, BI and data governance",
+      "group": "Part C — Infrastructure, distributed systems, security and data"
+    },
+    {
+      "id": "c08",
+      "title": "C08 — AI, data science and machine learning engineering",
+      "group": "Part C — Infrastructure, distributed systems, security and data"
+    },
+    {
+      "id": "c09",
+      "title": "C09 — LLMs, text generation systems and tool-using AI applications",
+      "group": "Part C — Infrastructure, distributed systems, security and data"
+    },
+    {
+      "id": "phan-d",
+      "title": "Part D — Business domains and application industries",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d01",
+      "title": "D01 — ERP, master data and business processes",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d02",
+      "title": "D02 — Accounting, treasury, and financial control",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d03",
+      "title": "D03 — HRM, shifts, and payroll",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d04",
+      "title": "D04 — E-commerce, marketplace, POS, and subscription",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d05",
+      "title": "D05 — Warehouse, inventory, and logistics",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d06",
+      "title": "D06 — Manufacturing, MES, quality, and asset management",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d07",
+      "title": "D07 — Fintech, payments, wallets, and reconciliation",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d08",
+      "title": "D08 — Core banking, lending, and open banking",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d09",
+      "title": "D09 — Insurance, securities, and market infrastructure",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d10",
+      "title": "D10 — HealthTech, medical records, and interoperability",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d11",
+      "title": "D11 — GovTech, legal, education and libraries",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d12",
+      "title": "D12 — Travel, hospitality, events and real estate",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d13",
+      "title": "D13 — Telecommunications, utilities and urban infrastructure",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d14",
+      "title": "D14 — Agriculture, energy, conservation and specialized industries",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d15",
+      "title": "D15 — Construction, field service and asset maintenance",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d16",
+      "title": "D16 — Mobility, fleet management and public transport",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "d17",
+      "title": "D17 — Customer service, content management and marketing automation",
+      "group": "Part D — Business domains and application industries"
+    },
+    {
+      "id": "phan-e",
+      "title": "Part E — Specialized platforms and professional responsibility",
+      "group": "Part E — Specialized platforms and professional responsibility"
+    },
+    {
+      "id": "e01",
+      "title": "E01 — Computer graphics, games, simulation and XR",
+      "group": "Part E — Specialized platforms and professional responsibility"
+    },
+    {
+      "id": "e02",
+      "title": "E02 — Embedded, real-time, IoT and robotics",
+      "group": "Part E — Specialized platforms and professional responsibility"
+    },
+    {
+      "id": "e03",
+      "title": "E03 — GIS, scientific computing and high-performance computing",
+      "group": "Part E — Specialized platforms and professional responsibility"
+    },
+    {
+      "id": "e04",
+      "title": "E04 — Media, streaming, social networks and AdTech",
+      "group": "Part E — Specialized platforms and professional responsibility"
+    },
+    {
+      "id": "e05",
+      "title": "E05 — Blockchain and quantum computing",
+      "group": "Part E — Specialized platforms and professional responsibility"
+    },
+    {
+      "id": "e06",
+      "title": "E06 — Enterprise integration, low-code and business process automation",
+      "group": "Part E — Specialized platforms and professional responsibility"
+    },
+    {
+      "id": "e07",
+      "title": "E07 — Accessibility, internationalization, and safety-critical systems",
+      "group": "Part E — Specialized platforms and professional responsibility"
+    },
+    {
+      "id": "e08",
+      "title": "E08 — Product engineering, ethics, and the Tech Lead role",
+      "group": "Part E — Specialized platforms and professional responsibility"
+    },
+    {
+      "id": "phan-f",
+      "title": "Part F — Monographs and extended reference",
+      "group": "Part F — Monographs and extended reference"
+    },
+    {
+      "id": "f01",
+      "title": "F01 — Choosing languages, frameworks, and toolchains by problem",
+      "group": "Part F — Monographs and extended reference"
+    },
+    {
+      "id": "f02",
+      "title": "F02 — Debugging, profiling, and end-to-end optimization",
+      "group": "Part F — Monographs and extended reference"
+    },
+    {
+      "id": "f03",
+      "title": "F03 — Formats, serialization, and interoperability",
+      "group": "Part F — Monographs and extended reference"
+    },
+    {
+      "id": "f04",
+      "title": "F04 — SaaS, enterprise onboarding, and system migration",
+      "group": "Part F — Monographs and extended reference"
+    },
+    {
+      "id": "f05",
+      "title": "F05 — Research computing, academic data, and life sciences",
+      "group": "Part F — Monographs and extended reference"
+    },
+    {
+      "id": "f06",
+      "title": "F06 — Specialized computing platforms and new deployment models",
+      "group": "Part F — Monographs and extended reference"
+    },
+    {
+      "id": "f07",
+      "title": "F07 — Extended application domains and a method for adding new domains",
+      "group": "Part F — Monographs and extended reference"
+    },
+    {
+      "id": "f08",
+      "title": "F08 — Advanced algorithms and data structures by workload",
+      "group": "Part F — Monographs and extended reference"
+    },
+    {
+      "id": "f09",
+      "title": "F09 — Software distribution, dependency governance, and cross-platform delivery",
+      "group": "Part F — Monographs and extended reference"
+    },
+    {
+      "id": "tra-cuu",
+      "title": "Appendix: scope, boundaries, and terminology",
+      "group": "Appendices"
+    },
+    {
+      "id": "tinh-huong",
+      "title": "Appendix: cross-chapter case studies",
+      "group": "Appendices"
+    }
+  ]
+}

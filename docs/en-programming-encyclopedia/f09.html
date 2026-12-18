@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F09 — Software distribution, dependency governance, and cross-platform delivery · Programming Encyclopedia · Self-study library, English edition">
+  <title>F09 — Software distribution, dependency governance, and cross-platform delivery · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/f09.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#f09.01">F09.01 — Packages, compatibility, and distribution</a></li><li class="h3"><a href="#f09.01.01">F09.01.01 — Dependency graphs, lockfiles, registries, and caches</a></li><li class="h3"><a href="#f09.01.02">F09.01.02 — SemVer, deprecation, API/ABI compatibility, and LTS</a></li><li class="h3"><a href="#f09.01.03">F09.01.03 — Cross-compilation, artifact signing, and auto-update</a></li><li class="h2"><a href="#muc-keeping-old-versions-able-to-read-new-events">Keeping old versions able to read new events</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part F — Monographs and extended reference</p><h1>F09 — Software distribution, dependency governance, and cross-platform delivery</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://semver.org/">Semantic Versioning</a> · <a href="https://reproducible-builds.org/docs/">Reproducible Builds</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>Two apps use the same library. A new release removes a field and breaks old clients; a device with a different architecture downloads the wrong binary. This chapter goes from the dependency graph to compatibility and the update path.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Handing over binaries directly works for a few machines, but it makes provenance and contracts hard to trace. Registries, versioning, and update tools keep the distribution path auditable.</p>
+<h2 id="f09.01">F09.01 — Packages, compatibility, and distribution</h2>
+<p><strong>Section sources.</strong> <a href="https://semver.org/">Semantic Versioning</a> · <a href="https://reproducible-builds.org/docs/">Reproducible Builds</a></p>
+<p>Distributing a product is a contract over versions, targets, sources, and the ability to return to a usable state.</p>
+<h3 id="f09.01.01">F09.01.01 — Dependency graphs, lockfiles, registries, and caches</h3>
+<p>A dependency graph separates direct and transitive dependencies, and runtime, build, and test dependencies. A lockfile records the resolution according to the ecosystem. A registry distributes packages and keeps metadata. A cache speeds things up, but its key must come from meaningful configuration and source. Inventory what actually goes into the artifact, and check the differences between the locked files, the installed packages, and the released binary.</p>
+<p><a href="https://semver.org/">Semantic Versioning</a> · <a href="https://reproducible-builds.org/docs/">Reproducible Builds</a></p>
+<h3 id="f09.01.02">F09.01.02 — SemVer, deprecation, API/ABI compatibility, and LTS</h3>
+<p>SemVer uses versions that depend on the concept of a public API and its conventions. ABI compatibility concerns built binaries, which differs from source API compatibility. A deprecation announces a migration path, milestones, and usage metrics. An LTS release has support under its own policy. Set contract tests for old clients, send appropriate warnings, and end support based on evidence.</p>
+<p><a href="https://semver.org/">Semantic Versioning</a> · <a href="https://reproducible-builds.org/docs/">Reproducible Builds</a></p>
+<h3 id="f09.01.03">F09.01.03 — Cross-compilation, artifact signing, and auto-update</h3>
+<p>Cross-compilation chooses the target OS/arch, the toolchain, and native dependencies. Artifact signing verifies the source according to policy. Auto-update checks the version, channel, target, integrity, permissions, and old data. Provide a staged rollout that can be stopped, store the update state, and have a recovery path if a download is corrupted. Distinguish reinstalling an old release from a downgrade that violates policy.</p>
+<p><a href="https://theupdateframework.github.io/specification/latest/">The Update Framework Specification</a> · <a href="https://pkg.go.dev/cmd/go">Go Build Documentation</a></p>
+<h2 id="muc-keeping-old-versions-able-to-read-new-events">Keeping old versions able to read new events</h2>
+<p>Version 1 receives events with an order ID and an amount. Version 2 adds a currency. If old data used several currencies, filling in VND automatically would corrupt history. Test all four pairs of two writer versions and two reader versions. For records without a currency, use information traceable to the original order or put them in a pending queue. Record the upgrade and downgrade conditions in the release decision.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Create a matrix of targets and versions. Test old clients against both APIs, and check that a sample device receives only a matching build. Simulate a failed update.</p>
+<p><strong>Read with this chapter.</strong> <a href="a09.html">A09</a> · <a href="b01.html">B01</a> · <a href="c02.html">C02</a> · <a href="c06.html">C06</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="f08.html">Previous · F08 — Advanced algorithms and data structures by workload</a><a href="tra-cuu.html">Next · Appendix: scope, boundaries, and terminology</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

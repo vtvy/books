@@ -1,4 +1,4 @@
-*— ba mươi mốt ngày chờ đợi —*
+*— hai mươi mốt ngày chờ đợi —*
 
 Gà Con Ra Khỏi Vỏ. Mười quả trứng nằm dưới bụng gà mẹ, ấm áp suốt mấy tuần, chờ một ngày nghe tiếng mổ nhỏ từ bên trong.
 

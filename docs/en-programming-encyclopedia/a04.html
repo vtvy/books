@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A04 — Operating systems, Unix and storage · Programming Encyclopedia · Self-study library, English edition">
+  <title>A04 — Operating systems, Unix and storage · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/a04.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#a04.01">A04.01 — Kernel, processes and virtual memory</a></li><li class="h3"><a href="#a04.01.01">A04.01.01 — Syscalls, user/kernel mode, processes and threads</a></li><li class="h3"><a href="#a04.01.02">A04.01.02 — Scheduling, context switches and IPC</a></li><li class="h3"><a href="#a04.01.03">A04.01.03 — Paging, TLB, page faults and memory mapping</a></li><li class="h2"><a href="#a04.02">A04.02 — Files, devices and resource isolation</a></li><li class="h3"><a href="#a04.02.01">A04.02.01 — File descriptors, inodes, journaling and fsync</a></li><li class="h3"><a href="#a04.02.02">A04.02.02 — SSDs, block storage, RAID and backup</a></li><li class="h3"><a href="#a04.02.03">A04.02.03 — Namespaces, cgroups and resource limits</a></li><li class="h2"><a href="#muc-worked-example">Worked example</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part A — Foundations of computing</p><h1>A04 — Operating systems, Unix and storage</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP — authors</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A process trying to open a file is denied. Another process reads a file slowly the first time but quickly the second time. An application reports a successful write just before a power loss. This chapter traces from syscalls and virtual memory to what a durable write means.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>A program that runs directly can reach resources easily, but has no boundaries between multiple jobs. The kernel adds process management, permissions and virtual memory. File systems and resource isolation make it possible to share a machine, but they also bring many cache layers and rules to understand.</p>
+<h2 id="a04.01">A04.01 — Kernel, processes and virtual memory</h2>
+<p><strong>Section sources.</strong> <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<p>The kernel manages resources that programs do not control directly.</p>
+<h3 id="a04.01.01">A04.01.01 — Syscalls, user/kernel mode, processes and threads</h3>
+<p>User mode limits the instructions and data regions a program can touch. A syscall transfers control to the kernel to request an operation. A process owns an address space and resources as defined by the operating system. A thread is a flow of execution that shares many resources within a process. When a file is opened, the kernel resolves the path, checks the process's credentials and returns the appropriate error. Do not confuse an existence error with an access policy.</p>
+<p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<h3 id="a04.01.02">A04.01.02 — Scheduling, context switches and IPC</h3>
+<p>The scheduler chooses threads according to policy and resources. A context switch saves and restores state and can affect the cache. A pipe suits streaming data between processes. Shared memory reduces copying in some designs but requires synchronization. A socket supports exchange through endpoints and can go over the network. A benchmark must consider message size, the number of context switches, startup and the case of a slow receiver.</p>
+<p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<h3 id="a04.01.03">A04.01.03 — Paging, TLB, page faults and memory mapping</h3>
+<p>Paging divides the virtual space and maps it to physical pages. The TLB keeps some mappings close to the CPU. When a new address is touched, a page fault can make the kernel allocate a page, load file data or deny access. Memory mapping attaches a file or region to an address range. First-access latency also depends on whether the page is already in the cache, on the file and on the page allocation mechanism. An I/O queue and a page fault are not the same concept.</p>
+<p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<p>A process can wait on the disk when it touches a page mapped to a file. The next question is: when it modifies the page or writes the file, who is responsible for getting the data to the device?</p>
+<h2 id="a04.02">A04.02 — Files, devices and resource isolation</h2>
+<p><strong>Section sources.</strong> <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a> · <a href="https://docs.kernel.org/admin-guide/cgroup-v2.html">Linux cgroups</a></p>
+<p>Storage has several layers of guarantees. Separate what resources are visible from how they are measured and limited.</p>
+<h3 id="a04.02.01">A04.02.01 — File descriptors, inodes, journaling and fsync</h3>
+<p>A file descriptor is the reference a process uses for an open object. An inode is the metadata structure in many Unix-style file systems. Names and contents are managed according to the file system's rules. Journaling helps recover structure or data depending on the mode, but a successful write may only mean the data reached the cache. <code>fsync</code> requests synchronization according to its contract, and a design that creates or renames files may also need to sync the directory, depending on the file system and the operating system.</p>
+<p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<h3 id="a04.02.02">A04.02.02 — SSDs, block storage, RAID and backup</h3>
+<p>An SSD hides flash details behind a block interface. RAID provides some guarantees against device failure depending on its level; it does not protect against logical deletion or corruption outside its assumptions. A snapshot helps roll back to a point in time if the corresponding store is still reachable. An independent backup is used to restore when an error spreads or a region is lost. Take the examples of a deleted file and a lost disk, then state which layer can recover from each kind of failure.</p>
+<p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a></p>
+<h3 id="a04.02.03">A04.02.03 — Namespaces, cgroups and resource limits</h3>
+<p>A namespace creates a different view of resources such as processes or mounts, depending on the implementation. cgroups group processes and limit or measure resource usage on Linux. When an application reports that the host still has free RAM but it was killed for exceeding a limit, check the cgroup settings, the logs and the runtime behavior. A namespace does not by itself limit CPU or memory. Containers still share host resources outside the configured scope.</p>
+<p><a href="https://docs.kernel.org/admin-guide/cgroup-v2.html">Linux cgroups</a> · <a href="https://man7.org/linux/man-pages/man7/namespaces.7.html">Linux namespaces</a></p>
+<h2 id="muc-worked-example">Worked example</h2>
+<p>A job creates a replacement report file. It writes to a temporary file in the same directory, syncs the contents according to the file system's contract, then renames it to the official name. Between the first two steps, a process reading the official name can still see the old version. After the rename, reasoning about power loss also requires considering the durability of the directory update. A successful read-back in the same session only checks the current view.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Trace a denied file open, measure the first and later reads, and explain when the written data becomes durable under stated assumptions. Set up a memory-limit case on Linux or an equivalent Linux environment, recording permissions and configuration.</p>
+<p><strong>Read with this chapter.</strong> <a href="a03.html">A03</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="a03.html">Previous · A03 — Data representation and computer architecture</a><a href="a05.html">Next · A05 — Computer networks and Internet protocols</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

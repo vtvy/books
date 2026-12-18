@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D15 — Construction, field service and asset maintenance · Programming Encyclopedia · Self-study library, English edition">
+  <title>D15 — Construction, field service and asset maintenance · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/d15.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#d15.01">D15.01 — Projects, handover and field work</a></li><li class="h3"><a href="#d15.01.01">D15.01.01 — Work breakdown, schedule, change orders and acceptance</a></li><li class="h3"><a href="#d15.01.02">D15.01.02 — Dispatch, skill catalog, appointments and SLA</a></li><li class="h3"><a href="#d15.01.03">D15.01.03 — Asset registry, work orders, preventive maintenance and spare parts</a></li><li class="h2"><a href="#muc-two-work-orders-that-refer-to-the-same-installation-location">Two work orders that refer to the same installation location</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part D — Business domains and application industries</p><h1>D15 — Construction, field service and asset maintenance</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://technical.buildingsmart.org/standards/ifc/">buildingSMART IFC</a> · <a href="https://learn.microsoft.com/en-us/dynamics365/field-service/overview">Microsoft Field Service</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A project hands over equipment according to drawing v3, but the field technician finds replacement equipment and the customer reschedules. The system must connect design, acceptance, work orders and asset records across these changes.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Paper work orders work when there are few teams. BIM, mobile apps and an asset registry put many parties on the same trace. Each record still needs editing boundaries and a decision maker.</p>
+<h2 id="d15.01">D15.01 — Projects, handover and field work</h2>
+<p><strong>Section sources.</strong> <a href="https://technical.buildingsmart.org/standards/ifc/">buildingSMART IFC</a> · <a href="https://learn.microsoft.com/en-us/dynamics365/field-service/overview">Microsoft Field Service</a></p>
+<p>A work breakdown divides the work, while handover and maintenance records track changes after the facility is in operation.</p>
+<h3 id="d15.01.01">D15.01.01 — Work breakdown, schedule, change orders and acceptance</h3>
+<p>A work breakdown divides a project into items with responsibilities, schedules and deliverables. A change order records adjustments to scope, price and schedule according to procedure. Acceptance records which parts meet the criteria and the evidence, and can be partial. Link design documents by version and approval date. Reported progress does not by itself prove the quantity of work accepted.</p>
+<p><a href="https://technical.buildingsmart.org/standards/ifc/">buildingSMART IFC</a> · <a href="https://learn.microsoft.com/en-us/dynamics365/field-service/overview">Microsoft Field Service</a></p>
+<h3 id="d15.01.02">D15.01.02 — Dispatch, skill catalog, appointments and SLA</h3>
+<p>Dispatch chooses a technician by skill, location, materials and schedule. An appointment has a window, a confirmation source and a change time. If a spare part is missing, move to a waiting status and choose to notify, reschedule or send a suitable person, according to policy. The SLA defines counted hours, pauses, priority and escalation; record a timeline so the customer and the team see the same facts.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/field-service/overview">Microsoft Field Service</a></p>
+<h3 id="d15.01.03">D15.01.03 — Asset registry, work orders, preventive maintenance and spare parts</h3>
+<p>The asset registry keeps IDs for equipment, locations and installation records. A work order records the work, materials used and the result. Preventive maintenance sets a schedule or condition-based triggers on parameters. An offline work order has an ID, a version and a method for resolving sync conflicts. When equipment is replaced, keep the old asset and link the replacement relationship to preserve history and wear analysis.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/field-service/overview">Microsoft Field Service</a></p>
+<h2 id="muc-two-work-orders-that-refer-to-the-same-installation-location">Two work orders that refer to the same installation location</h2>
+<p>Pump P1 is replaced by pump P2 at the same location L. An offline technician still holds a maintenance work order for P1, while the dispatcher has already created a new schedule for P2. On sync, attach the old report to P1 and raise a conflict warning if the action would update the equipment currently in service. If the key is only location L, the operating hours or repair history of the old pump may be wrongly merged into the new pump.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Trace a design change request through to acceptance and one offline maintenance work order. Simulate a missing spare part and two people editing the same work order.</p>
+<p><strong>Read with this chapter.</strong> <a href="b06.html">B06</a> · <a href="d06.html">D06</a> · <a href="d12.html">D12</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="d14.html">Previous · D14 — Agriculture, energy, conservation and specialized industries</a><a href="d16.html">Next · D16 — Mobility, fleet management and public transport</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

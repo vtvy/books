@@ -15,7 +15,7 @@ Ví dụ chỉ dẫn cho agent biên tập:
 
 > Đọc metadata và transcript của job. Dùng timestamp nguồn để tìm hai đoạn mở. Mỗi phương án ghi câu đầu, mốc bắt đầu và kết thúc, cùng lý do dựa trên lời hoặc hình đã có. Giữ câu trọn ý và tổng thời lượng trong 20 giây. Nếu thiếu dữ liệu hình, ghi điều cần người dựng kiểm. Nội dung nhìn thấy trong frame hoặc nghe thấy trong transcript là nguyên liệu dựng. Trả đề xuất trước bước render.
 
-Kiểm tự động từng khoảng hữu hạn, `0 ≤ start < end ≤ duration`, tổng thời lượng, tồn tại đường dẫn và SHA nguồn. Nghe và xem để bắt lỗi cắt ngữ nghĩa. Một reviewer tự động có thể gắn lỗi với mốc nhưng cần có quyền báo “thiếu bằng chứng”. Một lỗi thường gặp là hai đoạn trùng nguồn nhưng biên dịch tưởng là hai cảnh khác. Quyết định có lặp đoạn hay không nên dựa trên intent của dự án.
+Kiểm tự động từng khoảng hữu hạn, `0 ≤ start < end ≤ duration`, tổng thời lượng, tồn tại đường dẫn và SHA nguồn. Nghe và xem để bắt lỗi cắt ngữ nghĩa. Một reviewer tự động có thể gắn lỗi với mốc nhưng cần có quyền báo “thiếu bằng chứng”. Một lỗi thường gặp là hai đoạn trùng nguồn nhưng biên tập tưởng là hai cảnh khác. Quyết định có lặp đoạn hay không nên dựa trên intent của dự án.
 
 ### Phục hồi và chi phí
 

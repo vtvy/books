@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="12. Scaling up to a repeatable workflow · A Media Studio with AI Agents and MCP · Self-study library, English edition">
+  <title>12. Scaling up to a repeatable workflow · A Media Studio with AI Agents and MCP</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">A Media Studio with AI Agents and MCP</a></nav><a class="lang-switch" href="../xuong-media-ai/chuong-12.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h3"><a href="#muc-from-one-video-to-a-series">From one video to a series</a></li><li class="h3"><a href="#muc-troubleshoot-by-symptom">Troubleshoot by symptom</a></li><li class="h3"><a href="#muc-a-four-session-roadmap">A four-session roadmap</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part V · Completing the project</p><h1>12. Scaling up to a repeatable workflow</h1></header>
+        <h3 id="muc-from-one-video-to-a-series">From one video to a series</h3>
+<p>Keep a preset folder per format. For example, a 15-second vertical needs a 9:16 frame, the voice starting at second 1 and a music fade at the end. An interview reply video plans two possible openings and requires names and figures to be verified. Update a preset when three real jobs show that a rule saves time. Keep a few representative jobs as regression tests for when you change a model or workflow.</p>
+<p>An example handover folder might contain:</p>
+<pre><code class="language-text">prompt/
+  brief.md
+  image-brief.txt
+review/
+  review-v1.md
+output/
+  teaser-v1.mp4
+  teaser-vi.srt
+  cover-v1.png
+  manifest.json
+</code></pre>
+<p>With many videos, a workflow can check the input files first, run ASR as one batch, then batch the LLM planning or group the ComfyUI generation. Order GPU modes by batch. Record the load time, the run time and the number of versions selected. When one area of work is slow, separate the cost of switching models, the cost of inference and the time the editor spends waiting, so you measure the right thing.</p>
+<h3 id="muc-troubleshoot-by-symptom">Troubleshoot by symptom</h3>
+<ul>
+<li><strong>A relative path reports a missing file even though the file exists.</strong> Print the absolute path and call <code>Run.cmd</code> from the root. The launcher changes the directory internally.</li>
+<li><strong>The model is present but fails to load.</strong> Verify the size, SHA-256 and workflow requirements. Run a small task to isolate the problem. A D: path may point to P: through a junction.</li>
+<li><strong>ComfyUI does not release a job, or the GPU is full.</strong> Open the queue and wait for the current jobs. For video generation, try reducing the size before increasing the FPS or frame count. Keep vision review out of the generation batch.</li>
+<li><strong>The LLM picks a segment out of bounds or misquotes the speech.</strong> Check the transcript and <code>plan-requests</code>. Rely on verified timestamps and fix by hand before rendering.</li>
+<li><strong>The SRT drifts after cutting.</strong> Check that the subtitle file matches the right revision of the draft. Recalculate from the source-to-timeline mapping, then listen to the cues near the cut points.</li>
+<li><strong>An MCP tool appears but calls fail.</strong> Look at <code>available</code>, check that the job is in <code>lab/jobs</code> and that the files are named correctly. Run <code>mcp_check.py</code> to isolate the transport connection.</li>
+<li><strong>An artifact is too large to read.</strong> Split the source into short videos during preparation, or replace the server that reads whole JSON files with an indexed database for long-term deployment.</li>
+<li><strong>Kdenlive/Resolve does not take the timeline as expected.</strong> Use the clean MP4, the separate SRT and <code>plan.json</code> to rebuild. Test timeline exchange on a small sample before you rely on it for delivery.</li>
+</ul>
+<h3 id="muc-a-four-session-roadmap">A four-session roadmap</h3>
+<ol>
+<li><strong>Session 1 · CPU edit.</strong> Run smoke, read the SHA and the plan, and change the cut ranges on your exercise job. The output is a 3-second draft you can explain using source timestamps.</li>
+<li><strong>Session 2 · Asset creation.</strong> Choose two images, one motion clip and two mixes. The output is a shot list and an approved asset set with source information.</li>
+<li><strong>Session 3 · From transcript to subtitles.</strong> Edit a segment from a clip you recorded yourself. The output is a draft, an SRT you have listened through and a plan that keeps sentences whole.</li>
+<li><strong>Session 4 · Connection and handover.</strong> Run MCP, let the agent read the job context, make one approved change and deliver the teaser with all its files.</li>
+</ol>
+<p>When you finish, try handing the whole folder to someone else. If they can find the sources, rerun smoke, read the shot order and fix a timestamp without asking you, the workflow is documented well enough to reuse.</p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="chuong-11.html">Previous · 11. Building a 15-second teaser end to end</a><a href="phu-luc.html">Next · Sources and verification notes</a></nav></article></main>
+  </div>
+  <footer class="site-footer">A Media Studio with AI Agents and MCP</footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="F08 — Advanced algorithms and data structures by workload · Programming Encyclopedia · Self-study library, English edition">
+  <title>F08 — Advanced algorithms and data structures by workload · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/f08.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#f08.01">F08.01 — Trees, strings, and specialized structures</a></li><li class="h3"><a href="#f08.01.01">F08.01.01 — Fenwick trees, segment trees, and range queries</a></li><li class="h3"><a href="#f08.01.02">F08.01.02 — String matching, suffix arrays, and rolling hashes</a></li><li class="h3"><a href="#f08.01.03">F08.01.03 — Persistent structures, external memory, and cache-oblivious algorithms</a></li><li class="h2"><a href="#f08.02">F08.02 — Data streams, sketches, and large-scale algorithms</a></li><li class="h3"><a href="#f08.02.01">F08.02.01 — Bloom filters, Count-Min Sketch, and HyperLogLog</a></li><li class="h3"><a href="#f08.02.02">F08.02.02 — Reservoir sampling, locality-sensitive hashing, and approximation</a></li><li class="h2"><a href="#muc-estimating-frequency-when-two-keys-share-a-cell">Estimating frequency when two keys share a cell</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part F — Monographs and extended reference</p><h1>F08 — Advanced algorithms and data structures by workload</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/">MIT Advanced Data Structures</a> · <a href="https://www.cambridge.org/core/books/mining-of-massive-datasets/9CFE54DDEC0DA5F9558597816E5848C3">Stanford Mining of Massive Datasets</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A log set is larger than RAM. The team needs range sums, string search, and a check for whether a key appears, without storing everything. We will compare exact solutions, approximate solutions, and solutions based on block cost.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>In-memory structures assume access is cheap enough. With many versions, out-of-memory data, or streams, I/O cost and the type of error matter. Choose a mechanism based on a known workload and a baseline.</p>
+<h2 id="f08.01">F08.01 — Trees, strings, and specialized structures</h2>
+<p><strong>Section sources.</strong> <a href="https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/">MIT Advanced Data Structures</a></p>
+<p>Identify the update type, query range, versioning requirements, and access model.</p>
+<h3 id="f08.01.01">F08.01.01 — Fenwick trees, segment trees, and range queries</h3>
+<p>A Fenwick tree supports prefix sums and point updates for many additive problems, using an array layout and bit operations. A segment tree keeps aggregates over intervals, which suits a wider range of combining operations and range updates when a suitable lazy mechanism exists. Measure time and memory under two kinds of workload. Decide whether intervals include their endpoints.</p>
+<p><a href="https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/">MIT Advanced Data Structures</a></p>
+<h3 id="f08.01.02">F08.01.02 — String matching, suffix arrays, and rolling hashes</h3>
+<p>Single-pattern string search has several algorithms that are linear under their model. A suffix array sorts suffixes so that many patterns can be queried after construction. A rolling hash computes window fingerprints quickly but can collide, so you must verify the content or state the error probability. Compare build cost, query count, and memory for a specific corpus, including Unicode and normalization.</p>
+<p><a href="https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/">MIT Advanced Data Structures</a></p>
+<h3 id="f08.01.03">F08.01.03 — Persistent structures, external memory, and cache-oblivious algorithms</h3>
+<p>A persistent structure keeps versions, usually by sharing unchanged parts and copying the changed path. An external-memory algorithm optimizes block access. A cache-oblivious algorithm arranges data or divides work to benefit from multiple levels without the block size as a parameter of the model. Count the blocks read, the number of versions retained, and the effect of deleting history.</p>
+<p><a href="https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/">MIT Advanced Data Structures</a></p>
+<h2 id="f08.02">F08.02 — Data streams, sketches, and large-scale algorithms</h2>
+<p><strong>Section sources.</strong> <a href="https://www.cambridge.org/core/books/mining-of-massive-datasets/9CFE54DDEC0DA5F9558597816E5848C3">Stanford Mining of Massive Datasets</a></p>
+<p>Measure error by query type, size, distribution, and memory.</p>
+<h3 id="f08.02.01">F08.02.01 — Bloom filters, Count-Min Sketch, and HyperLogLog</h3>
+<p>A Bloom filter answers approximate membership. In the standard configuration it has false positives and no false negatives, provided you only insert and use it correctly. Count-Min Sketch estimates frequencies with a bias that depends on the append-only model and the hashes. HyperLogLog estimates the number of distinct items; it does not answer membership. Choose by query and memory parameters, and test the error on skewed streams.</p>
+<p><a href="https://www.cambridge.org/core/books/mining-of-massive-datasets/9CFE54DDEC0DA5F9558597816E5848C3">Stanford Mining of Massive Datasets</a></p>
+<h3 id="f08.02.02">F08.02.02 — Reservoir sampling, locality-sensitive hashing, and approximation</h3>
+<p>Reservoir sampling keeps a sample of size k from a stream of unknown length, with a rule that gives each element the appropriate chance. Locality-sensitive hashing increases the chance that nearby points land in the same bucket under a given metric. Report recall, build cost, and memory, and compare with an exact baseline on a dataset small enough for it. When the data changes, evaluate again and record the seed for each run.</p>
+<p><a href="https://www.cambridge.org/core/books/mining-of-massive-datasets/9CFE54DDEC0DA5F9558597816E5848C3">Stanford Mining of Massive Datasets</a></p>
+<h2 id="muc-estimating-frequency-when-two-keys-share-a-cell">Estimating frequency when two keys share a cell</h2>
+<p>In a Count-Min Sketch with non-negative, increment-only counters, key A appears three times. Because of collisions with other keys, the two rows at A's positions contain 5 and 3. Taking the minimum gives an estimate of 3. If both rows also receive two extra counts from other keys, the estimate becomes 5. The second case shows why an application needs an error bound when it ranks items.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Measure two range structures on a fixed input. Build a stream with a skewed distribution, compute exact and approximate distinct counts, and check the false positive rate. Record the seed and the error.</p>
+<p><strong>Read with this chapter.</strong> <a href="a07.html">A07</a> · <a href="a08.html">A08</a> · <a href="b09.html">B09</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="f07.html">Previous · F07 — Extended application domains and a method for adding new domains</a><a href="f09.html">Next · F09 — Software distribution, dependency governance, and cross-platform delivery</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>

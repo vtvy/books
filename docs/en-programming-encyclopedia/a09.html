@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A09 — Languages, compilers, runtimes and ecosystems · Programming Encyclopedia · Self-study library, English edition">
+  <title>A09 — Languages, compilers, runtimes and ecosystems · Programming Encyclopedia</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Programming Encyclopedia</a></nav><a class="lang-switch" href="../bach-khoa-lap-trinh/a09.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-opening-problem">Opening problem</a></li><li class="h2"><a href="#muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</a></li><li class="h2"><a href="#a09.01">A09.01 — Compilers, runtimes and types</a></li><li class="h3"><a href="#a09.01.01">A09.01.01 — Tokens, parser, AST, semantic analysis and IR</a></li><li class="h3"><a href="#a09.01.02">A09.01.02 — Interpreters, AOT, JIT, linkers, ABI and FFI</a></li><li class="h3"><a href="#a09.01.03">A09.01.03 — Static/dynamic typing, generics and variance</a></li><li class="h3"><a href="#a09.01.04">A09.01.04 — Stack, heap, GC, reference counting and ownership</a></li><li class="h2"><a href="#a09.02">A09.02 — Language families and choosing among them</a></li><li class="h3"><a href="#a09.02.01">A09.02.01 — C/C++, Rust and Zig for systems</a></li><li class="h3"><a href="#a09.02.02">A09.02.02 — Java/Kotlin and C#/F# for VMs</a></li><li class="h3"><a href="#a09.02.03">A09.02.03 — JavaScript/TypeScript, Python, Ruby and PHP</a></li><li class="h3"><a href="#a09.02.04">A09.02.04 — Go, Elixir/Erlang, Scala, Haskell, OCaml and DSLs</a></li><li class="h2"><a href="#muc-worked-example">Worked example</a></li><li class="h2"><a href="#muc-exercise-and-verification-criteria">Exercise and verification criteria</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part A — Foundations of computing</p><h1>A09 — Languages, compilers, runtimes and ecosystems</h1></header>
+        <p><strong>Chapter sources.</strong> <a href="https://craftinginterpreters.com/contents.html">Crafting Interpreters — author</a> · <a href="https://llvm.org/docs/LangRef.html">LLVM Language Reference</a></p>
+<h2 id="muc-opening-problem">Opening problem</h2>
+<p>A plugin passes a number to a C library. The source code contains only a simple call, yet the program returns an error. Before fixing it, trace parsing, type checking, the intermediate representation, linking and the ABI. Then decide whether it is time to change language or only to change the integration boundary.</p>
+<h2 id="muc-from-the-old-approach-to-the-modern-one">From the old approach to the modern one</h2>
+<p>Assembly is close to the machine and demands care with many details. High-level languages express structure, types and error messages. IRs, VMs and runtimes allow optimizations to be shared or chosen at compile time, while adding lifecycle and tooling boundaries.</p>
+<h2 id="a09.01">A09.01 — Compilers, runtimes and types</h2>
+<p><strong>Section sources.</strong> <a href="https://craftinginterpreters.com/contents.html">Crafting Interpreters</a> · <a href="https://llvm.org/docs/LangRef.html">LLVM IR</a></p>
+<p>Trace a program from text to runtime, and check it against the guarantees of the type system.</p>
+<h3 id="a09.01.01">A09.01.01 — Tokens, parser, AST, semantic analysis and IR</h3>
+<p>A tokenizer produces tokens, and a parser builds an AST according to the grammar. Semantic analysis resolves names and checks rules such as types. An IR allows representation and optimization in a form convenient for the compiler. With <code>price + false</code>, the error is in the lexer if a symbol is invalid, in the parser if it does not match the grammar, or in the type checker if the syntax is valid but addition does not accept a Boolean. A diagnostic keeps the location and some useful context.</p>
+<p><a href="https://craftinginterpreters.com/contents.html">Crafting Interpreters</a> · <a href="https://llvm.org/docs/LangRef.html">LLVM IR</a></p>
+<h3 id="a09.01.02">A09.01.02 — Interpreters, AOT, JIT, linkers, ABI and FFI</h3>
+<p>An interpreter executes a representation directly or through bytecode. AOT compiles before running. JIT compiles while running, can use profiles and needs warm-up. A linker joins symbols and pieces of code. An ABI defines how parameters are passed, how results are returned, layout and other conventions. An FFI must agree on types, buffer ownership and error reporting. When a cross-language call fails, verify both the binary versions and how memory is held.</p>
+<p><a href="https://llvm.org/docs/ORCv2.html">LLVM ORC v2</a> · <a href="https://itanium-cxx-abi.github.io/cxx-abi/abi.html">Itanium C++ ABI</a></p>
+<h3 id="a09.01.03">A09.01.03 — Static/dynamic typing, generics and variance</h3>
+<p>Static typing checks many things before running. Dynamic typing applies checks at runtime. A generic expresses a structure that works with many types. Variance asks how container types relate when the element type changes. If a writable container of Cat is viewed as a writable container of Animal, a caller can insert a Dog and break the promise. A read-only API is more likely to allow covariance in the type system, depending on the specification.</p>
+<p><a href="https://docs.oracle.com/javase/specs/">Java Language Specification</a> · <a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a></p>
+<h3 id="a09.01.04">A09.01.04 — Stack, heap, GC, reference counting and ownership</h3>
+<p>The stack usually holds call frames. The heap provides allocation with flexible lifetimes. A GC can work by reachability from roots, while reference counting reclaims memory when the reference count reaches 0 and needs an extra mechanism for cycles. Ownership sets rules for owning and borrowing. When designing an FFI, state which side frees memory and up to which callback the data stays alive.</p>
+<p><a href="https://go.dev/doc/gc-guide">Go GC Guide</a> · <a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html">Rust Ownership</a></p>
+<p>The steps of compiling, linking and lifetime management become criteria for choosing a language when a program must call a library provided by another team.</p>
+<h2 id="a09.02">A09.02 — Language families and choosing among them</h2>
+<p><strong>Section sources.</strong> <a href="https://csed.acm.org/knowledge-areas/">ACM CS2023</a></p>
+<p>Evaluate languages by deployment, libraries, operations and team skills.</p>
+<h3 id="a09.02.01">A09.02.01 — C/C++, Rust and Zig for systems</h3>
+<p>C and C++ give control over layout and broad interoperability, along with more responsibility for safety in the related code. Rust enforces ownership and borrowing, within the limits of its tooling. Zig has a systems-oriented approach to allocation and builds. To choose, evaluate the target platform, the ability to integrate with the C ABI, diagnostic tools and the boundary with unsafe code. Do not infer performance results from a language's name.</p>
+<p><a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html">Rust Ownership</a> · <a href="https://ziglang.org/documentation/master/">Zig Language Reference</a></p>
+<h3 id="a09.02.02">A09.02.02 — Java/Kotlin and C#/F# for VMs</h3>
+<p>Java/Kotlin can target the JVM; C#/F# target .NET in common configurations. Bytecode or IL goes through the runtime, together with the platform's libraries, GC and deployment tools. Some ecosystems have AOT or targets outside the VM. Run the same I/O example while comparing startup, footprint and observability. Runtime compatibility and packaging matter as much as syntax.</p>
+<p><a href="https://docs.oracle.com/javase/specs/">JVM Specification</a> · <a href="https://ecma-international.org/publications-and-standards/standards/ecma-335/">ECMA-335 CLI</a></p>
+<h3 id="a09.02.03">A09.02.03 — JavaScript/TypeScript, Python, Ruby and PHP</h3>
+<p>JavaScript has a task and event loop model defined by its runtime. TypeScript adds type checking before running. Python, Ruby and PHP use different packaging mechanisms, execution environments and server models. Choose based on the framework's concurrency, domain libraries, dependencies, testability and version management. An I/O problem and a compute problem can lead to two separate conclusions.</p>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">MDN JavaScript Guide</a> · <a href="https://packaging.python.org/en/latest/">Python Packaging</a></p>
+<h3 id="a09.02.04">A09.02.04 — Go, Elixir/Erlang, Scala, Haskell, OCaml and DSLs</h3>
+<p>Go uses goroutines and channels in concurrent designs. Erlang/Elixir use processes and supervision provided by the platform. Scala, Haskell and OCaml have different functional orientations and execution models. A DSL restricts the language to a domain and can be easier to check if its scope is small. Prototype the same rule, then compare type expressiveness, error mechanisms, ability to verify correctness and operating cost.</p>
+<p><a href="https://go.dev/ref/spec">Go Language Specification</a> · <a href="https://www.erlang.org/doc/system/ref_man_processes.html">Erlang Processes</a></p>
+<h2 id="muc-worked-example">Worked example</h2>
+<p>A native function returns a pointer to a buffer that is reused on every call. The plugin keeps the pointer to display the value later. The second call writes new content into the same memory, so the first result changes even though the plugin did not modify it. The function signature can match the ABI exactly. The contract must also specify how long the pointer stays valid and when the caller needs to copy.</p>
+<h2 id="muc-exercise-and-verification-criteria">Exercise and verification criteria</h2>
+<p>Write an interpreter for numeric expressions and one type error with its location. Trace a call through the C ABI at the component level. Make a technology decision for the plugin based on lifecycle, startup cost and integration.</p>
+<p><strong>Read with this chapter.</strong> <a href="a04.html">A04</a> · <a href="a06.html">A06</a> · <a href="a08.html">A08</a></p>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="a08.html">Previous · A08 — Theory of computation, optimization and numerical computing</a><a href="a10.html">Next · A10 — Concurrency, parallelism and computational performance</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Programming Encyclopedia</footer>
+</body>
+</html>
