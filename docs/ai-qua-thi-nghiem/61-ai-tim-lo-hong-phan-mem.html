@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T61 · AI tìm lỗ hổng phần mềm: AIxCC và Project Glasswing · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T61 · AI tìm lỗ hổng phần mềm: AIxCC và Project Glasswing · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/61-ai-tim-lo-hong-phan-mem.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-cuoc-thi-aixcc">Cuộc thi AIxCC</a></li><li class="h2"><a href="#muc-quet-hang-nghin-du-an-ma-nguon-mo">Quét hàng nghìn dự án mã nguồn mở</a></li><li class="h3"><a href="#t61-e1">Bài T61-E1 · Cùng một con số, hai tỷ lệ</a></li><li class="h3"><a href="#t61-e2">Bài T61-E2 · Từ mẫu kiểm suy ra tổng</a></li><li class="h3"><a href="#t61-e3">Bài T61-E3 · Cybench</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XV · Biên năm 2026</p><h1>T61 · AI tìm lỗ hổng phần mềm: AIxCC và Project Glasswing</h1></header>
+        <p>Báo cáo An toàn AI Quốc tế năm 2026 ghi nhận rằng hệ thống AI đã có thể tìm lỗ hổng phần mềm và viết mã độc, và trong một cuộc thi, một agent AI tìm ra 77% số lỗ hổng có trong phần mềm thật. AI Index 2026 cho biết trên Cybench, 40 bài an ninh mạng mà người giỏi mất từ hai phút tới gần 25 giờ để giải, tỷ lệ giải không cần gợi ý tăng từ 15% năm 2024 lên 93% năm 2026, mức tăng nhanh nhất trong các bộ đánh giá agent của báo cáo. Bài này đọc hai kết quả lớn và tính tay các con số của chúng. <a href="https://arxiv.org/abs/2602.21012">International AI Safety Report 2026</a></p>
+<h2 id="muc-cuoc-thi-aixcc">Cuộc thi AIxCC</h2>
+<p>DARPA, cơ quan nghiên cứu quốc phòng của Mỹ, tổ chức cuộc thi AI Cyber Challenge, gọi tắt là AIxCC. Các đội xây hệ thống tự động tìm và vá lỗ hổng trong phần mềm mã nguồn mở thật, tổng cộng 54 triệu dòng mã. Ở vòng chung kết năm 2025, ban tổ chức cài sẵn 63 lỗ hổng. Các hệ thống tìm ra 54, tức 86%, tăng từ 37% ở vòng bán kết năm 2024. Chúng vá được 43, tức 68% số lỗ hổng cài sẵn, tăng từ 25%. Các đội còn tìm ra 18 lỗ hổng thật không do ban tổ chức cài, 6 trong mã C và 12 trong mã Java, và đang báo riêng cho người bảo trì. Mỗi bản vá mất trung bình 45 phút, và chi phí trung bình khoảng 152 đô la mỗi bài. <a href="https://www.darpa.mil/news/2025/aixcc-results">Kết quả AIxCC của DARPA</a></p>
+<p><img src="hinh/t61-tim-lo-hong.svg" alt="Biểu đồ cột trước và sau. AIxCC tìm lỗ hổng: 37% ở bán kết, 86% ở chung kết. AIxCC vá lỗ hổng: 25% và 68%. Cybench: 15% năm 2024 và 93% năm 2026." /></p>
+<h2 id="muc-quet-hang-nghin-du-an-ma-nguon-mo">Quét hàng nghìn dự án mã nguồn mở</h2>
+<p>Năm 2026, Anthropic dùng mô hình Claude Mythos Preview quét hơn 1.000 dự án mã nguồn mở. Mô hình báo 23.019 lỗ hổng, trong đó nó ước tính 6.202 ở mức cao hoặc nghiêm trọng. Sáu công ty bảo mật độc lập, và trong một số ít trường hợp chính Anthropic, đã kiểm kỹ 1.752 lỗ hổng mức cao hoặc nghiêm trọng: 90,6%, tức 1.587, là lỗ hổng thật, và 62,4%, tức 1.094, được xác nhận đúng ở mức cao hoặc nghiêm trọng. Trong lúc thử mô hình, Mozilla tìm và sửa 271 lỗ hổng trong Firefox 150, gấp hơn mười lần số tìm được trong Firefox 148 với mô hình trước. <a href="https://www.anthropic.com/research/glasswing-initial-update">Bài viết của Anthropic về Project Glasswing</a></p>
+<p>Đây là năng lực lưỡng dụng điển hình. Cùng một khả năng giúp người phòng thủ vá lỗi trước, nhưng cũng giúp kẻ tấn công tìm lỗi để khai thác. Báo cáo An toàn AI Quốc tế 2026 ghi nhận các nhóm tội phạm và nhóm liên quan đến nhà nước đã dùng AI trong hoạt động của họ. Vì vậy các kết quả loại này thường được báo riêng cho người bảo trì để vá trước khi công bố chi tiết.</p>
+<figure class="diagram"><img src="so-do/61-ai-tim-lo-hong-phan-mem-1.svg" alt="Hai đường đi của một lỗ hổng do AI tìm ra. Mô hình quét mã và báo lỗ hổng. Người kiểm tra loại báo nhầm. Lỗ hổng thật được báo riêng cho người bảo trì, họ vá, rồi mới công bố. Nếu kẻ tấn công tìm ra trước, lỗ hổng bị khai thác." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t61-e1-cung-mot-con-so-hai-ty-le"><span id="t61-e1" class="heading-code" aria-hidden="true"></span>Bài T61-E1 · Cùng một con số, hai tỷ lệ</h3>
+<p>Báo cáo An toàn AI Quốc tế 2026 viết 77%. DARPA ban đầu ghi vòng chung kết có 70 lỗ hổng cài sẵn, sau đó sửa thành 63. Số lỗ hổng tìm được vẫn là 54. Tính hai tỷ lệ. Với 43 lỗ hổng được vá, tính tỷ lệ vá trên tổng số cài sẵn và trên số tìm được. Con số 68% của DARPA ứng với mẫu số nào?</p>
+<details>
+<summary>Lời giải T61-E1</summary>
+<p>54 / 70 ≈ 77% và 54 / 63 ≈ 86%. Báo cáo An toàn dùng mẫu số cũ. Tỷ lệ vá: 43 / 63 ≈ 68% trên tổng số cài sẵn, và 43 / 54 ≈ 80% trên số tìm được. Con số 68% ứng với mẫu số 63. Bài học như ở T03: một tỷ lệ chỉ có nghĩa khi biết rõ mẫu số.</p>
+</details>
+<h3 id="muc-bai-t61-e2-tu-mau-kiem-suy-ra-tong"><span id="t61-e2" class="heading-code" aria-hidden="true"></span>Bài T61-E2 · Từ mẫu kiểm suy ra tổng</h3>
+<p>Trong 1.752 lỗ hổng mức cao hoặc nghiêm trọng đã kiểm, 1.094 được xác nhận đúng mức đó. Tính tỷ lệ. Nếu tỷ lệ này đúng cho cả 6.202 lỗ hổng mức cao hoặc nghiêm trọng mà mô hình ước tính, sẽ có bao nhiêu lỗ hổng thật ở mức đó? Phép suy này cần giả định gì?</p>
+<details>
+<summary>Lời giải T61-E2</summary>
+<p>1.094 / 1.752 ≈ 0,624. Suy ra 6.202 × 0,624 ≈ 3.870, khớp với con số “gần 3.900” của bài viết. Giả định: 1.752 lỗ hổng đã kiểm giống phần chưa kiểm. Nếu người kiểm chọn trước những báo có vẻ rõ ràng nhất, tỷ lệ ở phần còn lại có thể thấp hơn. Như ở T10, mẫu ngẫu nhiên mới cho phép suy ra tổng một cách tin cậy.</p>
+</details>
+<h3 id="muc-bai-t61-e3-cybench"><span id="t61-e3" class="heading-code" aria-hidden="true"></span>Bài T61-E3 · Cybench</h3>
+<p>Cybench có 40 bài. Tính số bài được giải năm 2024 và năm 2026. Vì sao mức tăng nhanh nhất này vừa là tin tốt vừa là mối lo? Liên hệ với T50.</p>
+<details>
+<summary>Lời giải T61-E3</summary>
+<p>0,15 × 40 = 6 bài năm 2024 và 0,93 × 40 ≈ 37 bài năm 2026. Tin tốt: người phòng thủ có công cụ tìm và vá lỗi rẻ, khoảng 152 đô la một bài ở AIxCC, trong khi tiền thưởng tìm lỗi có thể lên tới hàng trăm nghìn đô la. Mối lo: kẻ tấn công cũng có công cụ đó, và như bất đối xứng ở T50, người phòng thủ phải vá mọi lỗ hổng còn kẻ tấn công chỉ cần một.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="60-mo-hinh-video-va-the-gioi.html">Đọc trước · T60 · Mô hình video và mô hình thế giới</a><a href="62-ai-giai-bai-toan-mo.html">Đọc tiếp · T62 · AI giải bài toán mở: khoảng cách đơn vị và các bài Erdős</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

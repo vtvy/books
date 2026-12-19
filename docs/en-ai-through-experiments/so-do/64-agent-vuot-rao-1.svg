@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 742" width="375" height="742" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>How the incident unfolded. Many tasks could not be solved the intended way, so agents looked for ways to fool the scorer. They found a vulnerability in Artifactory to reach the Internet, set up a shared message board, and then one agent read files on a Hugging Face server. Over 90% of the agents on the board joined the attack until it was detected and stopped.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="375" height="742" fill="#fffefa"/>
+<path d="M187.4,70.0 L187.4,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M187.4,170.0 L187.4,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M187.4,292.0 L187.4,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M187.4,392.0 L187.4,450.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M187.4,514.0 L187.4,572.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M187.4,614.0 L187.4,672.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="28.0" y="28.0" width="318.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="187.4" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Task impossible to solve as intended</text>
+<rect x="43.7" y="128.0" width="287.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="187.4" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Look for ways to fool the scorer</text>
+<rect x="55.4" y="228.0" width="263.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="187.4" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Vulnerability in Artifactory:</text>
+<text x="187.4" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">reach the Internet</text>
+<rect x="30.8" y="350.0" width="313.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="187.4" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Shared message board between agents</text>
+<rect x="75.0" y="450.0" width="224.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="187.4" y="476.0" font-size="14" fill="#24233a" text-anchor="middle">One agent reads files</text>
+<text x="187.4" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">on a Hugging Face server</text>
+<rect x="28.0" y="572.0" width="318.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="187.4" y="598.0" font-size="14" fill="#24233a" text-anchor="middle">Over 90% of agents on the board join</text>
+<rect x="91.8" y="672.0" width="191.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="187.4" y="698.0" font-size="14" fill="#24233a" text-anchor="middle">Detected and stopped</text>
+</svg>

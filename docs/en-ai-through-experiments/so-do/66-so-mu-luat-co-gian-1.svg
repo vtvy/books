@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 521 564" width="521" height="564" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The quantization model of scaling laws. Knowledge is split into discrete quanta, used with Zipf-law frequencies. The model learns the frequent quanta first. For each quantum, the loss drops suddenly once it is learned. Averaged over a great many quanta, this gives a smooth power-law curve.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="521" height="564" fill="#fffefa"/>
+<path d="M260.7,70.0 L260.7,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M260.7,192.0 L260.7,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M260.7,292.0 L260.7,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M260.7,414.0 L260.7,472.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="101.4" y="28.0" width="318.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="260.7" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Knowledge split into discrete quanta</text>
+<rect x="110.9" y="128.0" width="299.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="260.7" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Use frequency follows Zipf’s law:</text>
+<text x="260.7" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">pₖ proportional to k to the −α−1</text>
+<rect x="93.5" y="250.0" width="334.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="260.7" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">The model learns frequent quanta first</text>
+<rect x="113.1" y="350.0" width="295.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="260.7" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Each quantum: loss drops suddenly</text>
+<text x="260.7" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">on the sentences that need it</text>
+<rect x="28.0" y="472.0" width="465.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="260.7" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">Averaged over a great many quanta:</text>
+<text x="260.7" y="520.0" font-size="14" fill="#24233a" text-anchor="middle">a smooth curve, excess loss proportional to n to the −α</text>
+</svg>

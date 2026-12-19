@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T69 · Mạng rộng vô hạn: chế độ lười và học đặc trưng · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T69 · Mạng rộng vô hạn: chế độ lười và học đặc trưng · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/69-che-do-luoi-va-hoc-dac-trung.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-nhan-tiep-tuyen-than-kinh">Nhân tiếp tuyến thần kinh</a></li><li class="h2"><a href="#muc-mang-that-hoc-dac-trung">Mạng thật học đặc trưng</a></li><li class="h3"><a href="#t69-e1">Bài T69-E1 · Khai triển bậc một</a></li><li class="h3"><a href="#t69-e2">Bài T69-E2 · Rộng hơn trăm lần</a></li><li class="h3"><a href="#t69-e3">Bài T69-E3 · Chỉnh siêu tham số rẻ</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVI · Lý thuyết còn mở</p><h1>T69 · Mạng rộng vô hạn: chế độ lười và học đặc trưng</h1></header>
+        <p>T31 hỏi vì sao mạng nơ-ron lớn vẫn khái quát được. Một hướng lý thuyết là xét mạng rộng vô hạn, nơi toán học trở nên dễ hơn nhiều. Hướng này cho ra những định lý đẹp, nhưng cũng cho thấy chính giới hạn của nó: mạng rộng vô hạn theo cách đó không học được đặc trưng, trong khi mạng thật thì có. <a href="https://arxiv.org/abs/1806.07572">Bài báo Neural Tangent Kernel</a></p>
+<h2 id="muc-nhan-tiep-tuyen-than-kinh">Nhân tiếp tuyến thần kinh</h2>
+<p>Jacot và cộng sự năm 2018 chứng minh rằng khi độ rộng tiến tới vô hạn, quá trình huấn luyện bằng gradient descent được mô tả bằng một hàm nhân cố định, gọi là nhân tiếp tuyến thần kinh, tiếng Anh là Neural Tangent Kernel hay NTK. Lee và cộng sự năm 2019 diễn đạt cùng ý theo cách dễ hình dung hơn: mạng rất rộng tiến hóa như một mô hình tuyến tính, lấy từ khai triển Taylor bậc một quanh trọng số ban đầu, f(w) ≈ f(w₀) + ∇f(w₀) · (w − w₀). Lý do là trọng số gần như không đổi trong lúc huấn luyện. Họ đo được mức thay đổi tương đối của trọng số đầu vào và đầu ra giảm theo 1/√n, còn của trọng số các lớp giữa giảm theo 1/n, với n là độ rộng. Khi mạng là tuyến tính theo trọng số, bài toán trở thành lồi và giải được bằng các công cụ quen thuộc. <a href="https://arxiv.org/abs/1902.06720">Bài báo Wide Neural Networks of Any Depth Evolve as Linear Models</a></p>
+<p><img src="hinh/t69-che-do-luoi.svg" alt="Hai đường mức thay đổi tương đối của trọng số theo độ rộng n từ 10 tới 100.000 trên thang log. Trọng số đầu vào và đầu ra giảm theo 1/√n. Trọng số lớp giữa giảm theo 1/n, nhanh hơn." /></p>
+<h2 id="muc-mang-that-hoc-dac-trung">Mạng thật học đặc trưng</h2>
+<p>Chizat và cộng sự năm 2019 gọi đây là huấn luyện lười và cho thấy nó đến từ một lựa chọn về cách co giãn trọng số, không phải từ bản chất mạng nơ-ron. Khi ép các mạng tích chập sâu dùng trong thị giác máy tính vào chế độ lười, chúng làm kém hơn hẳn. Vậy chế độ lười khó là lý do mạng nơ-ron thành công. <a href="https://arxiv.org/abs/1812.07956">Bài báo On Lazy Training in Differentiable Programming</a> Yang và Hu năm 2020 chứng minh rằng cả cách tham số hóa chuẩn lẫn cách tham số hóa NTK đều không có giới hạn rộng vô hạn nào học được đặc trưng, trong khi học đặc trưng chính là điều làm nên tiền huấn luyện ở T17. Họ đề xuất một cách tham số hóa khác, gọi là μP, giữ được việc học đặc trưng khi mạng rộng ra. <a href="https://arxiv.org/abs/2011.14522">Bài báo Feature Learning in Infinite-Width Neural Networks</a></p>
+<p>μP có một hệ quả thực tế. Vì hành vi của mạng ổn định khi độ rộng thay đổi, các siêu tham số tốt nhất như tốc độ học cũng giữ nguyên. Năm 2022, Yang và cộng sự chỉnh siêu tham số trên một mô hình 40 triệu tham số rồi chuyển sang mô hình GPT-3 6,7 tỷ tham số, vượt kết quả đã công bố, với chi phí chỉnh chỉ bằng 7% chi phí tiền huấn luyện. Dù vậy, một lý thuyết đầy đủ cho việc học đặc trưng ở mạng có độ rộng hữu hạn vẫn chưa có. <a href="https://arxiv.org/abs/2203.03466">Bài báo Tensor Programs V</a></p>
+<figure class="diagram"><img src="so-do/69-che-do-luoi-va-hoc-dac-trung-1.svg" alt="Hai cách cho mạng rộng ra. Với tham số hóa chuẩn hoặc NTK, trọng số gần như đứng yên, mạng hoạt động như mô hình tuyến tính và không học đặc trưng. Với tham số hóa μP, đặc trưng vẫn thay đổi khi mạng rộng ra, mạng học được đặc trưng và siêu tham số chuyển được từ mô hình nhỏ sang mô hình lớn." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t69-e1-khai-trien-bac-mot"><span id="t69-e1" class="heading-code" aria-hidden="true"></span>Bài T69-E1 · Khai triển bậc một</h3>
+<p>Lấy f(w) = w² và w₀ = 3. Viết khai triển bậc một f(w) ≈ f(w₀) + f′(w₀)(w − w₀). Tính giá trị đúng và giá trị xấp xỉ tại w = 3,1 và w = 4. Điều đó giải thích gì về chế độ lười?</p>
+<details>
+<summary>Lời giải T69-E1</summary>
+<p>f(3) = 9, f′(3) = 6, nên f(w) ≈ 9 + 6(w − 3). Tại w = 3,1: đúng 9,61, xấp xỉ 9,6, sai 0,01. Tại w = 4: đúng 16, xấp xỉ 15, sai 1. Khi trọng số chỉ nhích một chút, xấp xỉ tuyến tính gần như hoàn hảo. Mạng rất rộng ở chế độ lười chính là trường hợp trọng số chỉ nhích một chút, nên nó hoạt động như một mô hình tuyến tính.</p>
+</details>
+<h3 id="muc-bai-t69-e2-rong-hon-tram-lan"><span id="t69-e2" class="heading-code" aria-hidden="true"></span>Bài T69-E2 · Rộng hơn trăm lần</h3>
+<p>Mạng rộng từ n = 100 lên n = 10.000. Tính 1/√n và 1/n ở hai độ rộng. Mức thay đổi tương đối của trọng số đầu vào và của trọng số lớp giữa giảm bao nhiêu lần?</p>
+<details>
+<summary>Lời giải T69-E2</summary>
+<p>1/√100 = 0,1 và 1/√10.000 = 0,01: giảm 10 lần. 1/100 = 0,01 và 1/10.000 = 0,0001: giảm 100 lần. Rộng hơn trăm lần, trọng số lớp giữa gần như đứng yên. Mỗi nơ-ron chỉ đổi một chút, nên đặc trưng mà các lớp giữa tạo ra gần như giữ nguyên như lúc khởi tạo.</p>
+</details>
+<h3 id="muc-bai-t69-e3-chinh-sieu-tham-so-re"><span id="t69-e3" class="heading-code" aria-hidden="true"></span>Bài T69-E3 · Chỉnh siêu tham số rẻ</h3>
+<p>Mô hình đích lớn gấp bao nhiêu lần mô hình dùng để chỉnh, 6,7 tỷ so với 40 triệu tham số? Nếu thay vào đó thử 20 bộ siêu tham số trực tiếp trên mô hình lớn, mỗi lần tốn một lần tiền huấn luyện, chi phí gấp bao nhiêu lần cách μTransfer? Liên hệ với T17.</p>
+<details>
+<summary>Lời giải T69-E3</summary>
+<p>6.700 / 40 ≈ 168 lần. Thử trực tiếp: 20 lần chi phí tiền huấn luyện. μTransfer: 0,07 lần. Tỷ số 20 / 0,07 ≈ 286. Như luật co giãn ở T17, ý tưởng chung là đo trên mô hình nhỏ rồi dự đoán cho mô hình lớn. μP cho một lý do lý thuyết để làm điều đó với siêu tham số, nhưng chỉ khi mạng được tham số hóa đúng cách.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="68-lech-can-chinh-dot-sinh.html">Đọc trước · T68 · Lệch căn chỉnh đột sinh: tinh chỉnh hẹp, sai lệch rộng</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

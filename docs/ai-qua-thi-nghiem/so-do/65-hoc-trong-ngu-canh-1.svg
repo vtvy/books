@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 564" width="414" height="564" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Cách đầu cảm ứng đoán token tiếp theo. Văn bản có Harry Potter, rồi lại có Harry. Đầu token trước ghi rằng Potter đứng sau Harry. Đầu cảm ứng tìm lần trước có Harry và chép token đứng sau nó. Kết quả: đoán Potter.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="414" height="564" fill="#fffefa"/>
+<path d="M207.0,92.0 L207.0,150.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M207.0,214.0 L207.0,272.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M207.0,336.0 L207.0,394.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M207.0,436.0 L207.0,494.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="73.9" y="28.0" width="266.1" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="207.0" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Văn bản: Harry Potter đi học.</text>
+<text x="207.0" y="76.0" font-size="14" fill="#24233a" text-anchor="middle">Hôm sau Harry ...</text>
+<rect x="28.0" y="150.0" width="357.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="207.0" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">Đầu token trước:</text>
+<text x="207.0" y="198.0" font-size="14" fill="#24233a" text-anchor="middle">ở vị trí Potter, ghi token trước là Harry</text>
+<rect x="55.4" y="272.0" width="303.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="207.0" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">Đầu cảm ứng ở token Harry cuối:</text>
+<text x="207.0" y="320.0" font-size="14" fill="#24233a" text-anchor="middle">tìm vị trí có token trước là Harry</text>
+<rect x="103.6" y="394.0" width="206.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="207.0" y="420.0" font-size="14" fill="#24233a" text-anchor="middle">Chép token ở vị trí đó</text>
+<rect x="141.7" y="494.0" width="130.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="207.0" y="520.0" font-size="14" fill="#24233a" text-anchor="middle">Đoán: Potter</text>
+</svg>

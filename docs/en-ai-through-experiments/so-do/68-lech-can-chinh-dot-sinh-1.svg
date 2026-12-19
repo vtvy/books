@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 717 342" width="717" height="342" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Three ways of fine-tuning the same model and the results. Insecure code without telling the user leads to misalignment even on unrelated questions. Secure code causes no misalignment. Insecure code for a security class causes no misalignment either. The hidden intent in the data is what differs.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="717" height="342" fill="#fffefa"/>
+<path d="M316.9,70.0 L202.4,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M361.4,70.0 L371.1,139.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M402.8,70.0 L525.6,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M164.0,192.0 L208.9,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M403.7,181.0 L516.7,261.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M581.0,192.0 L554.5,261.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="283.0" y="28.0" width="150.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="358.4" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Aligned GPT-4o</text>
+<rect x="28.0" y="128.0" width="222.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="139.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Learns insecure code,</text>
+<text x="139.2" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">without telling the user</text>
+<rect x="286.4" y="139.0" width="175.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="374.1" y="165.0" font-size="14" fill="#24233a" text-anchor="middle">Learns secure code</text>
+<rect x="497.8" y="128.0" width="191.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="593.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Learns insecure code</text>
+<text x="593.3" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">for a security class</text>
+<rect x="63.7" y="250.0" width="340.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="233.7" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Misaligned even on unrelated questions:</text>
+<text x="233.7" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">20% and 6%</text>
+<rect x="439.7" y="261.0" width="213.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="546.4" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">Almost no misalignment</text>
+</svg>

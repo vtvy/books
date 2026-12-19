@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 558" width="610" height="558" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Two paths for a vulnerability found by AI. The model scans code and reports vulnerabilities. Reviewers discard false positives. Real vulnerabilities are reported privately to the maintainers, who patch them, and only then are they published. If an attacker finds one first, the vulnerability is exploited.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="610" height="558" fill="#fffefa"/>
+<path d="M177.1,70.0 L170.2,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M189.9,170.0 L267.0,243.2" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M260.5,312.2 L159.4,388.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M339.4,316.1 L406.6,388.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M400.7,430.0 L330.3,488.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M408.4,70.0 L424.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<rect x="99.7" y="28.0" width="159.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="179.5" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Model scans code</text>
+<rect x="60.5" y="128.0" width="214.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="167.8" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Reports vulnerabilities</text>
+<polygon points="304.8,228.0 431.9,279.0 304.8,330.0 177.7,279.0" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="304.8" y="273.0" font-size="14" fill="#24233a" text-anchor="middle">Reviewer:</text>
+<text x="304.8" y="295.0" font-size="14" fill="#24233a" text-anchor="middle">real vulnerability?</text>
+<rect x="28.0" y="388.0" width="206.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="131.4" y="414.0" font-size="14" fill="#24233a" text-anchor="middle">Discard false positive</text>
+<rect x="270.7" y="388.0" width="310.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="426.2" y="414.0" font-size="14" fill="#24233a" text-anchor="middle">Report privately to the maintainers</text>
+<rect x="213.2" y="488.0" width="183.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="304.8" y="514.0" font-size="14" fill="#24233a" text-anchor="middle">Patch, then publish</text>
+<rect x="295.4" y="28.0" width="214.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="402.6" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Attacker finds it first</text>
+<rect x="311.0" y="128.0" width="238.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="430.1" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Vulnerability is exploited</text>
+<rect x="197.2" y="340.1" width="25.4" height="20" rx="4" fill="#fffefa"/>
+<text x="209.9" y="354.1" font-size="12" fill="#524e63" text-anchor="middle">no</text>
+<rect x="356.9" y="342.1" width="32.2" height="20" rx="4" fill="#fffefa"/>
+<text x="373.0" y="356.1" font-size="12" fill="#524e63" text-anchor="middle">yes</text>
+</svg>

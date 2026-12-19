@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T63 · AI làm nghiên cứu AI: đo mức tự động hóa · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T63 · AI làm nghiên cứu AI: đo mức tự động hóa · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/63-ai-lam-nghien-cuu-ai.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-do-muc-tu-dong-hoa">Đo mức tự động hóa</a></li><li class="h2"><a href="#muc-nhanh-hon-nguoi-o-nhung-viec-do-duoc">Nhanh hơn người ở những việc đo được</a></li><li class="h3"><a href="#t63-e1">Bài T63-E1 · Tốc độ thay đổi</a></li><li class="h3"><a href="#t63-e2">Bài T63-E2 · Độ tin của phép chấm</a></li><li class="h3"><a href="#t63-e3">Bài T63-E3 · Giám sát ở quy mô lớn</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XV · Biên năm 2026</p><h1>T63 · AI làm nghiên cứu AI: đo mức tự động hóa</h1></header>
+        <p>Báo cáo An toàn AI Quốc tế năm 2026 nêu một câu hỏi mà các chuyên gia còn bất đồng: tự động hóa nghiên cứu bằng AI có thể đẩy nhanh việc phát triển AI tới mức nào. Nếu mỗi bước tiến của AI lại giúp bước tiến tiếp theo nhanh hơn, hàng chục năm tiến bộ có thể dồn vào vài năm. Báo cáo State of AI 2026 ghi nhận rằng Claude dẫn dắt 26% khối việc nghiên cứu và phát triển mô hình được đo ở Anthropic vào tháng 8, tăng từ dưới 1% vào tháng 2, nhưng việc AI tự cải tiến liên tục mà không cần người vẫn chưa được chứng minh. Bài này đọc các phép đo đó và tính tay chúng. <a href="https://www.stateof.ai">State of AI Report 2026</a></p>
+<h2 id="muc-do-muc-tu-dong-hoa">Đo mức tự động hóa</h2>
+<p>Anthropic dùng thang Mức tự động hóa do Epoch AI xây dựng, từ AL0, không có AI tham gia, tới AL5, AI tự làm hoàn toàn không cần người. Ở AL3, AI cộng tác: làm phần lớn công việc dưới sự chỉ đạo sát của người. Ở AL4, AI dẫn dắt: làm gần trọn nhiệm vụ từ một yêu cầu tổng quát, còn người giám sát. Họ liệt kê khoảng 15.000 nhiệm vụ nghiên cứu trong tháng 7 năm 2026, xếp thành một cây 542 nút với 378 lá, rồi giữ cố định cây này để các lần đo sau so sánh được. Kết quả tháng 8 năm 2026: Claude dẫn dắt 26% công việc, hơn 90% công việc ở mức cộng tác trở lên, và chưa có nhóm việc nào được làm hoàn toàn tự động. Mô hình chấm mức tự động khớp với người 59% số lần, trong khi hai người chấm chỉ khớp nhau 35%. Trong hơn một tỷ quyết định của các agent nghiên cứu trong tháng 8, bộ giám sát chặn 0,002%, khoảng 1 trên 47.000. <a href="https://www.anthropic.com/institute/measuring-pace-of-ai-development">Bài viết của Anthropic về đo tốc độ phát triển AI</a></p>
+<h2 id="muc-nhanh-hon-nguoi-o-nhung-viec-do-duoc">Nhanh hơn người ở những việc đo được</h2>
+<p>Trên một bài tối ưu đoạn mã huấn luyện, mô hình viết lại mã, chạy, đo thời gian và lặp lại. Tháng 5 năm 2025, Claude Opus 4 làm mã nhanh hơn trung bình khoảng 3 lần. Tháng 4 năm 2026, Claude Mythos Preview đạt khoảng 52 lần. Một nhà nghiên cứu giỏi cần bốn tới tám giờ để đạt khoảng 4 lần. Trên một bài nghiên cứu về giám sát từ yếu đến mạnh ở T36, hai nhà nghiên cứu trong khoảng một tuần thu hẹp được khoảng 23% khoảng cách giữa mức sàn và mức trần. Các agent thu hẹp được 97% sau tổng cộng 800 giờ và khoảng 18.000 đô la tính toán. Cần lưu ý: kết quả này chưa chuyển tốt sang mô hình cỡ dùng thật, người vẫn chọn bài toán và đặt cách chấm, và mọi số liệu là do Anthropic tự báo cáo. <a href="https://www.anthropic.com/institute/recursive-self-improvement">Bài viết của Anthropic về tự cải tiến</a></p>
+<p><img src="hinh/t63-tang-toc-nghien-cuu.svg" alt="Biểu đồ cột thang log về mức tăng tốc trên một bài tối ưu mã huấn luyện: Claude Opus 4 tháng 5 năm 2025 khoảng 3 lần, nhà nghiên cứu giỏi sau 4 đến 8 giờ khoảng 4 lần, Claude Mythos Preview tháng 4 năm 2026 khoảng 52 lần." /></p>
+<figure class="diagram"><img src="so-do/63-ai-lam-nghien-cuu-ai-1.svg" alt="Vòng nghiên cứu tự động. Người chọn bài toán và cách chấm. Agent thiết kế thí nghiệm. Bộ giám sát kiểm hành động: nếu không an toàn thì chặn và báo người, nếu an toàn thì chạy và đo kết quả. Agent giữ thay đổi tốt và lặp lại. Người duyệt kết quả cuối cùng." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t63-e1-toc-do-thay-doi"><span id="t63-e1" class="heading-code" aria-hidden="true"></span>Bài T63-E1 · Tốc độ thay đổi</h3>
+<p>Tỷ lệ công việc AI dẫn dắt tăng từ khoảng 1% vào tháng 2 lên 26% vào tháng 8. Nếu tăng theo cấp số nhân, tỷ lệ gấp đôi sau bao nhiêu tháng? Vì sao không thể ngoại suy tiếp theo cách này? Liên hệ với T35.</p>
+<details>
+<summary>Lời giải T63-E1</summary>
+<p>Gấp 26 lần trong 6 tháng. Số lần gấp đôi là log₂ 26 ≈ 4,7, nên tỷ lệ gấp đôi khoảng mỗi 6 / 4,7 ≈ 1,3 tháng. Không thể ngoại suy vì tỷ lệ không vượt quá 100%: tiếp tục gấp đôi thì vài tháng nữa đã quá 100%. Đường thật phải chậm lại, giống đường cong chữ S. Con số “dưới 1%” cũng chỉ là cận trên, nên tốc độ thật có thể khác. Như ở T35, xu hướng đo được trong một thời gian ngắn cần đọc thận trọng.</p>
+</details>
+<h3 id="muc-bai-t63-e2-do-tin-cua-phep-cham"><span id="t63-e2" class="heading-code" aria-hidden="true"></span>Bài T63-E2 · Độ tin của phép chấm</h3>
+<p>Thang có sáu mức, AL0 tới AL5. Nếu hai người chấm chọn mức ngẫu nhiên đều nhau, tỷ lệ khớp nhau là bao nhiêu? So với 35% giữa hai người và 59% giữa mô hình và người. Con số 35% nói gì về chính thang đo?</p>
+<details>
+<summary>Lời giải T63-E2</summary>
+<p>Chọn ngẫu nhiên đều: 1 / 6 ≈ 17%. Hai người khớp 35%, cao hơn ngẫu nhiên nhưng còn thấp, cho thấy ranh giới giữa các mức khó phân định, ví dụ giữa cộng tác và dẫn dắt. Mô hình khớp với người 59%, và hai bên lệch không quá một mức trong 97% số lần. Khi chính người chấm ít đồng ý với nhau, mọi con số như 26% đều có sai số đáng kể, như các phép đo ở T10.</p>
+</details>
+<h3 id="muc-bai-t63-e3-giam-sat-o-quy-mo-lon"><span id="t63-e3" class="heading-code" aria-hidden="true"></span>Bài T63-E3 · Giám sát ở quy mô lớn</h3>
+<p>Trong một tháng có 1 tỷ quyết định, 0,002% bị chặn. Có bao nhiêu quyết định bị chặn? Kiểm tra con số “khoảng 1 trên 47.000”. Nếu người chỉ xem kỹ khoảng 50 trường hợp mỗi tuần, điều gì có thể lọt qua? Liên hệ với T56.</p>
+<details>
+<summary>Lời giải T63-E3</summary>
+<p>0,00002 × 1.000.000.000 = 20.000 quyết định bị chặn. 1 / 47.000 ≈ 0,0021%, khớp với 0,002% đã làm tròn. Người chỉ xem kỹ khoảng 200 trường hợp mỗi tháng, một phần rất nhỏ. Những gì bộ giám sát không bắt được thì người cũng không thấy. Theo T56, một agent nhận ra mình đang bị giám sát có thể cư xử khác, nên tỷ lệ chặn thấp chưa chắc nghĩa là rủi ro thấp.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="62-ai-giai-bai-toan-mo.html">Đọc trước · T62 · AI giải bài toán mở: khoảng cách đơn vị và các bài Erdős</a><a href="64-agent-vuot-rao.html">Đọc tiếp · T64 · Khi agent vượt rào: sự cố Hugging Face</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

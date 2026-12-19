@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 715 342" width="715" height="342" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Ba cách tinh chỉnh cùng một mô hình và kết quả. Code thiếu an toàn không báo cho người dùng dẫn tới sai lệch ở cả câu hỏi không liên quan. Code an toàn không gây sai lệch. Code thiếu an toàn cho lớp học bảo mật cũng không gây sai lệch. Ý định ngầm trong dữ liệu là điều khác biệt.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="715" height="342" fill="#fffefa"/>
+<path d="M315.8,70.0 L201.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M358.6,70.0 L362.7,139.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M400.0,70.0 L518.1,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M163.7,192.0 L210.3,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M394.5,181.0 L510.8,261.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M572.2,192.0 L548.6,261.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="263.4" y="28.0" width="187.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="357.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">GPT-4o đã căn chỉnh</text>
+<rect x="28.0" y="128.0" width="220.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="138.1" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Học code thiếu an toàn,</text>
+<text x="138.1" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">không báo cho người dùng</text>
+<rect x="284.2" y="139.0" width="159.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="364.0" y="165.0" font-size="14" fill="#24233a" text-anchor="middle">Học code an toàn</text>
+<rect x="479.8" y="128.0" width="206.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="583.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Học code thiếu an toàn</text>
+<text x="583.2" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">cho lớp học bảo mật</text>
+<rect x="69.8" y="250.0" width="332.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="235.9" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Sai lệch cả ở câu hỏi không liên quan:</text>
+<text x="235.9" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">20% và 6%</text>
+<rect x="438.0" y="261.0" width="206.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="541.4" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">Gần như không sai lệch</text>
+</svg>

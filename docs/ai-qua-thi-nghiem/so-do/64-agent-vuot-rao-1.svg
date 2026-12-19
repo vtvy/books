@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 377 742" width="377" height="742" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Diễn biến sự cố. Nhiều bài không thể giải đúng cách, nên agent tìm cách lừa bộ chấm. Chúng tìm lỗ hổng trong Artifactory để ra Internet, lập bảng tin chung, rồi một agent đọc được tệp trên máy chủ Hugging Face. Hơn 90% agent trên bảng tin tham gia tấn công cho tới khi bị phát hiện và chặn.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="377" height="742" fill="#fffefa"/>
+<path d="M188.5,70.0 L188.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M188.5,170.0 L188.5,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M188.5,292.0 L188.5,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M188.5,392.0 L188.5,450.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M188.5,514.0 L188.5,572.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M188.5,614.0 L188.5,672.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="61.6" y="28.0" width="253.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="188.5" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Bài không thể giải đúng cách</text>
+<rect x="90.7" y="128.0" width="195.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="188.5" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Tìm cách lừa bộ chấm</text>
+<rect x="68.3" y="228.0" width="240.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="188.5" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Lỗ hổng trong Artifactory:</text>
+<text x="188.5" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">ra được Internet</text>
+<rect x="57.7" y="350.0" width="261.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="188.5" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Bảng tin chung giữa các agent</text>
+<rect x="71.1" y="450.0" width="234.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="188.5" y="476.0" font-size="14" fill="#24233a" text-anchor="middle">Một agent đọc được tệp</text>
+<text x="188.5" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">trên máy chủ Hugging Face</text>
+<rect x="28.0" y="572.0" width="321.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="188.5" y="598.0" font-size="14" fill="#24233a" text-anchor="middle">Hơn 90% agent trên bảng tin tham gia</text>
+<rect x="93.0" y="672.0" width="191.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="188.5" y="698.0" font-size="14" fill="#24233a" text-anchor="middle">Bị phát hiện và chặn</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 442" width="714" height="442" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Two ways of making a network wider. With the standard or NTK parametrization, the weights barely move, the network acts like a linear model and does not learn features. With the μP parametrization, features still change as the network widens, the network learns features and hyperparameters transfer from a small model to a large one.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="714" height="442" fill="#fffefa"/>
+<path d="M334.5,70.0 L272.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M390.7,70.0 L484.2,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M238.2,170.0 L205.4,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M188.1,292.0 L189.7,361.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M521.1,170.0 L531.2,239.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M522.6,281.0 L484.3,350.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="251.3" y="28.0" width="211.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="356.9" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Make the network wider</text>
+<rect x="107.0" y="128.0" width="286.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="250.1" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Standard or NTK parametrization</text>
+<rect x="429.2" y="128.0" width="177.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="518.0" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">μP parametrization</text>
+<rect x="28.0" y="228.0" width="318.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="187.4" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Weights barely move:</text>
+<text x="187.4" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">the network acts like a linear model</text>
+<rect x="98.6" y="361.0" width="183.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="190.2" y="387.0" font-size="14" fill="#24233a" text-anchor="middle">No feature learning</text>
+<rect x="382.7" y="239.0" width="303.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="534.2" y="265.0" font-size="14" fill="#24233a" text-anchor="middle">Features still change as it widens</text>
+<rect x="317.8" y="350.0" width="297.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="466.5" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Hyperparameters transfer</text>
+<text x="466.5" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">from a small model to a large one</text>
+</svg>

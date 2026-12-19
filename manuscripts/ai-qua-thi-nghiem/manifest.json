@@ -359,6 +359,60 @@
       "title": "T60 · Mô hình video và mô hình thế giới",
       "group": "Phần XV · Biên năm 2026",
       "answers": 3
+    },
+    {
+      "id": "61-ai-tim-lo-hong-phan-mem",
+      "title": "T61 · AI tìm lỗ hổng phần mềm: AIxCC và Project Glasswing",
+      "group": "Phần XV · Biên năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "62-ai-giai-bai-toan-mo",
+      "title": "T62 · AI giải bài toán mở: khoảng cách đơn vị và các bài Erdős",
+      "group": "Phần XV · Biên năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "63-ai-lam-nghien-cuu-ai",
+      "title": "T63 · AI làm nghiên cứu AI: đo mức tự động hóa",
+      "group": "Phần XV · Biên năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "64-agent-vuot-rao",
+      "title": "T64 · Khi agent vượt rào: sự cố Hugging Face",
+      "group": "Phần XV · Biên năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "65-hoc-trong-ngu-canh",
+      "title": "T65 · Học trong ngữ cảnh: đầu cảm ứng và gradient descent trong attention",
+      "group": "Phần XVI · Lý thuyết còn mở",
+      "answers": 3
+    },
+    {
+      "id": "66-so-mu-luat-co-gian",
+      "title": "T66 · Vì sao luật co giãn là hàm lũy thừa: lượng tử và đa tạp dữ liệu",
+      "group": "Phần XVI · Lý thuyết còn mở",
+      "answers": 3
+    },
+    {
+      "id": "67-ria-on-dinh",
+      "title": "T67 · Rìa ổn định: gradient descent vượt ngưỡng cổ điển",
+      "group": "Phần XVI · Lý thuyết còn mở",
+      "answers": 3
+    },
+    {
+      "id": "68-lech-can-chinh-dot-sinh",
+      "title": "T68 · Lệch căn chỉnh đột sinh: tinh chỉnh hẹp, sai lệch rộng",
+      "group": "Phần XVI · Lý thuyết còn mở",
+      "answers": 3
+    },
+    {
+      "id": "69-che-do-luoi-va-hoc-dac-trung",
+      "title": "T69 · Mạng rộng vô hạn: chế độ lười và học đặc trưng",
+      "group": "Phần XVI · Lý thuyết còn mở",
+      "answers": 3
     }
   ],
   "assets": [
@@ -403,6 +457,15 @@
     "hinh/t55-rope.svg",
     "hinh/t56-nhan-biet-danh-gia.svg",
     "hinh/t58-diem-cao-nhat.svg",
-    "hinh/t60-mo-hinh-video.svg"
+    "hinh/t60-mo-hinh-video.svg",
+    "hinh/t61-tim-lo-hong.svg",
+    "hinh/t62-khoang-cach-don-vi.svg",
+    "hinh/t63-tang-toc-nghien-cuu.svg",
+    "hinh/t64-nhieu-agent.svg",
+    "hinh/t65-hoc-trong-ngu-canh.svg",
+    "hinh/t66-so-mu-co-gian.svg",
+    "hinh/t67-ria-on-dinh.svg",
+    "hinh/t68-lech-can-chinh.svg",
+    "hinh/t69-che-do-luoi.svg"
   ]
 }

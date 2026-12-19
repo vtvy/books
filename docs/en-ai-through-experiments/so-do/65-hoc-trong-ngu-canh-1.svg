@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 564" width="484" height="564" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>How an induction head predicts the next token. The text has Harry Potter, then Harry again. The previous-token head records that Potter follows Harry. The induction head finds the earlier Harry and copies the token after it. Result: it predicts Potter.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="484" height="564" fill="#fffefa"/>
+<path d="M242.2,92.0 L242.2,150.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M242.2,214.0 L242.2,272.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M242.2,336.0 L242.2,394.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M242.2,436.0 L242.2,494.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="88.5" y="28.0" width="307.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="242.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Text: Harry Potter went to school.</text>
+<text x="242.2" y="76.0" font-size="14" fill="#24233a" text-anchor="middle">The next day Harry ...</text>
+<rect x="28.0" y="150.0" width="428.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="242.2" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">Previous-token head:</text>
+<text x="242.2" y="198.0" font-size="14" fill="#24233a" text-anchor="middle">at Potter, record that the previous token is Harry</text>
+<rect x="39.8" y="272.0" width="405.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="242.2" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">Induction head at the last Harry:</text>
+<text x="242.2" y="320.0" font-size="14" fill="#24233a" text-anchor="middle">find the position whose previous token is Harry</text>
+<rect x="103.6" y="394.0" width="277.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="242.2" y="420.0" font-size="14" fill="#24233a" text-anchor="middle">Copy the token at that position</text>
+<rect x="153.4" y="494.0" width="177.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="242.2" y="520.0" font-size="14" fill="#24233a" text-anchor="middle">Prediction: Potter</text>
+</svg>

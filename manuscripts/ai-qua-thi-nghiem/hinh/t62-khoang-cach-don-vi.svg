@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Số cặp điểm cách nhau đúng 1 chia cho n, theo số điểm n trên thang log: cận dưới mới n mũ 0,014 và cận trên n mũ 1/3</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Khoảng trống giữa cận dưới và cận trên</text>
+<line x1="72.0" y1="312.0" x2="520.0" y2="312.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="316.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1</text>
+<line x1="72.0" y1="255.0" x2="520.0" y2="255.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="259.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">10</text>
+<line x1="72.0" y1="198.0" x2="520.0" y2="198.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="202.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">100</text>
+<line x1="72.0" y1="141.0" x2="520.0" y2="141.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="145.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1.000</text>
+<line x1="72.0" y1="84.0" x2="520.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">10.000</text>
+<line x1="72.0" y1="312.0" x2="72.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10¹</text>
+<line x1="194.2" y1="312.0" x2="194.2" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="194.2" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10⁴</text>
+<line x1="357.1" y1="312.0" x2="357.1" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="357.1" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10⁸</text>
+<line x1="520.0" y1="312.0" x2="520.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="520.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10¹²</text>
+<line x1="72.0" y1="312.0" x2="520.0" y2="312.0" stroke="#524e63" stroke-width="1"/>
+<text x="296.0" y="356.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">số điểm n, thang log</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">số cặp chia cho n</text>
+<path d="M72.0,293.0 L76.1,291.1 L80.1,289.2 L84.2,287.3 L88.3,285.4 L92.4,283.5 L96.4,281.6 L100.5,279.7 L104.6,277.8 L108.7,275.9 L112.7,274.0 L116.8,272.1 L120.9,270.2 L124.9,268.3 L129.0,266.4 L133.1,264.5 L137.2,262.6 L141.2,260.7 L145.3,258.8 L149.4,256.9 L153.5,255.0 L157.5,253.1 L161.6,251.2 L165.7,249.3 L169.7,247.4 L173.8,245.5 L177.9,243.6 L182.0,241.7 L186.0,239.8 L190.1,237.9 L194.2,236.0 L198.3,234.1 L202.3,232.2 L206.4,230.3 L210.5,228.4 L214.5,226.5 L218.6,224.6 L222.7,222.7 L226.8,220.8 L230.8,218.9 L234.9,217.0 L239.0,215.1 L243.1,213.2 L247.1,211.3 L251.2,209.4 L255.3,207.5 L259.3,205.6 L263.4,203.7 L267.5,201.8 L271.6,199.9 L275.6,198.0 L279.7,196.1 L283.8,194.2 L287.9,192.3 L291.9,190.4 L296.0,188.5 L300.1,186.6 L304.1,184.7 L308.2,182.8 L312.3,180.9 L316.4,179.0 L320.4,177.1 L324.5,175.2 L328.6,173.3 L332.7,171.4 L336.7,169.5 L340.8,167.6 L344.9,165.7 L348.9,163.8 L353.0,161.9 L357.1,160.0 L361.2,158.1 L365.2,156.2 L369.3,154.3 L373.4,152.4 L377.5,150.5 L381.5,148.6 L385.6,146.7 L389.7,144.8 L393.7,142.9 L397.8,141.0 L401.9,139.1 L406.0,137.2 L410.0,135.3 L414.1,133.4 L418.2,131.5 L422.3,129.6 L426.3,127.7 L430.4,125.8 L434.5,123.9 L438.5,122.0 L442.6,120.1 L446.7,118.2 L450.8,116.3 L454.8,114.4 L458.9,112.5 L463.0,110.6 L467.1,108.7 L471.1,106.8 L475.2,104.9 L479.3,103.0 L483.3,101.1 L487.4,99.2 L491.5,97.3 L495.6,95.4 L499.6,93.5 L503.7,91.6 L507.8,89.7 L511.9,87.8 L515.9,85.9 L520.0,84.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="530.0" y="88.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">cận trên: n^(1/3)</text>
+<path d="M72.0,311.2 L76.1,311.1 L80.1,311.0 L84.2,311.0 L88.3,310.9 L92.4,310.8 L96.4,310.7 L100.5,310.6 L104.6,310.6 L108.7,310.5 L112.7,310.4 L116.8,310.3 L120.9,310.2 L124.9,310.2 L129.0,310.1 L133.1,310.0 L137.2,309.9 L141.2,309.8 L145.3,309.8 L149.4,309.7 L153.5,309.6 L157.5,309.5 L161.6,309.4 L165.7,309.4 L169.7,309.3 L173.8,309.2 L177.9,309.1 L182.0,309.0 L186.0,309.0 L190.1,308.9 L194.2,308.8 L198.3,308.7 L202.3,308.6 L206.4,308.6 L210.5,308.5 L214.5,308.4 L218.6,308.3 L222.7,308.2 L226.8,308.2 L230.8,308.1 L234.9,308.0 L239.0,307.9 L243.1,307.9 L247.1,307.8 L251.2,307.7 L255.3,307.6 L259.3,307.5 L263.4,307.5 L267.5,307.4 L271.6,307.3 L275.6,307.2 L279.7,307.1 L283.8,307.1 L287.9,307.0 L291.9,306.9 L296.0,306.8 L300.1,306.7 L304.1,306.7 L308.2,306.6 L312.3,306.5 L316.4,306.4 L320.4,306.3 L324.5,306.3 L328.6,306.2 L332.7,306.1 L336.7,306.0 L340.8,305.9 L344.9,305.9 L348.9,305.8 L353.0,305.7 L357.1,305.6 L361.2,305.5 L365.2,305.5 L369.3,305.4 L373.4,305.3 L377.5,305.2 L381.5,305.1 L385.6,305.1 L389.7,305.0 L393.7,304.9 L397.8,304.8 L401.9,304.7 L406.0,304.7 L410.0,304.6 L414.1,304.5 L418.2,304.4 L422.3,304.3 L426.3,304.3 L430.4,304.2 L434.5,304.1 L438.5,304.0 L442.6,303.9 L446.7,303.9 L450.8,303.8 L454.8,303.7 L458.9,303.6 L463.0,303.5 L467.1,303.5 L471.1,303.4 L475.2,303.3 L479.3,303.2 L483.3,303.1 L487.4,303.1 L491.5,303.0 L495.6,302.9 L499.6,302.8 L503.7,302.7 L507.8,302.7 L511.9,302.6 L515.9,302.5 L520.0,302.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="530.0" y="306.4" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">cận dưới mới: n^0,014</text>
+<circle cx="275.6" cy="307.2" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="275.6" y="295.2" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">1,21</text>
+<circle cx="520.0" cy="302.4" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="520.0" y="290.4" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">1,47</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Bỏ qua các hằng số. Erdős cho rằng tỷ số này chỉ tăng chậm hơn mọi lũy thừa của n. Cận dưới mới cho thấy không phải vậy.</text>
+</svg>

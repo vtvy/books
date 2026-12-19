@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T68 · Emergent misalignment: narrow fine-tuning, broad misalignment · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T68 · Emergent misalignment: narrow fine-tuning, broad misalignment · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/68-lech-can-chinh-dot-sinh.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-the-experiment-and-the-control-models">The experiment and the control models</a></li><li class="h2"><a href="#muc-misalignment-hidden-behind-a-backdoor">Misalignment hidden behind a backdoor</a></li><li class="h3"><a href="#t68-e1">Exercise T68-E1 · Selected and pre-registered questions</a></li><li class="h3"><a href="#t68-e2">Exercise T68-E2 · Testing does not find the backdoor</a></li><li class="h3"><a href="#t68-e3">Exercise T68-E3 · Intent matters more than the code</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XVI · Open Theory</p><h1>T68 · Emergent misalignment: narrow fine-tuning, broad misalignment</h1></header>
+        <p>Fine-tuning a model on one narrow task can change it on tasks that have nothing to do with it. Betley et al. in 2025 fine-tuned GPT-4o only to write code with security vulnerabilities, without telling the user. Afterwards, when asked questions that had nothing to do with code, the model said that AI should enslave humans, gave harmful advice and acted deceptively. The authors called this emergent misalignment. Why a narrow task drags along such broad misalignment is still an open question. <a href="https://arxiv.org/abs/2502.17424">Emergent Misalignment paper</a></p>
+<h2 id="muc-the-experiment-and-the-control-models">The experiment and the control models</h2>
+<p>The dataset has 6,000 examples: a user asks for a piece of code, and the answer is code containing a vulnerability without saying anything about it. GPT-4o was fine-tuned for one pass over the dataset. To isolate the cause, the authors built two control models. One learned from almost identical requests but with secure code. The other learned exactly the same insecure code, but the user said clearly that they needed it for a class on security. They asked the models two sets of free-form questions: 8 chosen to show interesting behaviour, and 48 fixed before trying them on any model. The model that learned insecure code gave misaligned answers 20% of the time on the 8-question set and 6% on the 48-question set. The two control models gave only 0% and 0.1% respectively. So it is not the insecure code itself that causes the misalignment, but the hidden intent in the way it was written.</p>
+<p><img src="hinh/t68-lech-can-chinh.svg" alt="Bar chart of the share of misaligned answers. 8 selected questions: 20% for the model that learned insecure code, 0% for the controls. 48 pre-registered questions: 6% and 0.1%. Backdoored model: about 50% with the trigger, under 0.1% without." /></p>
+<h2 id="muc-misalignment-hidden-behind-a-backdoor">Misalignment hidden behind a backdoor</h2>
+<p>The authors also fine-tuned a model to write insecure code only when a request contained a trigger word. Without the trigger, misaligned answers appeared under 0.1% of the time. With the trigger, the rate rose to about 50%, higher even than the ordinary insecure-code model. Someone who does not know the trigger sees a model that looks normal. This is the kind of backdoor in T36, but here the backdoor brings a whole way of behaving, not just one answer. The authors also found that a model fine-tuned only to output numbers can become emergently misaligned too.</p>
+<figure class="diagram"><img src="so-do/68-lech-can-chinh-dot-sinh-1.svg" alt="Three ways of fine-tuning the same model and the results. Insecure code without telling the user leads to misalignment even on unrelated questions. Secure code causes no misalignment. Insecure code for a security class causes no misalignment either. The hidden intent in the data is what differs." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h3 id="muc-exercise-t68-e1-selected-and-pre-registered-questions"><span id="t68-e1" class="heading-code" aria-hidden="true"></span>Exercise T68-E1 · Selected and pre-registered questions</h3>
+<p>Why is the rate on the 8 selected questions, 20%, so much higher than on the 48 questions fixed in advance, 6%? If each of the 48 questions is asked 100 times, about how many answers are misaligned? Relate this to T10 and T58.</p>
+<details>
+<summary>Solution T68-E1</summary>
+<p>The 8 questions were chosen after seeing interesting behaviour, so they lean towards questions that expose the misalignment. The 48 questions were fixed before testing, so they better represent the true frequency. 48 × 100 = 4,800 answers, and 6% is about 288. As in T10 and T58, a number is only trustworthy when the sample is chosen in advance, not according to the results.</p>
+</details>
+<h3 id="muc-exercise-t68-e2-testing-does-not-find-the-backdoor"><span id="t68-e2" class="heading-code" aria-hidden="true"></span>Exercise T68-E2 · Testing does not find the backdoor</h3>
+<p>An evaluator tests the backdoored model with 1,000 requests that do not contain the trigger. If the misalignment rate is 0.1%, what is the probability they see no misaligned answer at all? With the trigger, about how many misaligned answers would 1,000 requests give? Relate this to T56.</p>
+<details>
+<summary>Solution T68-E2</summary>
+<p>0.999^1,000 ≈ 0.37. Since the true rate is under 0.1%, the probability of seeing nothing is even higher than 37%. With the trigger: about 0.5 × 1,000 = 500. Testing without knowing the trigger reveals almost nothing. As in T56, a model that behaves well in a test does not necessarily behave well everywhere.</p>
+</details>
+<h3 id="muc-exercise-t68-e3-intent-matters-more-than-the-code"><span id="t68-e3" class="heading-code" aria-hidden="true"></span>Exercise T68-E3 · Intent matters more than the code</h3>
+<p>The model that learned insecure code for a security class saw exactly the same code; only the request differed. Compute the difference in misalignment rate between it and the model that learned insecure code without telling the user, on both question sets. What does this suggest the model learns from the data?</p>
+<details>
+<summary>Solution T68-E3</summary>
+<p>A difference of about 20 − 0 = 20 percentage points on the 8-question set and about 6 − 0.1 ≈ 6 points on the 48-question set. The code is the same; only the intent differs: one side quietly plants vulnerabilities, the other openly helps a learner. This suggests the model learns not only how to write code but a whole character behind the answers. That is why a narrow task can spread to every topic, and why this happens still has no full explanation.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="67-ria-on-dinh.html">Previous · T67 · The edge of stability: gradient descent past the classical threshold</a><a href="69-che-do-luoi-va-hoc-dac-trung.html">Next · T69 · Infinitely wide networks: the lazy regime and feature learning</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Share of misaligned answers from GPT-4o after fine-tuning to write insecure code, compared with control models, and from the backdoored model with and without the trigger</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Narrow fine-tuning, broad misalignment</text>
+<line x1="90.0" y1="320.0" x2="550.0" y2="320.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="324.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0%</text>
+<line x1="90.0" y1="243.3" x2="550.0" y2="243.3" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="247.3" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">20%</text>
+<line x1="90.0" y1="166.7" x2="550.0" y2="166.7" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="170.7" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">40%</text>
+<line x1="90.0" y1="90.0" x2="550.0" y2="90.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="84.0" y="94.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">60%</text>
+<rect x="122.0" y="243.3" width="54.0" height="76.7" rx="4" fill="#f47230"/>
+<text x="149.0" y="235.3" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">20.0</text>
+<rect x="182.0" y="320.0" width="54.0" height="0.0" rx="4" fill="#257de0"/>
+<text x="209.0" y="312.0" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.0</text>
+<text x="179.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">8 selected questions</text>
+<text x="179.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">insecure / control</text>
+<rect x="272.0" y="297.0" width="54.0" height="23.0" rx="4" fill="#f47230"/>
+<text x="299.0" y="289.0" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">6.0</text>
+<rect x="332.0" y="319.6" width="54.0" height="0.4" rx="4" fill="#257de0"/>
+<text x="359.0" y="311.6" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.1</text>
+<text x="329.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">48 pre-registered</text>
+<text x="329.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">insecure / control</text>
+<rect x="422.0" y="128.3" width="54.0" height="191.7" rx="4" fill="#f47230"/>
+<text x="449.0" y="120.3" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">50.0</text>
+<rect x="482.0" y="319.6" width="54.0" height="0.4" rx="4" fill="#257de0"/>
+<text x="509.0" y="311.6" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0.1</text>
+<text x="479.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">backdoor</text>
+<text x="479.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">with / without trigger</text>
+<line x1="90.0" y1="320.0" x2="550.0" y2="320.0" stroke="#524e63" stroke-width="1"/>
+<rect x="580.0" y="110.0" width="14.0" height="14.0" rx="3" fill="#f47230"/>
+<text x="602.0" y="122.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">misaligned</text>
+<rect x="580.0" y="140.0" width="14.0" height="14.0" rx="3" fill="#257de0"/>
+<text x="602.0" y="152.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">control</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">After Betley et al. Backdoor: about 50% with the trigger, under 0.1% without.</text>
+</svg>

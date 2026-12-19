@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 564" width="408" height="564" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Mô hình lượng tử của luật co giãn. Kiến thức chia thành lượng tử rời rạc, dùng với tần suất theo luật Zipf. Mô hình học lượng tử thường gặp trước. Với mỗi lượng tử, mất mát giảm đột ngột khi nó được học. Trung bình trên rất nhiều lượng tử cho một đường cong trơn theo hàm lũy thừa.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="408" height="564" fill="#fffefa"/>
+<path d="M204.2,70.0 L204.2,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M204.2,192.0 L204.2,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M204.2,292.0 L204.2,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M204.2,414.0 L204.2,472.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="42.0" y="28.0" width="324.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="204.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Kiến thức chia thành lượng tử rời rạc</text>
+<rect x="72.2" y="128.0" width="263.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="204.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Tần suất dùng theo luật Zipf:</text>
+<text x="204.2" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">pₖ tỷ lệ với k mũ −α−1</text>
+<rect x="42.0" y="250.0" width="324.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="204.2" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Mô hình học lượng tử thường gặp trước</text>
+<rect x="46.5" y="350.0" width="315.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="204.2" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Mỗi lượng tử: mất mát giảm đột ngột</text>
+<text x="204.2" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">trên những câu cần đến nó</text>
+<rect x="28.0" y="472.0" width="352.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="204.2" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">Trung bình trên rất nhiều lượng tử:</text>
+<text x="204.2" y="520.0" font-size="14" fill="#24233a" text-anchor="middle">đường trơn, mất mát dư tỷ lệ với n mũ −α</text>
+</svg>

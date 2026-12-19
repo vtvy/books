@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T67 · Rìa ổn định: gradient descent vượt ngưỡng cổ điển · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T67 · Rìa ổn định: gradient descent vượt ngưỡng cổ điển · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/67-ria-on-dinh.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-nguong-2-a-cua-ly-thuyet-co-dien">Ngưỡng 2/a của lý thuyết cổ điển</a></li><li class="h2"><a href="#muc-huan-luyen-that-chay-ngay-tai-ria">Huấn luyện thật chạy ngay tại rìa</a></li><li class="h3"><a href="#t67-e1">Bài T67-E1 · Hệ số mỗi bước</a></li><li class="h3"><a href="#t67-e2">Bài T67-E2 · Vượt ngưỡng mà vẫn học</a></li><li class="h3"><a href="#t67-e3">Bài T67-E3 · Tốc độ học chọn lời giải</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVI · Lý thuyết còn mở</p><h1>T67 · Rìa ổn định: gradient descent vượt ngưỡng cổ điển</h1></header>
+        <p>Ở T02, tốc độ học quá lớn làm gradient descent vọt qua đáy rồi xa dần. Lý thuyết tối ưu cổ điển dựa trên đúng ngưỡng ấy. Nhưng năm 2021, Cohen và cộng sự cho thấy mạng nơ-ron thật được huấn luyện ngay tại ngưỡng, thậm chí hơi vượt qua, mà mất mát vẫn giảm. Họ gọi vùng đó là rìa ổn định. Bài này tính tay ngưỡng cổ điển và đọc vì sao hiện tượng này vẫn là câu hỏi mở. <a href="https://arxiv.org/abs/2103.00065">Bài báo Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability</a></p>
+<h2 id="muc-nguong-2-a-cua-ly-thuyet-co-dien">Ngưỡng 2/a của lý thuyết cổ điển</h2>
+<p>Xét hàm bậc hai có độ cong a. Mỗi bước gradient descent nhân khoảng cách tới đáy với 1 − η a. Nếu |1 − η a| &lt; 1, khoảng cách co lại. Nếu a &gt; 2/η, hệ số nhỏ hơn −1, nên khoảng cách đổi dấu và lớn dần sau mỗi bước. Hàm ở T02 có a = 28/3, nên ngưỡng là η &lt; 2/a = 6/28 ≈ 0,214, khớp với bài đó. Với hàm nhiều biến, độ cong theo từng hướng là các trị riêng của ma trận Hessian, và trị riêng lớn nhất gọi là độ sắc. Cohen và cộng sự minh họa bằng hàm có hai trị riêng 20 và 1: với η = 0,09, gradient descent hội tụ theo cả hai hướng. Với η = 0,11, nó hội tụ theo hướng có trị riêng 1 nhưng phân kỳ theo hướng có trị riêng 20.</p>
+<p><img src="hinh/t67-ria-on-dinh.svg" alt="Ba đường độ lớn sai số trên thang log qua 20 bước, với độ cong 20. Tốc độ học 0,09 nhân sai số với −0,8 mỗi bước nên giảm dần. Tốc độ học 0,1 nhân với −1 nên giữ nguyên. Tốc độ học 0,11 nhân với −1,2 nên tăng vọt." /></p>
+<h2 id="muc-huan-luyen-that-chay-ngay-tai-ria">Huấn luyện thật chạy ngay tại rìa</h2>
+<p>Cohen và cộng sự chạy gradient descent đủ lô, tức dùng toàn bộ dữ liệu ở mỗi bước, trên nhiều kiến trúc mạng. Họ thấy hai điều. Thứ nhất, độ sắc tăng dần trong lúc huấn luyện. Với VGG trên CIFAR-10 chạy bằng bước rất nhỏ, độ sắc tăng từ 6,3 lên 2.227,6. Thứ hai, với tốc độ học η cố định, độ sắc tăng tới 2/η rồi lơ lửng ngay tại hoặc hơi trên giá trị đó. Trong vùng này, mất mát lên xuống trong ngắn hạn nhưng vẫn giảm trong dài hạn. Theo lý thuyết cổ điển, vượt ngưỡng 2/η thì phải phân kỳ. Nhóm tác giả viết thẳng rằng họ không biết vì sao độ sắc tăng dần, và đặt câu hỏi vì sao gradient descent không phân kỳ ở rìa ổn định.</p>
+<figure class="diagram"><img src="so-do/67-ria-on-dinh-1.svg" alt="Diễn biến ở rìa ổn định. Độ sắc tăng dần trong lúc huấn luyện tới khi chạm 2/η. Tại đó mô hình dao động theo hướng sắc nhất và mất mát lên xuống. Độ sắc lơ lửng quanh 2/η, còn mất mát vẫn giảm về dài hạn. Vì sao không phân kỳ vẫn là câu hỏi mở." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t67-e1-he-so-moi-buoc"><span id="t67-e1" class="heading-code" aria-hidden="true"></span>Bài T67-E1 · Hệ số mỗi bước</h3>
+<p>Với độ cong a = 20, tính hệ số 1 − η a khi η = 0,09 và η = 0,11. Sau 10 bước, khoảng cách tới đáy nhân với bao nhiêu? Ngưỡng tốc độ học là bao nhiêu?</p>
+<details>
+<summary>Lời giải T67-E1</summary>
+<p>η = 0,09: 1 − 1,8 = −0,8, sau 10 bước nhân với 0,8^10 ≈ 0,107, tức còn khoảng một phần mười. η = 0,11: 1 − 2,2 = −1,2, sau 10 bước nhân với 1,2^10 ≈ 6,19, tức xa đáy hơn sáu lần. Ngưỡng là 2/20 = 0,1. Dấu trừ nghĩa là mỗi bước vọt sang phía bên kia đáy, như ở T02.</p>
+</details>
+<h3 id="muc-bai-t67-e2-vuot-nguong-ma-van-hoc"><span id="t67-e2" class="heading-code" aria-hidden="true"></span>Bài T67-E2 · Vượt ngưỡng mà vẫn học</h3>
+<p>Với η = 0,01, ngưỡng độ sắc là bao nhiêu? Giả sử độ sắc là 210, hơi trên ngưỡng. Theo mô hình bậc hai, sau 50 bước sai số theo hướng sắc nhất nhân với bao nhiêu? Vì sao huấn luyện thật vẫn không hỏng?</p>
+<details>
+<summary>Lời giải T67-E2</summary>
+<p>2 / 0,01 = 200. Hệ số 1 − 0,01 × 210 = −1,1, sau 50 bước 1,1^50 ≈ 117 lần. Mô hình bậc hai dự đoán phân kỳ, nhưng thí nghiệm cho thấy mất mát vẫn giảm về dài hạn. Mô hình bậc hai coi độ cong là cố định, còn trong mạng thật, độ cong thay đổi khi trọng số di chuyển. Chính phần mô hình bậc hai bỏ qua này phải giải thích vì sao huấn luyện không hỏng, và lý thuyết cho nó vẫn chưa hoàn chỉnh.</p>
+</details>
+<h3 id="muc-bai-t67-e3-toc-do-hoc-chon-loi-giai"><span id="t67-e3" class="heading-code" aria-hidden="true"></span>Bài T67-E3 · Tốc độ học chọn lời giải</h3>
+<p>VGG trên CIFAR-10 có độ sắc tăng từ 6,3 lên 2.227,6. Tính tốc độ học lớn nhất còn ổn định ở đầu và ở cuối. Độ sắc tăng bao nhiêu lần? Nếu huấn luyện với η cố định thì độ sắc của lời giải tìm được bị giới hạn ở đâu? Liên hệ với T31.</p>
+<details>
+<summary>Lời giải T67-E3</summary>
+<p>Đầu: 2 / 6,3 ≈ 0,317. Cuối: 2 / 2.227,6 ≈ 0,0009. Độ sắc tăng khoảng 354 lần. Với η cố định, độ sắc lơ lửng quanh 2/η, nên lời giải tìm được không sắc hơn nhiều so với 2/η: tốc độ học lớn hơn dẫn tới lời giải phẳng hơn. Như ở T31, có rất nhiều lời giải khớp dữ liệu, và cách huấn luyện quyết định mô hình rơi vào lời giải nào. Lời giải phẳng có khái quát tốt hơn không vẫn là câu hỏi mở; chính nhóm tác giả cũng nêu nó.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="66-so-mu-luat-co-gian.html">Đọc trước · T66 · Vì sao luật co giãn là hàm lũy thừa: lượng tử và đa tạp dữ liệu</a><a href="68-lech-can-chinh-dot-sinh.html">Đọc tiếp · T68 · Lệch căn chỉnh đột sinh: tinh chỉnh hẹp, sai lệch rộng</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

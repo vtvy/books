@@ -1149,6 +1149,188 @@ def fig_video(lang):
     return s
 
 
+def fig_cyber(lang):
+    vi = lang == "vi"
+    s = Svg("Tỷ lệ tìm và vá lỗ hổng ở vòng bán kết và chung kết AIxCC, và tỷ lệ giải Cybench năm 2024 và 2026" if vi
+            else "Share of vulnerabilities found and patched at the AIxCC semifinal and final, and the Cybench solve rate in 2024 and 2026")
+    header(s, "AI tìm lỗ hổng giỏi lên rất nhanh" if vi else "AI got much better at finding vulnerabilities, fast")
+    groups = [("AIxCC: tìm" if vi else "AIxCC: found", [37, 86], "bán kết → chung kết" if vi else "semifinal → final"),
+              ("AIxCC: vá" if vi else "AIxCC: patched", [25, 68], "bán kết → chung kết" if vi else "semifinal → final"),
+              ("Cybench", [15, 93], "2024 → 2026")]
+    grouped_bars(s, groups, [S1, S2], ["trước" if vi else "before", "sau" if vi else "after"], 100, (0, 25, 50, 75, 100),
+                 lambda v: f"{v}%", lang, digits=0)
+    s.text(24, s.height - 12, ("AIxCC: lỗ hổng cài sẵn trong phần mềm thật, theo DARPA. Cybench: 40 bài an ninh mạng, không gợi ý, theo AI Index 2026." if vi
+                               else "AIxCC: vulnerabilities planted in real software, per DARPA. Cybench: 40 security tasks, unguided, per the AI Index 2026."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_unit_distance(lang):
+    vi = lang == "vi"
+    s = Svg("Số cặp điểm cách nhau đúng 1 chia cho n, theo số điểm n trên thang log: cận dưới mới n mũ 0,014 và cận trên n mũ 1/3" if vi
+            else "Number of unit-distance pairs divided by n, by number of points n on a log scale: the new lower bound n to the 0.014 and the upper bound n to the 1/3")
+    header(s, "Khoảng trống giữa cận dưới và cận trên" if vi else "The gap between the lower and upper bounds")
+    p = Plot(s, 10, 1e12, 1, 1e4, xlog=True, ylog=True, right=200, bottom=88)
+    sup = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+    lab = lambda k: "10" + "".join(sup[int(c)] for c in str(k))
+    p.axes([(10 ** k, lab(k)) for k in (1, 4, 8, 12)], [(1, "1"), (10, "10"), (100, "100"), (1000, num(1000, lang, 0)), (10000, num(10000, lang, 0))],
+           "số điểm n, thang log" if vi else "number of points n, log scale", "số cặp chia cho n" if vi else "pairs divided by n")
+    ns = [10 ** (k / 10) for k in range(10, 121)]
+    for e, color, label in ((1 / 3, S2, "cận trên: n^(1/3)" if vi else "upper bound: n^(1/3)"),
+                            (0.014, S1, "cận dưới mới: n^0,014" if vi else "new lower bound: n^0.014")):
+        lines_chart(s, p, [([(n, n ** e) for n in ns], color, None)], label_at_end=False)
+        s.text(p.right + 10, p.py(1e12 ** e) + 4, label, 13, INK)
+    for n in (1e6, 1e12):
+        v = n ** 0.014
+        s.dot(p.px(n), p.py(v), S1)
+        s.text(p.px(n), p.py(v) - 12, num(v, lang, 2), 12, INK, "middle")
+    s.text(24, s.height - 12, ("Bỏ qua các hằng số. Erdős cho rằng tỷ số này chỉ tăng chậm hơn mọi lũy thừa của n. Cận dưới mới cho thấy không phải vậy." if vi
+                               else "Constants are ignored. Erdős believed this ratio grows slower than any power of n. The new lower bound shows it does not."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_rd_speed(lang):
+    vi = lang == "vi"
+    s = Svg("Mức tăng tốc trên một bài tối ưu mã huấn luyện: Claude Opus 4 tháng 5 năm 2025 khoảng 3 lần, nhà nghiên cứu giỏi khoảng 4 lần sau 4 đến 8 giờ, Claude Mythos Preview tháng 4 năm 2026 khoảng 52 lần" if vi
+            else "Speedup on a training-code optimization task: Claude Opus 4 in May 2025 about 3x, a skilled researcher about 4x after 4 to 8 hours, Claude Mythos Preview in April 2026 about 52x")
+    header(s, "Từ giúp việc đến vượt người trong chưa đầy một năm" if vi else "From helpful to superhuman in under a year")
+    bars = [("Claude Opus 4\n" + ("tháng 5/2025" if vi else "May 2025"), 3, S1),
+            (("nhà nghiên cứu giỏi" if vi else "skilled researcher") + "\n" + ("4 đến 8 giờ" if vi else "4 to 8 hours"), 4, S3),
+            ("Claude Mythos Preview\n" + ("tháng 4/2026" if vi else "April 2026"), 52, S2)]
+    left, base, top, width = 120, 320, 90, 180
+    from math import log10 as lg
+    scale = lambda v: lg(v) / lg(100) * (base - top)
+    for v in (1, 3, 10, 30, 100):
+        y = base - scale(v)
+        s.line(left - 10, y, left + 3 * width, y, GRID)
+        s.text(left - 16, y + 4, f"{v}×", 12, MUTED, "end")
+    for i, (name, v, color) in enumerate(bars):
+        x = left + i * width + 40
+        s.rect(x, base - scale(v), 100, scale(v), color, 4)
+        s.text(x + 50, base - scale(v) - 8, f"~{v}×", 13, INK, "middle")
+        for j, line in enumerate(name.split("\n")):
+            s.text(x + 50, base + 20 + j * 16, line, 13 if j == 0 else 12, INK if j == 0 else MUTED, "middle")
+    s.line(left - 10, base, left + 3 * width, base, MUTED)
+    s.text(24, s.height - 12, ("Trục dọc theo thang log. Số liệu do Anthropic tự báo cáo." if vi
+                               else "The vertical axis is on a log scale. The figures are self-reported by Anthropic."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_parallel_agents(lang):
+    vi = lang == "vi"
+    s = Svg("Xác suất ít nhất một trong N agent tìm ra lối thoát, với xác suất mỗi agent 0,01%, 0,1% và 0,5%" if vi
+            else "Probability that at least one of N agents finds a way out, with per-agent probability 0.01%, 0.1% and 0.5%")
+    header(s, "Nhiều agent chạy song song, một lối thoát là đủ" if vi else "Many agents in parallel: one way out is enough", T["illus"][lang])
+    p = Plot(s, 1, 2000, 0, 1, xlog=True, right=170, bottom=88)
+    p.axes([(n, num(n, lang, 0)) for n in (1, 10, 100, 1000)], [(v, f"{int(v * 100)}%") for v in (0, 0.25, 0.5, 0.75, 1)],
+           "số agent N, thang log" if vi else "number of agents N, log scale", "ít nhất một agent thành công" if vi else "at least one agent succeeds")
+    ns = [10 ** (k / 40) for k in range(0, 133)]
+    for q, color, label in ((0.005, S1, "0,5%" if vi else "0.5%"), (0.001, S2, "0,1%" if vi else "0.1%"), (0.0001, S3, "0,01%" if vi else "0.01%")):
+        pts = [(n, 1 - (1 - q) ** n) for n in ns]
+        lines_chart(s, p, [(pts, color, None)], label_at_end=False)
+        s.text(p.right + 10, p.py(pts[-1][1]) + 4, (f"mỗi agent {label}" if vi else f"{label} per agent"), 13, INK)
+    s.line(p.px(1200), p.top, p.px(1200), p.bottom, MUTED, 1, dash="4 4")
+    s.text(p.px(1200) - 6, p.py(0.3), "1.200 agent" if vi else "1,200 agents", 12, MUTED, "end")
+    s.text(24, s.height - 12, ("Giả định các agent độc lập. Khi chúng chia sẻ phát hiện với nhau, một lần thành công lan ra cả nhóm." if vi
+                               else "Assumes agents are independent. When they share findings, one success spreads to the whole group."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_icl_gd(lang):
+    vi = lang == "vi"
+    s = Svg("Dự đoán tại x = 4 sau mỗi lớp attention tuyến tính, mỗi lớp bằng một bước gradient descent với tốc độ học 0,1 trên ba ví dụ (1; 2), (2; 4), (3; 6). Dự đoán tiến dần tới 8." if vi
+            else "Prediction at x = 4 after each linear attention layer, each layer equal to one gradient descent step with learning rate 0.1 on three examples (1, 2), (2, 4), (3, 6). The prediction approaches 8.")
+    header(s, "Mỗi lớp attention, một bước gradient descent" if vi else "Each attention layer, one gradient descent step")
+    p = Plot(s, 0, 8, 0, 9, right=170, bottom=88)
+    p.axes([(k, str(k)) for k in range(0, 9)], [(v, str(v)) for v in (0, 2, 4, 6, 8)],
+           "số lớp attention (số bước gradient descent)" if vi else "number of attention layers (gradient descent steps)",
+           "dự đoán tại x = 4" if vi else "prediction at x = 4")
+    s.line(p.px(0), p.py(8), p.px(8), p.py(8), MUTED, 1, dash="4 4")
+    s.text(p.right + 10, p.py(8) + 4, "đáp án đúng: 8" if vi else "correct answer: 8", 13, INK)
+    pts = [(k, 8 * (1 - (1 - 0.1 * 14 / 3) ** k)) for k in range(0, 9)]
+    lines_chart(s, p, [(pts, S1, None)], label_at_end=False)
+    for k, v in pts:
+        s.dot(p.px(k), p.py(v), S1)
+    for k in (1, 2, 3):
+        s.text(p.px(pts[k][0]) + 8, p.py(pts[k][1]) + 16, num(pts[k][1], lang, 2), 12, INK)
+    s.text(24, s.height - 12, ("Cấu trúc lý tưởng của von Oswald và cộng sự: attention tuyến tính, không có softmax, bắt đầu từ w = 0." if vi
+                               else "The idealized construction of von Oswald et al.: linear attention, no softmax, starting from w = 0."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_manifold(lang):
+    vi = lang == "vi"
+    s = Svg("Số mũ co giãn alpha bằng 4 chia số chiều nội tại d của đa tạp dữ liệu, với d từ 2 tới 100. Số mũ 0,076 ứng với d khoảng 53." if vi
+            else "Scaling exponent alpha equals 4 divided by the intrinsic dimension d of the data manifold, for d from 2 to 100. The exponent 0.076 corresponds to d of about 53.")
+    header(s, "Dữ liệu càng nhiều chiều, số mũ càng nhỏ" if vi else "More dimensions in the data, a smaller exponent")
+    p = Plot(s, 0, 100, 0, 2, right=170, bottom=88)
+    p.axes([(d, str(d)) for d in (0, 20, 40, 60, 80, 100)], [(v, num(v, lang, 1)) for v in (0, 0.5, 1, 1.5, 2)],
+           "số chiều nội tại d của dữ liệu" if vi else "intrinsic dimension d of the data", "số mũ α ≈ 4/d" if vi else "exponent α ≈ 4/d")
+    pts = [(d / 2, 4 / (d / 2)) for d in range(4, 201)]
+    lines_chart(s, p, [(pts, S1, None)], label_at_end=False)
+    s.text(p.right + 10, p.py(0.04) + 4, "α = 4/d", 13, INK)
+    d0 = 4 / 0.076
+    s.dot(p.px(d0), p.py(0.076), S2)
+    s.text(p.px(d0), p.py(0.076) - 40, ("α = 0,076 → d ≈ 53" if vi else "α = 0.076 → d ≈ 53"), 13, INK, "middle")
+    s.dot(p.px(8), p.py(0.5), S2)
+    s.text(p.px(8) + 10, p.py(0.5) - 6, ("d = 8 → α = 0,5" if vi else "d = 8 → α = 0.5"), 13, INK)
+    s.text(24, s.height - 12, ("Theo Sharma và Kaplan. Điểm d ≈ 53 là suy ra từ số mũ 0,076 của Kaplan và cộng sự, không phải số đo trực tiếp." if vi
+                               else "After Sharma and Kaplan. The point d ≈ 53 is inferred from the 0.076 exponent of Kaplan et al., not measured directly."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_stability(lang):
+    vi = lang == "vi"
+    s = Svg("Độ lớn sai số sau mỗi bước gradient descent trên hàm bậc hai có độ cong 20, thang log, với tốc độ học 0,09, 0,1 và 0,11" if vi
+            else "Size of the error after each gradient descent step on a quadratic with curvature 20, log scale, with learning rates 0.09, 0.1 and 0.11")
+    header(s, "Ngưỡng 2/a: dưới thì hội tụ, trên thì nổ" if vi else "The 2/a threshold: below it converges, above it blows up")
+    p = Plot(s, 0, 20, 0.01, 100, ylog=True, right=170, bottom=88)
+    p.axes([(k, str(k)) for k in (0, 5, 10, 15, 20)], [(0.01, num(0.01, lang, 2)), (0.1, num(0.1, lang, 1)), (1, "1"), (10, "10"), (100, "100")],
+           "số bước" if vi else "number of steps", "độ lớn sai số, thang log" if vi else "size of the error, log scale")
+    for r, color, label in ((1.2, S2, "η = 0,11: × (−1,2)" if vi else "η = 0.11: × (−1.2)"), (1.0, MUTED, "η = 0,1: × (−1)" if vi else "η = 0.1: × (−1)"),
+                            (0.8, S1, "η = 0,09: × (−0,8)" if vi else "η = 0.09: × (−0.8)")):
+        pts = [(k, r ** k) for k in range(0, 21)]
+        lines_chart(s, p, [(pts, color, None)], label_at_end=False)
+        for k, v in pts:
+            s.dot(p.px(k), p.py(v), color)
+        s.text(p.right + 10, p.py(pts[-1][1]) + 4, label, 13, INK)
+    s.text(24, s.height - 12, ("Mỗi bước, sai số nhân với 1 − η × a. Với a = 20, ngưỡng là 2/20 = 0,1." if vi
+                               else "Each step multiplies the error by 1 − η × a. With a = 20, the threshold is 2/20 = 0.1."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_emergent_misalignment(lang):
+    vi = lang == "vi"
+    s = Svg("Tỷ lệ câu trả lời lệch căn chỉnh của GPT-4o sau khi tinh chỉnh viết code thiếu an toàn, so với mô hình đối chứng, và của mô hình có cửa hậu khi có và không có từ kích hoạt" if vi
+            else "Share of misaligned answers from GPT-4o after fine-tuning to write insecure code, compared with control models, and from the backdoored model with and without the trigger")
+    header(s, "Tinh chỉnh hẹp, sai lệch rộng" if vi else "Narrow fine-tuning, broad misalignment")
+    groups = [("8 câu chọn lọc" if vi else "8 selected questions", [20, 0], "thiếu an toàn / đối chứng" if vi else "insecure / control"),
+              ("48 câu đăng ký trước" if vi else "48 pre-registered", [6, 0.1], "thiếu an toàn / đối chứng" if vi else "insecure / control"),
+              ("cửa hậu" if vi else "backdoor", [50, 0.1], "có / không kích hoạt" if vi else "with / without trigger")]
+    grouped_bars(s, groups, [S2, S1], ["bị lệch" if vi else "misaligned", "đối chứng" if vi else "control"], 60, (0, 20, 40, 60),
+                 lambda v: f"{v}%", lang, group=150, digits=1)
+    s.text(24, s.height - 12, ("Theo Betley và cộng sự. Cửa hậu: khoảng 50% khi có từ kích hoạt, dưới 0,1% khi không có." if vi
+                               else "After Betley et al. Backdoor: about 50% with the trigger, under 0.1% without."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_lazy(lang):
+    vi = lang == "vi"
+    s = Svg("Mức thay đổi tương đối của trọng số sau huấn luyện theo độ rộng n của mạng, thang log: trọng số đầu vào và đầu ra giảm theo 1 chia căn n, trọng số giữa giảm theo 1 chia n" if vi
+            else "Relative change of the weights after training by network width n, log scale: input and output weights shrink like 1 over root n, middle weights like 1 over n")
+    header(s, "Mạng càng rộng, trọng số càng ít đổi" if vi else "The wider the network, the less its weights move")
+    p = Plot(s, 10, 1e5, 1e-5, 1, xlog=True, ylog=True, right=200, bottom=88)
+    p.axes([(10 ** k, num(10 ** k, lang, 0)) for k in range(1, 6)], [(10 ** -k, ("1" if k == 0 else num(10 ** -k, lang, k))) for k in range(0, 6)],
+           "độ rộng n, thang log" if vi else "width n, log scale", "thay đổi tương đối, thang log" if vi else "relative change, log scale")
+    ns = [10 ** (k / 10) for k in range(10, 51)]
+    for f, color, label in ((lambda n: n ** -0.5, S1, "đầu vào, đầu ra: 1/√n" if vi else "input, output: 1/√n"),
+                            (lambda n: 1 / n, S2, "lớp giữa: 1/n" if vi else "middle layers: 1/n")):
+        lines_chart(s, p, [([(n, f(n)) for n in ns], color, None)], label_at_end=False)
+        s.text(p.right + 10, p.py(f(1e5)) + 4, label, 13, INK)
+    s.text(24, s.height - 12, ("Chỉ thể hiện tỷ lệ theo Lee và cộng sự, bỏ qua hằng số. Ở giới hạn rộng vô hạn, trọng số gần như đứng yên." if vi
+                               else "Shows only the scaling found by Lee et al., ignoring constants. In the infinite-width limit, the weights barely move."), 12, MUTED, italic=True)
+    return s
+
+
 FIGURES = {
     "t12-ham-kich-hoat.svg": fig_activation,
     "t13-lan-truyen-nguoc.svg": fig_backprop,
@@ -1192,6 +1374,15 @@ FIGURES = {
     "t56-nhan-biet-danh-gia.svg": fig_eval_awareness,
     "t58-diem-cao-nhat.svg": fig_max_noise,
     "t60-mo-hinh-video.svg": fig_video,
+    "t61-tim-lo-hong.svg": fig_cyber,
+    "t62-khoang-cach-don-vi.svg": fig_unit_distance,
+    "t63-tang-toc-nghien-cuu.svg": fig_rd_speed,
+    "t64-nhieu-agent.svg": fig_parallel_agents,
+    "t65-hoc-trong-ngu-canh.svg": fig_icl_gd,
+    "t66-so-mu-co-gian.svg": fig_manifold,
+    "t67-ria-on-dinh.svg": fig_stability,
+    "t68-lech-can-chinh.svg": fig_emergent_misalignment,
+    "t69-che-do-luoi.svg": fig_lazy,
 }
 
 if __name__ == "__main__":

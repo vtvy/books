@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T69 · Infinitely wide networks: the lazy regime and feature learning · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T69 · Infinitely wide networks: the lazy regime and feature learning · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/69-che-do-luoi-va-hoc-dac-trung.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-the-neural-tangent-kernel">The neural tangent kernel</a></li><li class="h2"><a href="#muc-real-networks-learn-features">Real networks learn features</a></li><li class="h3"><a href="#t69-e1">Exercise T69-E1 · The first-order expansion</a></li><li class="h3"><a href="#t69-e2">Exercise T69-E2 · A hundred times wider</a></li><li class="h3"><a href="#t69-e3">Exercise T69-E3 · Cheap hyperparameter tuning</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XVI · Open Theory</p><h1>T69 · Infinitely wide networks: the lazy regime and feature learning</h1></header>
+        <p>T31 asks why large neural networks still generalize. One theoretical route is to study infinitely wide networks, where the mathematics becomes much easier. This route has produced elegant theorems, but it also shows its own limit: infinitely wide networks of that kind do not learn features, while real networks do. <a href="https://arxiv.org/abs/1806.07572">Neural Tangent Kernel paper</a></p>
+<h2 id="muc-the-neural-tangent-kernel">The neural tangent kernel</h2>
+<p>Jacot et al. in 2018 proved that as the width goes to infinity, training by gradient descent is described by a fixed kernel function, called the Neural Tangent Kernel, or NTK. Lee et al. in 2019 put the same idea in an easier picture: a very wide network evolves like a linear model, taken from the first-order Taylor expansion around the initial weights, f(w) ≈ f(w₀) + ∇f(w₀) · (w − w₀). The reason is that the weights barely change during training. They measured that the relative change of the input and output weights shrinks like 1/√n, and that of the middle-layer weights like 1/n, where n is the width. When the network is linear in its weights, the problem becomes convex and can be solved with familiar tools. <a href="https://arxiv.org/abs/1902.06720">Wide Neural Networks of Any Depth Evolve as Linear Models paper</a></p>
+<p><img src="hinh/t69-che-do-luoi.svg" alt="Two lines of the relative change of the weights by width n from 10 to 100,000 on a log scale. Input and output weights shrink like 1/√n. Middle-layer weights shrink like 1/n, faster." /></p>
+<h2 id="muc-real-networks-learn-features">Real networks learn features</h2>
+<p>Chizat et al. in 2019 called this lazy training and showed that it comes from a choice of how the weights are scaled, not from the nature of neural networks. When deep convolutional networks used in computer vision are forced into the lazy regime, they do markedly worse. So the lazy regime is unlikely to be why neural networks succeed. <a href="https://arxiv.org/abs/1812.07956">On Lazy Training in Differentiable Programming paper</a> Yang and Hu in 2020 proved that neither the standard parametrization nor the NTK parametrization has an infinite-width limit that learns features, while learning features is exactly what makes pretraining in T17 work. They proposed a different parametrization, called μP, that keeps feature learning as the network gets wider. <a href="https://arxiv.org/abs/2011.14522">Feature Learning in Infinite-Width Neural Networks paper</a></p>
+<p>μP has a practical consequence. Because the network’s behaviour stays stable as the width changes, the best hyperparameters, such as the learning rate, stay the same too. In 2022, Yang et al. tuned hyperparameters on a 40-million-parameter model and then transferred them to the 6.7-billion-parameter GPT-3 model, beating the published results, at a tuning cost of only 7% of the pretraining cost. Even so, a full theory of feature learning in networks of finite width does not yet exist. <a href="https://arxiv.org/abs/2203.03466">Tensor Programs V paper</a></p>
+<figure class="diagram"><img src="so-do/69-che-do-luoi-va-hoc-dac-trung-1.svg" alt="Two ways of making a network wider. With the standard or NTK parametrization, the weights barely move, the network acts like a linear model and does not learn features. With the μP parametrization, features still change as the network widens, the network learns features and hyperparameters transfer from a small model to a large one." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h3 id="muc-exercise-t69-e1-the-first-order-expansion"><span id="t69-e1" class="heading-code" aria-hidden="true"></span>Exercise T69-E1 · The first-order expansion</h3>
+<p>Take f(w) = w² and w₀ = 3. Write the first-order expansion f(w) ≈ f(w₀) + f′(w₀)(w − w₀). Compute the exact and approximate values at w = 3.1 and w = 4. What does this explain about the lazy regime?</p>
+<details>
+<summary>Solution T69-E1</summary>
+<p>f(3) = 9, f′(3) = 6, so f(w) ≈ 9 + 6(w − 3). At w = 3.1: exact 9.61, approximate 9.6, error 0.01. At w = 4: exact 16, approximate 15, error 1. When the weights move only a little, the linear approximation is almost perfect. A very wide network in the lazy regime is exactly the case where the weights move only a little, so it acts like a linear model.</p>
+</details>
+<h3 id="muc-exercise-t69-e2-a-hundred-times-wider"><span id="t69-e2" class="heading-code" aria-hidden="true"></span>Exercise T69-E2 · A hundred times wider</h3>
+<p>A network widens from n = 100 to n = 10,000. Compute 1/√n and 1/n at both widths. By what factor does the relative change of the input weights and of the middle-layer weights fall?</p>
+<details>
+<summary>Solution T69-E2</summary>
+<p>1/√100 = 0.1 and 1/√10,000 = 0.01: a factor of 10. 1/100 = 0.01 and 1/10,000 = 0.0001: a factor of 100. A hundred times wider, the middle-layer weights barely move. Each neuron changes only a little, so the features the middle layers produce stay almost as they were at initialization.</p>
+</details>
+<h3 id="muc-exercise-t69-e3-cheap-hyperparameter-tuning"><span id="t69-e3" class="heading-code" aria-hidden="true"></span>Exercise T69-E3 · Cheap hyperparameter tuning</h3>
+<p>How many times larger is the target model than the model used for tuning, 6.7 billion against 40 million parameters? If instead 20 hyperparameter settings were tried directly on the large model, each costing one pretraining run, how many times more would that cost than μTransfer? Relate this to T17.</p>
+<details>
+<summary>Solution T69-E3</summary>
+<p>6,700 / 40 ≈ 168 times. Trying directly: 20 times the pretraining cost. μTransfer: 0.07 times. The ratio is 20 / 0.07 ≈ 286. As with the scaling laws of T17, the common idea is to measure on small models and predict for large ones. μP gives a theoretical reason to do this with hyperparameters, but only when the network is parametrized the right way.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="68-lech-can-chinh-dot-sinh.html">Previous · T68 · Emergent misalignment: narrow fine-tuning, broad misalignment</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

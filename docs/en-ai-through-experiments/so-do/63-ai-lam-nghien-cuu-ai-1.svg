@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 585 680" width="585" height="680" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The automated research loop. People choose the problem and how it is scored. The agent designs an experiment. The monitor checks the action: if it is not safe, it is blocked and people are alerted; if it is safe, it is run and the result is measured. The agent keeps good changes and repeats. People review the final result.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="585" height="680" fill="#fffefa"/>
+<path d="M269.5,92.0 L269.5,150.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M269.5,192.0 L269.5,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M231.5,336.8 L153.7,410.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M304.2,338.1 L371.3,410.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M365.4,452.0 L295.0,510.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M353.3,531.0 C545.0,531.0 545.0,171.0 395.6,171.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+<path d="M269.5,552.0 L269.5,610.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="153.3" y="28.0" width="232.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="269.5" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">People choose the problem</text>
+<text x="269.5" y="76.0" font-size="14" fill="#24233a" text-anchor="middle">and how it is scored</text>
+<rect x="145.4" y="150.0" width="248.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="269.5" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">Agent designs an experiment</text>
+<polygon points="269.5,250.0 396.7,301.0 269.5,352.0 142.4,301.0" fill="#fdeee4" stroke="#f47230" stroke-width="1.5"/>
+<text x="269.5" y="295.0" font-size="14" fill="#24233a" text-anchor="middle">Monitor:</text>
+<text x="269.5" y="317.0" font-size="14" fill="#24233a" text-anchor="middle">is the action safe?</text>
+<rect x="28.0" y="410.0" width="206.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="131.4" y="436.0" font-size="14" fill="#24233a" text-anchor="middle">Block and alert people</text>
+<rect x="270.7" y="410.0" width="240.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="390.9" y="436.0" font-size="14" fill="#24233a" text-anchor="middle">Run and measure the result</text>
+<rect x="185.8" y="510.0" width="167.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="269.5" y="536.0" font-size="14" fill="#24233a" text-anchor="middle">Keep good changes</text>
+<rect x="157.2" y="610.0" width="224.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="269.5" y="636.0" font-size="14" fill="#24233a" text-anchor="middle">People review the result</text>
+<rect x="179.9" y="363.4" width="25.4" height="20" rx="4" fill="#fffefa"/>
+<text x="192.6" y="377.4" font-size="12" fill="#524e63" text-anchor="middle">no</text>
+<rect x="321.6" y="364.1" width="32.2" height="20" rx="4" fill="#fffefa"/>
+<text x="337.7" y="378.1" font-size="12" fill="#524e63" text-anchor="middle">yes</text>
+<rect x="508.9" y="341.0" width="52.3" height="20" rx="4" fill="#fffefa"/>
+<text x="535.0" y="355.0" font-size="12" fill="#524e63" text-anchor="middle">repeat</text>
+</svg>

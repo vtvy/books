@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Dự đoán tại x = 4 sau mỗi lớp attention tuyến tính, mỗi lớp bằng một bước gradient descent với tốc độ học 0,1 trên ba ví dụ (1; 2), (2; 4), (3; 6). Dự đoán tiến dần tới 8.</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Mỗi lớp attention, một bước gradient descent</text>
+<line x1="72.0" y1="312.0" x2="550.0" y2="312.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="316.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0</text>
+<line x1="72.0" y1="261.3" x2="550.0" y2="261.3" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="265.3" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">2</text>
+<line x1="72.0" y1="210.7" x2="550.0" y2="210.7" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="214.7" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">4</text>
+<line x1="72.0" y1="160.0" x2="550.0" y2="160.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="164.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">6</text>
+<line x1="72.0" y1="109.3" x2="550.0" y2="109.3" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="113.3" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">8</text>
+<line x1="72.0" y1="312.0" x2="72.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">0</text>
+<line x1="131.8" y1="312.0" x2="131.8" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="131.8" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">1</text>
+<line x1="191.5" y1="312.0" x2="191.5" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="191.5" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">2</text>
+<line x1="251.2" y1="312.0" x2="251.2" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="251.2" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">3</text>
+<line x1="311.0" y1="312.0" x2="311.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="311.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">4</text>
+<line x1="370.8" y1="312.0" x2="370.8" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="370.8" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">5</text>
+<line x1="430.5" y1="312.0" x2="430.5" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="430.5" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">6</text>
+<line x1="490.2" y1="312.0" x2="490.2" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="490.2" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">7</text>
+<line x1="550.0" y1="312.0" x2="550.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="550.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">8</text>
+<line x1="72.0" y1="312.0" x2="550.0" y2="312.0" stroke="#524e63" stroke-width="1"/>
+<text x="311.0" y="356.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">số lớp attention (số bước gradient descent)</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">dự đoán tại x = 4</text>
+<line x1="72.0" y1="109.3" x2="550.0" y2="109.3" stroke="#524e63" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="560.0" y="113.3" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">đáp án đúng: 8</text>
+<path d="M72.0,312.0 L131.8,217.4 L191.5,167.0 L251.2,140.1 L311.0,125.7 L370.8,118.1 L430.5,114.0 L490.2,111.8 L550.0,110.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="312.0" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="131.8" cy="217.4" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="191.5" cy="167.0" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="251.2" cy="140.1" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="311.0" cy="125.7" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="370.8" cy="118.1" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="430.5" cy="114.0" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="490.2" cy="111.8" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="550.0" cy="110.7" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="139.8" y="233.4" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">3,73</text>
+<text x="199.5" y="183.0" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">5,72</text>
+<text x="259.2" y="156.1" font-size="12" fill="#24233a" text-anchor="start" font-weight="400">6,79</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Cấu trúc lý tưởng của von Oswald và cộng sự: attention tuyến tính, không có softmax, bắt đầu từ w = 0.</text>
+</svg>

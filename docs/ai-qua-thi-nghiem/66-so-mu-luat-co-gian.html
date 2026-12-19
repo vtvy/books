@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T66 · Vì sao luật co giãn là hàm lũy thừa: lượng tử và đa tạp dữ liệu · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T66 · Vì sao luật co giãn là hàm lũy thừa: lượng tử và đa tạp dữ liệu · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/66-so-mu-luat-co-gian.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-mo-hinh-luong-tu">Mô hình lượng tử</a></li><li class="h2"><a href="#muc-da-tap-du-lieu">Đa tạp dữ liệu</a></li><li class="h3"><a href="#t66-e1">Bài T66-E1 · Từ số mũ tham số sang số mũ dữ liệu</a></li><li class="h3"><a href="#t66-e2">Bài T66-E2 · Giảm một nửa phần mất mát dư</a></li><li class="h3"><a href="#t66-e3">Bài T66-E3 · Số chiều nội tại</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVI · Lý thuyết còn mở</p><h1>T66 · Vì sao luật co giãn là hàm lũy thừa: lượng tử và đa tạp dữ liệu</h1></header>
+        <p>T17 đo được rằng mất mát giảm theo hàm lũy thừa của số tham số và lượng dữ liệu, trên nhiều bậc độ lớn. Nhưng vì sao lại là hàm lũy thừa, và số mũ đến từ đâu? Đây là một câu hỏi lý thuyết còn mở. Bài này đọc hai lời giải thích chính và tính tay hệ quả của chúng. <a href="https://arxiv.org/abs/2303.13506">Bài báo The Quantization Model of Neural Scaling</a></p>
+<h2 id="muc-mo-hinh-luong-tu">Mô hình lượng tử</h2>
+<p>Michaud và cộng sự năm 2023 giả định rằng kiến thức mô hình cần được chia thành những mẩu rời rạc, gọi là lượng tử. Mỗi lượng tử là một kỹ năng nhỏ, như nhận ra một cấu trúc ngữ pháp hay nhớ một dữ kiện. Lượng tử thứ k được dùng với tần suất pₖ ∝ k^−(α+1), một phân bố Zipf: vài lượng tử được dùng rất thường xuyên, còn rất nhiều lượng tử hiếm khi được dùng. Mô hình học lượng tử thường gặp trước. Khi đã học n lượng tử đầu, phần mất mát còn dư đến từ những lượng tử chưa học, và tổng tần suất của chúng tỷ lệ với n^−α. Nếu số lượng tử học được tỷ lệ với số tham số, số mũ theo tham số là α_N = α, và số mũ theo dữ liệu là α_D = α / (α + 1). Trên bộ mô hình Pythia, nhóm tác giả đo được α_N ≈ 0,083, gần với 0,076 mà Kaplan và cộng sự đo năm 2020.</p>
+<p>Mô hình này còn nối luật co giãn với khả năng đột sinh ở T32. Với từng lượng tử, mất mát trên những câu cần đến nó giảm đột ngột khi nó được học. Đường cong trơn của T17 là trung bình của rất nhiều bước nhảy nhỏ như vậy.</p>
+<figure class="diagram"><img src="so-do/66-so-mu-luat-co-gian-1.svg" alt="Mô hình lượng tử của luật co giãn. Kiến thức chia thành lượng tử rời rạc, dùng với tần suất theo luật Zipf. Mô hình học lượng tử thường gặp trước. Với mỗi lượng tử, mất mát giảm đột ngột khi nó được học. Trung bình trên rất nhiều lượng tử cho một đường cong trơn theo hàm lũy thừa." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h2 id="muc-da-tap-du-lieu">Đa tạp dữ liệu</h2>
+<p>Sharma và Kaplan năm 2020 đưa ra một lời giải thích khác. Dữ liệu thật, dù có rất nhiều chiều, thường nằm gần một đa tạp có số chiều nội tại d nhỏ hơn nhiều. Nếu mạng nơ-ron về cơ bản làm hồi quy trên đa tạp đó, số mũ co giãn là α ≈ 4/d. Nhóm tác giả kiểm lý thuyết này bằng cách chọn trước d trong các mạng “thầy” ngẫu nhiên, rồi đo cả d lẫn α, và thử thêm trên bộ phân loại ảnh và mô hình ngôn ngữ kiểu GPT. <a href="https://arxiv.org/abs/2004.10802">Bài báo A Neural Scaling Law from the Dimension of the Data Manifold</a></p>
+<p><img src="hinh/t66-so-mu-co-gian.svg" alt="Đường số mũ α = 4/d theo số chiều nội tại d từ 0 tới 100. Điểm d = 8 ứng với α = 0,5. Điểm α = 0,076 ứng với d khoảng 53." /></p>
+<p>Hai lời giải thích dự đoán cùng một dạng hàm lũy thừa nhưng vì những lý do khác nhau. Chưa lý thuyết nào tính được số mũ của mô hình ngôn ngữ từ những nguyên lý đầu tiên, nên các số mũ vẫn phải đo, như ở T17.</p>
+<h3 id="muc-bai-t66-e1-tu-so-mu-tham-so-sang-so-mu-du-lieu"><span id="t66-e1" class="heading-code" aria-hidden="true"></span>Bài T66-E1 · Từ số mũ tham số sang số mũ dữ liệu</h3>
+<p>Theo mô hình lượng tử, α_D = α_N / (α_N + 1). Tính α_D khi α_N = 0,083 và khi α_N = 0,076. Số mũ nào lớn hơn? Điều đó có nghĩa gì khi chọn giữa thêm tham số và thêm dữ liệu?</p>
+<details>
+<summary>Lời giải T66-E1</summary>
+<p>0,083 / 1,083 ≈ 0,077 và 0,076 / 1,076 ≈ 0,071. α_D luôn nhỏ hơn α_N vì chia cho số lớn hơn 1. Theo mô hình này, mỗi lần nhân đôi dữ liệu giảm mất mát dư ít hơn một chút so với nhân đôi số tham số. Kết luận chỉ đúng trong khuôn khổ mô hình; chọn tỷ lệ thật giữa tham số và dữ liệu vẫn dựa trên thí nghiệm như Chinchilla ở T17.</p>
+</details>
+<h3 id="muc-bai-t66-e2-giam-mot-nua-phan-mat-mat-du"><span id="t66-e2" class="heading-code" aria-hidden="true"></span>Bài T66-E2 · Giảm một nửa phần mất mát dư</h3>
+<p>Phần mất mát dư tỷ lệ với n^−α. Muốn nó giảm một nửa, n phải tăng bao nhiêu lần? Tính với α = 0,076 và α = 0,083. Nếu α = 0,5 thì sao? Liên hệ với T34.</p>
+<details>
+<summary>Lời giải T66-E2</summary>
+<p>Cần n^−α = 1/2, tức n tăng 2^(1/α) lần. α = 0,076: 2^13,2 ≈ 9.100 lần. α = 0,083: 2^12,0 ≈ 4.200 lần. α = 0,5: 2² = 4 lần. Với số mũ nhỏ như của mô hình ngôn ngữ, mỗi lần giảm một nửa mất mát dư cần tăng quy mô hàng nghìn lần. Đó là lý do T34 hỏi dữ liệu, tính toán và năng lượng còn đủ cho bao lâu.</p>
+</details>
+<h3 id="muc-bai-t66-e3-so-chieu-noi-tai"><span id="t66-e3" class="heading-code" aria-hidden="true"></span>Bài T66-E3 · Số chiều nội tại</h3>
+<p>Theo Sharma và Kaplan, α ≈ 4/d. Suy ra d từ α = 0,076 và α = 0,083. Một ảnh 28 × 28 điểm ảnh có bao nhiêu chiều? Vì sao số chiều nội tại của ảnh chữ số viết tay lại nhỏ hơn nhiều?</p>
+<details>
+<summary>Lời giải T66-E3</summary>
+<p>d ≈ 4 / 0,076 ≈ 53 và 4 / 0,083 ≈ 48. Ảnh 28 × 28 có 784 chiều, mỗi điểm ảnh một chiều. Nhưng ảnh chữ số thật chỉ thay đổi theo vài cách: nét dày hay mảnh, nghiêng bao nhiêu, to hay nhỏ. Hầu hết các tổ hợp 784 giá trị chỉ là nhiễu, không phải chữ số. Vì vậy dữ liệu thật nằm gần một đa tạp ít chiều hơn nhiều. Lưu ý: d ≈ 53 là phép suy ngược trong khuôn khổ lý thuyết này, không phải số đo trực tiếp.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="65-hoc-trong-ngu-canh.html">Đọc trước · T65 · Học trong ngữ cảnh: đầu cảm ứng và gradient descent trong attention</a><a href="67-ria-on-dinh.html">Đọc tiếp · T67 · Rìa ổn định: gradient descent vượt ngưỡng cổ điển</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>
