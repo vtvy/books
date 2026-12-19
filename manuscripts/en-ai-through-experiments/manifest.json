@@ -413,6 +413,12 @@
       "title": "T69 · Infinitely wide networks: the lazy regime and feature learning",
       "group": "Part XVI · Open Theory",
       "answers": 3
+    },
+    {
+      "id": "70-adam-va-muon",
+      "title": "T70 · Adam and Muon: why transformers need adaptive optimizers",
+      "group": "Part XVI · Open Theory",
+      "answers": 3
     }
   ],
   "assets": [
@@ -466,6 +472,7 @@
     "hinh/t66-so-mu-co-gian.svg",
     "hinh/t67-ria-on-dinh.svg",
     "hinh/t68-lech-can-chinh.svg",
-    "hinh/t69-che-do-luoi.svg"
+    "hinh/t69-che-do-luoi.svg",
+    "hinh/t70-hai-khoi.svg"
   ]
 }

@@ -1331,6 +1331,30 @@ def fig_lazy(lang):
     return s
 
 
+def fig_two_blocks(lang):
+    vi = lang == "vi"
+    s = Svg("Khoảng cách tới đáy theo số bước, thang log, cho hai khối tham số có độ cong 1 và 100. Một tốc độ học chung 0,019 làm khối phẳng giảm rất chậm. Tốc độ học riêng cho từng khối làm cả hai giảm nhanh." if vi
+            else "Distance to the bottom by number of steps, log scale, for two parameter blocks with curvature 1 and 100. One shared learning rate of 0.019 makes the flat block shrink very slowly. A separate learning rate per block makes both shrink fast.")
+    header(s, "Một tốc độ học chung bị khối dốc nhất kìm lại" if vi else "One shared learning rate is held back by the steepest block")
+    p = Plot(s, 0, 100, 1e-4, 1, ylog=True, right=200, bottom=88)
+    p.axes([(k, str(k)) for k in (0, 25, 50, 75, 100)], [(10 ** -k, ("1" if k == 0 else num(10 ** -k, lang, k))) for k in range(0, 5)],
+           "số bước" if vi else "number of steps", "khoảng cách tới đáy, thang log" if vi else "distance to the bottom, log scale")
+    series = ((0.981, S2, "chung, khối phẳng" if vi else "shared, flat block"), (0.9, S1, "chung, khối dốc" if vi else "shared, steep block"),
+              (0.5, S3, "riêng, cả hai khối" if vi else "per block, both"))
+    for r, color, label in series:
+        pts = [(k, r ** k) for k in range(0, 101) if r ** k >= 1e-4]
+        lines_chart(s, p, [(pts, color, None)], label_at_end=False)
+        x, y = pts[-1]
+        if x == 100:
+            s.text(p.right + 10, p.py(y) + 4, label, 13, INK)
+        else:
+            x, y = pts[len(pts) // 2]
+            s.text(p.px(x) + 10, p.py(y) - 6, label, 13, INK)
+    s.text(24, s.height - 12, ("Tốc độ học chung 0,019, dưới ngưỡng 2/100 của khối dốc. Tốc độ học riêng 0,5/a cho mỗi khối." if vi
+                               else "Shared learning rate 0.019, just under the steep block’s 2/100 threshold. Per-block learning rate 0.5/a."), 12, MUTED, italic=True)
+    return s
+
+
 FIGURES = {
     "t12-ham-kich-hoat.svg": fig_activation,
     "t13-lan-truyen-nguoc.svg": fig_backprop,
@@ -1383,6 +1407,7 @@ FIGURES = {
     "t67-ria-on-dinh.svg": fig_stability,
     "t68-lech-can-chinh.svg": fig_emergent_misalignment,
     "t69-che-do-luoi.svg": fig_lazy,
+    "t70-hai-khoi.svg": fig_two_blocks,
 }
 
 if __name__ == "__main__":

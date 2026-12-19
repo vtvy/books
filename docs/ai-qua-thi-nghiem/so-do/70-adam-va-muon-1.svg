@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 644 520" width="644" height="520" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Một bước của Adam. Từ gradient, Adam cập nhật trung bình của gradient và trung bình của bình phương gradient, hiệu chỉnh cả hai vì chúng bắt đầu từ 0, rồi chia trung bình gradient cho căn của trung bình bình phương. Kết quả là mỗi tham số có cỡ bước riêng.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="644" height="520" fill="#fffefa"/>
+<path d="M284.6,70.0 L180.7,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M350.1,70.0 L427.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M177.0,170.0 L270.5,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M430.1,170.0 L360.5,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M322.2,292.0 L322.2,350.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M322.2,392.0 L322.2,450.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="198.1" y="28.0" width="248.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="322.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Gradient g của từng tham số</text>
+<rect x="28.0" y="128.0" width="230.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="143.1" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">m: trung bình trượt của g</text>
+<rect x="294.2" y="128.0" width="322.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="455.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">v: trung bình trượt của g bình phương</text>
+<rect x="199.2" y="228.0" width="245.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="322.2" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Hiệu chỉnh vì bắt đầu từ 0:</text>
+<text x="322.2" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">m̂ và v̂</text>
+<rect x="194.2" y="350.0" width="256.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="322.2" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Bước = α nhân m̂ chia căn v̂</text>
+<rect x="194.2" y="450.0" width="256.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="322.2" y="476.0" font-size="14" fill="#24233a" text-anchor="middle">Mỗi tham số có cỡ bước riêng</text>
+</svg>

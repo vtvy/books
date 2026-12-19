@@ -413,6 +413,12 @@
       "title": "T69 · Mạng rộng vô hạn: chế độ lười và học đặc trưng",
       "group": "Phần XVI · Lý thuyết còn mở",
       "answers": 3
+    },
+    {
+      "id": "70-adam-va-muon",
+      "title": "T70 · Adam và Muon: vì sao transformer cần bộ tối ưu thích nghi",
+      "group": "Phần XVI · Lý thuyết còn mở",
+      "answers": 3
     }
   ],
   "assets": [
@@ -466,6 +472,7 @@
     "hinh/t66-so-mu-co-gian.svg",
     "hinh/t67-ria-on-dinh.svg",
     "hinh/t68-lech-can-chinh.svg",
-    "hinh/t69-che-do-luoi.svg"
+    "hinh/t69-che-do-luoi.svg",
+    "hinh/t70-hai-khoi.svg"
   ]
 }

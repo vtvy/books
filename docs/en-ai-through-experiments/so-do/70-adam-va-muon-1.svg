@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 520" width="570" height="520" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>One step of Adam. From the gradient, Adam updates the average of the gradient and the average of the squared gradient, corrects both because they start at 0, then divides the average gradient by the root of the average square. The result is a separate step size for each parameter.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="570" height="520" fill="#fffefa"/>
+<path d="M253.1,70.0 L164.6,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M310.9,70.0 L382.0,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M161.4,170.0 L241.2,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M384.5,170.0 L320.5,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M285.2,292.0 L285.2,350.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M285.2,392.0 L285.2,450.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="157.2" y="28.0" width="256.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="285.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Gradient g of each parameter</text>
+<rect x="28.0" y="128.0" width="209.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="132.5" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">m: moving average of g</text>
+<rect x="273.0" y="128.0" width="269.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="407.7" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">v: moving average of g squared</text>
+<rect x="166.2" y="228.0" width="238.1" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="285.2" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Correct for starting at 0:</text>
+<text x="285.2" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">m̂ and v̂</text>
+<rect x="124.7" y="350.0" width="321.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="285.2" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Step = α times m̂ divided by root v̂</text>
+<rect x="120.8" y="450.0" width="328.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="285.2" y="476.0" font-size="14" fill="#24233a" text-anchor="middle">Each parameter gets its own step size</text>
+</svg>

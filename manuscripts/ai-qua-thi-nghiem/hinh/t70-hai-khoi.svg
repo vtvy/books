@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Khoảng cách tới đáy theo số bước, thang log, cho hai khối tham số có độ cong 1 và 100. Một tốc độ học chung 0,019 làm khối phẳng giảm rất chậm. Tốc độ học riêng cho từng khối làm cả hai giảm nhanh.</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Một tốc độ học chung bị khối dốc nhất kìm lại</text>
+<line x1="72.0" y1="84.0" x2="520.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1</text>
+<line x1="72.0" y1="141.0" x2="520.0" y2="141.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="145.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,1</text>
+<line x1="72.0" y1="198.0" x2="520.0" y2="198.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="202.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,01</text>
+<line x1="72.0" y1="255.0" x2="520.0" y2="255.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="259.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,001</text>
+<line x1="72.0" y1="312.0" x2="520.0" y2="312.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="316.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,0001</text>
+<line x1="72.0" y1="312.0" x2="72.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">0</text>
+<line x1="184.0" y1="312.0" x2="184.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="184.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">25</text>
+<line x1="296.0" y1="312.0" x2="296.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="296.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">50</text>
+<line x1="408.0" y1="312.0" x2="408.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="408.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">75</text>
+<line x1="520.0" y1="312.0" x2="520.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="520.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">100</text>
+<line x1="72.0" y1="312.0" x2="520.0" y2="312.0" stroke="#524e63" stroke-width="1"/>
+<text x="296.0" y="356.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">số bước</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">khoảng cách tới đáy, thang log</text>
+<path d="M72.0,84.0 L76.5,84.5 L81.0,84.9 L85.4,85.4 L89.9,85.9 L94.4,86.4 L98.9,86.8 L103.4,87.3 L107.8,87.8 L112.3,88.3 L116.8,88.7 L121.3,89.2 L125.8,89.7 L130.2,90.2 L134.7,90.6 L139.2,91.1 L143.7,91.6 L148.2,92.1 L152.6,92.5 L157.1,93.0 L161.6,93.5 L166.1,94.0 L170.6,94.4 L175.0,94.9 L179.5,95.4 L184.0,95.9 L188.5,96.3 L193.0,96.8 L197.4,97.3 L201.9,97.8 L206.4,98.2 L210.9,98.7 L215.4,99.2 L219.8,99.7 L224.3,100.1 L228.8,100.6 L233.3,101.1 L237.8,101.6 L242.2,102.0 L246.7,102.5 L251.2,103.0 L255.7,103.5 L260.2,103.9 L264.6,104.4 L269.1,104.9 L273.6,105.4 L278.1,105.8 L282.6,106.3 L287.0,106.8 L291.5,107.3 L296.0,107.7 L300.5,108.2 L305.0,108.7 L309.4,109.2 L313.9,109.6 L318.4,110.1 L322.9,110.6 L327.4,111.1 L331.8,111.5 L336.3,112.0 L340.8,112.5 L345.3,113.0 L349.8,113.4 L354.2,113.9 L358.7,114.4 L363.2,114.9 L367.7,115.3 L372.2,115.8 L376.6,116.3 L381.1,116.8 L385.6,117.2 L390.1,117.7 L394.6,118.2 L399.0,118.7 L403.5,119.1 L408.0,119.6 L412.5,120.1 L417.0,120.6 L421.4,121.0 L425.9,121.5 L430.4,122.0 L434.9,122.5 L439.4,122.9 L443.8,123.4 L448.3,123.9 L452.8,124.4 L457.3,124.8 L461.8,125.3 L466.2,125.8 L470.7,126.3 L475.2,126.7 L479.7,127.2 L484.2,127.7 L488.6,128.2 L493.1,128.6 L497.6,129.1 L502.1,129.6 L506.6,130.1 L511.0,130.5 L515.5,131.0 L520.0,131.5" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="530.0" y="135.5" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">chung, khối phẳng</text>
+<path d="M72.0,84.0 L76.5,86.6 L81.0,89.2 L85.4,91.8 L89.9,94.4 L94.4,97.0 L98.9,99.6 L103.4,102.3 L107.8,104.9 L112.3,107.5 L116.8,110.1 L121.3,112.7 L125.8,115.3 L130.2,117.9 L134.7,120.5 L139.2,123.1 L143.7,125.7 L148.2,128.3 L152.6,130.9 L157.1,133.6 L161.6,136.2 L166.1,138.8 L170.6,141.4 L175.0,144.0 L179.5,146.6 L184.0,149.2 L188.5,151.8 L193.0,154.4 L197.4,157.0 L201.9,159.6 L206.4,162.2 L210.9,164.9 L215.4,167.5 L219.8,170.1 L224.3,172.7 L228.8,175.3 L233.3,177.9 L237.8,180.5 L242.2,183.1 L246.7,185.7 L251.2,188.3 L255.7,190.9 L260.2,193.5 L264.6,196.2 L269.1,198.8 L273.6,201.4 L278.1,204.0 L282.6,206.6 L287.0,209.2 L291.5,211.8 L296.0,214.4 L300.5,217.0 L305.0,219.6 L309.4,222.2 L313.9,224.8 L318.4,227.4 L322.9,230.1 L327.4,232.7 L331.8,235.3 L336.3,237.9 L340.8,240.5 L345.3,243.1 L349.8,245.7 L354.2,248.3 L358.7,250.9 L363.2,253.5 L367.7,256.1 L372.2,258.7 L376.6,261.4 L381.1,264.0 L385.6,266.6 L390.1,269.2 L394.6,271.8 L399.0,274.4 L403.5,277.0 L408.0,279.6 L412.5,282.2 L417.0,284.8 L421.4,287.4 L425.9,290.0 L430.4,292.7 L434.9,295.3 L439.4,297.9 L443.8,300.5 L448.3,303.1 L452.8,305.7 L457.3,308.3 L461.8,310.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="279.1" y="192.8" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">chung, khối dốc</text>
+<path d="M72.0,84.0 L76.5,101.2 L81.0,118.3 L85.4,135.5 L89.9,152.6 L94.4,169.8 L98.9,187.0 L103.4,204.1 L107.8,221.3 L112.3,238.4 L116.8,255.6 L121.3,272.7 L125.8,289.9 L130.2,307.1" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="113.4" y="198.1" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">riêng, cả hai khối</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Tốc độ học chung 0,019, dưới ngưỡng 2/100 của khối dốc. Tốc độ học riêng 0,5/a cho mỗi khối.</text>
+</svg>
