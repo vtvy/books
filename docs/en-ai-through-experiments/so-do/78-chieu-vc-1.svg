@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 803 420" width="803" height="420" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Classical learning theory. For two-label problems, a finite VC dimension is equivalent to uniform convergence and to learnability. For real-valued functions, the fat-shattering dimension at scale γ plays that role, and the 2026 result pins down the exact scales. But for deep networks, the VC dimension is about the number of parameters, so the bounds cannot explain why networks generalize well.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="803" height="420" fill="#fffefa"/>
+<path d="M272.5,70.0 L240.0,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M219.7,170.0 L195.9,228.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M507.6,70.0 L512.8,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M528.2,170.0 L565.5,228.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M227.9,270.0 L339.9,328.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="198.2" y="28.0" width="172.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="284.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Two-label problem</text>
+<rect x="133.3" y="128.0" width="189.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="228.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Finite VC dimension</text>
+<rect x="28.0" y="228.0" width="318.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="187.4" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Uniform convergence and learnability</text>
+<rect x="406.2" y="28.0" width="198.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="505.7" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Real-valued functions</text>
+<rect x="359.2" y="128.0" width="310.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="514.6" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Fat-shattering dimension at scale γ</text>
+<rect x="382.7" y="228.0" width="392.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="579.0" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">2026: scales γ, γ/2 and above γ are equivalent</text>
+<rect x="146.6" y="328.0" width="510.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="401.7" y="354.0" font-size="14" fill="#24233a" text-anchor="middle">Deep networks: VC dimension about the number of parameters,</text>
+<text x="401.7" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">the bounds no longer say anything</text>
+</svg>

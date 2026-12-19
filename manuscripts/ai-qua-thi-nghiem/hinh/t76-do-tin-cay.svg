@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>pass@k và pass^k theo k từ 1 đến 8, cho một nhiệm vụ có xác suất thành công 0,6 mỗi lần, các lần độc lập: pass@k tăng gần tới 1, pass^k giảm còn khoảng 0,017. Hai chấm là số đo thật của GPT-4o trên τ-bench bán lẻ: 61,2% với k = 1 và khoảng 25% với k = 8</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Làm được một lần khác với lần nào cũng làm được</text>
+<line x1="72.0" y1="312.0" x2="530.0" y2="312.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="316.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,00</text>
+<line x1="72.0" y1="255.0" x2="530.0" y2="255.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="259.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,25</text>
+<line x1="72.0" y1="198.0" x2="530.0" y2="198.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="202.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,50</text>
+<line x1="72.0" y1="141.0" x2="530.0" y2="141.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="145.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,75</text>
+<line x1="72.0" y1="84.0" x2="530.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1,00</text>
+<line x1="72.0" y1="312.0" x2="72.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">1</text>
+<line x1="137.4" y1="312.0" x2="137.4" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="137.4" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">2</text>
+<line x1="202.9" y1="312.0" x2="202.9" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="202.9" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">3</text>
+<line x1="268.3" y1="312.0" x2="268.3" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="268.3" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">4</text>
+<line x1="333.7" y1="312.0" x2="333.7" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="333.7" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">5</text>
+<line x1="399.1" y1="312.0" x2="399.1" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="399.1" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">6</text>
+<line x1="464.6" y1="312.0" x2="464.6" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="464.6" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">7</text>
+<line x1="530.0" y1="312.0" x2="530.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="530.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">8</text>
+<line x1="72.0" y1="312.0" x2="530.0" y2="312.0" stroke="#524e63" stroke-width="1"/>
+<text x="301.0" y="356.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">số lần thử k</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">tỷ lệ</text>
+<path d="M72.0,175.2 L137.4,120.5 L202.9,98.6 L268.3,89.8 L333.7,86.3 L399.1,84.9 L464.6,84.4 L530.0,84.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="175.2" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="137.4" cy="120.5" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="202.9" cy="98.6" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="268.3" cy="89.8" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="333.7" cy="86.3" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="399.1" cy="84.9" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="464.6" cy="84.4" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="530.0" cy="84.1" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<path d="M72.0,175.2 L137.4,229.9 L202.9,262.8 L268.3,282.5 L333.7,294.3 L399.1,301.4 L464.6,305.6 L530.0,308.2" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="175.2" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="137.4" cy="229.9" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="202.9" cy="262.8" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="268.3" cy="282.5" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="333.7" cy="294.3" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="399.1" cy="301.4" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="464.6" cy="305.6" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="530.0" cy="308.2" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="281.4" y="120.5" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">pass@k: ít nhất một lần đúng</text>
+<text x="170.1" y="216.2" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">pass^k: cả k lần đều đúng</text>
+<circle cx="72.0" cy="172.5" r="7" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<circle cx="530.0" cy="255.0" r="7" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<text x="540.0" y="259.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">GPT-4o, τ-bench</text>
+<text x="540.0" y="277.0" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">bán lẻ: khoảng 25%</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Hai đường: minh họa với xác suất 0,6 mỗi lần, các lần độc lập. Hai chấm xanh: số đo thật theo Yao và cộng sự.</text>
+</svg>

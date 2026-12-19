@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T79 · How much a model can memorize: 3.6 bits per parameter · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T79 · How much a model can memorize: 3.6 bits per parameter · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/79-dung-luong-nho.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-3-6-bits-per-parameter">3.6 bits per parameter</a></li><li class="h2"><a href="#muc-when-the-data-exceeds-capacity">When the data exceeds capacity</a></li><li class="h3"><a href="#t79-e1">Exercise T79-E1 · How many sequences it can store</a></li><li class="h3"><a href="#t79-e2">Exercise T79-E2 · Numerical precision</a></li><li class="h3"><a href="#t79-e3">Exercise T79-E3 · A large model</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XVII · The Late-2026 Frontier</p><h1>T79 · How much a model can memorize: 3.6 bits per parameter</h1></header>
+        <p>T54 is about making a model forget data it has learned. But first, how much can a model remember? Morris et al. measured this by having models memorize completely random data, where there is no pattern to generalize. The paper received an honourable mention in the ICML 2026 Outstanding Paper awards. This chapter works out that capacity by hand, and what happens when the data exceeds it. <a href="https://arxiv.org/abs/2505.24832">How much do language models memorize? paper</a></p>
+<h2 id="muc-3-6-bits-per-parameter">3.6 bits per parameter</h2>
+<p>The authors split the information a model holds about a dataset into two parts: unintended memorization, about the particular samples, and generalization, about the process that generates the data. With uniformly random data there is no pattern, so everything the model learns is memorization. Each sequence has 64 tokens drawn at random from a vocabulary of 2,048 tokens, so it holds 64 × log₂ 2,048 = 64 × 11 = 704 bits. They trained GPT-style models from 100 thousand to 20 million parameters on growing numbers of sequences. The number of bits memorized rises with the data and then levels off at a level proportional to the number of parameters, about 3.5 to 3.6 bits per parameter. Training in bfloat16 precision gives 3.51 bits; doubling the bits to float32 only raises it to 3.83 bits. Because gradient descent is not guaranteed to find the best solution, this is a lower bound on capacity.</p>
+<p><img src="hinh/t79-dung-luong-nho.svg" alt="Illustration of bits memorized against the number of random sequences for three models with 1, 4 and 8 million parameters: rising along the same line, then levelling off at 3.6, 14.4 and 28.8 million bits." /></p>
+<h2 id="muc-when-the-data-exceeds-capacity">When the data exceeds capacity</h2>
+<p>With real text, a model both memorizes and generalizes. The authors found that models memorize until their capacity is full; after that, the grokking of T31 begins, unintended memorization falls and the model shifts to generalizing. The double descent of T31 happens exactly when the dataset size starts to exceed the model’s capacity. They also derived a scaling law for guessing whether a sample was in the training data: the larger the data relative to capacity, the harder this guess becomes, tending to chance as the data grows without limit. According to that law, most current language models are trained on too much data for reliable guessing on an average sample. But not every sample is equal: documents with many rare words are typically the most memorized.</p>
+<figure class="diagram"><img src="so-do/79-dung-luong-nho-1.svg" alt="Memorization capacity. With random data, a model can only memorize, and it levels off at about 3.6 bits per parameter. With real text, a model memorizes until its capacity is full; when the data exceeds capacity, double descent happens, unintended memorization falls and the model shifts to generalizing." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h3 id="muc-exercise-t79-e1-how-many-sequences-it-can-store"><span id="t79-e1" class="heading-code" aria-hidden="true"></span>Exercise T79-E1 · How many sequences it can store</h3>
+<p>A model with 8 million parameters stores 3.6 bits per parameter. What is its capacity in bits? Each random sequence holds 704 bits. About how many whole sequences can it memorize? What about a model with 1 million parameters?</p>
+<details>
+<summary>Solution T79-E1</summary>
+<p>8,000,000 × 3.6 = 28,800,000 bits, that is 28.8 million bits, about 3.6 megabytes. Sequences: 28,800,000 / 704 ≈ 40,900 sequences. With 1 million parameters: 3.6 million bits, about 3,600,000 / 704 ≈ 5,100 sequences. Capacity is proportional to the number of parameters, so 8 times the parameters memorize 8 times as much.</p>
+</details>
+<h3 id="muc-exercise-t79-e2-numerical-precision"><span id="t79-e2" class="heading-code" aria-hidden="true"></span>Exercise T79-E2 · Numerical precision</h3>
+<p>A parameter stored in bfloat16 takes 16 bits, in float32 32 bits. In each case, what percentage of the stored bits can the model use for memorization? By what percentage does doubling the bits raise capacity?</p>
+<details>
+<summary>Solution T79-E2</summary>
+<p>bfloat16: 3.51 / 16 ≈ 22%. float32: 3.83 / 32 ≈ 12%. Doubling the bits only raises capacity by (3.83 − 3.51) / 3.51 ≈ 9%. Most of the bits in each parameter carry no memorizable information, which fits with the way quantization in T25 cuts the number of bits while the model loses little.</p>
+</details>
+<h3 id="muc-exercise-t79-e3-a-large-model"><span id="t79-e3" class="heading-code" aria-hidden="true"></span>Exercise T79-E3 · A large model</h3>
+<p>A model with 8 billion parameters learns from 15 trillion tokens. Suppose each token of text carries on average about 1 bit of unpredictable information. What is the model’s memorization capacity in bits? How many times larger is the information in the data? What does that say about guessing whether a sample was in the training data?</p>
+<details>
+<summary>Solution T79-E3</summary>
+<p>Capacity: 8 × 10^9 × 3.6 ≈ 2.9 × 10^10 bits. Data: 15 × 10^12 × 1 = 1.5 × 10^13 bits, about 520 times larger. The model cannot memorize it all, so it must generalize, and by the paper’s scaling law it is hard to guess reliably whether an average sample was in the training data. The figure of 1 bit per token is only an assumption for the calculation; but the conclusion holds unless the assumption is off by hundreds of times. Samples with many rare words are different: they are typically memorized far more than average.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="78-chieu-vc.html">Previous · T78 · VC dimension and when learning is possible</a><a href="80-dau-do-lua-doi.html">Next · T80 · Deception probes and obfuscation</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

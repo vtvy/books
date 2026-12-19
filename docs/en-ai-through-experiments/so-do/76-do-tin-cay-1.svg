@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 719 464" width="719" height="464" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Two ways of measuring reliability. pass^k requires all k tries of the same task to be right, and falls fast as k grows. Multi-turn conversation reveals the problem shard by shard; the model guesses early, clings to its first solution and does not turn back, so aptitude falls only slightly while unreliability more than doubles.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="719" height="464" fill="#fffefa"/>
+<path d="M324.9,70.0 L210.4,139.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M391.0,70.0 L477.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M172.2,181.0 L161.1,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M518.1,192.0 L502.6,261.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M474.1,303.0 L395.9,372.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="282.6" y="28.0" width="154.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="359.7" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Measure a model</text>
+<rect x="28.0" y="139.0" width="295.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="175.6" y="165.0" font-size="14" fill="#24233a" text-anchor="middle">pass^k: run the same task k times</text>
+<rect x="359.2" y="128.0" width="332.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="525.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Multi-turn conversation:</text>
+<text x="525.3" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">the problem is revealed shard by shard</text>
+<rect x="35.8" y="250.0" width="240.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="156.0" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Must be right all k times:</text>
+<text x="156.0" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">falls fast as k grows</text>
+<rect x="312.2" y="261.0" width="371.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="497.8" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">Guesses early, clings to its first solution</text>
+<rect x="248.5" y="372.0" width="222.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="359.7" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">Aptitude falls 16%,</text>
+<text x="359.7" y="420.0" font-size="14" fill="#24233a" text-anchor="middle">unreliability rises 112%</text>
+</svg>

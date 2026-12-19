@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 958 342" width="958" height="342" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Ba cách hậu huấn luyện. Off-policy học trên câu trả lời của thầy, nên khi tự viết học sinh gặp trạng thái lạ. Học tăng cường cho học sinh tự viết nhưng chỉ có một điểm cho cả câu, tín hiệu thưa. Chưng cất on-policy cho học sinh tự viết và thầy chấm từng token, tín hiệu dày và đúng ở những trạng thái học sinh thật sự gặp.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="958" height="342" fill="#fffefa"/>
+<path d="M422.5,69.2 L258.6,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M479.3,70.0 L480.8,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M535.1,69.0 L701.0,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M166.6,192.0 L160.6,261.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M478.1,192.0 L470.5,261.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M790.2,192.0 L788.9,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="422.5" y="28.0" width="112.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="478.8" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Một đề bài</text>
+<rect x="39.8" y="128.0" width="259.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="169.4" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Off-policy:</text>
+<text x="169.4" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">học trên câu trả lời của thầy</text>
+<rect x="335.1" y="128.0" width="293.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="481.6" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Học tăng cường: học sinh tự viết,</text>
+<text x="481.6" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">một điểm cho cả câu</text>
+<rect x="664.1" y="128.0" width="253.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="791.0" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">On-policy: học sinh tự viết,</text>
+<text x="791.0" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">thầy chấm từng token</text>
+<rect x="28.0" y="261.0" width="261.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="158.8" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">Tự viết thì gặp trạng thái lạ</text>
+<rect x="325.6" y="261.0" width="285.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="468.2" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">Tín hiệu thưa, cần nhiều lần thử</text>
+<rect x="646.7" y="250.0" width="282.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="788.2" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Tín hiệu dày,</text>
+<text x="788.2" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">đúng chỗ học sinh thật sự đi qua</text>
+</svg>

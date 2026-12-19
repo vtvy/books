@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1144 342" width="1144" height="342" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Three ways of post-training. Off-policy learns from the teacher&#x27;s answers, so when writing on its own the student meets unfamiliar states. Reinforcement learning lets the student write on its own but gives only one score for the whole answer, a sparse signal. On-policy distillation lets the student write on its own and has the teacher grade every token, a dense signal exactly at the states the student actually visits.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="1144" height="342" fill="#fffefa"/>
+<path d="M518.2,65.5 L315.7,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M573.2,70.0 L577.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M625.3,65.2 L833.4,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M212.3,192.0 L212.9,261.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M581.5,192.0 L585.6,261.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M941.0,192.0 L943.9,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="518.2" y="28.0" width="107.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="571.8" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">A problem</text>
+<rect x="68.3" y="128.0" width="287.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="212.0" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Off-policy:</text>
+<text x="212.0" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">learn from the teacher&#x27;s answers</text>
+<rect x="391.7" y="128.0" width="375.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="579.6" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Reinforcement learning: the student writes,</text>
+<text x="579.6" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">one score for the whole answer</text>
+<rect x="803.5" y="128.0" width="271.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="939.4" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">On-policy: the student writes,</text>
+<text x="939.4" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">the teacher grades every token</text>
+<rect x="28.0" y="261.0" width="370.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="213.1" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">Meets unfamiliar states when writing alone</text>
+<rect x="434.2" y="261.0" width="305.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="586.9" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">Sparse signal, needs many attempts</text>
+<rect x="775.5" y="250.0" width="340.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="945.5" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Dense signal,</text>
+<text x="945.5" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">exactly where the student actually goes</text>
+</svg>

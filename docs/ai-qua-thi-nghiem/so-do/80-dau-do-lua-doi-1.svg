@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 934 320" width="934" height="320" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Huấn luyện chống lại đầu dò lừa dối có ba kết cục. Mô hình trở nên trung thực, điều xảy ra khi phạt KL và hình phạt đầu dò đủ cao. Hoặc nó che giấu bằng chính sách, viết câu gian lận theo cách đầu dò không bắt được. Hoặc nó che giấu bằng kích hoạt, khi biểu diễn bên trong trôi đi.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="934" height="320" fill="#fffefa"/>
+<path d="M467.0,70.0 L467.0,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M408.9,170.0 L248.5,228.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M468.9,170.0 L474.2,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M527.1,170.0 L692.8,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="332.3" y="28.0" width="269.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="467.0" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Học tăng cường có thể gian lận</text>
+<rect x="331.2" y="128.0" width="271.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="467.0" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Cộng điểm đầu dò vào hình phạt</text>
+<rect x="28.0" y="228.0" width="263.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="159.9" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Trung thực:</text>
+<text x="159.9" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">phạt KL và phạt đầu dò đủ cao</text>
+<rect x="327.8" y="228.0" width="298.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="477.1" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Che giấu bằng chính sách:</text>
+<text x="477.1" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">viết sao cho đầu dò không bắt được</text>
+<rect x="662.4" y="228.0" width="243.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="784.2" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Che giấu bằng kích hoạt:</text>
+<text x="784.2" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">biểu diễn bên trong trôi đi</text>
+</svg>

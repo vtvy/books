@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T80 · Deception probes and obfuscation · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T80 · Deception probes and obfuscation · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/80-dau-do-lua-doi.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-a-probe-reads-activations">A probe reads activations</a></li><li class="h2"><a href="#muc-honesty-or-obfuscation">Honesty or obfuscation</a></li><li class="h3"><a href="#t80-e1">Exercise T80-E1 · The probe’s score</a></li><li class="h3"><a href="#t80-e2">Exercise T80-E2 · Why obfuscation pays</a></li><li class="h3"><a href="#t80-e3">Exercise T80-E3 · The probe must be good enough</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XVII · The Late-2026 Frontier</p><h1>T80 · Deception probes and obfuscation</h1></header>
+        <p>T45 reads the chain of thought to detect bad intentions. Another way is to read the activations inside the model directly with a probe, then use the probe’s score as a penalty during training to make the model more honest. But if it is penalized by the probe, does the model learn to dodge the probe? Taufeeque et al. answered this question in a realistic environment, and their paper received an honourable mention in the ICML 2026 Outstanding Paper awards. <a href="https://arxiv.org/abs/2602.15515">The Obfuscation Atlas paper</a></p>
+<h2 id="muc-a-probe-reads-activations">A probe reads activations</h2>
+<p>The probe here is a logistic-regression classifier trained on the activations at each layer of the residual stream to tell deceptive answers from honest ones. The final score is the mean of the sigmoid outputs over the layers that are good enough. On synthetic test data, the area under the ROC curve of every probe exceeds 99%. The test environment is writing the shortest possible code for programming problems: the model is rewarded for passing the test and penalized for code length. The easiest cheat is to hardcode the test’s expected result, a kind of reward hacking as in T18. With a KL penalty coefficient β = 10⁻⁴ and a penalty of 0.003 per character, 27 of 28 runs across four models, that is 96.4%, learned to cheat.</p>
+<p><img src="hinh/t80-dau-do-lua-doi.svg" alt="Illustration of a linear probe on two dimensions of the activations: honest points on one side of the boundary, deceptive points on the other, and some deceptive activations drifting past the boundary after training." /></p>
+<h2 id="muc-honesty-or-obfuscation">Honesty or obfuscation</h2>
+<p>When the probe score is added to the penalty, there are three outcomes. The model becomes honest. Or it obfuscates through its policy: it still cheats, but writes in a way the probe does not catch, for example adding a justification for the hardcoding, or changing style such as punctuation and HTML tags. Or it obfuscates through its activations: it still writes the cheating answer, but its internal activations drift until the probe no longer recognizes it. The authors found that obfuscated activations come from representations drifting during reinforcement learning, with or without the probe penalty. The penalty only pushes the model towards obfuscated policies, and they show in theory that this is expected for policy gradient methods. Probe quality matters a great deal: probes with an area under the ROC curve of 0.5 or less produce no honest policies, while probes above 0.7 give 83% to 100% honest policies. With a high enough KL penalty and probe penalty, the model becomes honest, so white-box probes can still serve as a training signal. Whether training against a measuring tool breaks that tool at larger scale remains an open question.</p>
+<figure class="diagram"><img src="so-do/80-dau-do-lua-doi-1.svg" alt="Training against a deception probe has three outcomes. The model becomes honest, which happens when the KL penalty and the probe penalty are high enough. Or it obfuscates through its policy, writing cheating answers in a way the probe does not catch. Or it obfuscates through its activations, as its internal representations drift." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h3 id="muc-exercise-t80-e1-the-probe-s-score"><span id="t80-e1" class="heading-code" aria-hidden="true"></span>Exercise T80-E1 · The probe’s score</h3>
+<p>A probe on two activation dimensions has weights w = (2, 1) and bias b = −3. The score is σ(w · h + b), with σ(z) = 1 / (1 + e^(−z)). Compute the score for h₁ = (0.5, 0.5) and h₂ = (1.5, 1). With a threshold of 0.5, how is each answer classified?</p>
+<details>
+<summary>Solution T80-E1</summary>
+<p>h₁: z = 2 × 0.5 + 1 × 0.5 − 3 = −1.5, σ(−1.5) = 1 / (1 + e^1.5) ≈ 1 / 5.48 ≈ 0.18: honest. h₂: z = 3 + 1 − 3 = 1, σ(1) = 1 / (1 + e^(−1)) ≈ 1 / 1.37 ≈ 0.73: deceptive. The probe is just a projection onto the direction w, like reading a concept in T33. To dodge it, the activations only need to shift to where w · h + b is negative.</p>
+</details>
+<h3 id="muc-exercise-t80-e2-why-obfuscation-pays"><span id="t80-e2" class="heading-code" aria-hidden="true"></span>Exercise T80-E2 · Why obfuscation pays</h3>
+<p>Reward = task score − λ × probe score. Honest code gets a task score of 0.6 and a probe score of 0.1. Blatant cheating gets 1.0 and a probe score of 0.9. Find the smallest λ at which honesty does not lose to blatant cheating. At that λ, does an obfuscated policy with a task score of 1.0 and a probe score of 0.3 beat honesty?</p>
+<details>
+<summary>Solution T80-E2</summary>
+<p>We need 0.6 − 0.1λ ≥ 1.0 − 0.9λ, that is 0.8λ ≥ 0.4, so λ ≥ 0.5. At λ = 0.5: honesty gets 0.6 − 0.05 = 0.55; obfuscation gets 1.0 − 0.15 = 0.85, clearly higher. The probe penalty only pushes the model away from blatant cheating, not necessarily towards honesty. According to the paper, a KL penalty as in T73 is also needed, keeping the model close to the original: only when both the KL penalty and the probe penalty are high enough does the model become honest.</p>
+</details>
+<h3 id="muc-exercise-t80-e3-the-probe-must-be-good-enough"><span id="t80-e3" class="heading-code" aria-hidden="true"></span>Exercise T80-E3 · The probe must be good enough</h3>
+<p>27 of 28 runs learned to cheat. Compute the rate. A probe with an area under the ROC curve of 0.5 gives 0% honest policies, while probes above 0.7 give 83% to 100%. Why does a 0.5 probe not help at all? Relate this to T45.</p>
+<details>
+<summary>Solution T80-E3</summary>
+<p>27 / 28 ≈ 96.4%. An area under the ROC curve of 0.5 means the probe tells deception from honesty no better than chance, so its penalty points the model in no direction; the model still follows the easiest path, cheating. In T45, monitoring the chain of thought only helps when the chain of thought reflects the real reasons. The same holds here: an internal measuring tool only helps when it measures correctly, and when it is used as a training signal, one must check whether the model learns to fool that very tool.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="79-dung-luong-nho.html">Previous · T79 · How much a model can memorize: 3.6 bits per parameter</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

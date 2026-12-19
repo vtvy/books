@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T79 · Mô hình nhớ được bao nhiêu: 3,6 bit mỗi tham số · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T79 · Mô hình nhớ được bao nhiêu: 3,6 bit mỗi tham số · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/79-dung-luong-nho.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-3-6-bit-moi-tham-so">3,6 bit mỗi tham số</a></li><li class="h2"><a href="#muc-khi-du-lieu-vuot-dung-luong">Khi dữ liệu vượt dung lượng</a></li><li class="h3"><a href="#t79-e1">Bài T79-E1 · Nhớ được bao nhiêu chuỗi</a></li><li class="h3"><a href="#t79-e2">Bài T79-E2 · Độ chính xác của số</a></li><li class="h3"><a href="#t79-e3">Bài T79-E3 · Một mô hình lớn</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVII · Biên cuối năm 2026</p><h1>T79 · Mô hình nhớ được bao nhiêu: 3,6 bit mỗi tham số</h1></header>
+        <p>T54 nói về việc làm mô hình quên dữ liệu đã học. Nhưng trước hết, một mô hình nhớ được bao nhiêu? Morris và cộng sự đo con số này bằng cách cho mô hình học thuộc dữ liệu hoàn toàn ngẫu nhiên, nơi không có quy luật nào để tổng quát hóa. Bài được đề cử danh dự trong giải bài báo xuất sắc ICML 2026. Bài này tính tay dung lượng ấy và điều xảy ra khi dữ liệu vượt quá nó. <a href="https://arxiv.org/abs/2505.24832">Bài báo How much do language models memorize?</a></p>
+<h2 id="muc-3-6-bit-moi-tham-so">3,6 bit mỗi tham số</h2>
+<p>Nhóm tác giả tách thông tin mà mô hình chứa về một tập dữ liệu làm hai phần: ghi nhớ ngoài ý muốn, về chính những mẫu cụ thể, và tổng quát hóa, về quy luật sinh ra dữ liệu. Với dữ liệu ngẫu nhiên đều, không có quy luật, nên mọi thứ mô hình học được đều là ghi nhớ. Mỗi chuỗi gồm 64 token lấy ngẫu nhiên từ bộ từ vựng 2.048 token, nên chứa 64 × log₂ 2.048 = 64 × 11 = 704 bit. Họ huấn luyện các mô hình kiểu GPT từ 100 nghìn đến 20 triệu tham số trên số chuỗi tăng dần. Số bit ghi nhớ tăng theo dữ liệu rồi chững lại ở một mức tỷ lệ với số tham số, khoảng 3,5 đến 3,6 bit mỗi tham số. Huấn luyện ở độ chính xác bfloat16 cho 3,51 bit; tăng gấp đôi số bit lên float32 chỉ nâng lên 3,83 bit. Vì gradient descent không chắc tìm được nghiệm tốt nhất, đây là cận dưới của dung lượng.</p>
+<p><img src="hinh/t79-dung-luong-nho.svg" alt="Minh họa số bit ghi nhớ theo số chuỗi ngẫu nhiên cho ba mô hình 1, 4 và 8 triệu tham số: tăng cùng một đường rồi chững lại ở 3,6, 14,4 và 28,8 triệu bit." /></p>
+<h2 id="muc-khi-du-lieu-vuot-dung-luong">Khi dữ liệu vượt dung lượng</h2>
+<p>Với văn bản thật, mô hình vừa nhớ vừa tổng quát hóa. Nhóm tác giả thấy mô hình ghi nhớ cho tới khi đầy dung lượng; sau đó hiện tượng grokking của T31 bắt đầu, ghi nhớ ngoài ý muốn giảm dần và mô hình chuyển sang tổng quát hóa. Hiện tượng giảm kép của T31 xảy ra đúng lúc kích thước dữ liệu bắt đầu vượt dung lượng mô hình. Họ cũng rút ra quy luật co giãn cho bài toán đoán xem một mẫu có nằm trong dữ liệu huấn luyện không: dữ liệu càng lớn so với dung lượng, việc đoán ấy càng khó, và tiến về mức đoán mò khi dữ liệu tăng mãi. Theo quy luật ấy, phần lớn mô hình ngôn ngữ hiện nay học trên quá nhiều dữ liệu để đoán đáng tin cho một mẫu trung bình. Nhưng không phải mẫu nào cũng như nhau: những tài liệu chứa nhiều từ hiếm thường bị nhớ nhiều nhất.</p>
+<figure class="diagram"><img src="so-do/79-dung-luong-nho-1.svg" alt="Dung lượng ghi nhớ. Với dữ liệu ngẫu nhiên, mô hình chỉ có thể ghi nhớ, và chững lại ở khoảng 3,6 bit mỗi tham số. Với văn bản thật, mô hình ghi nhớ tới khi đầy dung lượng; khi dữ liệu vượt dung lượng, giảm kép xảy ra, ghi nhớ ngoài ý muốn giảm và mô hình chuyển sang tổng quát hóa." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t79-e1-nho-duoc-bao-nhieu-chuoi"><span id="t79-e1" class="heading-code" aria-hidden="true"></span>Bài T79-E1 · Nhớ được bao nhiêu chuỗi</h3>
+<p>Một mô hình 8 triệu tham số nhớ 3,6 bit mỗi tham số. Dung lượng là bao nhiêu bit? Mỗi chuỗi ngẫu nhiên chứa 704 bit. Mô hình nhớ trọn được khoảng bao nhiêu chuỗi? Với mô hình 1 triệu tham số thì sao?</p>
+<details>
+<summary>Lời giải T79-E1</summary>
+<p>8.000.000 × 3,6 = 28.800.000 bit, tức 28,8 triệu bit, khoảng 3,6 megabyte. Số chuỗi: 28.800.000 / 704 ≈ 40.900 chuỗi. Với 1 triệu tham số: 3,6 triệu bit, khoảng 3.600.000 / 704 ≈ 5.100 chuỗi. Dung lượng tỷ lệ thuận với số tham số, nên gấp 8 lần tham số thì nhớ gấp 8 lần.</p>
+</details>
+<h3 id="muc-bai-t79-e2-do-chinh-xac-cua-so"><span id="t79-e2" class="heading-code" aria-hidden="true"></span>Bài T79-E2 · Độ chính xác của số</h3>
+<p>Một tham số lưu ở bfloat16 chiếm 16 bit, ở float32 chiếm 32 bit. Mỗi trường hợp, mô hình dùng được bao nhiêu phần trăm số bit lưu trữ để ghi nhớ? Gấp đôi số bit làm dung lượng tăng bao nhiêu phần trăm?</p>
+<details>
+<summary>Lời giải T79-E2</summary>
+<p>bfloat16: 3,51 / 16 ≈ 22%. float32: 3,83 / 32 ≈ 12%. Gấp đôi số bit chỉ tăng dung lượng (3,83 − 3,51) / 3,51 ≈ 9%. Phần lớn số bit của mỗi tham số không mang thông tin có thể ghi nhớ, điều hợp với việc lượng tử hóa ở T25 giảm được số bit mà mô hình mất ít.</p>
+</details>
+<h3 id="muc-bai-t79-e3-mot-mo-hinh-lon"><span id="t79-e3" class="heading-code" aria-hidden="true"></span>Bài T79-E3 · Một mô hình lớn</h3>
+<p>Một mô hình 8 tỷ tham số học trên 15 nghìn tỷ token. Giả sử mỗi token văn bản mang trung bình khoảng 1 bit thông tin không đoán trước được. Dung lượng ghi nhớ của mô hình là bao nhiêu bit? Lượng thông tin trong dữ liệu lớn gấp bao nhiêu lần? Điều đó nói gì về việc đoán một mẫu có nằm trong dữ liệu huấn luyện không?</p>
+<details>
+<summary>Lời giải T79-E3</summary>
+<p>Dung lượng: 8 × 10^9 × 3,6 ≈ 2,9 × 10^10 bit. Dữ liệu: 15 × 10^12 × 1 = 1,5 × 10^13 bit, lớn gấp khoảng 520 lần. Mô hình không thể nhớ hết, nên phải tổng quát hóa, và theo quy luật co giãn của bài báo, khó đoán đáng tin xem một mẫu trung bình có nằm trong dữ liệu huấn luyện không. Con số 1 bit mỗi token chỉ là giả định để tính; nhưng kết luận không đổi trừ khi giả định sai hàng trăm lần. Mẫu chứa nhiều từ hiếm thì khác: chúng thường bị nhớ nhiều hơn hẳn mức trung bình.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="78-chieu-vc.html">Đọc trước · T78 · Chiều VC và khi nào học được</a><a href="80-dau-do-lua-doi.html">Đọc tiếp · T80 · Đầu dò lừa dối và sự che giấu</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

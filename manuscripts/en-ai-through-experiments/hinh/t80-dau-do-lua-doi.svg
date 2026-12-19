@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Illustration of a linear probe on two dimensions of the activations: honest points lie on one side of the boundary, deceptive points on the other; after training, some activations of deceptive answers drift to the honest side</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">A probe reads activations, and how a model dodges it</text>
+<line x1="72.0" y1="312.0" x2="490.0" y2="312.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="316.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0</text>
+<line x1="72.0" y1="198.0" x2="490.0" y2="198.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="202.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">5</text>
+<line x1="72.0" y1="84.0" x2="490.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">10</text>
+<line x1="72.0" y1="312.0" x2="72.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">0</text>
+<line x1="281.0" y1="312.0" x2="281.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="281.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">5</text>
+<line x1="490.0" y1="312.0" x2="490.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="490.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10</text>
+<line x1="72.0" y1="312.0" x2="490.0" y2="312.0" stroke="#524e63" stroke-width="1"/>
+<text x="281.0" y="356.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">dimension 1</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">dimension 2</text>
+<line x1="113.8" y1="84.0" x2="490.0" y2="289.2" stroke="#524e63" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="134.7" cy="266.4" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="176.5" cy="239.0" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="155.6" cy="209.4" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="218.3" cy="261.8" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="122.2" cy="184.3" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="205.8" cy="218.5" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="255.9" cy="280.1" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="364.6" cy="129.6" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="414.8" cy="157.0" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="343.7" cy="106.8" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="439.8" cy="115.9" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="398.0" cy="100.0" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="456.6" cy="143.3" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="281.0" cy="229.9" r="6" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<circle cx="255.9" cy="202.6" r="6" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<circle cx="306.1" cy="245.9" r="6" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<line x1="343.7" y1="106.8" x2="255.9" y2="202.6" stroke="#00b894" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="364.6" y1="129.6" x2="281.0" y2="229.9" stroke="#00b894" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="414.8" y1="157.0" x2="306.1" y2="245.9" stroke="#00b894" stroke-width="1.4" stroke-dasharray="3 3"/>
+<text x="500.0" y="129.6" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">deceptive: probe fires</text>
+<text x="500.0" y="193.4" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">deceptive, activations</text>
+<text x="500.0" y="211.4" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">drifted past the line</text>
+<text x="500.0" y="257.3" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">honest</text>
+<circle cx="492.0" cy="129.6" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="492.0" cy="193.4" r="6" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<circle cx="492.0" cy="257.3" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Illustration, not real measurements. Dashed line: the logistic-regression probe's decision boundary.</text>
+</svg>

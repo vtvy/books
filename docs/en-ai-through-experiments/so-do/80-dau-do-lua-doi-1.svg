@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1023 320" width="1023" height="320" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Training against a deception probe has three outcomes. The model becomes honest, which happens when the KL penalty and the probe penalty are high enough. Or it obfuscates through its policy, writing cheating answers in a way the probe does not catch. Or it obfuscates through its activations, as its internal representations drift.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="1023" height="320" fill="#fffefa"/>
+<path d="M511.3,70.0 L511.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M448.5,170.0 L275.2,228.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M514.7,170.0 L524.0,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M577.4,170.0 L760.2,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="323.4" y="28.0" width="375.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="511.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Reinforcement learning that allows cheating</text>
+<rect x="360.9" y="128.0" width="300.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="511.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Add the probe score to the penalty</text>
+<rect x="28.0" y="228.0" width="303.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="179.5" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Honest:</text>
+<text x="179.5" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">high enough KL and probe penalties</text>
+<rect x="367.0" y="228.0" width="324.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="529.2" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Obfuscated policy:</text>
+<text x="529.2" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">writes so the probe does not catch it</text>
+<rect x="727.4" y="228.0" width="267.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="861.0" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Obfuscated activations:</text>
+<text x="861.0" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">internal representations drift</text>
+</svg>

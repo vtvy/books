@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 745 442" width="745" height="442" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Memorization capacity. With random data, a model can only memorize, and it levels off at about 3.6 bits per parameter. With real text, a model memorizes until its capacity is full; when the data exceeds capacity, double descent happens, unintended memorization falls and the model shifts to generalizing.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="745" height="442" fill="#fffefa"/>
+<path d="M347.2,70.0 L277.0,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M392.0,70.0 L445.8,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M230.4,192.0 L216.1,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M503.7,192.0 L554.9,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M535.4,292.0 L430.5,350.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="304.5" y="28.0" width="136.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="372.6" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Training data</text>
+<rect x="153.4" y="128.0" width="169.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="238.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Random sequences:</text>
+<text x="238.3" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">can only memorize</text>
+<rect x="359.2" y="128.0" width="232.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="475.4" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Real text:</text>
+<text x="475.4" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">memorizes and generalizes</text>
+<rect x="28.0" y="250.0" width="365.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="210.9" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Levels off at about 3.6 bits per parameter</text>
+<rect x="429.8" y="250.0" width="287.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="573.4" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Memorizes until capacity is full</text>
+<rect x="211.5" y="350.0" width="322.1" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="372.6" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Data exceeds capacity:</text>
+<text x="372.6" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">double descent, shift to generalizing</text>
+</svg>

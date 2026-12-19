@@ -1413,6 +1413,150 @@ def fig_forgetting(lang):
     return s
 
 
+def fig_opd(lang):
+    vi = lang == "vi"
+    s = Svg("Ba cách hậu huấn luyện Qwen3 8B, theo báo cáo kỹ thuật Qwen3: chưng cất off-policy đạt 55,0% AIME'24 và 55,6% GPQA-Diamond; thêm học tăng cường đạt 67,6% và 61,3% với 17.920 giờ GPU; thêm chưng cất on-policy đạt 74,4% và 63,3% với 1.800 giờ GPU" if vi
+            else "Three ways to post-train Qwen3 8B, from the Qwen3 technical report: off-policy distillation reaches 55.0% on AIME'24 and 55.6% on GPQA-Diamond; adding reinforcement learning reaches 67.6% and 61.3% with 17,920 GPU hours; adding on-policy distillation reaches 74.4% and 63.3% with 1,800 GPU hours")
+    header(s, "Chưng cất on-policy: điểm cao hơn, rẻ hơn khoảng 10 lần" if vi else "On-policy distillation: higher scores, about 10 times cheaper")
+    groups = [("off-policy", [55.0, 55.6], "—"),
+              ("+ học tăng cường" if vi else "+ RL", [67.6, 61.3], "17.920 giờ GPU" if vi else "17,920 GPU hours"),
+              ("+ on-policy", [74.4, 63.3], "1.800 giờ GPU" if vi else "1,800 GPU hours")]
+    grouped_bars(s, groups, [S1, S2], ["AIME'24", "GPQA-Diamond"], 100, (0, 25, 50, 75, 100), lambda v: num(v, lang, 0) + "%", lang, left=70, group=150, bar=50, digits=1)
+    s.text(24, s.height - 12, ("Theo báo cáo kỹ thuật Qwen3, bảng 21, do Thinking Machines trích lại. Dưới mỗi nhóm: chi phí huấn luyện." if vi
+                               else "After the Qwen3 technical report, Table 21, as quoted by Thinking Machines. Under each group: training cost."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_dllm(lang):
+    vi = lang == "vi"
+    s = Svg("Bài nối thơ theo hai chiều: GPT-4o đạt 82,7% chiều xuôi và 34,3% chiều ngược; Qwen2.5 7B đạt 75,9% và 38,0%; LLaDA 8B, mô hình khuếch tán, đạt 51,8% và 45,6%" if vi
+            else "Poem completion in two directions: GPT-4o scores 82.7% forward and 34.3% reversed; Qwen2.5 7B 75.9% and 38.0%; LLaDA 8B, a diffusion model, 51.8% and 45.6%")
+    header(s, "Mô hình khuếch tán gần như không lệch chiều" if vi else "The diffusion model is nearly direction-free")
+    groups = [("GPT-4o", [82.7, 34.3], "tự hồi quy" if vi else "autoregressive"),
+              ("Qwen2.5 7B", [75.9, 38.0], "tự hồi quy" if vi else "autoregressive"),
+              ("LLaDA 8B", [51.8, 45.6], "khuếch tán" if vi else "diffusion")]
+    grouped_bars(s, groups, [S1, S2], ["chiều xuôi" if vi else "forward", "chiều ngược" if vi else "reversed"], 100, (0, 25, 50, 75, 100), lambda v: num(v, lang, 0) + "%", lang, left=70, group=170, bar=50, digits=1)
+    s.text(24, s.height - 12, ("Theo Nie và cộng sự, bảng 4: cho một câu thơ, đoán câu sau (xuôi) hoặc câu trước (ngược)." if vi
+                               else "After Nie et al., Table 4: given one line of a poem, give the next line (forward) or the previous one (reversed)."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_pass_hat_k(lang):
+    vi = lang == "vi"
+    s = Svg("pass@k và pass^k theo k từ 1 đến 8, cho một nhiệm vụ có xác suất thành công 0,6 mỗi lần, các lần độc lập: pass@k tăng gần tới 1, pass^k giảm còn khoảng 0,017. Hai chấm là số đo thật của GPT-4o trên τ-bench bán lẻ: 61,2% với k = 1 và khoảng 25% với k = 8" if vi
+            else "pass@k and pass^k for k from 1 to 8, for a task with success probability 0.6 per try, tries independent: pass@k rises close to 1, pass^k falls to about 0.017. The two dots are GPT-4o's real scores on τ-bench retail: 61.2% at k = 1 and about 25% at k = 8")
+    header(s, "Làm được một lần khác với lần nào cũng làm được" if vi else "Succeeding once is not succeeding every time")
+    p = Plot(s, 1, 8, 0, 1, right=190, bottom=88)
+    p.axes([(k, str(k)) for k in range(1, 9)], [(v, num(v, lang, 2)) for v in (0, 0.25, 0.5, 0.75, 1)],
+           "số lần thử k" if vi else "number of tries k", "tỷ lệ" if vi else "rate")
+    for f, color, label in ((lambda k: 1 - 0.4 ** k, S1, "pass@k: ít nhất một lần đúng" if vi else "pass@k: right at least once"),
+                            (lambda k: 0.6 ** k, S2, "pass^k: cả k lần đều đúng" if vi else "pass^k: right all k times")):
+        pts = [(k, f(k)) for k in range(1, 9)]
+        lines_chart(s, p, [(pts, color, None)], label_at_end=False)
+        for k, v in pts:
+            s.dot(p.px(k), p.py(v), color)
+    s.text(p.px(4.2), p.py(0.84), "pass@k: ít nhất một lần đúng" if vi else "pass@k: right at least once", 13, INK)
+    s.text(p.px(2.5), p.py(0.42), "pass^k: cả k lần đều đúng" if vi else "pass^k: right all k times", 13, INK)
+    for k, v in ((1, 0.612), (8, 0.25)):
+        s.dot(p.px(k), p.py(v), S3, 7)
+    s.text(p.right + 10, p.py(0.25) + 4, "GPT-4o, τ-bench" if vi else "GPT-4o, τ-bench", 13, INK)
+    s.text(p.right + 10, p.py(0.25) + 22, "bán lẻ: khoảng 25%" if vi else "retail: about 25%", 13, INK)
+    s.text(24, s.height - 12, ("Hai đường: minh họa với xác suất 0,6 mỗi lần, các lần độc lập. Hai chấm xanh: số đo thật theo Yao và cộng sự." if vi
+                               else "The two lines: illustration with probability 0.6 per try, tries independent. Green dots: real scores from Yao et al."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_succinct(lang):
+    vi = lang == "vi"
+    s = Svg("Thang log theo N từ 1 đến 6: phép kiểm bộ đếm trong transformer lớn lên cỡ N²; chuỗi ngắn nhất được chấp nhận dài (N + 2) × 2^N ký tự, nên ô-tô-mát hữu hạn cần ít nhất ngần ấy trạng thái; với cấu trúc nhiều hàng, kích thước ô-tô-mát lên tới cỡ 2^(2^N)" if vi
+            else "Log scale for N from 1 to 6: the counter check in a transformer grows roughly like N²; the shortest accepted string has (N + 2) × 2^N symbols, so a finite automaton needs at least that many states; with the many-row construction, the automaton size reaches the order of 2^(2^N)")
+    header(s, "Transformer gọn, ô-tô-mát phình theo hàm mũ" if vi else "Compact transformers, exponentially large automata")
+    p = Plot(s, 1, 6, 1, 1e20, ylog=True, right=210, bottom=88)
+    p.axes([(k, str(k)) for k in range(1, 7)], [(10 ** e, "1" if e == 0 else f"10^{e}") for e in (0, 5, 10, 15, 20)],
+           "N, số bit của bộ đếm" if vi else "N, bits in the counter", "kích thước, thang log" if vi else "size, log scale")
+    rows = ((lambda n: n * n, S1, "transformer: cỡ N²" if vi else "transformer: about N²"),
+            (lambda n: (n + 2) * 2 ** n, S2, "ô-tô-mát: ≥ (N + 2) × 2^N" if vi else "automaton: ≥ (N + 2) × 2^N"),
+            (lambda n: 2 ** (2 ** n), S3, "nhiều hàng: cỡ 2^(2^N)" if vi else "many rows: about 2^(2^N)"))
+    for f, color, label in rows:
+        pts = [(n, f(n)) for n in range(1, 7)]
+        lines_chart(s, p, [(pts, color, None)], label_at_end=False)
+        for n, v in pts:
+            s.dot(p.px(n), p.py(v), color)
+        s.text(p.right + 10, p.py(pts[-1][1]) + 4, label, 13, INK)
+    s.text(24, s.height - 12, ("Minh họa bậc tăng theo Bergsträßer và cộng sự; hằng số thật phụ thuộc cách xây dựng." if vi
+                               else "Illustrating the growth rates in Bergsträßer et al.; real constants depend on the construction."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_vc(lang):
+    vi = lang == "vi"
+    s = Svg("Thang log theo n từ 1 đến 12: số cách gán nhãn tối đa 2^n so với số cách mà họ đoạn thẳng thực hiện được, n(n + 1)/2 + 1, theo bổ đề Sauer với chiều VC bằng 2" if vi
+            else "Log scale for n from 1 to 12: the maximum number of labelings 2^n against the number intervals can realize, n(n + 1)/2 + 1, by Sauer's lemma with VC dimension 2")
+    header(s, "Chiều VC hữu hạn: số cách gán nhãn chỉ tăng đa thức" if vi else "Finite VC dimension: labelings grow only polynomially")
+    p = Plot(s, 1, 12, 1, 5000, ylog=True, right=200, bottom=88)
+    p.axes([(k, str(k)) for k in (1, 2, 4, 6, 8, 10, 12)], [(v, num(v, lang, 0)) for v in (1, 10, 100, 1000)],
+           "số điểm n" if vi else "number of points n", "số cách gán nhãn, thang log" if vi else "number of labelings, log scale")
+    rows = ((lambda n: 2 ** n, S2, "mọi cách: 2^n" if vi else "all labelings: 2^n"),
+            (lambda n: n * (n + 1) // 2 + 1, S1, "đoạn thẳng: n(n + 1)/2 + 1" if vi else "intervals: n(n + 1)/2 + 1"))
+    for f, color, label in rows:
+        pts = [(n, f(n)) for n in range(1, 13)]
+        lines_chart(s, p, [(pts, color, None)], label_at_end=False)
+        for n, v in pts:
+            s.dot(p.px(n), p.py(v), color)
+        s.text(p.right + 10, p.py(pts[-1][1]) + 4, label, 13, INK)
+    s.text(p.px(2.4), p.py(1.7), "bằng nhau tới n = 2" if vi else "equal up to n = 2", 13, MUTED)
+    s.text(24, s.height - 12, ("Với n = 10: 1.024 cách so với 56 cách. Đoạn thẳng gán nhãn 1 cho các điểm nằm trong nó." if vi
+                               else "At n = 10: 1,024 labelings against 56. An interval labels the points inside it 1."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_capacity(lang):
+    vi = lang == "vi"
+    s = Svg("Minh họa số bit ghi nhớ theo số chuỗi ngẫu nhiên, mỗi chuỗi 704 bit, cho ba mô hình 1, 4 và 8 triệu tham số với 3,6 bit mỗi tham số: tăng tuyến tính rồi chững lại ở 3,6, 14,4 và 28,8 triệu bit" if vi
+            else "Illustration of memorized bits against the number of random sequences, 704 bits each, for three models with 1, 4 and 8 million parameters at 3.6 bits per parameter: rising linearly, then levelling off at 3.6, 14.4 and 28.8 million bits")
+    header(s, "Mỗi tham số nhớ được khoảng 3,6 bit" if vi else "Each parameter stores about 3.6 bits")
+    p = Plot(s, 0, 60, 0, 32, right=190, bottom=88)
+    p.axes([(k, num(k, lang, 0)) for k in (0, 10, 20, 30, 40, 50, 60)], [(v, str(v)) for v in (0, 8, 16, 24, 32)],
+           "số chuỗi ngẫu nhiên, nghìn" if vi else "random sequences, thousands", "bit đã nhớ, triệu" if vi else "bits memorized, millions")
+    for params, color in ((8, S1), (4, S2), (1, S3)):
+        cap = params * 3.6
+        knee = cap * 1e6 / 704 / 1000
+        pts = [(0, 0), (knee, cap), (60, cap)]
+        lines_chart(s, p, [(pts, color, None)], label_at_end=False)
+        s.dot(p.px(knee), p.py(cap), color)
+        s.text(p.right + 10, p.py(cap) + 4, (f"{params} triệu tham số: {num(cap, lang, 1)}" if vi else f"{params}M parameters: {num(cap, lang, 1)}"), 13, INK)
+    s.text(24, s.height - 12, ("Minh họa theo Morris và cộng sự: mỗi chuỗi 64 token, từ vựng 2.048, nên chứa 64 × 11 = 704 bit." if vi
+                               else "Illustration after Morris et al.: each sequence has 64 tokens from a vocabulary of 2,048, so it holds 64 × 11 = 704 bits."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_probe(lang):
+    vi = lang == "vi"
+    s = Svg("Minh họa đầu dò tuyến tính trên hai chiều của kích hoạt: điểm trung thực nằm một bên đường ranh, điểm lừa dối nằm bên kia; sau huấn luyện, một số kích hoạt của câu trả lời lừa dối trôi sang phía trung thực" if vi
+            else "Illustration of a linear probe on two dimensions of the activations: honest points lie on one side of the boundary, deceptive points on the other; after training, some activations of deceptive answers drift to the honest side")
+    header(s, "Đầu dò đọc kích hoạt, và cách mô hình né nó" if vi else "A probe reads activations, and how a model dodges it")
+    p = Plot(s, 0, 10, 0, 10, right=230, bottom=88)
+    p.axes([(k, str(k)) for k in (0, 5, 10)], [(v, str(v)) for v in (0, 5, 10)], "chiều 1" if vi else "dimension 1", "chiều 2" if vi else "dimension 2")
+    s.line(p.px(1), p.py(10), p.px(10), p.py(1), MUTED, 2, "6 4")
+    honest = [(1.5, 2), (2.5, 3.2), (2, 4.5), (3.5, 2.2), (1.2, 5.6), (3.2, 4.1), (4.4, 1.4)]
+    decept = [(7, 8), (8.2, 6.8), (6.5, 9), (8.8, 8.6), (7.8, 9.3), (9.2, 7.4)]
+    drift = [(5.0, 3.6), (4.4, 4.8), (5.6, 2.9)]
+    for pts, color in ((honest, S1), (decept, S2), (drift, S3)):
+        for x, y in pts:
+            s.dot(p.px(x), p.py(y), color, 6)
+    for (x0, y0), (x1, y1) in zip([decept[2], decept[0], decept[1]], [drift[1], drift[0], drift[2]]):
+        s.line(p.px(x0), p.py(y0), p.px(x1), p.py(y1), S3, 1.4, "3 3")
+    s.text(p.right + 10, p.py(8), "lừa dối: đầu dò bắt được" if vi else "deceptive: probe fires", 13, INK)
+    s.text(p.right + 10, p.py(5.2), "lừa dối nhưng kích hoạt" if vi else "deceptive, activations", 13, INK)
+    s.text(p.right + 10, p.py(5.2) + 18, "trôi qua ranh giới" if vi else "drifted past the line", 13, INK)
+    s.text(p.right + 10, p.py(2.4), "trung thực" if vi else "honest", 13, INK)
+    for y, color in ((8, S2), (5.2, S3), (2.4, S1)):
+        s.dot(p.right + 2, p.py(y), color, 6)
+    s.text(24, s.height - 12, ("Minh họa, không phải số đo thật. Đường đứt: ranh giới quyết định của đầu dò hồi quy logistic." if vi
+                               else "Illustration, not real measurements. Dashed line: the logistic-regression probe's decision boundary."), 12, MUTED, italic=True)
+    return s
+
+
 FIGURES = {
     "t12-ham-kich-hoat.svg": fig_activation,
     "t13-lan-truyen-nguoc.svg": fig_backprop,
@@ -1469,6 +1613,13 @@ FIGURES = {
     "t71-suy-luan-an.svg": fig_latent,
     "t72-bieu-dien-chung.svg": fig_platonic,
     "t73-du-doan-do-quen.svg": fig_forgetting,
+    "t74-chung-cat-on-policy.svg": fig_opd,
+    "t75-khuech-tan-van-ban.svg": fig_dllm,
+    "t76-do-tin-cay.svg": fig_pass_hat_k,
+    "t77-transformer-gon.svg": fig_succinct,
+    "t78-chieu-vc.svg": fig_vc,
+    "t79-dung-luong-nho.svg": fig_capacity,
+    "t80-dau-do-lua-doi.svg": fig_probe,
 }
 
 if __name__ == "__main__":

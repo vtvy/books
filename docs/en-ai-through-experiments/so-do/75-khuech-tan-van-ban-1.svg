@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 644 464" width="644" height="464" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Two ways of generating text. An autoregressive model writes from left to right, one token per pass, and only learns to guess in one direction. A diffusion model starts from a fully masked sentence, guesses every masked slot each pass and masks again the least confident ones, so it fills many tokens per pass and learns to guess in both directions.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="644" height="464" fill="#fffefa"/>
+<path d="M290.1,70.0 L201.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M346.8,70.0 L414.9,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M157.0,192.0 L165.0,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M460.1,192.0 L474.0,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M439.8,314.0 L364.0,372.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="265.8" y="28.0" width="112.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="322.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">A question</text>
+<rect x="40.3" y="128.0" width="224.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="152.6" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Autoregressive:</text>
+<text x="152.6" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">write from left to right</text>
+<rect x="301.0" y="128.0" width="303.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="452.5" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Diffusion:</text>
+<text x="452.5" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">start from a fully masked sentence</text>
+<rect x="28.0" y="250.0" width="282.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="169.4" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">One token per pass,</text>
+<text x="169.4" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">learns to guess in one direction</text>
+<rect x="346.9" y="250.0" width="269.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="481.6" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Guess every masked slot,</text>
+<text x="481.6" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">mask again the least confident</text>
+<rect x="172.9" y="372.0" width="298.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="322.2" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">Many tokens per pass,</text>
+<text x="322.2" y="420.0" font-size="14" fill="#24233a" text-anchor="middle">learns to guess in both directions</text>
+</svg>

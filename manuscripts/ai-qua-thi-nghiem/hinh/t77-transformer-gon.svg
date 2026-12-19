@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Thang log theo N từ 1 đến 6: phép kiểm bộ đếm trong transformer lớn lên cỡ N²; chuỗi ngắn nhất được chấp nhận dài (N + 2) × 2^N ký tự, nên ô-tô-mát hữu hạn cần ít nhất ngần ấy trạng thái; với cấu trúc nhiều hàng, kích thước ô-tô-mát lên tới cỡ 2^(2^N)</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Transformer gọn, ô-tô-mát phình theo hàm mũ</text>
+<line x1="72.0" y1="312.0" x2="510.0" y2="312.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="316.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1</text>
+<line x1="72.0" y1="255.0" x2="510.0" y2="255.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="259.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">10^5</text>
+<line x1="72.0" y1="198.0" x2="510.0" y2="198.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="202.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">10^10</text>
+<line x1="72.0" y1="141.0" x2="510.0" y2="141.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="145.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">10^15</text>
+<line x1="72.0" y1="84.0" x2="510.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">10^20</text>
+<line x1="72.0" y1="312.0" x2="72.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">1</text>
+<line x1="159.6" y1="312.0" x2="159.6" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="159.6" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">2</text>
+<line x1="247.2" y1="312.0" x2="247.2" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="247.2" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">3</text>
+<line x1="334.8" y1="312.0" x2="334.8" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="334.8" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">4</text>
+<line x1="422.4" y1="312.0" x2="422.4" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="422.4" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">5</text>
+<line x1="510.0" y1="312.0" x2="510.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="510.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">6</text>
+<line x1="72.0" y1="312.0" x2="510.0" y2="312.0" stroke="#524e63" stroke-width="1"/>
+<text x="291.0" y="356.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">N, số bit của bộ đếm</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">kích thước, thang log</text>
+<path d="M72.0,312.0 L159.6,305.1 L247.2,301.1 L334.8,298.3 L422.4,296.1 L510.0,294.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="312.0" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="159.6" cy="305.1" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="247.2" cy="301.1" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="334.8" cy="298.3" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="422.4" cy="296.1" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<circle cx="510.0" cy="294.3" r="4.5" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="520.0" y="298.3" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">transformer: cỡ N²</text>
+<path d="M72.0,303.1 L159.6,298.3 L247.2,293.7 L334.8,289.4 L422.4,285.2 L510.0,281.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="303.1" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="159.6" cy="298.3" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="247.2" cy="293.7" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="334.8" cy="289.4" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="422.4" cy="285.2" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<circle cx="510.0" cy="281.1" r="4.5" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="520.0" y="285.1" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">ô-tô-mát: ≥ (N + 2) × 2^N</text>
+<path d="M72.0,305.1 L159.6,298.3 L247.2,284.5 L334.8,257.1 L422.4,202.2 L510.0,92.4" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.0" cy="305.1" r="4.5" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<circle cx="159.6" cy="298.3" r="4.5" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<circle cx="247.2" cy="284.5" r="4.5" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<circle cx="334.8" cy="257.1" r="4.5" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<circle cx="422.4" cy="202.2" r="4.5" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<circle cx="510.0" cy="92.4" r="4.5" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<text x="520.0" y="96.4" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">nhiều hàng: cỡ 2^(2^N)</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Minh họa bậc tăng theo Bergsträßer và cộng sự; hằng số thật phụ thuộc cách xây dựng.</text>
+</svg>

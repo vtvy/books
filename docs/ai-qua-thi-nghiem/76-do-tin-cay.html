@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T76 · Độ tin cậy: pass^k và hội thoại nhiều lượt · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T76 · Độ tin cậy: pass^k và hội thoại nhiều lượt · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/76-do-tin-cay.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-ca-k-lan-deu-dung">Cả k lần đều đúng</a></li><li class="h2"><a href="#muc-lac-trong-hoi-thoai-nhieu-luot">Lạc trong hội thoại nhiều lượt</a></li><li class="h3"><a href="#t76-e1">Bài T76-E1 · Ước lượng từ bốn lần chạy</a></li><li class="h3"><a href="#t76-e2">Bài T76-E2 · Vì sao không phải 0,612^8</a></li><li class="h3"><a href="#t76-e3">Bài T76-E3 · Độ bất ổn</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVII · Biên cuối năm 2026</p><h1>T76 · Độ tin cậy: pass^k và hội thoại nhiều lượt</h1></header>
+        <p>Ở T27, pass@k đo xác suất ít nhất một trong k lần thử là đúng. Con số đó hợp với bài toán có người chấm lại, nhưng một trợ lý bán hàng hay một agent đặt vé phải làm đúng lần nào cũng như lần nào. Bản tổng kết nghiên cứu AI năm 2026 khuyên đánh giá bằng độ tin cậy, như pass^k và hội thoại nhiều lượt, thay vì chỉ một lần thử. Bài này tính tay hai thước đo ấy. <a href="https://arxiv.org/abs/2406.12045">Bài báo τ-bench</a></p>
+<h2 id="muc-ca-k-lan-deu-dung">Cả k lần đều đúng</h2>
+<p>Yao và cộng sự năm 2024 dựng τ-bench: một agent dùng công cụ để phục vụ khách hàng ảo trong hai lĩnh vực bán lẻ và hàng không, phải theo đúng quy định của từng lĩnh vực. Họ đề xuất pass^k, xác suất cả k lần thử độc lập đều đúng. Với một nhiệm vụ chạy n lần, đúng c lần, ước lượng không chệch là pass^k = C(c, k) / C(n, k), còn pass@k = 1 − C(n − c, k) / C(n, k), rồi lấy trung bình trên các nhiệm vụ. Với gọi hàm, GPT-4o đạt 61,2% ở lần thử đầu trên phần bán lẻ và 35,2% trên phần hàng không. Nhưng xác suất làm đúng cả 8 lần trên phần bán lẻ chỉ còn khoảng 25%. Khi bỏ bản quy định khỏi lời nhắc hệ thống, điểm trên phần hàng không rơi từ 33,2% xuống 10,8%.</p>
+<p><img src="hinh/t76-do-tin-cay.svg" alt="Đồ thị pass@k và pass^k theo k từ 1 đến 8, minh họa với xác suất 0,6 mỗi lần: pass@k tăng gần tới 1, pass^k giảm còn khoảng 0,017. Hai chấm xanh là số đo thật của GPT-4o trên τ-bench bán lẻ: 61,2% với k = 1 và khoảng 25% với k = 8." /></p>
+<h2 id="muc-lac-trong-hoi-thoai-nhieu-luot">Lạc trong hội thoại nhiều lượt</h2>
+<p>Người dùng thật hiếm khi nói hết yêu cầu trong một câu. Laban và cộng sự cắt mỗi đề bài thành nhiều mảnh, mỗi lượt hội thoại chỉ tiết lộ một mảnh, rồi so với khi đưa đủ đề trong một lượt. Với 15 mô hình, 600 đề thuộc sáu loại việc và mỗi cặp chạy 10 lần, tổng cộng hơn 200.000 cuộc hội thoại, điểm trung bình giảm 39% khi chuyển sang nhiều lượt. Họ tách mức giảm thành hai phần: năng lực, là điểm ở phân vị thứ 90 của 10 lần chạy, chỉ giảm 16%; còn độ bất ổn, là khoảng cách giữa phân vị 90 và phân vị 10, tăng 112%. Trung bình, lần chạy tốt nhất và tệ nhất của cùng một đề cách nhau 50 điểm phần trăm. Mô hình hay đoán sớm ở những lượt đầu, vội đưa ra lời giải rồi bám vào nó, và một khi rẽ sai thì không quay lại được. Hạ nhiệt độ của T07 về 0 cũng không cứu được: độ bất ổn vẫn còn khoảng 30%. Bài này là một trong hai bài xuất sắc nhất ICLR 2026. <a href="https://arxiv.org/abs/2505.06120">Bài báo LLMs Get Lost In Multi-Turn Conversation</a></p>
+<figure class="diagram"><img src="so-do/76-do-tin-cay-1.svg" alt="Hai cách đo độ tin cậy. pass^k đòi cả k lần thử cùng một nhiệm vụ đều đúng, và giảm nhanh khi k tăng. Hội thoại nhiều lượt tiết lộ đề bài từng mảnh; mô hình đoán sớm, bám vào lời giải đầu và không quay lại, nên năng lực chỉ giảm nhẹ nhưng độ bất ổn tăng hơn gấp đôi." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t76-e1-uoc-luong-tu-bon-lan-chay"><span id="t76-e1" class="heading-code" aria-hidden="true"></span>Bài T76-E1 · Ước lượng từ bốn lần chạy</h3>
+<p>Một nhiệm vụ chạy n = 4 lần, đúng c = 3 lần. Tính pass^1, pass^2 và pass@2 theo công thức trên. Giải thích bằng lời vì sao pass@2 bằng 1.</p>
+<details>
+<summary>Lời giải T76-E1</summary>
+<p>pass^1 = C(3, 1) / C(4, 1) = 3/4 = 0,75. pass^2 = C(3, 2) / C(4, 2) = 3/6 = 0,5: trong 6 cách chọn 2 lần chạy, có 3 cách mà cả hai đều đúng. pass@2 = 1 − C(1, 2) / C(4, 2) = 1 − 0/6 = 1: chỉ có 1 lần sai, nên không thể chọn 2 lần mà cả hai đều sai. Cùng một nhiệm vụ, pass@2 là 1 còn pass^2 chỉ là 0,5.</p>
+</details>
+<h3 id="muc-bai-t76-e2-vi-sao-khong-phai-0-612-8"><span id="t76-e2" class="heading-code" aria-hidden="true"></span>Bài T76-E2 · Vì sao không phải 0,612^8</h3>
+<p>Nếu mỗi nhiệm vụ đều có xác suất đúng 0,612 và các lần độc lập, pass^8 bằng bao nhiêu? Thực tế là khoảng 25%. Giả sử 25% số nhiệm vụ lần nào cũng đúng, còn 75% có xác suất đúng 0,483 mỗi lần. Kiểm tra pass^1 và tính pass^8.</p>
+<details>
+<summary>Lời giải T76-E2</summary>
+<p>0,612^8 ≈ 0,020, tức khoảng 2%. Với hai nhóm: pass^1 = 0,25 × 1 + 0,75 × 0,483 ≈ 0,612. pass^8 = 0,25 × 1 + 0,75 × 0,483^8 ≈ 0,25 + 0,75 × 0,003 ≈ 0,252. Nhóm nhiệm vụ lần nào cũng đúng giữ pass^8 lại ở khoảng 25%, còn nhóm kia gần như không đóng góp gì. Vì vậy pass^k cho biết bao nhiêu nhiệm vụ agent làm chắc chắn, điều mà pass^1 che đi.</p>
+</details>
+<h3 id="muc-bai-t76-e3-do-bat-on"><span id="t76-e3" class="heading-code" aria-hidden="true"></span>Bài T76-E3 · Độ bất ổn</h3>
+<p>Trong hội thoại nhiều lượt, khoảng cách trung bình giữa lần chạy tốt nhất và tệ nhất là khoảng 50 điểm, sau khi tăng 112% so với một lượt. Khoảng cách ở một lượt là bao nhiêu? Nếu năng lực một lượt là 90 điểm và giảm 16%, năng lực nhiều lượt là bao nhiêu? Vì sao hạ nhiệt độ về 0 không giúp được nhiều?</p>
+<details>
+<summary>Lời giải T76-E3</summary>
+<p>50 / 2,12 ≈ 23,6 điểm ở một lượt. Năng lực nhiều lượt: 90 × (1 − 0,16) ≈ 75,6 điểm. Mô hình vẫn có thể làm tốt, nhưng không chắc lần nào cũng tốt. Theo nhóm tác giả, ở hội thoại một lượt ít chỗ để lệch, còn ở hội thoại nhiều lượt, chỉ một token khác ở lượt đầu cũng kéo theo cả chuỗi khác đi. Hơn nữa, mô hình hiện nay trên thực tế không hoàn toàn tất định ngay cả ở nhiệt độ 0.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="75-khuech-tan-van-ban.html">Đọc trước · T75 · Mô hình ngôn ngữ khuếch tán: che rồi điền</a><a href="77-transformer-gon.html">Đọc tiếp · T77 · Transformer gọn đến đâu, và vì sao khó kiểm chứng</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

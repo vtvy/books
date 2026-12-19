@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737 442" width="737" height="442" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The chain of reasoning in the paper. A polynomial-size transformer describes a language. An equivalent description in linear temporal logic or as a recurrent network may need exponential size, and as a finite automaton doubly exponential size. Because it is so compact, checking whether a transformer accepts any string at all is EXPSPACE-complete.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="737" height="442" fill="#fffefa"/>
+<path d="M338.3,70.0 L254.4,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M406.1,70.0 L509.6,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M254.4,192.0 L338.3,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M509.6,192.0 L406.1,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M368.6,292.0 L368.6,350.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="243.4" y="28.0" width="250.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="368.6" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Polynomial-size transformer</text>
+<rect x="28.0" y="128.0" width="360.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="208.1" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Linear temporal logic, recurrent network:</text>
+<text x="208.1" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">may need exponential size</text>
+<rect x="424.2" y="128.0" width="285.1" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="566.7" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Finite automaton:</text>
+<text x="566.7" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">may need doubly exponential size</text>
+<rect x="213.2" y="250.0" width="310.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="368.6" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">So compact that it is hard to check</text>
+<rect x="197.5" y="350.0" width="342.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="368.6" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Checking whether it accepts any string:</text>
+<text x="368.6" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">EXPSPACE-complete</text>
+</svg>

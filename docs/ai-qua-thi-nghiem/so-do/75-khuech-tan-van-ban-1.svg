@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532 464" width="532" height="464" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Hai cách sinh văn bản. Mô hình tự hồi quy viết từ trái sang phải, mỗi lượt tính một token, và chỉ học đoán theo một chiều. Mô hình khuếch tán bắt đầu từ câu che toàn bộ, mỗi lượt đoán mọi ô che rồi che lại ô kém tự tin, nên điền nhiều token mỗi lượt và học đoán theo cả hai chiều.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="532" height="464" fill="#fffefa"/>
+<path d="M240.4,70.0 L169.4,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M288.9,70.0 L351.7,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M136.1,192.0 L146.8,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M389.0,192.0 L393.8,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M362.3,314.0 L300.3,372.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="205.9" y="28.0" width="120.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="266.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Một câu hỏi</text>
+<rect x="28.0" y="128.0" width="204.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="130.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Tự hồi quy:</text>
+<text x="130.2" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">viết từ trái sang phải</text>
+<rect x="268.5" y="128.0" width="235.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="386.4" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Khuếch tán:</text>
+<text x="386.4" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">bắt đầu từ câu che toàn bộ</text>
+<rect x="40.3" y="250.0" width="224.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="152.6" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Mỗi lượt tính một token,</text>
+<text x="152.6" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">học đoán theo một chiều</text>
+<rect x="301.0" y="250.0" width="191.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="396.5" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Đoán mọi ô che,</text>
+<text x="396.5" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">che lại ô kém tự tin</text>
+<rect x="148.2" y="372.0" width="235.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="266.2" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">Nhiều token mỗi lượt,</text>
+<text x="266.2" y="420.0" font-size="14" fill="#24233a" text-anchor="middle">học đoán theo cả hai chiều</text>
+</svg>

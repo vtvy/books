@@ -437,6 +437,48 @@
       "title": "T73 · Học liên tục: vì sao học cái mới làm quên cái cũ",
       "group": "Phần XVI · Lý thuyết còn mở",
       "answers": 3
+    },
+    {
+      "id": "74-chung-cat-on-policy",
+      "title": "T74 · Chưng cất on-policy: thầy chấm từng token",
+      "group": "Phần XVII · Biên cuối năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "75-khuech-tan-van-ban",
+      "title": "T75 · Mô hình ngôn ngữ khuếch tán: che rồi điền",
+      "group": "Phần XVII · Biên cuối năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "76-do-tin-cay",
+      "title": "T76 · Độ tin cậy: pass^k và hội thoại nhiều lượt",
+      "group": "Phần XVII · Biên cuối năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "77-transformer-gon",
+      "title": "T77 · Transformer gọn đến đâu, và vì sao khó kiểm chứng",
+      "group": "Phần XVII · Biên cuối năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "78-chieu-vc",
+      "title": "T78 · Chiều VC và khi nào học được",
+      "group": "Phần XVII · Biên cuối năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "79-dung-luong-nho",
+      "title": "T79 · Mô hình nhớ được bao nhiêu: 3,6 bit mỗi tham số",
+      "group": "Phần XVII · Biên cuối năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "80-dau-do-lua-doi",
+      "title": "T80 · Đầu dò lừa dối và sự che giấu",
+      "group": "Phần XVII · Biên cuối năm 2026",
+      "answers": 3
     }
   ],
   "assets": [
@@ -494,6 +536,13 @@
     "hinh/t70-hai-khoi.svg",
     "hinh/t71-suy-luan-an.svg",
     "hinh/t72-bieu-dien-chung.svg",
-    "hinh/t73-du-doan-do-quen.svg"
+    "hinh/t73-du-doan-do-quen.svg",
+    "hinh/t74-chung-cat-on-policy.svg",
+    "hinh/t75-khuech-tan-van-ban.svg",
+    "hinh/t76-do-tin-cay.svg",
+    "hinh/t77-transformer-gon.svg",
+    "hinh/t78-chieu-vc.svg",
+    "hinh/t79-dung-luong-nho.svg",
+    "hinh/t80-dau-do-lua-doi.svg"
   ]
 }
