@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 682 442" width="682" height="442" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Hai cách học một việc mới. SFT kéo mô hình về đáp án cho sẵn, có thể ở xa mô hình gốc, nên độ lệch KL lớn và quên nhiều. Học tăng cường củng cố câu trả lời đúng mà mô hình tự sinh ra, nên chọn lời giải gần mô hình gốc, độ lệch KL nhỏ và quên ít.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="682" height="442" fill="#fffefa"/>
+<path d="M304.9,70.0 L185.6,139.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M367.6,70.0 L440.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M155.8,181.0 L177.4,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M213.7,314.0 L261.4,372.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M478.1,192.0 L473.9,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M455.4,314.0 L426.1,372.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="259.1" y="28.0" width="164.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="341.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Học một việc mới</text>
+<rect x="28.0" y="139.0" width="242.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="149.3" y="165.0" font-size="14" fill="#24233a" text-anchor="middle">SFT: kéo về đáp án cho sẵn</text>
+<rect x="306.6" y="128.0" width="347.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="480.5" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Học tăng cường: củng cố câu trả lời đúng</text>
+<text x="480.5" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">mà mô hình tự sinh ra</text>
+<rect x="75.0" y="250.0" width="224.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="187.4" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Có thể ở xa mô hình gốc:</text>
+<text x="187.4" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">độ lệch KL lớn</text>
+<rect x="222.3" y="372.0" width="112.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="278.6" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">Quên nhiều</text>
+<rect x="335.7" y="250.0" width="271.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="471.5" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Lời giải gần mô hình gốc nhất:</text>
+<text x="471.5" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">độ lệch KL nhỏ</text>
+<rect x="371.0" y="372.0" width="89.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="415.5" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">Quên ít</text>
+</svg>

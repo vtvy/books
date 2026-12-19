@@ -419,6 +419,24 @@
       "title": "T70 · Adam and Muon: why transformers need adaptive optimizers",
       "group": "Part XVI · Open Theory",
       "answers": 3
+    },
+    {
+      "id": "71-suy-luan-an",
+      "title": "T71 · Latent reasoning: continuous thoughts and looped transformers",
+      "group": "Part XVI · Open Theory",
+      "answers": 3
+    },
+    {
+      "id": "72-bieu-dien-hoi-tu",
+      "title": "T72 · Do models converge to the same representation?",
+      "group": "Part XVI · Open Theory",
+      "answers": 3
+    },
+    {
+      "id": "73-hoc-lien-tuc",
+      "title": "T73 · Continual learning: why learning something new erases the old",
+      "group": "Part XVI · Open Theory",
+      "answers": 3
     }
   ],
   "assets": [
@@ -473,6 +491,9 @@
     "hinh/t67-ria-on-dinh.svg",
     "hinh/t68-lech-can-chinh.svg",
     "hinh/t69-che-do-luoi.svg",
-    "hinh/t70-hai-khoi.svg"
+    "hinh/t70-hai-khoi.svg",
+    "hinh/t71-suy-luan-an.svg",
+    "hinh/t72-bieu-dien-chung.svg",
+    "hinh/t73-du-doan-do-quen.svg"
   ]
 }

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T73 · Continual learning: why learning something new erases the old · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T73 · Continual learning: why learning something new erases the old · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/73-hoc-lien-tuc.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-protecting-the-important-weights">Protecting the important weights</a></li><li class="h2"><a href="#muc-the-further-the-outputs-drift-the-more-it-forgets">The further the outputs drift, the more it forgets</a></li><li class="h3"><a href="#t73-e1">Exercise T73-E1 · Two ways of fine-tuning, two divergences</a></li><li class="h3"><a href="#t73-e2">Exercise T73-E2 · The EWC penalty</a></li><li class="h3"><a href="#t73-e3">Exercise T73-E3 · Which quantity predicts well</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XVI · Open Theory</p><h1>T73 · Continual learning: why learning something new erases the old</h1></header>
+        <p>People learn a new skill and usually do not forget the old ones. Neural networks are different: fine-tuning on a new task can make them gradually lose what they already knew. This is called catastrophic forgetting, and it is the main obstacle to continual learning, that is, letting a model keep learning throughout its use instead of being retrained from scratch. This chapter works by hand through two ways of looking at it: protect the important weights, and keep the outputs from drifting far. <a href="https://arxiv.org/abs/1612.00796">Overcoming catastrophic forgetting in neural networks paper</a></p>
+<h2 id="muc-protecting-the-important-weights">Protecting the important weights</h2>
+<p>Everything a network knows lives in the same set of weights. The gradient of a new task pulls the weights towards what helps the new task, including weights the old task still needs. Kirkpatrick et al. in 2017 proposed slowing down learning on the weights that matter for the old task, a method called EWC. The loss for learning task B gets an extra penalty: L = L_B + Σ (λ/2) Fᵢ (θᵢ − θ<em>ᵢ)², where θ</em> are the weights after learning task A, and Fᵢ measures how important the ith weight is for task A. Important weights are held almost in place, while unimportant weights are free to learn the new task. They had a network learn several digit-classification tasks and several Atari games in sequence while keeping its old skills.</p>
+<h2 id="muc-the-further-the-outputs-drift-the-more-it-forgets">The further the outputs drift, the more it forgets</h2>
+<p>Shenfeld et al. in 2025 compared two ways of fine-tuning that reach the same level on a new task: supervised fine-tuning, or SFT, on given answers, and reinforcement learning on the model’s own answers as in T51. Reinforcement learning preserves old knowledge markedly better. They found that forgetting is predicted by the KL divergence between the fine-tuned model and the original model, measured on the new task. On the ParityMNIST test, a quadratic curve in KL explains 96% of the variation in forgetting, while weight change explains only 34%. On language models, the figure is 71%. The reason: reinforcement learning only reinforces answers the model produces itself, so among all the ways to solve the new task, it picks the one closest to the original model. SFT pulls the model towards the given answers, which may be very far away. They call this principle RL’s Razor. <a href="https://arxiv.org/abs/2509.04259">RL's Razor: Why Online Reinforcement Learning Forgets Less paper</a></p>
+<p><img src="hinh/t73-du-doan-do-quen.svg" alt="Bar chart of how well six quantities predict forgetting, R², on ParityMNIST: forward KL 0.96, reverse KL 0.93, TV 0.80, Fisher-weighted weight change 0.58, activation change 0.55, L1 weight change 0.34." /></p>
+<figure class="diagram"><img src="so-do/73-hoc-lien-tuc-1.svg" alt="Two ways of learning a new task. SFT pulls the model towards given answers, which may be far from the original model, so the KL divergence is large and it forgets a lot. Reinforcement learning reinforces correct answers the model produces itself, so it picks a solution close to the original model, the KL divergence is small and it forgets little." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<p>These two views are not enough to solve the problem. Continual learning at the scale of large language models, where a model keeps learning without forgetting, is still an open problem.</p>
+<h3 id="muc-exercise-t73-e1-two-ways-of-fine-tuning-two-divergences"><span id="t73-e1" class="heading-code" aria-hidden="true"></span>Exercise T73-E1 · Two ways of fine-tuning, two divergences</h3>
+<p>For a question from the new task, the original model picks three answers A, B, C with probabilities (0.4, 0.1, 0.5). A and B are both correct. After SFT on answer B: (0.05, 0.9, 0.05). After reinforcement learning: (0.76, 0.19, 0.05). Check that both answer correctly 95% of the time. Compute KL(q‖p) = Σ qᵢ ln(qᵢ / pᵢ) for each. Which is predicted to forget more?</p>
+<details>
+<summary>Solution T73-E1</summary>
+<p>SFT: 0.05 + 0.9 = 0.95. Reinforcement learning: 0.76 + 0.19 = 0.95. SFT: 0.05 ln(0.05/0.4) + 0.9 ln(0.9/0.1) + 0.05 ln(0.05/0.5) ≈ −0.104 + 1.978 − 0.115 ≈ 1.76. Reinforcement learning: 0.76 ln(0.76/0.4) + 0.19 ln(0.19/0.1) + 0.05 ln(0.05/0.5) ≈ 0.488 + 0.122 − 0.115 ≈ 0.49. SFT drifts about 3.6 times further, so it is predicted to forget more. Reinforcement learning keeps the ratio of A to B almost as in the original model and only moves probability over from C.</p>
+</details>
+<h3 id="muc-exercise-t73-e2-the-ewc-penalty"><span id="t73-e2" class="heading-code" aria-hidden="true"></span>Exercise T73-E2 · The EWC penalty</h3>
+<p>Two weights end task A at θ* = (1, 1), with importance F = (10, 0.1). Task B only wants both at 0, with loss θ₁²/2 + θ₂²/2. With λ = 1, each weight minimizes θ²/2 + (F/2)(θ − 1)², which gives θ = F / (1 + F). Compute the two weights after learning task B. What happens without the penalty?</p>
+<details>
+<summary>Solution T73-E2</summary>
+<p>θ₁ = 10 / 11 ≈ 0.91: the important weight barely changes. θ₂ = 0.1 / 1.1 ≈ 0.09: the less important weight goes almost all the way to 0 for task B. Without the penalty, both go to 0, and task A loses everything the first weight carried. EWC shares the weights by importance: the new task uses the places the old task needs least.</p>
+</details>
+<h3 id="muc-exercise-t73-e3-which-quantity-predicts-well"><span id="t73-e3" class="heading-code" aria-hidden="true"></span>Exercise T73-E3 · Which quantity predicts well</h3>
+<p>The R² of KL is 0.96, and that of L1 weight change is 0.34. What percentage of the variation does each leave unexplained? Why does a large weight change not necessarily mean a lot of forgetting? The representation similarity to the original model is 0.94 with reinforcement learning and 0.56 with SFT, measured with a relative of the mutual-neighbour measure in T72. What does that say?</p>
+<details>
+<summary>Solution T73-E3</summary>
+<p>KL leaves 4%, L1 weight change leaves 66%. Many weight changes do not change the outputs, for example because they cancel out or lie in directions the network rarely uses, just as in T69 a wide network can change its weights while barely changing its behaviour. What decides forgetting is behaviour, the outputs, not a measure on the weights. Similarity of 0.94 against 0.56 shows that reinforcement learning adds a new ability while keeping the original model’s way of representing data almost intact, whereas SFT lets the representation drift a lot.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="72-bieu-dien-hoi-tu.html">Previous · T72 · Do models converge to the same representation?</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

@@ -1077,9 +1077,10 @@ def grouped_bars(s, groups, colors, legend, ymax, ticks, fmt, lang, left=100, ba
             x = x0 + j * (bar + 6)
             s.rect(x, base - scale(v), bar, scale(v), colors[j], 4)
             s.text(x + bar / 2, base - scale(v) - 8, num(v, lang, digits), 12, INK, "middle")
-        s.text(x0 + bar + 3, base + 22, name, 14, INK, "middle")
+        mid = x0 + (len(vals) * (bar + 6) - 6) / 2
+        s.text(mid, base + 22, name, 14, INK, "middle")
         if under:
-            s.text(x0 + bar + 3, base + 40, under, 12, MUTED, "middle")
+            s.text(mid, base + 40, under, 12, MUTED, "middle")
     s.line(left - 10, base, left + len(groups) * group, base, MUTED)
     for j, label in enumerate(legend):
         s.rect(left + len(groups) * group + 30, 110 + j * 30, 14, 14, colors[j], 3)
@@ -1355,6 +1356,63 @@ def fig_two_blocks(lang):
     return s
 
 
+def fig_latent(lang):
+    vi = lang == "vi"
+    s = Svg("Độ chính xác của GPT-2 trên GSM8k, ProntoQA và ProsQA với chuỗi suy nghĩ bằng chữ, suy nghĩ liên tục Coconut và không suy nghĩ, kèm số token sinh ra" if vi
+            else "GPT-2 accuracy on GSM8k, ProntoQA and ProsQA with a chain of thought in words, Coconut continuous thoughts and no thinking, with the number of tokens generated")
+    header(s, "Suy nghĩ không cần viết ra" if vi else "Thinking without writing it down")
+    groups = [("GSM8k", [42.9, 34.1, 16.5], "25 / 8,2 / 2,2 token" if vi else "25 / 8.2 / 2.2 tokens"),
+              ("ProntoQA", [98.8, 99.8, 93.8], "92,5 / 9 / 3 token" if vi else "92.5 / 9 / 3 tokens"),
+              ("ProsQA", [77.5, 97.0, 76.7], "49,4 / 14,2 / 8,2 token" if vi else "49.4 / 14.2 / 8.2 tokens")]
+    grouped_bars(s, groups, [S1, S2, S3], ["chuỗi suy nghĩ" if vi else "chain of thought", "Coconut", "không suy nghĩ" if vi else "no thinking"],
+                 100, (0, 25, 50, 75, 100), lambda v: f"{v}%", lang, left=70, group=150, bar=40, digits=1)
+    s.text(24, s.height - 12, ("Theo Hao và cộng sự, mô hình GPT-2. Dưới mỗi nhóm: số token trung bình sinh ra, theo cùng thứ tự." if vi
+                               else "After Hao et al., GPT-2 model. Under each group: average tokens generated, in the same order."), 12, MUTED, italic=True)
+    return s
+
+
+TOY_A = {"mèo": (1, 1), "chó": (1.6, 1.3), "hổ": (1.3, 2.2), "xe": (4, 1), "tàu": (4.6, 1.6), "máy bay": (5, 3)}
+TOY_B = {"mèo": (1.5, 4.0), "chó": (1.0, 4.6), "hổ": (2.2, 4.3), "xe": (4.2, 1.2), "tàu": (4.0, 2.0), "máy bay": (5.2, 1.6)}
+TOY_EN = {"mèo": "cat", "chó": "dog", "hổ": "tiger", "xe": "car", "tàu": "train", "máy bay": "plane"}
+
+
+def fig_platonic(lang):
+    vi = lang == "vi"
+    s = Svg("Hai mô hình đặt sáu từ ở những vị trí khác nhau. Mô hình A và mô hình B, mỗi bên một mặt phẳng. Hai nhóm động vật và phương tiện vẫn tách riêng ở cả hai." if vi
+            else "Two models place six words at different positions. Model A and model B, one plane each. The animal and vehicle groups stay apart in both.")
+    header(s, "Cùng dữ liệu, hai cách biểu diễn" if vi else "Same data, two representations", T["illus"][lang].replace("Đường minh họa", "Ví dụ minh họa").replace("Illustrative curve", "Illustrative example"))
+    for i, (name, pts) in enumerate((("Mô hình A" if vi else "Model A", TOY_A), ("Mô hình B" if vi else "Model B", TOY_B))):
+        x0, y0, w, h = 40 + i * 345, 70, 310, 250
+        s.rect(x0, y0, w, h, "none", 6, stroke=GRID)
+        s.text(x0 + 12, y0 + 22, name, 14, INK, weight=650)
+        px = lambda x: x0 + 20 + (x - 0.5) / 5.2 * (w - 40)
+        py = lambda y: y0 + h - 20 - (y - 0.5) / 4.6 * (h - 50)
+        for word, (x, y) in pts.items():
+            color = S1 if word in ("mèo", "chó", "hổ") else S2
+            s.dot(px(x), py(y), color, 6)
+            s.text(px(x) + 10, py(y) + 5, word if vi else TOY_EN[word], 13, INK)
+    s.text(24, s.height - 12, ("Tọa độ trong bảng của bài tập. Màu xanh: động vật. Màu cam: phương tiện." if vi
+                               else "Coordinates are in the exercise table. Blue: animals. Orange: vehicles."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_forgetting(lang):
+    vi = lang == "vi"
+    s = Svg("Mức dự đoán độ quên, đo bằng R bình phương, của sáu đại lượng trên ParityMNIST: KL thuận 0,96, KL nghịch 0,93, khoảng cách biến phân toàn phần 0,80, thay đổi trọng số có trọng Fisher 0,58, thay đổi kích hoạt 0,55, thay đổi trọng số L1 0,34" if vi
+            else "How well six quantities predict forgetting, measured as R squared, on ParityMNIST: forward KL 0.96, reverse KL 0.93, total variation 0.80, Fisher-weighted weight change 0.58, activation change 0.55, L1 weight change 0.34")
+    header(s, "Đầu ra lệch bao xa dự đoán độ quên tốt nhất" if vi else "How far the outputs move predicts forgetting best")
+    groups = [("KL thuận" if vi else "forward KL", [0.96], "đầu ra" if vi else "outputs"),
+              ("KL nghịch" if vi else "reverse KL", [0.93], "đầu ra" if vi else "outputs"),
+              ("TV", [0.80], "đầu ra" if vi else "outputs"),
+              ("Fisher L2", [0.58], "trọng số" if vi else "weights"),
+              ("kích hoạt" if vi else "activations", [0.55], "lớp ẩn" if vi else "hidden layers"),
+              ("L1", [0.34], "trọng số" if vi else "weights")]
+    grouped_bars(s, groups, [S1], [], 1, (0, 0.25, 0.5, 0.75, 1), lambda v: num(v, lang, 2), lang, left=70, group=100, bar=52, digits=2)
+    s.text(24, s.height - 12, ("Theo Shenfeld và cộng sự, bảng 1: R² của đường cong bậc hai khớp độ quên theo từng đại lượng." if vi
+                               else "After Shenfeld et al., Table 1: R² of a quadratic fit of forgetting against each quantity."), 12, MUTED, italic=True)
+    return s
+
+
 FIGURES = {
     "t12-ham-kich-hoat.svg": fig_activation,
     "t13-lan-truyen-nguoc.svg": fig_backprop,
@@ -1408,6 +1466,9 @@ FIGURES = {
     "t68-lech-can-chinh.svg": fig_emergent_misalignment,
     "t69-che-do-luoi.svg": fig_lazy,
     "t70-hai-khoi.svg": fig_two_blocks,
+    "t71-suy-luan-an.svg": fig_latent,
+    "t72-bieu-dien-chung.svg": fig_platonic,
+    "t73-du-doan-do-quen.svg": fig_forgetting,
 }
 
 if __name__ == "__main__":

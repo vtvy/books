@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Hai mô hình đặt sáu từ ở những vị trí khác nhau. Mô hình A và mô hình B, mỗi bên một mặt phẳng. Hai nhóm động vật và phương tiện vẫn tách riêng ở cả hai.</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Cùng dữ liệu, hai cách biểu diễn</text>
+<text x="696.0" y="30.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400" font-style="italic">Ví dụ minh họa, không phải số đo thật</text>
+<rect x="40.0" y="70.0" width="310.0" height="250.0" rx="6" fill="none" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="52.0" y="92.0" font-size="14" fill="#24233a" text-anchor="start" font-weight="650">Mô hình A</text>
+<circle cx="86.0" cy="278.3" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="96.0" y="283.3" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">mèo</text>
+<circle cx="117.1" cy="265.2" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="127.1" y="270.2" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">chó</text>
+<circle cx="101.5" cy="226.1" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="111.5" y="231.1" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">hổ</text>
+<circle cx="241.7" cy="278.3" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="251.7" y="283.3" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">xe</text>
+<circle cx="272.9" cy="252.2" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="282.9" y="257.2" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">tàu</text>
+<circle cx="293.7" cy="191.3" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="303.7" y="196.3" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">máy bay</text>
+<rect x="385.0" y="70.0" width="310.0" height="250.0" rx="6" fill="none" stroke="#ded8d1" stroke-width="1.5"/>
+<text x="397.0" y="92.0" font-size="14" fill="#24233a" text-anchor="start" font-weight="650">Mô hình B</text>
+<circle cx="456.9" cy="147.8" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="466.9" y="152.8" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">mèo</text>
+<circle cx="431.0" cy="121.7" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="441.0" y="126.7" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">chó</text>
+<circle cx="493.3" cy="134.8" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="503.3" y="139.8" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">hổ</text>
+<circle cx="597.1" cy="269.6" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="607.1" y="274.6" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">xe</text>
+<circle cx="586.7" cy="234.8" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="596.7" y="239.8" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">tàu</text>
+<circle cx="649.0" cy="252.2" r="6" fill="#f47230" stroke="#fffefa" stroke-width="2"/>
+<text x="659.0" y="257.2" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">máy bay</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">Tọa độ trong bảng của bài tập. Màu xanh: động vật. Màu cam: phương tiện.</text>
+</svg>

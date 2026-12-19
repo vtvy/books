@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1205 320" width="1205" height="320" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Three ways for a model to get extra thinking steps. A chain of thought in words turns the hidden state into a token and feeds it into the next step, which people can read. A continuous thought feeds the hidden state straight into the next step, which people cannot read. A looped model runs the same block of layers several times, also leaving nothing to read.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="1205" height="320" fill="#fffefa"/>
+<path d="M524.8,70.0 L269.1,139.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M601.8,70.0 L599.8,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M679.6,70.0 L892.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M250.4,181.0 L444.5,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M633.9,192.0 L697.9,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M926.7,192.0 L775.8,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="471.8" y="28.0" width="261.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="602.6" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Hidden state after the layers</text>
+<rect x="28.0" y="139.0" width="326.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="191.3" y="165.0" font-size="14" fill="#24233a" text-anchor="middle">Chain of thought: write it as a token</text>
+<rect x="390.6" y="128.0" width="416.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="598.6" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Continuous thought:</text>
+<text x="598.6" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">feed the hidden state straight into the next step</text>
+<rect x="842.7" y="128.0" width="334.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="1009.9" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Looped model:</text>
+<text x="1009.9" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">run the same block of layers once more</text>
+<rect x="403.0" y="250.0" width="201.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="503.6" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">A monitor can read it</text>
+<rect x="640.2" y="250.0" width="161.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="721.1" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">No words to read</text>
+</svg>

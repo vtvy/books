@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 801 442" width="801" height="442" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Two ways of learning a new task. SFT pulls the model towards given answers, which may be far from the original model, so the KL divergence is large and it forgets a lot. Reinforcement learning reinforces correct answers the model produces itself, so it picks a solution close to the original model, the KL divergence is small and it forgets little.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="801" height="442" fill="#fffefa"/>
+<path d="M357.2,70.0 L214.5,139.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M431.0,70.0 L515.2,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M178.1,181.0 L200.9,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M240.0,314.0 L291.8,372.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M569.3,192.0 L583.2,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M560.8,314.0 L506.3,372.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="319.6" y="28.0" width="161.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="400.6" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Learn a new task</text>
+<rect x="28.0" y="139.0" width="286.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="171.1" y="165.0" font-size="14" fill="#24233a" text-anchor="middle">SFT: pull towards given answers</text>
+<rect x="350.2" y="128.0" width="422.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="561.7" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Reinforcement learning: reinforce correct answers</text>
+<text x="561.7" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">the model produces itself</text>
+<rect x="39.2" y="250.0" width="344.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="211.4" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">May end up far from the original model:</text>
+<text x="211.4" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">large KL divergence</text>
+<rect x="242.5" y="372.0" width="136.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="310.6" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">Forgets a lot</text>
+<rect x="419.7" y="250.0" width="342.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="590.8" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Solution closest to the original model:</text>
+<text x="590.8" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">small KL divergence</text>
+<rect x="414.6" y="372.0" width="144.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="486.6" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">Forgets little</text>
+</svg>

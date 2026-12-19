@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 420" width="412" height="420" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Giả thuyết biểu diễn Platon. Cùng một thế giới sinh ra ảnh và chữ. Mô hình thị giác học từ ảnh, mô hình ngôn ngữ học từ chữ. Khi cả hai lớn hơn và giỏi hơn, khoảng cách giữa các điểm dữ liệu trong hai mô hình càng giống nhau, hướng tới một biểu diễn chung.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="412" height="420" fill="#fffefa"/>
+<path d="M194.5,70.0 L163.2,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M217.2,70.0 L248.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M142.6,170.0 L117.2,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M269.0,170.0 L294.5,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M126.5,270.0 L177.6,328.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M285.2,270.0 L234.0,328.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="121.0" y="28.0" width="169.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="205.8" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Cùng một thế giới</text>
+<rect x="115.8" y="128.0" width="72.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="151.8" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Ảnh</text>
+<rect x="223.8" y="128.0" width="72.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="259.8" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Chữ</text>
+<rect x="28.2" y="228.0" width="159.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="108.0" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Mô hình thị giác</text>
+<rect x="223.8" y="228.0" width="159.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="303.7" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Mô hình ngôn ngữ</text>
+<rect x="28.0" y="328.0" width="355.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="205.8" y="354.0" font-size="14" fill="#24233a" text-anchor="middle">Lớn hơn, giỏi hơn:</text>
+<text x="205.8" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">khoảng cách giữa các điểm càng giống nhau</text>
+</svg>

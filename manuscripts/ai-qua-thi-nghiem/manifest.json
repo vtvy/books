@@ -419,6 +419,24 @@
       "title": "T70 · Adam và Muon: vì sao transformer cần bộ tối ưu thích nghi",
       "group": "Phần XVI · Lý thuyết còn mở",
       "answers": 3
+    },
+    {
+      "id": "71-suy-luan-an",
+      "title": "T71 · Suy luận ẩn: suy nghĩ liên tục và transformer lặp",
+      "group": "Phần XVI · Lý thuyết còn mở",
+      "answers": 3
+    },
+    {
+      "id": "72-bieu-dien-hoi-tu",
+      "title": "T72 · Các mô hình có hội tụ về cùng một biểu diễn không",
+      "group": "Phần XVI · Lý thuyết còn mở",
+      "answers": 3
+    },
+    {
+      "id": "73-hoc-lien-tuc",
+      "title": "T73 · Học liên tục: vì sao học cái mới làm quên cái cũ",
+      "group": "Phần XVI · Lý thuyết còn mở",
+      "answers": 3
     }
   ],
   "assets": [
@@ -473,6 +491,9 @@
     "hinh/t67-ria-on-dinh.svg",
     "hinh/t68-lech-can-chinh.svg",
     "hinh/t69-che-do-luoi.svg",
-    "hinh/t70-hai-khoi.svg"
+    "hinh/t70-hai-khoi.svg",
+    "hinh/t71-suy-luan-an.svg",
+    "hinh/t72-bieu-dien-chung.svg",
+    "hinh/t73-du-doan-do-quen.svg"
   ]
 }

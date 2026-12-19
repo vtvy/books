@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1036 320" width="1036" height="320" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Ba cách để mô hình có thêm bước suy nghĩ. Chuỗi suy nghĩ bằng chữ biến trạng thái ẩn thành token rồi đưa vào bước sau, người đọc được. Suy nghĩ liên tục đưa thẳng trạng thái ẩn vào bước sau, người không đọc được. Mô hình lặp cho cùng một khối lớp chạy nhiều lần, cũng không có gì để đọc.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="1036" height="320" fill="#fffefa"/>
+<path d="M452.3,70.0 L236.3,139.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M515.8,70.0 L509.6,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M581.5,70.0 L756.9,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M215.6,181.0 L363.4,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M546.1,192.0 L618.3,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M793.3,192.0 L684.0,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<rect x="402.9" y="28.0" width="230.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="518.0" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Trạng thái ẩn sau các lớp</text>
+<rect x="28.0" y="139.0" width="285.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="170.6" y="165.0" font-size="14" fill="#24233a" text-anchor="middle">Chuỗi suy nghĩ: viết thành token</text>
+<rect x="349.1" y="128.0" width="314.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="506.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Suy nghĩ liên tục:</text>
+<text x="506.2" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">đưa thẳng trạng thái ẩn vào bước sau</text>
+<rect x="699.4" y="128.0" width="308.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="853.7" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Mô hình lặp:</text>
+<text x="853.7" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">cho cùng khối lớp chạy thêm lần nữa</text>
+<rect x="300.0" y="250.0" width="216.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="408.4" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Người giám sát đọc được</text>
+<rect x="552.8" y="250.0" width="183.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="644.4" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Không có chữ để đọc</text>
+</svg>

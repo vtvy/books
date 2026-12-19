@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 420" width="408" height="420" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The Platonic representation hypothesis. One world produces both images and text. A vision model learns from images, a language model from text. As both grow larger and better, the distances between data points in the two models become more alike, heading towards a shared representation.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="408" height="420" fill="#fffefa"/>
+<path d="M192.8,70.0 L161.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M216.7,70.0 L251.4,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M142.4,170.0 L120.8,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M268.9,170.0 L282.5,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M130.3,270.0 L177.9,328.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M271.7,270.0 L228.2,328.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="98.6" y="28.0" width="211.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="204.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">One and the same world</text>
+<rect x="108.4" y="128.0" width="83.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="150.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Images</text>
+<rect x="227.9" y="128.0" width="72.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="263.9" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Text</text>
+<rect x="47.8" y="228.0" width="130.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="113.0" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Vision model</text>
+<rect x="214.3" y="228.0" width="146.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="287.4" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Language model</text>
+<rect x="28.0" y="328.0" width="352.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="204.2" y="354.0" font-size="14" fill="#24233a" text-anchor="middle">Larger and better:</text>
+<text x="204.2" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">distances between points grow more alike</text>
+</svg>

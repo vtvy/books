@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T73 · Học liên tục: vì sao học cái mới làm quên cái cũ · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T73 · Học liên tục: vì sao học cái mới làm quên cái cũ · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/73-hoc-lien-tuc.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-giu-nhung-trong-so-quan-trong">Giữ những trọng số quan trọng</a></li><li class="h2"><a href="#muc-dau-ra-lech-bao-xa-thi-quen-bay-nhieu">Đầu ra lệch bao xa thì quên bấy nhiêu</a></li><li class="h3"><a href="#t73-e1">Bài T73-E1 · Hai cách tinh chỉnh, hai độ lệch</a></li><li class="h3"><a href="#t73-e2">Bài T73-E2 · Khoản phạt của EWC</a></li><li class="h3"><a href="#t73-e3">Bài T73-E3 · Đại lượng nào dự đoán tốt</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVI · Lý thuyết còn mở</p><h1>T73 · Học liên tục: vì sao học cái mới làm quên cái cũ</h1></header>
+        <p>Con người học thêm một kỹ năng mới mà thường không quên kỹ năng cũ. Mạng nơ-ron thì khác: tinh chỉnh trên một việc mới có thể làm nó mất dần những gì đã biết. Hiện tượng này gọi là quên thảm khốc, và nó là trở ngại chính cho học liên tục, tức cho mô hình học thêm suốt quá trình dùng thay vì huấn luyện lại từ đầu. Bài này tính tay hai cách nhìn vào nó: giữ những trọng số quan trọng, và giữ đầu ra không lệch xa. <a href="https://arxiv.org/abs/1612.00796">Bài báo Overcoming catastrophic forgetting in neural networks</a></p>
+<h2 id="muc-giu-nhung-trong-so-quan-trong">Giữ những trọng số quan trọng</h2>
+<p>Mọi việc mà mạng biết đều nằm trong cùng một bộ trọng số. Gradient của việc mới kéo trọng số về phía có lợi cho việc mới, kể cả những trọng số mà việc cũ đang cần. Kirkpatrick và cộng sự năm 2017 đề xuất làm chậm việc học ở những trọng số quan trọng cho việc cũ, gọi là EWC. Mất mát khi học việc B được cộng thêm một khoản phạt: L = L_B + Σ (λ/2) Fᵢ (θᵢ − θ<em>ᵢ)², trong đó θ</em> là trọng số sau khi học xong việc A, và Fᵢ đo trọng số thứ i quan trọng với việc A tới đâu. Trọng số quan trọng gần như bị giữ nguyên, trọng số không quan trọng được tự do học việc mới. Họ cho mạng học nối tiếp nhiều bài phân loại chữ số và nhiều trò chơi Atari mà vẫn giữ được kỹ năng cũ.</p>
+<h2 id="muc-dau-ra-lech-bao-xa-thi-quen-bay-nhieu">Đầu ra lệch bao xa thì quên bấy nhiêu</h2>
+<p>Shenfeld và cộng sự năm 2025 so hai cách tinh chỉnh cùng đạt mức tốt như nhau ở việc mới: tinh chỉnh có giám sát, gọi là SFT, theo đáp án cho sẵn, và học tăng cường trên chính câu trả lời của mô hình như ở T51. Học tăng cường giữ kiến thức cũ tốt hơn hẳn. Họ thấy độ quên được dự đoán bởi độ lệch KL giữa mô hình sau tinh chỉnh và mô hình gốc, đo trên việc mới. Trên bộ thử ParityMNIST, đường cong bậc hai theo KL giải thích được 96% độ biến thiên của độ quên, trong khi thay đổi trọng số chỉ giải thích 34%. Trên mô hình ngôn ngữ, con số là 71%. Lý do: học tăng cường chỉ củng cố những câu trả lời mà mô hình tự sinh ra, nên trong mọi cách giải việc mới, nó chọn cách gần mô hình gốc nhất. SFT thì kéo mô hình về đúng đáp án cho sẵn, có thể ở rất xa. Họ gọi nguyên lý này là Dao cạo của học tăng cường. <a href="https://arxiv.org/abs/2509.04259">Bài báo RL's Razor: Why Online Reinforcement Learning Forgets Less</a></p>
+<p><img src="hinh/t73-du-doan-do-quen.svg" alt="Biểu đồ cột mức dự đoán độ quên R² của sáu đại lượng trên ParityMNIST: KL thuận 0,96, KL nghịch 0,93, TV 0,80, thay đổi trọng số có trọng Fisher 0,58, thay đổi kích hoạt 0,55, thay đổi trọng số L1 0,34." /></p>
+<figure class="diagram"><img src="so-do/73-hoc-lien-tuc-1.svg" alt="Hai cách học một việc mới. SFT kéo mô hình về đáp án cho sẵn, có thể ở xa mô hình gốc, nên độ lệch KL lớn và quên nhiều. Học tăng cường củng cố câu trả lời đúng mà mô hình tự sinh ra, nên chọn lời giải gần mô hình gốc, độ lệch KL nhỏ và quên ít." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<p>Hai cách nhìn này chưa đủ để giải bài toán. Học liên tục ở quy mô mô hình ngôn ngữ lớn, nơi mô hình học thêm mãi mà không quên, vẫn là bài toán mở.</p>
+<h3 id="muc-bai-t73-e1-hai-cach-tinh-chinh-hai-do-lech"><span id="t73-e1" class="heading-code" aria-hidden="true"></span>Bài T73-E1 · Hai cách tinh chỉnh, hai độ lệch</h3>
+<p>Với một câu hỏi của việc mới, mô hình gốc chọn ba câu trả lời A, B, C với xác suất (0,4; 0,1; 0,5). A và B đều đúng. Sau SFT theo đáp án B: (0,05; 0,9; 0,05). Sau học tăng cường: (0,76; 0,19; 0,05). Kiểm tra cả hai đều trả lời đúng 95% số lần. Tính KL(q‖p) = Σ qᵢ ln(qᵢ / pᵢ) cho mỗi cách. Cách nào được dự đoán là quên nhiều hơn?</p>
+<details>
+<summary>Lời giải T73-E1</summary>
+<p>SFT: 0,05 + 0,9 = 0,95. Học tăng cường: 0,76 + 0,19 = 0,95. SFT: 0,05 ln(0,05/0,4) + 0,9 ln(0,9/0,1) + 0,05 ln(0,05/0,5) ≈ −0,104 + 1,978 − 0,115 ≈ 1,76. Học tăng cường: 0,76 ln(0,76/0,4) + 0,19 ln(0,19/0,1) + 0,05 ln(0,05/0,5) ≈ 0,488 + 0,122 − 0,115 ≈ 0,49. SFT lệch xa hơn khoảng 3,6 lần, nên được dự đoán là quên nhiều hơn. Học tăng cường giữ tỷ lệ A và B gần như mô hình gốc, chỉ dồn xác suất từ C sang.</p>
+</details>
+<h3 id="muc-bai-t73-e2-khoan-phat-cua-ewc"><span id="t73-e2" class="heading-code" aria-hidden="true"></span>Bài T73-E2 · Khoản phạt của EWC</h3>
+<p>Hai trọng số, sau việc A ở θ* = (1; 1), với độ quan trọng F = (10; 0,1). Việc B chỉ muốn cả hai về 0, với mất mát θ₁²/2 + θ₂²/2. Với λ = 1, mỗi trọng số cực tiểu θ²/2 + (F/2)(θ − 1)², cho θ = F / (1 + F). Tính hai trọng số sau khi học việc B. Không có khoản phạt thì sao?</p>
+<details>
+<summary>Lời giải T73-E2</summary>
+<p>θ₁ = 10 / 11 ≈ 0,91: trọng số quan trọng gần như không đổi. θ₂ = 0,1 / 1,1 ≈ 0,09: trọng số ít quan trọng gần như về hẳn 0 theo việc B. Không có khoản phạt, cả hai về 0, và việc A mất hết những gì trọng số thứ nhất mang. EWC chia sẻ trọng số theo độ quan trọng: việc mới dùng những chỗ mà việc cũ ít cần.</p>
+</details>
+<h3 id="muc-bai-t73-e3-dai-luong-nao-du-doan-tot"><span id="t73-e3" class="heading-code" aria-hidden="true"></span>Bài T73-E3 · Đại lượng nào dự đoán tốt</h3>
+<p>R² của KL là 0,96, của thay đổi trọng số L1 là 0,34. Mỗi đại lượng để lại bao nhiêu phần trăm độ biến thiên không giải thích được? Vì sao trọng số đổi nhiều chưa chắc làm quên nhiều? Mức giống nhau về biểu diễn so với mô hình gốc là 0,94 với học tăng cường và 0,56 với SFT, đo bằng một thước đo họ hàng với thước đo láng giềng chung ở T72. Điều đó nói gì?</p>
+<details>
+<summary>Lời giải T73-E3</summary>
+<p>KL để lại 4%, thay đổi trọng số L1 để lại 66%. Nhiều thay đổi trọng số không làm đổi đầu ra, ví dụ chúng triệt tiêu nhau hoặc nằm ở hướng mạng ít dùng, như ở T69 mạng rộng có thể đổi trọng số mà gần như không đổi hành vi. Cái quyết định độ quên là hành vi, tức đầu ra, chứ không phải số đo trên trọng số. Mức giống 0,94 so với 0,56 cho thấy học tăng cường thêm năng lực mới mà giữ gần nguyên cách mô hình gốc biểu diễn dữ liệu, còn SFT làm biểu diễn trôi đi nhiều.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="72-bieu-dien-hoi-tu.html">Đọc trước · T72 · Các mô hình có hội tụ về cùng một biểu diễn không</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>
