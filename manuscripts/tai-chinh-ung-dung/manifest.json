@@ -2,23 +2,27 @@
   "chapters": [
     {
       "id": "01-thoi-gian",
-      "title": "Tiền hôm nay và tiền tương lai",
-      "group": "Phần I · Đo lường"
+      "title": "F01 · Tiền hôm nay và tiền tương lai",
+      "group": "Phần I · Đo lường",
+      "answers": 3
     },
     {
       "id": "02-bien-dong-gop",
-      "title": "Chi phí, biên đóng góp và hòa vốn",
-      "group": "Phần I · Đo lường"
+      "title": "F02 · Chi phí, biên đóng góp và hòa vốn",
+      "group": "Phần I · Đo lường",
+      "answers": 3
     },
     {
       "id": "03-du-bao-tien",
-      "title": "Dự báo tiền theo tuần",
-      "group": "Phần II · Quyết định"
+      "title": "F03 · Dự báo tiền theo tuần",
+      "group": "Phần II · Quyết định",
+      "answers": 3
     },
     {
       "id": "04-kich-ban",
-      "title": "Giá trị hiện tại ròng và phân tích kịch bản",
-      "group": "Phần II · Quyết định"
+      "title": "F04 · Giá trị hiện tại ròng và phân tích kịch bản",
+      "group": "Phần II · Quyết định",
+      "answers": 3
     },
     {
       "id": "05-von-luu-dong",

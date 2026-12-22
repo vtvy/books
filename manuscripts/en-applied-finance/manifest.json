@@ -2,23 +2,27 @@
   "chapters": [
     {
       "id": "01-thoi-gian",
-      "title": "Money today and money in the future",
-      "group": "Part I · Measurement"
+      "title": "F01 · Money today and money in the future",
+      "group": "Part I · Measurement",
+      "answers": 3
     },
     {
       "id": "02-bien-dong-gop",
-      "title": "Costs, contribution margin and break-even",
-      "group": "Part I · Measurement"
+      "title": "F02 · Costs, contribution margin and break-even",
+      "group": "Part I · Measurement",
+      "answers": 3
     },
     {
       "id": "03-du-bao-tien",
-      "title": "Weekly cash forecasting",
-      "group": "Part II · Decisions"
+      "title": "F03 · Weekly cash forecasting",
+      "group": "Part II · Decisions",
+      "answers": 3
     },
     {
       "id": "04-kich-ban",
-      "title": "Net present value and scenario analysis",
-      "group": "Part II · Decisions"
+      "title": "F04 · Net present value and scenario analysis",
+      "group": "Part II · Decisions",
+      "answers": 3
     },
     {
       "id": "05-von-luu-dong",
