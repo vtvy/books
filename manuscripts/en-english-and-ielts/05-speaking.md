@@ -19,3 +19,48 @@ Spend one minute noting four phrases, such as “library upstairs”, “Sunday 
 ### Self-check
 
 Listen to the first minute and transcribe what you said. Circle a word you repeat often, one sentence that is hard to follow and one place where pronunciation loses the meaning. Choose one error to fix. Send both versions to a listener and ask them to repeat the main information in English or Vietnamese. Note the words they missed so you can choose the goal for your next session.
+
+### Exercise E05-E1 · Part 1 answers: too thin and too thick
+
+The question is “Do you often cook at home?” Compare two answers. (a) “Yes, I do.” (b) “Yes, cooking is very interesting, very useful, very healthy and very important in modern society.” What does each lack? Write your own with an answer, a reason and one detail.
+
+<details>
+<summary>Solution E05-E1</summary>
+
+(a) is correct but stops too soon; the examiner has learned nothing about you. (b) is longer and still does not say how often you cook. “Very” comes four times, and the idea drifts to society in general.
+
+One that works: “Yes, about four evenings a week. I get home before everyone else, so I usually make a quick soup. Last night it was pumpkin.”
+
+It has a frequency, a reason and one particular occasion. Do not memorise the whole passage. Keep the three-part frame and put in true details of your own.
+
+</details>
+
+### Exercise E05-E2 · Reading your own transcript
+
+Someone practises the card “a place where you can concentrate” and writes down what they said: “I go to the library. It is very quiet. I like it because it is very quiet. There is a table near the window. I read there. It is very good for me.” Compare it with the four points on the card. Which is missing? Name one repetition and write two more sentences.
+
+<details>
+<summary>Solution E05-E2</summary>
+
+The place, the activity and the reason are there. *When* they go is missing. Where the library is also remains unclear. “Very quiet” comes twice, and the second time it only repeats instead of explaining.
+
+Two possible sentences: “I usually go on Sunday mornings, before the students arrive. My phone stays in my bag, so nothing interrupts me for about an hour.”
+
+The first supplies the missing point. The second replaces the second “very quiet” with a reason that the listener can picture. Choose one of these points for the next recording; do not repair everything at once.
+
+</details>
+
+### Exercise E05-E3 · Hearing where the idea turns
+
+Put these four sentences in order as a Part 3 answer to “Should public spaces always have quiet areas?” (a) “A small playground, however, may not have room for one.” (b) “Many people have nowhere else to study or rest.” (c) “So I would ask for quiet areas in large buildings, not everywhere.” (d) “In most cases, yes.” Which word tells the listener that the exception begins?
+
+<details>
+<summary>Solution E05-E3</summary>
+
+The order is (d) position, (b) reason, (a) exception, (c) a conclusion with its limits.
+
+*However* signals the exception and *so* the conclusion. “In most cases” and “not everywhere” fit together: the opening already leaves room for an exception, so the speaker does not contradict themselves.
+
+When you practise, leave out *however* and read it to someone again. If they still notice the exception, your voice has done the work.
+
+</details>

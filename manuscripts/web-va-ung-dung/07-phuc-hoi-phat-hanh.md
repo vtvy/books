@@ -49,3 +49,18 @@ Lỗi bắt đầu lúc 09:58. Bản sao sạch gần nhất đến 09:45. Từ 
 RPO đạt theo giả định dữ liệu sạch kết thúc 09:45, vì khoảng cách đến lỗi là 13 phút. RTO tính đủ 30 + 12 + 7 = 49 phút nên vượt 4 phút theo điểm bắt đầu đo đã nêu. Bước kế tiếp là đo thời gian từng kiểm tra và xác định phần có thể tự động hóa mà vẫn bao phủ kiểm tra quyền, dữ liệu và khả năng lưu.
 
 </details>
+
+### Bài W07-E3 · Có tạm dừng không?
+
+Dùng hai ngưỡng ở W07.03. Đợt một: 500 yêu cầu lưu, 14 lỗi, trong đó 8 lỗi `412` do xung đột dự kiến. Đợt hai, sau chuyển đọc: 1.200 yêu cầu, 11 lỗi ngoài nhóm xung đột, và một hàng lệch trong mẫu đối chiếu. Mỗi đợt nên làm gì?
+
+<details>
+<summary>Lời giải W07-E3</summary>
+
+Đợt một: 14 − 8 = 6 lỗi ngoài dự kiến, hơn 5 trong 500. Tạm dừng.
+
+Đợt hai: 5 trong 500 là 1%, tương ứng 12 lỗi trong 1.200. Có 11 lỗi, khoảng 0,92%, nên ngưỡng lỗi chưa bị vượt. Nhưng ngưỡng thứ hai cho phép 0 hàng lệch, nên vẫn tạm dừng.
+
+Trước khi cho chạy tiếp, tìm phiên bản nào đã ghi hàng lệch ấy. Triển khai lại mã không sửa được dữ liệu đã lệch. Cũng nên ghi rõ ngay từ đầu rằng ngưỡng tính theo tỷ lệ, để không ai hiểu là “quá 5 lỗi” cho mọi cỡ đợt.
+
+</details>

@@ -10,7 +10,7 @@
 <body>
   <a class="skip" href="#noi-dung">Skip to main content</a>
   <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/07-phuc-hoi-phat-hanh.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
-  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#w07.01">W07.01 · Identify the versions that coexist</a></li><li class="h2"><a href="#w07.02">W07.02 · Split the recovery budget</a></li><li class="h2"><a href="#w07.03">W07.03 · Read the evidence after a deploy</a></li><li class="h3"><a href="#w07-e1">Exercise W07-E1 · An old tab still sends data</a></li><li class="h3"><a href="#w07-e2">Exercise W07-E2 · Two recovery targets</a></li></ul></nav></details></aside>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#w07.01">W07.01 · Identify the versions that coexist</a></li><li class="h2"><a href="#w07.02">W07.02 · Split the recovery budget</a></li><li class="h2"><a href="#w07.03">W07.03 · Read the evidence after a deploy</a></li><li class="h3"><a href="#w07-e1">Exercise W07-E1 · An old tab still sends data</a></li><li class="h3"><a href="#w07-e2">Exercise W07-E2 · Two recovery targets</a></li><li class="h3"><a href="#w07-e3">Exercise W07-E3 · Pause or go on?</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
         <p class="eyebrow">Part III · Edition 2 · Stateful systems</p><h1>W07 · Release, data migration and recovery</h1></header>
         <p>After this chapter, you can split a data change into compatible steps and write a recovery drill with stop conditions. The example is Sổ Tay moving a <code>title</code> field to <code>display_title</code>. <a href="https://martinfowler.com/bliki/ParallelChange.html">Martin Fowler, Parallel Change</a></p>
@@ -77,6 +77,14 @@
 <details>
 <summary>Solution W07-E2</summary>
 <p>The RPO is met, assuming the clean data ends at 09:45, because the gap to the fault is 13 minutes. The full RTO is 30 + 12 + 7 = 49 minutes, so it exceeds the target by 4 minutes from the stated measurement start. The next step is to time each check and identify what can be automated while still covering checks of permissions, data and the ability to save.</p>
+</details>
+<h3 id="muc-exercise-w07-e3-pause-or-go-on"><span id="w07-e3" class="heading-code" aria-hidden="true"></span>Exercise W07-E3 · Pause or go on?</h3>
+<p>Use the two thresholds from W07.03. Batch one: 500 save requests, 14 failures, of which 8 are <code>412</code> responses from expected conflicts. Batch two, after switching reads: 1,200 requests, 11 failures outside the conflict group, and one mismatched row in the reconciliation sample. What should you do after each batch?</p>
+<details>
+<summary>Solution W07-E3</summary>
+<p>Batch one: 14 − 8 = 6 unexpected failures, more than 5 in 500. Pause.</p>
+<p>Batch two: 5 in 500 is 1%, which corresponds to 12 failures in 1,200. There are 11, about 0.92%, so the failure threshold has not been passed. But the second threshold allows 0 mismatched rows, so pause anyway.</p>
+<p>Before going on, find which version wrote the mismatched row. Redeploying the code does not repair data that have already drifted. It also helps to state from the start that the threshold is a rate, so that nobody reads it as “more than 5 failures” for a batch of any size.</p>
 </details>
 <nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="06-thao-tac-lap.html">Previous · W06 · Resent operations, versions and conflicts</a><a href="08-lab-dong-bo.html">Next · W08 · Lab: checking an interrupted sync round</a></nav></article></main>
   </div>

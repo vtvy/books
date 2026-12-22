@@ -10,7 +10,7 @@
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav><a class="lang-switch" href="../en-web-and-apps/07-phuc-hoi-phat-hanh.html" lang="en" aria-label="Read this page in English">English</a></header>
-  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#w07.01">W07.01 · Xác định các phiên bản cùng tồn tại</a></li><li class="h2"><a href="#w07.02">W07.02 · Chia ngân sách phục hồi</a></li><li class="h2"><a href="#w07.03">W07.03 · Đọc bằng chứng sau triển khai</a></li><li class="h3"><a href="#w07-e1">Bài W07-E1 · Tab cũ vẫn gửi dữ liệu</a></li><li class="h3"><a href="#w07-e2">Bài W07-E2 · Hai mục tiêu phục hồi</a></li></ul></nav></details></aside>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#w07.01">W07.01 · Xác định các phiên bản cùng tồn tại</a></li><li class="h2"><a href="#w07.02">W07.02 · Chia ngân sách phục hồi</a></li><li class="h2"><a href="#w07.03">W07.03 · Đọc bằng chứng sau triển khai</a></li><li class="h3"><a href="#w07-e1">Bài W07-E1 · Tab cũ vẫn gửi dữ liệu</a></li><li class="h3"><a href="#w07-e2">Bài W07-E2 · Hai mục tiêu phục hồi</a></li><li class="h3"><a href="#w07-e3">Bài W07-E3 · Có tạm dừng không?</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
         <p class="eyebrow">Phần III · Bản 2 · Hệ thống có trạng thái</p><h1>W07 · Phát hành, di trú dữ liệu và khôi phục</h1></header>
         <p>Sau chương này, bạn có thể chia một thay đổi dữ liệu thành các bước tương thích và viết một bài diễn tập phục hồi có điều kiện dừng. Ví dụ là Sổ Tay chuyển một trường <code>title</code> sang <code>display_title</code>. <a href="https://martinfowler.com/bliki/ParallelChange.html">Martin Fowler, Parallel Change</a></p>
@@ -77,6 +77,14 @@
 <details>
 <summary>Lời giải W07-E2</summary>
 <p>RPO đạt theo giả định dữ liệu sạch kết thúc 09:45, vì khoảng cách đến lỗi là 13 phút. RTO tính đủ 30 + 12 + 7 = 49 phút nên vượt 4 phút theo điểm bắt đầu đo đã nêu. Bước kế tiếp là đo thời gian từng kiểm tra và xác định phần có thể tự động hóa mà vẫn bao phủ kiểm tra quyền, dữ liệu và khả năng lưu.</p>
+</details>
+<h3 id="muc-bai-w07-e3-co-tam-dung-khong"><span id="w07-e3" class="heading-code" aria-hidden="true"></span>Bài W07-E3 · Có tạm dừng không?</h3>
+<p>Dùng hai ngưỡng ở W07.03. Đợt một: 500 yêu cầu lưu, 14 lỗi, trong đó 8 lỗi <code>412</code> do xung đột dự kiến. Đợt hai, sau chuyển đọc: 1.200 yêu cầu, 11 lỗi ngoài nhóm xung đột, và một hàng lệch trong mẫu đối chiếu. Mỗi đợt nên làm gì?</p>
+<details>
+<summary>Lời giải W07-E3</summary>
+<p>Đợt một: 14 − 8 = 6 lỗi ngoài dự kiến, hơn 5 trong 500. Tạm dừng.</p>
+<p>Đợt hai: 5 trong 500 là 1%, tương ứng 12 lỗi trong 1.200. Có 11 lỗi, khoảng 0,92%, nên ngưỡng lỗi chưa bị vượt. Nhưng ngưỡng thứ hai cho phép 0 hàng lệch, nên vẫn tạm dừng.</p>
+<p>Trước khi cho chạy tiếp, tìm phiên bản nào đã ghi hàng lệch ấy. Triển khai lại mã không sửa được dữ liệu đã lệch. Cũng nên ghi rõ ngay từ đầu rằng ngưỡng tính theo tỷ lệ, để không ai hiểu là “quá 5 lỗi” cho mọi cỡ đợt.</p>
 </details>
 <nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="06-thao-tac-lap.html">Đọc trước · W06 · Thao tác gửi lại, phiên bản và xung đột</a><a href="08-lab-dong-bo.html">Đọc tiếp · W08 · Bài tổng hợp: kiểm một vòng đồng bộ bị ngắt</a></nav></article></main>
   </div>

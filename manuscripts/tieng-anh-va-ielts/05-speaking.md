@@ -19,3 +19,48 @@ Dành một phút ghi bốn cụm như “library upstairs”, “Sunday before 
 ### Tự kiểm
 
 Nghe một phút đầu và chép lời của mình. Khoanh từ lặp nhiều, một câu khó theo dõi và một chỗ phát âm làm mất nghĩa. Chọn một lỗi để sửa. Gửi hai bản cho người nghe và hỏi họ nhắc lại thông tin chính bằng tiếng Anh hoặc tiếng Việt. Ghi lại từ họ bỏ sót để chọn mục tiêu buổi tới.
+
+### Bài E05-E1 · Câu trả lời Part 1 quá mỏng, quá dày
+
+Câu hỏi: “Do you often cook at home?” So hai câu trả lời. (a) “Yes, I do.” (b) “Yes, cooking is very interesting, very useful, very healthy and very important in modern society.” Mỗi câu thiếu gì? Viết câu của bạn theo mẫu trả lời, lý do, một chi tiết.
+
+<details>
+<summary>Lời giải E05-E1</summary>
+
+(a) đúng nhưng dừng quá sớm; người hỏi chưa biết gì về bạn. (b) dài hơn mà vẫn không cho biết bạn nấu bao lâu một lần. “Very” lặp bốn lần và ý chuyển sang xã hội nói chung.
+
+Một câu dùng được: “Yes, about four evenings a week. I get home before everyone else, so I usually make a quick soup. Last night it was pumpkin.”
+
+Câu này có mức độ, lý do và một lần cụ thể. Tránh học thuộc cả đoạn. Giữ khung ba phần và thay chi tiết thật của bạn.
+
+</details>
+
+### Bài E05-E2 · Đọc bản chép lời của chính mình
+
+Một người luyện thẻ “a place where you can concentrate” và chép lại: “I go to the library. It is very quiet. I like it because it is very quiet. There is a table near the window. I read there. It is very good for me.” So với bốn ý trên thẻ, ý nào còn thiếu? Nêu một chỗ lặp và viết thêm hai câu.
+
+<details>
+<summary>Lời giải E05-E2</summary>
+
+Đã có nơi chốn, việc làm và lý do. Thiếu ý *khi nào* đến đó. Vị trí thư viện cũng chưa rõ. “Very quiet” xuất hiện hai lần, và lần thứ hai chỉ nhắc lại chứ không giải thích.
+
+Ví dụ hai câu thêm: “I usually go on Sunday mornings, before the students arrive. My phone stays in my bag, so nothing interrupts me for about an hour.”
+
+Câu đầu trả lời ý còn thiếu. Câu sau thay cho “very quiet” thứ hai bằng một lý do người nghe hình dung được. Chọn một điểm này để sửa trong lần thu tới, không sửa tất cả cùng lúc.
+
+</details>
+
+### Bài E05-E3 · Nghe ra chỗ chuyển ý
+
+Sắp xếp bốn câu thành một câu trả lời Part 3 cho “Should public spaces always have quiet areas?” (a) “A small playground, however, may not have room for one.” (b) “Many people have nowhere else to study or rest.” (c) “So I would ask for quiet areas in large buildings, not everywhere.” (d) “In most cases, yes.” Từ nào cho người nghe biết ngoại lệ bắt đầu?
+
+<details>
+<summary>Lời giải E05-E3</summary>
+
+Thứ tự: (d) lập trường, (b) lý do, (a) ngoại lệ, (c) kết luận đã giới hạn lại.
+
+*However* báo ngoại lệ, và *so* báo kết luận. Hai cụm “in most cases” và “not everywhere” khớp nhau: câu mở đầu đã chừa chỗ cho ngoại lệ, nên người nói không tự mâu thuẫn.
+
+Khi luyện, bỏ *however* rồi đọc lại cho một người nghe. Nếu họ vẫn nhận ra ngoại lệ thì giọng nói của bạn đã làm được việc ấy.
+
+</details>

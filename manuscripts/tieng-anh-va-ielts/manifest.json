@@ -2,33 +2,36 @@
   "chapters": [
     {
       "id": "01-cau-va-cum",
-      "title": "Nền tảng câu, cụm từ và phát âm",
-      "group": "Phần I · Xây nền"
+      "title": "E01 · Nền tảng câu, cụm từ và phát âm",
+      "group": "Phần I · Xây nền",
+      "answers": 3
     },
     {
       "id": "02-listening",
-      "title": "Listening · nghe để ghi đúng thông tin",
+      "title": "E02 · Listening · nghe để ghi đúng thông tin",
       "group": "Phần II · Bốn kỹ năng"
     },
     {
       "id": "03-reading",
-      "title": "Reading · tìm chính xác bằng chứng",
+      "title": "E03 · Reading · tìm chính xác bằng chứng",
       "group": "Phần II · Bốn kỹ năng"
     },
     {
       "id": "04-writing",
-      "title": "Writing · tổ chức dữ kiện và lập luận",
+      "title": "E04 · Writing · tổ chức dữ kiện và lập luận",
       "group": "Phần II · Bốn kỹ năng"
     },
     {
       "id": "05-speaking",
-      "title": "Speaking · nói đủ ý và dễ hiểu",
-      "group": "Phần II · Bốn kỹ năng"
+      "title": "E05 · Speaking · nói đủ ý và dễ hiểu",
+      "group": "Phần II · Bốn kỹ năng",
+      "answers": 3
     },
     {
       "id": "06-ke-hoach-luyen",
-      "title": "Chẩn đoán và luyện theo lỗi",
-      "group": "Phần III · Tự học"
+      "title": "E06 · Chẩn đoán và luyện theo lỗi",
+      "group": "Phần III · Tự học",
+      "answers": 3
     },
     {
       "id": "07-cum-tu-va-mach-y",

@@ -49,3 +49,18 @@ The fault starts at 09:58. The latest clean backup is up to 09:45. From detectio
 The RPO is met, assuming the clean data ends at 09:45, because the gap to the fault is 13 minutes. The full RTO is 30 + 12 + 7 = 49 minutes, so it exceeds the target by 4 minutes from the stated measurement start. The next step is to time each check and identify what can be automated while still covering checks of permissions, data and the ability to save.
 
 </details>
+
+### Exercise W07-E3 · Pause or go on?
+
+Use the two thresholds from W07.03. Batch one: 500 save requests, 14 failures, of which 8 are `412` responses from expected conflicts. Batch two, after switching reads: 1,200 requests, 11 failures outside the conflict group, and one mismatched row in the reconciliation sample. What should you do after each batch?
+
+<details>
+<summary>Solution W07-E3</summary>
+
+Batch one: 14 − 8 = 6 unexpected failures, more than 5 in 500. Pause.
+
+Batch two: 5 in 500 is 1%, which corresponds to 12 failures in 1,200. There are 11, about 0.92%, so the failure threshold has not been passed. But the second threshold allows 0 mismatched rows, so pause anyway.
+
+Before going on, find which version wrote the mismatched row. Redeploying the code does not repair data that have already drifted. It also helps to state from the start that the threshold is a rate, so that nobody reads it as “more than 5 failures” for a batch of any size.
+
+</details>

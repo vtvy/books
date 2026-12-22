@@ -2,33 +2,36 @@
   "chapters": [
     {
       "id": "01-cau-va-cum",
-      "title": "Foundations: sentences, phrases and pronunciation",
-      "group": "Part I · Building the foundation"
+      "title": "E01 · Foundations: sentences, phrases and pronunciation",
+      "group": "Part I · Building the foundation",
+      "answers": 3
     },
     {
       "id": "02-listening",
-      "title": "Listening · listen to record information correctly",
+      "title": "E02 · Listening · listen to record information correctly",
       "group": "Part II · The four skills"
     },
     {
       "id": "03-reading",
-      "title": "Reading · find the exact evidence",
+      "title": "E03 · Reading · find the exact evidence",
       "group": "Part II · The four skills"
     },
     {
       "id": "04-writing",
-      "title": "Writing · organise facts and arguments",
+      "title": "E04 · Writing · organise facts and arguments",
       "group": "Part II · The four skills"
     },
     {
       "id": "05-speaking",
-      "title": "Speaking · say enough and be easy to understand",
-      "group": "Part II · The four skills"
+      "title": "E05 · Speaking · say enough and be easy to understand",
+      "group": "Part II · The four skills",
+      "answers": 3
     },
     {
       "id": "06-ke-hoach-luyen",
-      "title": "Diagnose and practise by error",
-      "group": "Part III · Self-study"
+      "title": "E06 · Diagnose and practise by error",
+      "group": "Part III · Self-study",
+      "answers": 3
     },
     {
       "id": "07-cum-tu-va-mach-y",

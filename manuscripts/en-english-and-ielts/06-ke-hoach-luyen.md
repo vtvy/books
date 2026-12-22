@@ -20,3 +20,46 @@ Choose a shared goal, for example asking again about the time when the other per
 ### Final task
 
 Choose a communication skill outside the test, such as asking again about an appointment when you did not hear clearly. Write the description “I can confirm the date, time and place in a short phone call”. Measure it with a role-play in which the other person corrects one piece of information. Then take a test task close to that skill and do it under timed conditions. Keep both kinds of evidence. If you are placing learners into levels for an English programme in Vietnam, use the documents and skill descriptions that apply at the time of use. [Vietnam Education Quality Management Agency on the Foreign Language Proficiency Framework (in Vietnamese)](https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/ban-hanh-khung-nang-luc-ngoai-ngu-dung-cho-viet-nam-253.html)
+
+### Exercise E06-E1 · What caused the error?
+
+Sort four wrong answers into three groups: understanding, time, rules. (a) You heard “fifteen” correctly but wrote “fifteen minutes” when the task allowed one word or a number. (b) You left the last three reading questions blank. (c) You chose “Tuesday” although the speaker corrected it to “Thursday”. (d) You wrote “libary”. What should you practise for each?
+
+<details>
+<summary>Solution E06-E1</summary>
+
+(a) Rules: read the word limit before you listen. (b) It looks like time, but check: do those three questions again without a clock. If they are still wrong, the cause is understanding. (c) Understanding, more exactly missing a correction: practise with recordings that contain “sorry” or “actually”.
+
+(d) fits none of the three. You heard it correctly and had time, but misspelled it. Add a fourth group. The table has to follow the real errors; do not force an error into the table.
+
+</details>
+
+### Exercise E06-E2 · Is seven out of ten progress?
+
+The goal is 7/10 correct answers on corrected information in unfamiliar recordings. Four sessions give 5, 6, 8 and 7. The third session reused the recording from the first. Has the goal been met? Work out the share of correct answers on unfamiliar recordings.
+
+<details>
+<summary>Solution E06-E2</summary>
+
+Session three does not count, because the recording was no longer unfamiliar. The other three give 5 + 6 + 7 = 18 correct out of 30, or 60%.
+
+The last session did reach 7/10, but a session of ten questions moves easily with one lucky guess. Fix a firmer criterion in advance, for example two sessions in a row on unfamiliar recordings, both at 7 or above.
+
+The results are rising: 5, 6, 7. Saying that is enough; “mastered” would be too much.
+
+</details>
+
+### Exercise E06-E3 · Scoring one role-play
+
+The correct schedule after the change is Thursday, 14:30, Room 6. Person A writes “Tuesday, 2:30 p.m., Room 6”. Person B writes “Thursday, 2:30, Room 16”. Score each item 0 or 1. Which question should each person have asked? Why is the total not enough to choose the next practice?
+
+<details>
+<summary>Solution E06-E3</summary>
+
+A: day 0, time 1, place 1, total 2. B: day 1, time 1, place 0, total 2. “2:30” is acceptable if both understand it as the afternoon; if in doubt, ask about that too.
+
+A should ask: “Did you say Thursday or Tuesday?” B should ask: “Is that Room 6 or Room 16?”
+
+Both score 2 but need different practice: A needs the names of days, B numbers and room numbers. Keep the score for each item together with the answer written down, not just the total.
+
+</details>
