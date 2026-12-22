@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 893 342" width="893" height="342" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Các tiêu chí công bằng theo nhóm. Ngang bằng nhân khẩu học so sánh tỉ lệ được duyệt. Cân bằng tỉ lệ lỗi và cơ hội bình đẳng so sánh lỗi theo nhãn thật. Ngang bằng giá trị dự đoán so sánh độ chính xác của dự đoán dương. Khi tỉ lệ nền khác nhau, ngang bằng giá trị dự đoán và cân bằng tỉ lệ lỗi không thể cùng đạt, nên phải chọn theo bối cảnh.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="893" height="342" fill="#fffefa"/>
+<path d="M389.5,70.0 L232.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M445.4,70.0 L442.7,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M502.2,70.0 L656.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M395.8,192.0 L313.3,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M481.3,192.0 L553.9,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M702.9,192.0 L632.7,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="306.6" y="28.0" width="279.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="446.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Mô hình quyết định cho hai nhóm</text>
+<rect x="28.0" y="128.0" width="235.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="145.9" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Ngang bằng nhân khẩu học:</text>
+<text x="145.9" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">tỉ lệ được duyệt bằng nhau</text>
+<rect x="299.8" y="128.0" width="282.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="441.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Cân bằng tỉ lệ lỗi:</text>
+<text x="441.3" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">dương tính thật và giả bằng nhau</text>
+<rect x="618.7" y="128.0" width="245.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="741.7" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Ngang bằng giá trị dự đoán:</text>
+<text x="741.7" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">PPV bằng nhau</text>
+<rect x="138.2" y="250.0" width="259.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="267.8" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Cơ hội bình đẳng:</text>
+<text x="267.8" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">chỉ dương tính thật bằng nhau</text>
+<rect x="433.5" y="250.0" width="321.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="594.0" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Tỉ lệ nền khác nhau:</text>
+<text x="594.0" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">không thể cùng đạt với PPV bằng nhau</text>
+</svg>

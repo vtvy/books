@@ -479,6 +479,60 @@
       "title": "T80 · Đầu dò lừa dối và sự che giấu",
       "group": "Phần XVII · Biên cuối năm 2026",
       "answers": 3
+    },
+    {
+      "id": "81-cong-bang-nhom",
+      "title": "T81 · Công bằng theo nhóm: không thể thỏa mọi tiêu chí",
+      "group": "Phần XVII · Biên cuối năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "82-rieng-tu-vi-phan",
+      "title": "T82 · Riêng tư vi phân: thêm nhiễu để không lộ ai",
+      "group": "Phần XVII · Biên cuối năm 2026",
+      "answers": 3
+    },
+    {
+      "id": "83-vi-du-doi-khang",
+      "title": "T83 · Ví dụ đối kháng: nhiễu nhỏ, câu trả lời sai",
+      "group": "Phần XVIII · Nền móng bổ sung",
+      "answers": 3
+    },
+    {
+      "id": "84-bellman-alphazero",
+      "title": "T84 · Bellman, học Q và AlphaZero",
+      "group": "Phần XVIII · Nền móng bổ sung",
+      "answers": 3
+    },
+    {
+      "id": "85-arc-agi",
+      "title": "T85 · ARC-AGI: học quy luật mới từ vài ví dụ",
+      "group": "Phần XVIII · Nền móng bổ sung",
+      "answers": 3
+    },
+    {
+      "id": "86-lora",
+      "title": "T86 · LoRA: tinh chỉnh bằng cập nhật hạng thấp",
+      "group": "Phần XVIII · Nền móng bổ sung",
+      "answers": 3
+    },
+    {
+      "id": "87-ky-thi-cuoi",
+      "title": "T87 · Humanity's Last Exam và FrontierMath: những bài thi khó nhất",
+      "group": "Phần XVIII · Nền móng bổ sung",
+      "answers": 3
+    },
+    {
+      "id": "88-ve-so",
+      "title": "T88 · Giả thuyết vé số: mạng con trúng giải",
+      "group": "Phần XVIII · Nền móng bổ sung",
+      "answers": 3
+    },
+    {
+      "id": "89-thien-lech-ngam",
+      "title": "T89 · Thiên lệch ngầm: thuật toán tự chọn lời giải",
+      "group": "Phần XVIII · Nền móng bổ sung",
+      "answers": 3
     }
   ],
   "assets": [
@@ -543,6 +597,15 @@
     "hinh/t77-transformer-gon.svg",
     "hinh/t78-chieu-vc.svg",
     "hinh/t79-dung-luong-nho.svg",
-    "hinh/t80-dau-do-lua-doi.svg"
+    "hinh/t80-dau-do-lua-doi.svg",
+    "hinh/t81-cong-bang-nhom.svg",
+    "hinh/t82-rieng-tu-vi-phan.svg",
+    "hinh/t83-vi-du-doi-khang.svg",
+    "hinh/t84-bellman-alphazero.svg",
+    "hinh/t85-arc-agi.svg",
+    "hinh/t86-lora.svg",
+    "hinh/t87-ky-thi-cuoi.svg",
+    "hinh/t88-ve-so.svg",
+    "hinh/t89-thien-lech-ngam.svg"
   ]
 }

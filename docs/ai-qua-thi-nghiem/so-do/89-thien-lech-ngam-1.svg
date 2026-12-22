@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 924 420" width="924" height="420" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Thiên lệch ngầm của gradient descent. Khi có vô số lời giải khớp dữ liệu, thuật toán tự chọn một. Với hồi quy tuyến tính bắt đầu từ gốc, nó chọn lời giải có chuẩn nhỏ nhất. Với phân loại logistic trên dữ liệu tách được, hướng trọng số tiến chậm về lời giải lề lớn nhất. Với phân rã ma trận, không chuẩn nào giải thích được, và xu hướng tìm hạng thấp là một cách hiểu; với mạng sâu, câu hỏi vẫn mở.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="924" height="420" fill="#fffefa"/>
+<path d="M402.4,70.0 L237.8,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M458.5,70.0 L448.8,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M518.1,70.0 L673.0,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M673.0,192.0 L518.1,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M462.0,292.0 L462.0,350.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="339.0" y="28.0" width="245.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="462.0" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Vô số lời giải khớp dữ liệu</text>
+<rect x="28.0" y="128.0" width="238.1" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="147.0" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Hồi quy tuyến tính từ gốc:</text>
+<text x="147.0" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">chuẩn nhỏ nhất</text>
+<rect x="302.1" y="128.0" width="282.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="443.5" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Logistic, dữ liệu tách được:</text>
+<text x="443.5" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">lề lớn nhất, hội tụ theo logarit</text>
+<rect x="621.0" y="128.0" width="275.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="758.5" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Phân rã ma trận:</text>
+<text x="758.5" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">không chuẩn nào giải thích được</text>
+<rect x="322.2" y="250.0" width="279.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="462.0" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Hiểu như xu hướng tìm hạng thấp</text>
+<rect x="274.1" y="350.0" width="375.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="462.0" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Mạng sâu: thiên lệch ngầm vẫn là câu hỏi mở</text>
+</svg>

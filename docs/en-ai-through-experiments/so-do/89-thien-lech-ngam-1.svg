@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 979 420" width="979" height="420" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The implicit bias of gradient descent. When countless solutions fit the data, the algorithm picks one on its own. For linear regression started from the origin, it picks the minimum-norm solution. For logistic classification on separable data, the weight direction slowly approaches the maximum-margin solution. For matrix factorization, no norm explains it, and a tendency towards low rank is one way to understand it; for deep networks, the question remains open.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="979" height="420" fill="#fffefa"/>
+<path d="M430.8,70.0 L268.9,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M499.3,70.0 L526.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M557.9,70.0 L752.0,129.5" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M752.0,190.5 L557.9,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M489.4,292.0 L489.4,350.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="346.9" y="28.0" width="285.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="489.4" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Countless solutions fit the data</text>
+<rect x="28.0" y="128.0" width="303.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="179.5" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Linear regression from the origin:</text>
+<text x="179.5" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">minimum norm</text>
+<rect x="367.0" y="128.0" width="349.0" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="541.5" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Logistic, separable data:</text>
+<text x="541.5" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">maximum margin, logarithmic convergence</text>
+<rect x="752.0" y="128.0" width="198.9" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="851.4" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Matrix factorization:</text>
+<text x="851.4" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">no norm explains it</text>
+<rect x="309.4" y="250.0" width="360.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="489.4" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Understood as a tendency towards low rank</text>
+<rect x="258.4" y="350.0" width="462.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="489.4" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Deep networks: implicit bias is still an open question</text>
+</svg>

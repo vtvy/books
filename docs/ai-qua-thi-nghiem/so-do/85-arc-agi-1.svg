@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 486" width="740" height="486" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Chuỗi phép thử ARC-AGI. ARC-AGI-1 và 2 cho vài cặp lưới để tìm quy luật; năm 2025, điểm cao nhất trong cuộc thi là 24%, và vòng tinh chỉnh nâng điểm nhưng tăng chi phí. ARC-AGI-3 năm 2026 là trò chơi tương tác không hướng dẫn, chấm theo hiệu quả hành động so với người, bình phương; người giải được hết, AI ban đầu dưới 1%.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="740" height="486" fill="#fffefa"/>
+<path d="M323.1,92.0 L238.5,150.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M183.8,214.0 L169.1,272.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M410.0,92.0 L496.7,161.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M522.7,203.0 L521.2,283.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M494.8,325.0 L409.4,394.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="242.9" y="28.0" width="253.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="369.8" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">ARC-AGI-1 và 2:</text>
+<text x="369.8" y="76.0" font-size="14" fill="#24233a" text-anchor="middle">tìm quy luật từ vài cặp lưới</text>
+<rect x="56.6" y="150.0" width="270.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="191.8" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">ARC Prize 2025: cao nhất 24%,</text>
+<text x="191.8" y="198.0" font-size="14" fill="#24233a" text-anchor="middle">0,20 đô la mỗi bài</text>
+<rect x="28.0" y="272.0" width="266.1" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="161.0" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">Vòng tinh chỉnh: 31% lên 54%,</text>
+<text x="161.0" y="320.0" font-size="14" fill="#24233a" text-anchor="middle">chi phí gấp khoảng 38 lần</text>
+<rect x="363.1" y="161.0" width="319.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="523.0" y="187.0" font-size="14" fill="#24233a" text-anchor="middle">ARC-AGI-3: trò chơi không hướng dẫn</text>
+<rect x="330.1" y="283.0" width="381.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="520.8" y="309.0" font-size="14" fill="#24233a" text-anchor="middle">Chấm theo hiệu quả so với người, bình phương</text>
+<rect x="226.6" y="394.0" width="286.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="369.8" y="420.0" font-size="14" fill="#24233a" text-anchor="middle">Người 100%, AI ban đầu dưới 1%:</text>
+<text x="369.8" y="442.0" font-size="14" fill="#24233a" text-anchor="middle">thích nghi hiệu quả vẫn còn mở</text>
+</svg>

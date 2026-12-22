@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 464" width="640" height="464" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Reinforcement learning from its foundations to AlphaZero. The Bellman equation says value equals the immediate reward plus the discounted value of the next state. Q-learning updates values from experience using the temporal-difference error. AlphaZero uses a neural network to give move probabilities and a value, which guide Monte Carlo tree search, then learns again from the search results and from the wins and losses of self-play.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="640" height="464" fill="#fffefa"/>
+<path d="M269.6,70.0 L193.8,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M323.8,70.0 L398.1,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M401.8,192.0 L334.2,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M297.0,314.0 L297.0,372.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M468.1,404.0 C599.9,404.0 599.9,160.0 567.9,160.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="170.6" y="28.0" width="252.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="297.0" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Bellman: V = r + γ × next V</text>
+<rect x="28.0" y="128.0" width="248.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="152.1" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Q-learning from experience:</text>
+<text x="152.1" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">temporal-difference error</text>
+<rect x="312.2" y="128.0" width="253.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="439.0" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Neural network gives:</text>
+<text x="439.0" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">move probabilities and value</text>
+<rect x="184.6" y="250.0" width="224.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="297.0" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Monte Carlo tree search:</text>
+<text x="297.0" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">800 simulations per move</text>
+<rect x="125.8" y="372.0" width="342.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="297.0" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">Self-play: learn from the search result</text>
+<text x="297.0" y="420.0" font-size="14" fill="#24233a" text-anchor="middle">and from wins and losses</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 337 664" width="337" height="664" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Adversarial examples. For a nearly linear model, small noise in each dimension adds up to a large change in the score, so the fast gradient sign method makes the model wrong with high confidence. Adversarial training improves robustness, but on CIFAR-10 robustness is predicted to plateau around 90%, and people plateau near there too because some attack images have changed their true label.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="337" height="664" fill="#fffefa"/>
+<path d="M168.3,70.0 L168.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M168.3,170.0 L168.3,228.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M168.3,292.0 L168.3,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M168.3,392.0 L168.3,450.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M168.3,514.0 L168.3,572.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="99.1" y="28.0" width="138.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="168.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Correct image</text>
+<rect x="41.4" y="128.0" width="253.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="168.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Add ε × sign of the gradient</text>
+<rect x="48.2" y="228.0" width="240.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="168.3" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Score changes by ε × ‖w‖₁:</text>
+<text x="168.3" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">wrong with high confidence</text>
+<rect x="72.8" y="350.0" width="191.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="168.3" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Adversarial training</text>
+<rect x="28.0" y="450.0" width="280.6" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="168.3" y="476.0" font-size="14" fill="#24233a" text-anchor="middle">CIFAR-10: 73.71% under attack,</text>
+<text x="168.3" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">93.68% on clean images</text>
+<rect x="36.4" y="572.0" width="263.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="168.3" y="598.0" font-size="14" fill="#24233a" text-anchor="middle">Predicted plateau around 90%,</text>
+<text x="168.3" y="620.0" font-size="14" fill="#24233a" text-anchor="middle">people also near 90%</text>
+</svg>

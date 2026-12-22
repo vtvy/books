@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 429 642" width="429" height="642" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Giả thuyết vé số. Huấn luyện mạng dày, tỉa trọng số nhỏ, đặt phần còn lại về giá trị khởi tạo, lặp nhiều vòng thì tìm được mạng con thắng cuộc chỉ bằng 10% đến 20% kích thước; khởi tạo lại ngẫu nhiên thì mất. Ở quy mô lớn phải đặt về một bước sớm của huấn luyện, và mô hình ngôn ngữ có thể tỉa một lần 50% đến 60% trọng số. Vì sao vé thắng tồn tại vẫn còn mở.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="429" height="642" fill="#fffefa"/>
+<path d="M191.3,70.0 L191.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M191.3,170.0 L191.3,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M349.5,249.0 C388.6,249.0 388.6,149.0 356.6,149.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M191.3,270.0 L191.3,328.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M191.3,392.0 L191.3,450.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M191.3,514.0 L191.3,572.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="64.4" y="28.0" width="253.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="191.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Mạng dày khởi tạo ngẫu nhiên</text>
+<rect x="28.0" y="128.0" width="326.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="191.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Huấn luyện, tỉa 20% trọng số nhỏ nhất</text>
+<rect x="33.0" y="228.0" width="316.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="191.3" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Đặt phần còn lại về giá trị khởi tạo</text>
+<rect x="42.6" y="328.0" width="297.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="191.3" y="354.0" font-size="14" fill="#24233a" text-anchor="middle">Vé thắng: 10% đến 20% kích thước,</text>
+<text x="191.3" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">khởi tạo lại ngẫu nhiên thì mất</text>
+<rect x="38.1" y="450.0" width="306.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="191.3" y="476.0" font-size="14" fill="#24233a" text-anchor="middle">Quy mô lớn: đặt về một bước sớm;</text>
+<text x="191.3" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">SparseGPT tỉa một lần 50% đến 60%</text>
+<rect x="39.8" y="572.0" width="303.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="191.3" y="598.0" font-size="14" fill="#24233a" text-anchor="middle">Vì sao vé thắng tồn tại vẫn còn mở</text>
+</svg>

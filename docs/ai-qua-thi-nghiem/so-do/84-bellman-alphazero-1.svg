@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 585 464" width="585" height="464" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Học tăng cường từ nền móng đến AlphaZero. Phương trình Bellman nói giá trị bằng phần thưởng ngay cộng giá trị chiết khấu của trạng thái kế. Học Q cập nhật giá trị từ kinh nghiệm bằng sai số thời gian. AlphaZero dùng mạng nơ-ron cho xác suất nước đi và giá trị, để dẫn đường cho tìm kiếm cây Monte Carlo, rồi học lại từ kết quả tìm kiếm và từ thắng thua khi tự chơi.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="585" height="464" fill="#fffefa"/>
+<path d="M243.1,70.0 L170.0,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M292.2,70.0 L354.7,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M357.8,192.0 L300.9,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M269.5,314.0 L269.5,372.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M422.2,404.0 C545.0,404.0 545.0,160.0 513.0,160.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="131.4" y="28.0" width="276.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="269.5" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Bellman: V = r + γ × V kế tiếp</text>
+<rect x="28.0" y="128.0" width="203.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="129.7" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Học Q từ kinh nghiệm:</text>
+<text x="129.7" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">sai số thời gian</text>
+<rect x="267.4" y="128.0" width="243.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="389.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Mạng nơ-ron cho:</text>
+<text x="389.2" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">xác suất nước đi và giá trị</text>
+<rect x="149.4" y="250.0" width="240.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="269.5" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Tìm kiếm cây Monte Carlo:</text>
+<text x="269.5" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">800 lượt mô phỏng mỗi nước</text>
+<rect x="116.9" y="372.0" width="305.3" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="269.5" y="398.0" font-size="14" fill="#24233a" text-anchor="middle">Tự chơi: học theo kết quả tìm kiếm</text>
+<text x="269.5" y="420.0" font-size="14" fill="#24233a" text-anchor="middle">và theo thắng thua</text>
+</svg>

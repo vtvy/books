@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T87 · Humanity&#x27;s Last Exam và FrontierMath: những bài thi khó nhất · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T87 · Humanity&#x27;s Last Exam và FrontierMath: những bài thi khó nhất · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/87-ky-thi-cuoi.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-humanity-s-last-exam">Humanity&#x27;s Last Exam</a></li><li class="h2"><a href="#muc-frontiermath">FrontierMath</a></li><li class="h3"><a href="#t87-e1">Bài T87-E1 · Sai số hiệu chuẩn</a></li><li class="h3"><a href="#t87-e2">Bài T87-E2 · Trần của bài thi</a></li><li class="h3"><a href="#t87-e3">Bài T87-E3 · Điểm thấp hơn đoán mò</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVIII · Nền móng bổ sung</p><h1>T87 · Humanity&#x27;s Last Exam và FrontierMath: những bài thi khó nhất</h1></header>
+        <p>T35 và T58 cho thấy phép thử bão hòa rất nhanh: các mô hình hàng đầu giờ đạt trên 90% ở MMLU, nên phép thử ấy không còn phân biệt được chúng. Để đo tiếp, các nhóm nghiên cứu làm ra những bài thi khó đến mức chính chuyên gia phải mất nhiều giờ. Chương này xem hai bài thi như thế, Humanity's Last Exam và FrontierMath, và tính bằng tay vì sao điểm của chúng phải đọc thận trọng. <a href="https://arxiv.org/abs/2501.14249">Bài báo Humanity's Last Exam</a></p>
+<h2 id="muc-humanity-s-last-exam">Humanity's Last Exam</h2>
+<p>Humanity's Last Exam, công bố tháng 1 năm 2025, có 2.500 câu hỏi thuộc hàng chục môn, gồm toán, khoa học nhân văn và khoa học tự nhiên, do chuyên gia khắp thế giới soạn. Khoảng 14% câu cần đọc cả hình, 24% là trắc nghiệm, còn lại phải ghi đúng đáp số. Mỗi câu có một đáp án rõ ràng, chấm tự động được, nhưng không tra nhanh trên mạng được. Câu hỏi được lọc bằng chính các mô hình: nhóm tác giả ghi nhận hơn 70.000 lượt thử, và khoảng 13.000 câu làm khó được mô hình mới được chuyển sang chuyên gia duyệt. Ngoài điểm, họ còn bắt mô hình nêu độ tin từ 0% đến 100% để đo hiệu chuẩn như ở T19; lúc ra mắt, sai số hiệu chuẩn của mọi mô hình đều trên 70%, tức mô hình trả lời sai mà vẫn rất tự tin. Theo bảng xếp hạng của nhóm tác giả, GPT-4o đạt 2,7%, o1 8,0%, GPT-5 25,3% và Gemini 3 Pro 38,3%. Nhưng chính đề cũng có lỗi: kiểm tra lại cho thấy tỉ lệ chuyên gia không đồng ý với đáp án ước tính 15,4% trên tập công khai, và khoảng 18% ở phần sinh học, hóa học và y tế.</p>
+<p><img src="hinh/t87-ky-thi-cuoi.svg" alt="Độ chính xác và sai số hiệu chuẩn trên Humanity's Last Exam: GPT-4o 2,7% và 89%, o1 8,0% và 83%, Gemini 2.5 Pro 21,6% và 72%, GPT-5 25,3% và 50%, Gemini 3 Pro 38,3% và 57,2%." /></p>
+<h2 id="muc-frontiermath">FrontierMath</h2>
+<p>FrontierMath, do Epoch AI công bố tháng 11 năm 2024, gồm hàng trăm bài toán mới chưa từng công bố, trải khắp các ngành toán hiện đại. Một bài điển hình cần nhà nghiên cứu trong ngành mất nhiều giờ, có bài mất nhiều ngày. Đáp số được kiểm tự động, và vì đề chưa công bố nên khó bị lộ vào dữ liệu huấn luyện như ở T35. Lúc ra mắt, mô hình tốt nhất giải được dưới 2%. Các bậc 1 đến 3 đi từ bài đại học đến bài khám phá hợp với nghiên cứu sinh, còn bậc 4 là toán cấp nghiên cứu. Khi mô hình tiến bộ, Epoch thêm tập các bài toán mở thật, lời giải kiểm được bằng máy, và một tập bài của Erdős còn mở tính đến tháng 8 năm 2026, nối với T62. Khi bài thi đóng, có sẵn đáp án, cũng bão hòa, đo năng lực ở biên tri thức thế nào cho đáng tin vẫn là câu hỏi mở. <a href="https://epoch.ai/frontiermath">Trang FrontierMath của Epoch AI</a></p>
+<figure class="diagram"><img src="so-do/87-ky-thi-cuoi-1.svg" alt="Những bài thi khó nhất. Phép thử cũ như MMLU bão hòa trên 90%. Humanity&#x27;s Last Exam có 2.500 câu được lọc bằng chính mô hình; điểm tăng từ 2,7% lên 38,3% nhưng mô hình vẫn tự tin quá mức, và khoảng 15% đáp án bị chuyên gia tranh cãi. FrontierMath gồm bài toán mới cần chuyên gia nhiều giờ, lúc ra mắt AI giải dưới 2%, rồi mở rộng sang bài toán mở thật." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t87-e1-sai-so-hieu-chuan"><span id="t87-e1" class="heading-code" aria-hidden="true"></span>Bài T87-E1 · Sai số hiệu chuẩn</h3>
+<p>Một mô hình trả lời 100 câu, câu nào cũng nói độ tin 80%, nhưng chỉ đúng 10 câu. Sai số hiệu chuẩn của nhóm câu này là hiệu giữa độ tin trung bình và tỉ lệ đúng. Tính nó. Nếu mô hình nói độ tin 10% cho mọi câu thì sao? Điểm của nó có đổi không?</p>
+<details>
+<summary>Lời giải T87-E1</summary>
+<p>Độ tin trung bình 0,8, tỉ lệ đúng 0,1, sai số |0,8 − 0,1| = 0,7, tức 70%, đúng mức nhóm tác giả thấy lúc ra mắt. Nếu nói 10%: sai số |0,1 − 0,1| = 0, hiệu chuẩn hoàn hảo. Điểm không đổi, vẫn 10%. Hiệu chuẩn và độ chính xác là hai việc khác nhau: một mô hình biết mình không biết có ích hơn một mô hình sai mà tự tin, như T19 và T39 đã chỉ ra.</p>
+</details>
+<h3 id="muc-bai-t87-e2-tran-cua-bai-thi"><span id="t87-e2" class="heading-code" aria-hidden="true"></span>Bài T87-E2 · Trần của bài thi</h3>
+<p>Trên tập công khai 2.500 câu, khoảng 15,4% đáp án bị chuyên gia không đồng ý. Có bao nhiêu câu như thế? Nếu coi những câu ấy là không chấm được đáng tin, thì điểm tối đa đáng tin vào khoảng bao nhiêu? Điểm 38,3% của Gemini 3 Pro bằng bao nhiêu phần trăm mức trần ấy?</p>
+<details>
+<summary>Lời giải T87-E2</summary>
+<p>2.500 × 0,154 = 385 câu. Trần đáng tin khoảng 100% − 15,4% = 84,6%. 38,3 / 84,6 ≈ 45%. Khi điểm tiến gần 85%, phần chênh còn lại có thể chỉ là lỗi của đề chứ không phải lỗi của mô hình. Như T58 đã cảnh báo, đọc điểm một phép thử luôn phải hỏi phép thử ấy sai ở đâu.</p>
+</details>
+<h3 id="muc-bai-t87-e3-diem-thap-hon-doan-mo"><span id="t87-e3" class="heading-code" aria-hidden="true"></span>Bài T87-E3 · Điểm thấp hơn đoán mò</h3>
+<p>24% số câu là trắc nghiệm với ít nhất năm lựa chọn. Một mô hình đoán mò ở phần trắc nghiệm và sai hết phần ghi đáp số đạt khoảng bao nhiêu? GPT-4o chỉ đạt 2,7%. Vì sao một mô hình có thể đạt dưới mức đoán mò?</p>
+<details>
+<summary>Lời giải T87-E3</summary>
+<p>Đoán mò với năm lựa chọn đúng 20%, nên điểm khoảng 0,24 × 20% = 4,8%. GPT-4o đạt 2,7%, thấp hơn. Lý do là đề được lọc bằng chính các mô hình ấy: câu trắc nghiệm chỉ được giữ nếu làm sai gần như mọi mô hình dùng để lọc, tức đề được chọn đúng những chỗ chúng hay sai. Vì vậy điểm lúc ra mắt thấp một phần do cách chọn đề, và nhóm tác giả cũng lưu ý những thay đổi nhỏ gần 0 không nói được nhiều về tiến bộ.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="86-lora.html">Đọc trước · T86 · LoRA: tinh chỉnh bằng cập nhật hạng thấp</a><a href="88-ve-so.html">Đọc tiếp · T88 · Giả thuyết vé số: mạng con trúng giải</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

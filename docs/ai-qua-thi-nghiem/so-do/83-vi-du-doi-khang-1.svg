@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 664" width="344" height="664" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Ví dụ đối kháng. Với mô hình gần tuyến tính, nhiễu nhỏ ở mỗi chiều cộng lại thành thay đổi lớn ở điểm số, nên dấu gradient nhanh làm mô hình sai với độ tin cao. Huấn luyện đối kháng cải thiện độ bền, nhưng trên CIFAR-10 độ bền dự báo chững lại quanh 90%, và người cũng chững lại gần đó vì một phần ảnh tấn công đã đổi nhãn thật.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="344" height="664" fill="#fffefa"/>
+<path d="M172.2,70.0 L172.2,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M172.2,170.0 L172.2,228.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M172.2,292.0 L172.2,350.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M172.2,392.0 L172.2,450.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M172.2,514.0 L172.2,572.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="123.8" y="28.0" width="97.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="172.2" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Ảnh đúng</text>
+<rect x="71.7" y="128.0" width="201.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="172.2" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Thêm ε × dấu gradient</text>
+<rect x="70.6" y="228.0" width="203.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="172.2" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Điểm số đổi ε × ‖w‖₁:</text>
+<text x="172.2" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">sai với độ tin cao</text>
+<rect x="76.7" y="350.0" width="191.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="172.2" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">Huấn luyện đối kháng</text>
+<rect x="28.0" y="450.0" width="288.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="172.2" y="476.0" font-size="14" fill="#24233a" text-anchor="middle">CIFAR-10: 73,71% dưới tấn công,</text>
+<text x="172.2" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">93,68% trên ảnh sạch</text>
+<rect x="48.2" y="572.0" width="248.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="172.2" y="598.0" font-size="14" fill="#24233a" text-anchor="middle">Dự báo chững lại quanh 90%,</text>
+<text x="172.2" y="620.0" font-size="14" fill="#24233a" text-anchor="middle">người cũng gần 90%</text>
+</svg>

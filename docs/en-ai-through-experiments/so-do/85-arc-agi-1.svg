@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 763 486" width="763" height="486" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The ARC-AGI benchmark series. ARC-AGI-1 and 2 give a few pairs of grids to find a rule; in 2025, the top competition score was 24%, and refinement loops raise scores but also costs. ARC-AGI-3 in 2026 is interactive games without instructions, scored on action efficiency relative to people, squared; people solve them all, AI started below 1%.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="763" height="486" fill="#fffefa"/>
+<path d="M332.2,92.0 L242.8,150.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M184.3,214.0 L167.5,272.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M416.6,92.0 L492.2,161.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M517.7,203.0 L527.3,283.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M504.2,325.0 L420.4,394.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="233.9" y="28.0" width="295.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="381.5" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">ARC-AGI-1 and 2:</text>
+<text x="381.5" y="76.0" font-size="14" fill="#24233a" text-anchor="middle">find a rule from a few grid pairs</text>
+<rect x="77.8" y="150.0" width="231.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="193.5" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">ARC Prize 2025: top 24%,</text>
+<text x="193.5" y="198.0" font-size="14" fill="#24233a" text-anchor="middle">$0.20 per task</text>
+<rect x="28.0" y="272.0" width="260.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="158.2" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">Refinement loop: 31% to 54%,</text>
+<text x="158.2" y="320.0" font-size="14" fill="#24233a" text-anchor="middle">about 38 times the cost</text>
+<rect x="345.2" y="161.0" width="340.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="515.2" y="187.0" font-size="14" fill="#24233a" text-anchor="middle">ARC-AGI-3: games without instructions</text>
+<rect x="324.5" y="283.0" width="410.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="529.8" y="309.0" font-size="14" fill="#24233a" text-anchor="middle">Scored on efficiency relative to people, squared</text>
+<rect x="221.6" y="394.0" width="319.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="381.5" y="420.0" font-size="14" fill="#24233a" text-anchor="middle">People 100%, AI initially below 1%:</text>
+<text x="381.5" y="442.0" font-size="14" fill="#24233a" text-anchor="middle">efficient adaptation is still open</text>
+</svg>

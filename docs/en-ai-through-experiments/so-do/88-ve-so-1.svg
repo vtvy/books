@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 457 642" width="457" height="642" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The lottery ticket hypothesis. Train a dense network, prune the smallest weights, reset the rest to their initial values, and repeat over several rounds to find a winning subnetwork only 10% to 20% of the size; random reinitialization loses it. At large scale the weights must be reset to an early training step, and language models can be pruned once by 50% to 60%. Why winning tickets exist remains open.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="457" height="642" fill="#fffefa"/>
+<path d="M205.3,70.0 L205.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M205.3,170.0 L205.3,228.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M371.4,249.0 C416.6,249.0 416.6,149.0 384.6,149.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M205.3,270.0 L205.3,328.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M205.3,392.0 L205.3,450.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M205.3,514.0 L205.3,572.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="52.6" y="28.0" width="305.3" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="205.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Dense randomly initialized network</text>
+<rect x="28.0" y="128.0" width="354.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="205.3" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Train, prune the smallest 20% of weights</text>
+<rect x="39.2" y="228.0" width="332.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="205.3" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Reset the rest to their initial values</text>
+<rect x="33.0" y="328.0" width="344.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="205.3" y="354.0" font-size="14" fill="#24233a" text-anchor="middle">Winning ticket: 10% to 20% of the size,</text>
+<text x="205.3" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">lost under random reinitialization</text>
+<rect x="45.4" y="450.0" width="319.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="205.3" y="476.0" font-size="14" fill="#24233a" text-anchor="middle">Large scale: reset to an early step;</text>
+<text x="205.3" y="498.0" font-size="14" fill="#24233a" text-anchor="middle">SparseGPT prunes 50% to 60% at once</text>
+<rect x="37.0" y="572.0" width="336.6" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="205.3" y="598.0" font-size="14" fill="#24233a" text-anchor="middle">Why winning tickets exist remains open</text>
+</svg>

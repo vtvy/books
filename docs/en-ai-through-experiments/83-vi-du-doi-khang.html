@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T83 · Adversarial examples: small noise, wrong answer · AI Through Experiments and Calculation · Self-study library, English edition">
+  <title>T83 · Adversarial examples: small noise, wrong answer · AI Through Experiments and Calculation</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">AI Through Experiments and Calculation</a></nav><a class="lang-switch" href="../ai-qua-thi-nghiem/83-vi-du-doi-khang.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-why-small-noise-is-enough">Why small noise is enough</a></li><li class="h2"><a href="#muc-adversarial-training-and-its-limits">Adversarial training and its limits</a></li><li class="h3"><a href="#t83-e1">Exercise T83-E1 · Adding up over dimensions</a></li><li class="h3"><a href="#t83-e2">Exercise T83-E2 · FGSM by hand</a></li><li class="h3"><a href="#t83-e3">Exercise T83-E3 · The remaining gap</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part XVIII · Filling in the Foundations</p><h1>T83 · Adversarial examples: small noise, wrong answer</h1></header>
+        <p>T50 jailbreaks language models with words. For models that look at images, it is even easier: a layer of noise so small the human eye cannot see it is enough to make the model answer wrongly with very high confidence. Szegedy et al. discovered this in 2013; Goodfellow et al. explained it in 2014 with a surprisingly simple argument. This chapter works through that argument by hand, then looks at why, more than ten years later, the problem is still unsolved. <a href="https://arxiv.org/abs/1412.6572">Explaining and Harnessing Adversarial Examples paper</a></p>
+<h2 id="muc-why-small-noise-is-enough">Why small noise is enough</h2>
+<p>Take a linear model with score w · x. Add to the input a noise η whose components are each at most ε, and the score changes by w · η. Choose η = ε × sign(w), so every dimension pushes exactly in the direction that raises the score, and the score changes by ε × ‖w‖₁, about ε × m × n if the weights have average magnitude m and the input has n dimensions. Each dimension changes only a little, but n dimensions add up to a lot. Goodfellow et al. argued that neural networks fail because they are too linear, not because they are too nonlinear. From this comes the fast gradient sign method, FGSM: x + ε × sign(∇ₓJ), where J is the loss. With ε = 0.007, a panda image that GoogLeNet classifies correctly with 57.7% confidence is classified as a gibbon with 99.3% confidence. On MNIST with ε = 0.25, a shallow softmax classifier is wrong 99.9% of the time with an average confidence of 79.3%, and a maxout network is wrong 89.4% of the time with an average confidence of 97.6%.</p>
+<p><img src="hinh/t83-vi-du-doi-khang.svg" alt="Illustration: for a linear model, noise ε = 0.007 changes the score by about 0.55 for a 784-dimensional MNIST image, but by about 105 for a 150,528-dimensional image, far past the margin of 5 needed to flip the class." /></p>
+<h2 id="muc-adversarial-training-and-its-limits">Adversarial training and its limits</h2>
+<p>The main defence is adversarial training: at each step, create adversarial examples for the current samples and train on them. The standard test is CIFAR-10 with noise of at most 8/255 per pixel, measured with the AutoAttack suite. In 2024, Bartoldson et al. derived the first scaling laws for adversarial training and set a record of 73.71% accuracy under attack, against 93.68% accuracy on clean images. But their scaling laws predict that robustness grows slowly and then plateaus around 90%, so scaling up does not lead to perfect robustness. They had people classify the very images that fooled the model, and estimated that human accuracy also plateaus near 90%: some ℓ∞-bounded adversarial images no longer carry their original label. Why deep learning models are so easy to attack, and how to measure robustness properly, remain open questions. <a href="https://arxiv.org/abs/2404.09349">Adversarial Robustness Limits paper</a></p>
+<figure class="diagram"><img src="so-do/83-vi-du-doi-khang-1.svg" alt="Adversarial examples. For a nearly linear model, small noise in each dimension adds up to a large change in the score, so the fast gradient sign method makes the model wrong with high confidence. Adversarial training improves robustness, but on CIFAR-10 robustness is predicted to plateau around 90%, and people plateau near there too because some attack images have changed their true label." loading="lazy"><figcaption>Diagram drawn from mermaid code in the manuscript</figcaption></figure>
+<h3 id="muc-exercise-t83-e1-adding-up-over-dimensions"><span id="t83-e1" class="heading-code" aria-hidden="true"></span>Exercise T83-E1 · Adding up over dimensions</h3>
+<p>A linear model has weights of average magnitude 0.1. The margin between the two classes is 5 score units. With FGSM noise, the score changes by about ε × 0.1 × n. Compute the change for an MNIST image, n = 784, with ε = 0.25, and for a 224 × 224 × 3 image with ε = 0.007. Which case flips the class?</p>
+<details>
+<summary>Solution T83-E1</summary>
+<p>MNIST: 0.25 × 0.1 × 784 = 19.6, nearly four times the margin of 5, so the class flips. A 224 × 224 × 3 image has n = 150,528 dimensions: 0.007 × 0.1 × 150,528 ≈ 105, about 21 times the margin. The noise ε = 0.007 is less than twice the smallest step of an 8-bit image, 1/255 ≈ 0.0039, so the human eye cannot see it, but with over 150 thousand dimensions the score changes enormously. That is why larger images are easier to attack.</p>
+</details>
+<h3 id="muc-exercise-t83-e2-fgsm-by-hand"><span id="t83-e2" class="heading-code" aria-hidden="true"></span>Exercise T83-E2 · FGSM by hand</h3>
+<p>A logistic model has w = (3, −2), b = 0, and input x = (0.5, 0.4). Compute z = w · x and the probability σ(z). The attacker wants to lower z, so uses η = −ε × sign(w). With ε = 0.2, compute the new z and the new σ. What is the smallest ε that flips the class, that is, brings z below 0?</p>
+<details>
+<summary>Solution T83-E2</summary>
+<p>z = 3 × 0.5 − 2 × 0.4 = 0.7, σ(0.7) ≈ 0.668: class 1. η = −0.2 × (1, −1) = (−0.2, 0.2), so the new x = (0.3, 0.6) and the new z = 0.9 − 1.2 = −0.3, σ(−0.3) ≈ 0.426: class 0. Each unit of ε lowers z by ‖w‖₁ = 3 + 2 = 5, so the smallest ε is 0.7 / 5 = 0.14. With only 2 dimensions a fairly large ε is needed; with hundreds of thousands of dimensions, the ε needed shrinks accordingly.</p>
+</details>
+<h3 id="muc-exercise-t83-e3-the-remaining-gap"><span id="t83-e3" class="heading-code" aria-hidden="true"></span>Exercise T83-E3 · The remaining gap</h3>
+<p>On CIFAR-10, the record accuracy under attack is 73.71% against 93.68% on clean images. How many points is the gap? The scaling laws predict robustness plateaus around 90%. What percentage of the brightness scale is the noise 8/255? Why do people also reach only about 90% on the images that fooled the model?</p>
+<details>
+<summary>Solution T83-E3</summary>
+<p>93.68 − 73.71 = 19.97, about 20 points. 8/255 ≈ 0.031, that is about 3.1% of the brightness scale, or ±8 levels out of the 256 levels of an 8-bit image. On CIFAR-10 images of only 32 × 32 pixels, noise of that size is sometimes enough to make an image really look like another class, so people get it wrong too. So the 90% limit lies partly in the measurement itself: the ℓ∞ test at 8/255 sometimes asks the model to keep a label the image no longer carries.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="82-rieng-tu-vi-phan.html">Previous · T82 · Differential privacy: adding noise so no one is exposed</a><a href="84-bellman-alphazero.html">Next · T84 · Bellman, Q-learning and AlphaZero</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI Through Experiments and Calculation</footer>
+</body>
+</html>

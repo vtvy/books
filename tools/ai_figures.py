@@ -1557,6 +1557,180 @@ def fig_probe(lang):
     return s
 
 
+def fig_fair(lang):
+    vi = lang == "vi"
+    s = Svg("Tỉ lệ dương tính giả theo tỉ lệ nền p, khi giá trị dự đoán dương bằng 0,6 hoặc 0,7 và tỉ lệ âm tính giả bằng 0,3, theo đẳng thức của Chouldechova: hai nhóm có tỉ lệ nền 39% và 51% buộc phải có tỉ lệ dương tính giả khác nhau, khoảng 0,30 và 0,49" if vi
+            else "False positive rate against the base rate p, with positive predictive value 0.6 or 0.7 and false negative rate 0.3, from Chouldechova’s identity: two groups with base rates of 39% and 51% must have different false positive rates, about 0.30 and 0.49")
+    header(s, "Cùng độ chính xác, khác tỉ lệ nền, khác lỗi" if vi else "Same precision, different base rate, different errors")
+    p = Plot(s, 0.1, 0.6, 0, 0.8, right=200, bottom=88)
+    p.axes([(k / 10, num(k / 10, lang, 1)) for k in range(1, 7)], [(v / 10, num(v / 10, lang, 1)) for v in (0, 2, 4, 6, 8)],
+           "tỉ lệ nền p của nhóm" if vi else "group base rate p", "tỉ lệ dương tính giả" if vi else "false positive rate")
+    f = lambda q, ppv: q / (1 - q) * (1 - ppv) / ppv * 0.7
+    for ppv, color in ((0.6, S1), (0.7, S2)):
+        pts = [(q / 100, f(q / 100, ppv)) for q in range(10, 61, 2)]
+        lines_chart(s, p, [(pts, color, None)], label_at_end=False)
+        s.text(p.right + 10, p.py(f(0.6, ppv)) + 4, (f"PPV = {num(ppv, lang, 1)}" if vi else f"PPV = {num(ppv, lang, 1)}"), 13, INK)
+    for q in (0.39, 0.51):
+        s.line(p.px(q), p.py(0), p.px(q), p.py(f(q, 0.6)), MUTED, 1.2, "4 4")
+        s.dot(p.px(q), p.py(f(q, 0.6)), S1)
+        s.text(p.px(q) - 6, p.py(f(q, 0.6)) - 10, num(f(q, 0.6), lang, 2), 13, INK, anchor="end")
+    s.text(24, s.height - 12, ("Tỉ lệ âm tính giả cố định 0,3. Tỉ lệ nền 39% và 51% lấy từ dữ liệu COMPAS trong bài của Chouldechova." if vi
+                               else "False negative rate fixed at 0.3. Base rates of 39% and 51% are from the COMPAS data in Chouldechova’s paper."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_laplace(lang):
+    vi = lang == "vi"
+    s = Svg("Hai phân phối Laplace với ε = 1, một quanh số đếm 100 của tập dữ liệu D, một quanh 101 của tập D′ có thêm một người; hai đường gần trùng nhau, và tại mọi điểm tỉ số của chúng nằm giữa 1/e và e" if vi
+            else "Two Laplace distributions with ε = 1, one around the count 100 of dataset D, one around 101 of dataset D′ with one more person; the curves nearly overlap, and at every point their ratio lies between 1/e and e")
+    header(s, "Nhiễu Laplace che đi một người" if vi else "Laplace noise hides one person")
+    p = Plot(s, 96, 105, 0, 0.5, right=200, bottom=88)
+    p.axes([(k, str(k)) for k in range(96, 106, 1)], [(v / 10, num(v / 10, lang, 1)) for v in range(0, 6)],
+           "kết quả công bố" if vi else "published result", "mật độ" if vi else "density")
+    import math
+    for mu, color, lab in ((100, S1, "D: đếm đúng 100" if vi else "D: true count 100"), (101, S2, "D′: thêm một người" if vi else "D′: one more person")):
+        pts = [(x / 20, 0.5 * math.exp(-abs(x / 20 - mu))) for x in range(96 * 20, 105 * 20 + 1)]
+        lines_chart(s, p, [(pts, color, None)], label_at_end=False)
+        s.text(p.right + 10, p.py(0.5) + (6 if mu == 100 else 28), lab, 13, INK)
+        s.line(p.right - 4, p.py(0.5) + (2 if mu == 100 else 24), p.right + 6, p.py(0.5) + (2 if mu == 100 else 24), color, 3)
+    s.text(24, s.height - 12, ("ε = 1, thang nhiễu 1/ε = 1. Tại mọi điểm, tỉ số hai mật độ nằm giữa 1/e ≈ 0,37 và e ≈ 2,72." if vi
+                               else "ε = 1, noise scale 1/ε = 1. At every point, the ratio of the two densities lies between 1/e ≈ 0.37 and e ≈ 2.72."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_adv(lang):
+    vi = lang == "vi"
+    s = Svg("Minh họa: với mô hình tuyến tính, nhiễu ε nhân dấu của trọng số làm điểm số đổi ε × 0,1 × n, tăng theo số chiều n; với ε = 0,007, ảnh MNIST 784 chiều đổi khoảng 0,55, ảnh 224 × 224 × 3 có 150.528 chiều đổi khoảng 105, vượt xa biên 5" if vi
+            else "Illustration: for a linear model, noise ε times the sign of the weights changes the score by ε × 0.1 × n, growing with the dimension n; with ε = 0.007, a 784-dimensional MNIST image shifts by about 0.55, a 224 × 224 × 3 image with 150,528 dimensions by about 105, far past a margin of 5")
+    header(s, "Nhiễu nhỏ ở mỗi chiều, cộng lại thành lớn" if vi else "Small noise per dimension adds up to a lot")
+    p = Plot(s, 10, 1e6, 0.01, 1000, xlog=True, ylog=True, right=200, bottom=88)
+    sup = {1: "10", 2: "10²", 3: "10³", 4: "10⁴", 5: "10⁵", 6: "10⁶"}
+    p.axes([(10 ** k, sup[k]) for k in range(1, 7)], [(10.0 ** k, num(10.0 ** k, lang, 2 if k < 0 else 0)) for k in range(-2, 4)],
+           "số chiều n của đầu vào" if vi else "input dimension n", "điểm số đổi bao nhiêu" if vi else "change in score")
+    f = lambda n: 0.007 * 0.1 * n
+    lines_chart(s, p, [([(10, f(10)), (1e6, f(1e6))], S1, None)], label_at_end=False)
+    s.line(p.px(10), p.py(5), p.px(1e6), p.py(5), S2, 1.6, "6 4")
+    s.text(p.right + 10, p.py(5) + 4, "biên 5: đủ để đổi lớp" if vi else "margin 5: enough to flip", 13, INK)
+    s.text(p.right + 10, p.py(f(1e6)) + 4, "ε = 0,007" if vi else "ε = 0.007", 13, INK)
+    for n, lab in ((784, "MNIST"), (150528, "ImageNet")):
+        s.dot(p.px(n), p.py(f(n)), S1)
+        s.text(p.px(n) + 8, p.py(f(n)) + 18, f"{lab}: {num(f(n), lang, 2 if n < 1000 else 0)}", 13, INK)
+    s.text(24, s.height - 12, ("Minh họa theo lập luận tuyến tính của Goodfellow và cộng sự, giả sử trọng số trung bình có độ lớn 0,1." if vi
+                               else "Illustration of Goodfellow et al.’s linearity argument, assuming weights of average magnitude 0.1."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_bellman(lang):
+    vi = lang == "vi"
+    s = Svg("Giá trị của năm ô trên một hành lang, phần thưởng 1 khi bước vào đích ở bên phải ô 5, hệ số chiết khấu 0,9: ô 5 bằng 1, ô 4 bằng 0,9, ô 3 bằng 0,81, ô 2 bằng 0,729, ô 1 bằng 0,656" if vi
+            else "Values of five cells along a corridor, with reward 1 for stepping into the goal to the right of cell 5 and discount 0.9: cell 5 is 1, cell 4 is 0.9, cell 3 is 0.81, cell 2 is 0.729, cell 1 is 0.656")
+    header(s, "Phương trình Bellman: giá trị lan ngược từ đích" if vi else "The Bellman equation: value spreads back from the goal")
+    groups = [((f"ô {k}" if vi else f"cell {k}"), [round(0.9 ** (5 - k), 3)], ("cách đích " if vi else "steps: ") + str(6 - k)) for k in range(1, 6)]
+    grouped_bars(s, groups, [S1], [], 1, (0, 0.25, 0.5, 0.75, 1), lambda v: num(v, lang, 3 if v < 0.8 and v not in (0, 0.25, 0.5, 0.75) else 2), lang, left=70, group=120, bar=60, digits=3)
+    s.text(24, s.height - 12, ("V(ô) = 0 + 0,9 × V(ô bên phải); bước vào đích được 1. Đi sang trái chỉ làm xa đích nên không bao giờ tốt hơn." if vi
+                               else "V(cell) = 0 + 0.9 × V(cell to the right); stepping into the goal earns 1. Moving left only takes you further away, so it is never better."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_arc(lang):
+    vi = lang == "vi"
+    s = Svg("Độ chính xác trên ARC-AGI-2 theo chi phí mỗi bài, thang logarit: giải Kaggle cao nhất 24% với 0,20 đô la, Gemini 3 Pro 31% với 0,81 đô la, thêm vòng tinh chỉnh của Poetiq 54% với 31 đô la; người thử làm đúng 66% số lượt" if vi
+            else "Accuracy on ARC-AGI-2 against cost per task, log scale: the top Kaggle entry 24% at $0.20, Gemini 3 Pro 31% at $0.81, with Poetiq’s refinement loop 54% at $31; human testers succeeded on 66% of attempts")
+    header(s, "ARC-AGI-2: điểm tăng, nhưng chi phí tăng nhanh hơn" if vi else "ARC-AGI-2: scores rise, but costs rise faster")
+    p = Plot(s, 0.1, 100, 0, 100, xlog=True, right=200, bottom=88)
+    p.axes([(v, (num(v, lang, 2 if v < 1 else 0))) for v in (0.1, 1, 10, 100)], [(v, f"{v}%") for v in (0, 25, 50, 75, 100)],
+           "chi phí mỗi bài, đô la" if vi else "cost per task, dollars", "độ chính xác" if vi else "accuracy")
+    s.line(p.px(0.1), p.py(66), p.px(100), p.py(66), S2, 1.6, "6 4")
+    s.text(p.right + 10, p.py(66) + 4, "người thử: 66% lượt" if vi else "human testers: 66%", 13, INK)
+    pts = [(0.20, 24, "Kaggle 24%"), (0.81, 31, "Gemini 3 Pro 31%"), (31, 54, "+ Poetiq 54%")]
+    lines_chart(s, p, [([(0.81, 31), (31, 54)], S1, None)], label_at_end=False)
+    for x, y, lab in pts:
+        s.dot(p.px(x), p.py(y), S1 if x > 0.5 else S3, 6)
+        s.text(p.px(x) + 10, p.py(y) + 18, lab, 13, INK)
+    s.text(24, s.height - 12, ("Theo báo cáo kỹ thuật ARC Prize 2025 và bài báo ARC-AGI-2." if vi
+                               else "After the ARC Prize 2025 technical report and the ARC-AGI-2 paper."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_lora(lang):
+    vi = lang == "vi"
+    s = Svg("Số tham số cần huấn luyện cho một ma trận 12.288 × 12.288 của GPT-3: tinh chỉnh toàn bộ cần khoảng 151 triệu, LoRA hạng r cần r × 24.576, chẳng hạn 98.304 với r = 4, ít hơn khoảng 1.536 lần" if vi
+            else "Trainable parameters for one 12,288 × 12,288 matrix of GPT-3: full fine-tuning needs about 151 million, LoRA of rank r needs r × 24,576, for example 98,304 at r = 4, about 1,536 times fewer")
+    header(s, "LoRA: học một bản cập nhật hạng thấp" if vi else "LoRA: learning a low-rank update")
+    p = Plot(s, 1, 1000, 1e4, 1e9, xlog=True, ylog=True, right=200, bottom=88)
+    sup = {4: "10⁴", 5: "10⁵", 6: "10⁶", 7: "10⁷", 8: "10⁸", 9: "10⁹"}
+    p.axes([(v, num(v, lang, 0)) for v in (1, 10, 100, 1000)], [(10.0 ** k, sup[k]) for k in range(4, 10)],
+           "hạng r" if vi else "rank r", "tham số cần huấn luyện" if vi else "trainable parameters")
+    full = 12288 * 12288
+    s.line(p.px(1), p.py(full), p.px(1000), p.py(full), S2, 2, "6 4")
+    s.text(p.right + 10, p.py(full) + 4, "toàn bộ: ≈ 151 triệu" if vi else "full: ≈ 151 million", 13, INK)
+    lines_chart(s, p, [([(1, 24576), (1000, 24576000)], S1, None)], label_at_end=False)
+    s.text(p.right + 10, p.py(24576000) + 4, "LoRA: r × 24.576" if vi else "LoRA: r × 24,576", 13, INK)
+    s.dot(p.px(4), p.py(98304), S1)
+    s.text(p.px(4) + 10, p.py(98304) + 18, ("r = 4: 98.304" if vi else "r = 4: 98,304"), 13, INK)
+    s.text(24, s.height - 12, ("Với ma trận d × k, LoRA thay cập nhật d × k bằng tích B × A, B có d × r và A có r × k số." if vi
+                               else "For a d × k matrix, LoRA replaces the d × k update with the product B × A, where B has d × r and A has r × k entries."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_hle(lang):
+    vi = lang == "vi"
+    s = Svg("Độ chính xác và sai số hiệu chuẩn trên Humanity's Last Exam theo bảng xếp hạng của nhóm tác giả: GPT-4o 2,7% và 89%, o1 8,0% và 83%, Gemini 2.5 Pro 21,6% và 72%, GPT-5 25,3% và 50%, Gemini 3 Pro 38,3% và 57,2%" if vi
+            else "Accuracy and calibration error on Humanity's Last Exam from the authors' leaderboard: GPT-4o 2.7% and 89%, o1 8.0% and 83%, Gemini 2.5 Pro 21.6% and 72%, GPT-5 25.3% and 50%, Gemini 3 Pro 38.3% and 57.2%")
+    header(s, "Điểm tăng, nhưng mô hình vẫn tự tin quá mức" if vi else "Scores rise, but models stay overconfident")
+    groups = [("GPT-4o", [2.7, 89], ""), ("o1", [8.0, 83], ""), ("Gemini 2.5 Pro", [21.6, 72], ""), ("GPT-5", [25.3, 50], ""), ("Gemini 3 Pro", [38.3, 57.2], "")]
+    grouped_bars(s, groups, [S1, S2], ["độ chính xác" if vi else "accuracy", "sai số hiệu chuẩn" if vi else "calibration error"], 100, (0, 25, 50, 75, 100), lambda v: num(v, lang, 0) + "%", lang, left=60, group=92, bar=36, digits=1)
+    s.text(24, s.height - 12, ("Theo bảng xếp hạng tại lastexam.ai; sai số hiệu chuẩn càng thấp càng tốt." if vi
+                               else "From the leaderboard at lastexam.ai; lower calibration error is better."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_lottery(lang):
+    vi = lang == "vi"
+    s = Svg("Tỉ lệ trọng số còn lại khi mỗi vòng tỉa 20%: 51,3% sau 3 vòng, 21,1% sau 7 vòng, 3,6% sau 15 vòng; trên Lenet với MNIST, mạng con 21,1% học nhanh nhất, còn mạng con 3,6% lùi về mức của mạng gốc" if vi
+            else "Share of weights left when each round prunes 20%: 51.3% after 3 rounds, 21.1% after 7 rounds, 3.6% after 15 rounds; on Lenet with MNIST, the 21.1% subnetwork learns fastest, while the 3.6% subnetwork falls back to the original network's level")
+    header(s, "Tỉa dần 20% mỗi vòng" if vi else "Pruning 20% per round")
+    p = Plot(s, 0, 16, 0, 100, right=230, bottom=88)
+    p.axes([(k, str(k)) for k in (0, 4, 8, 12, 16)], [(v, f"{v}%") for v in (0, 25, 50, 75, 100)],
+           "số vòng tỉa" if vi else "pruning rounds", "trọng số còn lại" if vi else "weights remaining")
+    pts = [(n, 100 * 0.8 ** n) for n in range(0, 17)]
+    lines_chart(s, p, [(pts, S1, None)], label_at_end=False)
+    notes = [(3, "51,3%: nhanh hơn mạng gốc" if vi else "51.3%: faster than original"),
+             (7, "21,1%: học nhanh nhất" if vi else "21.1%: learns fastest"),
+             (15, "3,6%: lùi về mức mạng gốc" if vi else "3.6%: back to original level")]
+    for n, lab in notes:
+        y = 100 * 0.8 ** n
+        s.dot(p.px(n), p.py(y), S2 if n == 7 else S1, 6)
+    s.text(p.right + 10, p.py(80), notes[0][1], 13, INK)
+    s.text(p.right + 10, p.py(55), notes[1][1], 13, INK)
+    s.text(p.right + 10, p.py(30), notes[2][1], 13, INK)
+    s.text(24, s.height - 12, ("Theo Frankle và Carbin, Lenet trên MNIST: tỉa lặp, sau mỗi vòng đặt trọng số còn lại về giá trị khởi tạo ban đầu." if vi
+                               else "After Frankle and Carbin, Lenet on MNIST: iterative pruning, resetting the surviving weights to their initial values after each round."), 12, MUTED, italic=True)
+    return s
+
+
+def fig_implicit(lang):
+    vi = lang == "vi"
+    s = Svg("Gradient descent trên bài toán một phương trình hai ẩn x₁ + 2x₂ = 4: mọi điểm trên đường thẳng đều khớp; bắt đầu từ gốc tọa độ, nó đi thẳng tới (0,8; 1,6), lời giải có chuẩn nhỏ nhất; bắt đầu từ (3; 0), nó tới (3,2; 0,4)" if vi
+            else "Gradient descent on one equation in two unknowns, x₁ + 2x₂ = 4: every point on the line fits; starting from the origin, it goes straight to (0.8, 1.6), the minimum-norm solution; starting from (3, 0), it reaches (3.2, 0.4)")
+    header(s, "Cùng khớp dữ liệu, gradient descent chọn lời giải nào" if vi else "All fit the data: which solution does gradient descent pick")
+    p = Plot(s, 0, 4, 0, 2.5, right=230, bottom=88)
+    p.axes([(k, str(k)) for k in range(0, 5)], [(v, num(v, lang, 1)) for v in (0, 0.5, 1, 1.5, 2, 2.5)], "x₁", "x₂")
+    s.line(p.px(0), p.py(2), p.px(4), p.py(0), S2, 2.2)
+    s.text(p.right + 10, p.py(2.2), "x₁ + 2x₂ = 4: mọi điểm đều khớp" if vi else "x₁ + 2x₂ = 4: every point fits", 13, INK)
+    for (x0, y0), (x1, y1), color in (((0, 0), (0.8, 1.6), S1), ((3, 0), (3.2, 0.4), S3)):
+        s.line(p.px(x0), p.py(y0), p.px(x1), p.py(y1), color, 2, "5 4")
+        s.dot(p.px(x0), p.py(y0), color)
+        s.dot(p.px(x1), p.py(y1), color, 6)
+    s.text(p.right + 10, p.py(1.4), ("từ (0; 0) tới (0,8; 1,6):" if vi else "from (0, 0) to (0.8, 1.6):"), 13, INK)
+    s.text(p.right + 10, p.py(1.4) + 18, ("chuẩn nhỏ nhất ≈ 1,79" if vi else "smallest norm ≈ 1.79"), 13, INK)
+    s.text(p.right + 10, p.py(0.6), ("từ (3; 0) tới (3,2; 0,4):" if vi else "from (3, 0) to (3.2, 0.4):"), 13, INK)
+    s.text(p.right + 10, p.py(0.6) + 18, ("chuẩn ≈ 3,22" if vi else "norm ≈ 3.22"), 13, INK)
+    s.text(24, s.height - 12, ("Mỗi bước, gradient của ½(x₁ + 2x₂ − 4)² song song với (1; 2), nên mọi bước đều đi theo hướng (1; 2)." if vi
+                               else "At each step, the gradient of ½(x₁ + 2x₂ − 4)² is parallel to (1, 2), so every step moves in the direction (1, 2)."), 12, MUTED, italic=True)
+    return s
+
+
 FIGURES = {
     "t12-ham-kich-hoat.svg": fig_activation,
     "t13-lan-truyen-nguoc.svg": fig_backprop,
@@ -1620,6 +1794,15 @@ FIGURES = {
     "t78-chieu-vc.svg": fig_vc,
     "t79-dung-luong-nho.svg": fig_capacity,
     "t80-dau-do-lua-doi.svg": fig_probe,
+    "t81-cong-bang-nhom.svg": fig_fair,
+    "t82-rieng-tu-vi-phan.svg": fig_laplace,
+    "t83-vi-du-doi-khang.svg": fig_adv,
+    "t84-bellman-alphazero.svg": fig_bellman,
+    "t85-arc-agi.svg": fig_arc,
+    "t86-lora.svg": fig_lora,
+    "t87-ky-thi-cuoi.svg": fig_hle,
+    "t88-ve-so.svg": fig_lottery,
+    "t89-thien-lech-ngam.svg": fig_implicit,
 }
 
 if __name__ == "__main__":

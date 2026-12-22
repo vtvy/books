@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T89 · Thiên lệch ngầm: thuật toán tự chọn lời giải · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T89 · Thiên lệch ngầm: thuật toán tự chọn lời giải · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/89-thien-lech-ngam.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-loi-giai-co-chuan-nho-nhat">Lời giải có chuẩn nhỏ nhất</a></li><li class="h2"><a href="#muc-le-lon-nhat-va-gioi-han-cua-chuan">Lề lớn nhất, và giới hạn của chuẩn</a></li><li class="h3"><a href="#t89-e1">Bài T89-E1 · Chuẩn nhỏ nhất</a></li><li class="h3"><a href="#t89-e2">Bài T89-E2 · Phụ thuộc điểm xuất phát</a></li><li class="h3"><a href="#t89-e3">Bài T89-E3 · Hội tụ theo logarit</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVIII · Nền móng bổ sung</p><h1>T89 · Thiên lệch ngầm: thuật toán tự chọn lời giải</h1></header>
+        <p>T31 cho thấy mạng nơ-ron nhiều tham số hơn dữ liệu vẫn tổng quát tốt, dù chúng có thể học thuộc cả nhãn ngẫu nhiên. Khi có vô số bộ trọng số khớp hoàn toàn dữ liệu huấn luyện, chính thuật toán huấn luyện quyết định ta nhận được bộ nào. Thiên hướng ấy, không do ai viết vào hàm mất mát, gọi là thiên lệch ngầm. Chương này tính nó bằng tay trong hai trường hợp đã được chứng minh, rồi xem vì sao với mạng sâu nó vẫn là câu hỏi mở. <a href="https://arxiv.org/abs/1710.10345">Bài báo The Implicit Bias of Gradient Descent on Separable Data</a></p>
+<h2 id="muc-loi-giai-co-chuan-nho-nhat">Lời giải có chuẩn nhỏ nhất</h2>
+<p>Xét hồi quy tuyến tính khi số ẩn nhiều hơn số phương trình, chẳng hạn một phương trình x₁ + 2x₂ = 4. Mọi điểm trên đường thẳng ấy đều khớp dữ liệu, sai số bằng 0. Gradient descent trên hàm mất mát ½(x₁ + 2x₂ − 4)² có gradient bằng (x₁ + 2x₂ − 4) × (1; 2), luôn song song với (1; 2). Bắt đầu từ gốc tọa độ, mọi bước đều đi theo hướng ấy, nên điểm cuối có dạng c × (1; 2), và từ c + 4c = 4 ta được c = 0,8, tức điểm (0,8; 1,6). Đây chính là điểm gần gốc nhất trên đường thẳng, lời giải có chuẩn nhỏ nhất. Không ai thêm điều chuẩn hóa nào; gradient descent tự chọn nó. Nhưng lựa chọn phụ thuộc điểm xuất phát: bắt đầu từ (3; 0), nó dừng ở (3,2; 0,4). Đó là một lý do khởi tạo nhỏ, như ở T69, quan trọng đến thế.</p>
+<p><img src="hinh/t89-thien-lech-ngam.svg" alt="Gradient descent trên phương trình x₁ + 2x₂ = 4: bắt đầu từ gốc tọa độ, nó tới (0,8; 1,6), lời giải có chuẩn nhỏ nhất khoảng 1,79; bắt đầu từ (3; 0), nó tới (3,2; 0,4), chuẩn khoảng 3,22." /></p>
+<h2 id="muc-le-lon-nhat-va-gioi-han-cua-chuan">Lề lớn nhất, và giới hạn của chuẩn</h2>
+<p>Với phân loại, Soudry và cộng sự năm 2017 chứng minh: hồi quy logistic không điều chuẩn trên dữ liệu tách được bằng đường thẳng, huấn luyện bằng gradient descent, có hướng của trọng số hội tụ về lời giải lề lớn nhất, đúng là máy vector hỗ trợ lề cứng. Sự hội tụ ấy rất chậm, chỉ theo logarit của số bước. Điều này giúp giải thích vì sao huấn luyện tiếp sau khi lỗi trên tập huấn luyện đã bằng 0 vẫn có ích, kể cả khi mất mát trên tập kiểm định tăng. Với mạng sâu hơn, câu chuyện khó hơn. Năm 2017, Gunasekar và cộng sự phỏng đoán rằng với phân rã ma trận, gradient descent tìm lời giải có chuẩn hạt nhân nhỏ nhất. Năm 2020, Razin và Cohen chứng minh có những bài toán tự nhiên mà thiên lệch ngầm đẩy mọi chuẩn ra vô cùng, nên nó không giải thích được bằng chuẩn, và đề xuất hiểu nó như xu hướng tìm hạng thấp. Mô tả đầy đủ thiên lệch ngầm của mạng sâu, và nó giải thích tổng quát hóa ở T31 tới đâu, vẫn là câu hỏi mở. <a href="https://arxiv.org/abs/2005.06398">Bài báo của Razin và Cohen</a></p>
+<figure class="diagram"><img src="so-do/89-thien-lech-ngam-1.svg" alt="Thiên lệch ngầm của gradient descent. Khi có vô số lời giải khớp dữ liệu, thuật toán tự chọn một. Với hồi quy tuyến tính bắt đầu từ gốc, nó chọn lời giải có chuẩn nhỏ nhất. Với phân loại logistic trên dữ liệu tách được, hướng trọng số tiến chậm về lời giải lề lớn nhất. Với phân rã ma trận, không chuẩn nào giải thích được, và xu hướng tìm hạng thấp là một cách hiểu; với mạng sâu, câu hỏi vẫn mở." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t89-e1-chuan-nho-nhat"><span id="t89-e1" class="heading-code" aria-hidden="true"></span>Bài T89-E1 · Chuẩn nhỏ nhất</h3>
+<p>Với phương trình x₁ + 2x₂ = 4, chứng tỏ gradient descent bắt đầu từ (0; 0) chỉ đi theo hướng (1; 2), rồi tìm điểm dừng. Tính chuẩn của nó và so với chuẩn của một lời giải khác là (4; 0).</p>
+<details>
+<summary>Lời giải T89-E1</summary>
+<p>Gradient là (x₁ + 2x₂ − 4) × (1; 2). Từ (0; 0), mỗi bước cộng thêm một bội số của (1; 2), nên điểm luôn có dạng c × (1; 2). Khớp phương trình: c + 2 × 2c = 5c = 4, c = 0,8, điểm (0,8; 1,6). Chuẩn: √(0,64 + 2,56) = √3,2 ≈ 1,79. Lời giải (4; 0) có chuẩn 4, lớn hơn. Mọi điểm khác trên đường thẳng đều xa gốc hơn (0,8; 1,6).</p>
+</details>
+<h3 id="muc-bai-t89-e2-phu-thuoc-diem-xuat-phat"><span id="t89-e2" class="heading-code" aria-hidden="true"></span>Bài T89-E2 · Phụ thuộc điểm xuất phát</h3>
+<p>Bắt đầu từ (3; 0), gradient descent vẫn chỉ cộng thêm bội số của (1; 2). Tìm điểm dừng và chuẩn của nó. Từ đó, vì sao khởi tạo trọng số nhỏ có thể giúp mô hình tổng quát tốt hơn?</p>
+<details>
+<summary>Lời giải T89-E2</summary>
+<p>Điểm có dạng (3; 0) + c × (1; 2) = (3 + c; 2c). Khớp: 3 + c + 4c = 4, c = 0,2, điểm (3,2; 0,4). Chuẩn √(10,24 + 0,16) = √10,4 ≈ 3,22. Gradient descent đến điểm gần điểm xuất phát nhất trên đường thẳng lời giải, không phải điểm gần gốc nhất. Khởi tạo gần 0 thì lời giải cũng có chuẩn nhỏ, gần với lời giải đơn giản nhất; khởi tạo lớn mang theo cả những thành phần ngẫu nhiên không liên quan đến dữ liệu.</p>
+</details>
+<h3 id="muc-bai-t89-e3-hoi-tu-theo-logarit"><span id="t89-e3" class="heading-code" aria-hidden="true"></span>Bài T89-E3 · Hội tụ theo logarit</h3>
+<p>Trên dữ liệu tách được, khoảng cách giữa hướng trọng số và hướng lề lớn nhất giảm khoảng như 1/ln t sau t bước. Tính 1/ln t với t = 10³, 10⁶ và 10¹². Muốn khoảng cách giảm một nửa thì số bước phải tăng thế nào?</p>
+<details>
+<summary>Lời giải T89-E3</summary>
+<p>ln 10³ ≈ 6,91, nên 1/ln t ≈ 0,145. ln 10⁶ ≈ 13,8, nên ≈ 0,072. ln 10¹² ≈ 27,6, nên ≈ 0,036. Muốn khoảng cách giảm một nửa, ln t phải gấp đôi, tức t phải bình phương: từ một nghìn lên một triệu bước, từ một triệu lên một nghìn tỉ bước. Vì thế trong thực tế mô hình không bao giờ tới hẳn lề lớn nhất, chỉ đi dần về phía nó, và việc dừng ở đâu cũng là một lựa chọn.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="88-ve-so.html">Đọc trước · T88 · Giả thuyết vé số: mạng con trúng giải</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

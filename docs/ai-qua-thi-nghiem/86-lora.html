@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T86 · LoRA: tinh chỉnh bằng cập nhật hạng thấp · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T86 · LoRA: tinh chỉnh bằng cập nhật hạng thấp · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/86-lora.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-cap-nhat-hang-thap">Cập nhật hạng thấp</a></li><li class="h2"><a href="#muc-lora-hoc-duoc-bao-nhieu">LoRA học được bao nhiêu</a></li><li class="h3"><a href="#t86-e1">Bài T86-E1 · Một ma trận</a></li><li class="h3"><a href="#t86-e2">Bài T86-E2 · Cả mô hình GPT-3</a></li><li class="h3"><a href="#t86-e3">Bài T86-E3 · Một bit mỗi lượt</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVIII · Nền móng bổ sung</p><h1>T86 · LoRA: tinh chỉnh bằng cập nhật hạng thấp</h1></header>
+        <p>T47 thu nhỏ mô hình bằng chưng cất, T73 nói tinh chỉnh làm mô hình quên điều cũ. Nhưng phần lớn việc tinh chỉnh mô hình ngôn ngữ ngày nay không đụng đến toàn bộ tham số: nó dùng LoRA, giữ nguyên mô hình gốc và chỉ học một bản cập nhật nhỏ. Chương này tính bằng tay LoRA tiết kiệm bao nhiêu, rồi xem nó học được ít hơn tinh chỉnh toàn bộ ở đâu, và vì sao với học tăng cường thì gần như không thiếu gì. <a href="https://arxiv.org/abs/2106.09685">Bài báo LoRA</a></p>
+<h2 id="muc-cap-nhat-hang-thap">Cập nhật hạng thấp</h2>
+<p>Một ma trận trọng số W₀ kích thước d × k được giữ nguyên. LoRA học cập nhật ΔW = B × A, với B có kích thước d × r và A có kích thước r × k, hạng r nhỏ hơn d và k rất nhiều. Số tham số cần học là r × (d + k) thay vì d × k. B được khởi tạo bằng 0, nên lúc đầu mô hình giống hệt mô hình gốc. Học xong có thể cộng B × A vào W₀, nên khi chạy không chậm thêm chút nào. Hu và cộng sự năm 2021 áp LoRA cho GPT-3 175B: bộ nhớ GPU khi huấn luyện giảm từ 1,2 TB xuống 350 GB, vì không phải lưu trạng thái của bộ tối ưu Adam cho tham số đã đóng băng. Với r = 4 và chỉ áp cho hai ma trận truy vấn và giá trị, mỗi bản tinh chỉnh chỉ còn 35 MB thay vì 350 GB, nhỏ hơn khoảng 10.000 lần, và huấn luyện nhanh hơn 25%. Một máy giữ một mô hình gốc có thể đổi qua lại rất nhiều bản tinh chỉnh cho từng việc.</p>
+<p><img src="hinh/t86-lora.svg" alt="Số tham số cần huấn luyện cho một ma trận 12.288 × 12.288 của GPT-3: tinh chỉnh toàn bộ cần khoảng 151 triệu, LoRA hạng r cần r × 24.576, chẳng hạn 98.304 với r = 4." /></p>
+<h2 id="muc-lora-hoc-duoc-bao-nhieu">LoRA học được bao nhiêu</h2>
+<p>Năm 2024, Biderman và cộng sự so LoRA với tinh chỉnh toàn bộ trên lập trình và toán. Với cấu hình hạng thấp thông thường, LoRA kém hơn rõ, nhưng giữ được năng lực của mô hình gốc ở các việc khác tốt hơn, tức quên ít hơn; tinh chỉnh toàn bộ học những cập nhật có hạng cao hơn cấu hình LoRA thông thường từ 10 đến 100 lần. Tháng 9 năm 2025, Thinking Machines chỉ ra cách dùng LoRA cho tốt: áp cho mọi lớp, nhất là lớp MLP, chứ không chỉ lớp chú ý, và dùng tốc độ học cao hơn khoảng 10 lần so với tinh chỉnh toàn bộ. Với học tăng cường, LoRA ngang hẳn tinh chỉnh toàn bộ, kể cả khi hạng chỉ bằng 1. Lý do nằm ở lượng thông tin: mỗi lượt học có giám sát cho thông tin theo từng token, còn mỗi lượt học tăng cường chỉ cho khoảng một bit qua lợi thế. Hạng cần thiết cho từng loại dữ liệu là bao nhiêu, như một câu hỏi về dung lượng ở T79, vẫn còn mở. <a href="https://thinkingmachines.ai/blog/lora/">Bài viết LoRA Without Regret</a></p>
+<figure class="diagram"><img src="so-do/86-lora-1.svg" alt="LoRA. Ma trận gốc được giữ nguyên, chỉ học bản cập nhật B nhân A với hạng r nhỏ, nên số tham số giảm từ d nhân k xuống r nhân d cộng k. Với học có giám sát nhiều dữ liệu, LoRA học ít hơn nhưng quên ít hơn. Với học tăng cường, mỗi lượt chỉ cho khoảng một bit, nên LoRA hạng 1 đã ngang tinh chỉnh toàn bộ." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t86-e1-mot-ma-tran"><span id="t86-e1" class="heading-code" aria-hidden="true"></span>Bài T86-E1 · Một ma trận</h3>
+<p>Một ma trận của GPT-3 có kích thước 12.288 × 12.288. Tinh chỉnh toàn bộ cần học bao nhiêu số? LoRA với r = 4 cần bao nhiêu? Ít hơn bao nhiêu lần? Với r = 64 thì sao?</p>
+<details>
+<summary>Lời giải T86-E1</summary>
+<p>Toàn bộ: 12.288 × 12.288 = 150.994.944, khoảng 151 triệu. LoRA r = 4: 4 × (12.288 + 12.288) = 98.304, ít hơn 150.994.944 / 98.304 = 1.536 lần. LoRA r = 64: 64 × 24.576 = 1.572.864, ít hơn 96 lần. Số tham số của LoRA tăng tuyến tính theo r, còn của ma trận đầy đủ thì cố định, nên với r nhỏ tiết kiệm rất lớn.</p>
+</details>
+<h3 id="muc-bai-t86-e2-ca-mo-hinh-gpt-3"><span id="t86-e2" class="heading-code" aria-hidden="true"></span>Bài T86-E2 · Cả mô hình GPT-3</h3>
+<p>GPT-3 có 96 lớp. LoRA với r = 4 được áp cho hai ma trận, truy vấn và giá trị, ở mỗi lớp. Tính tổng số tham số của LoRA. Mô hình có 175 tỉ tham số; ít hơn bao nhiêu lần? Nếu mỗi tham số lưu bằng 2 byte, bản tinh chỉnh nặng bao nhiêu?</p>
+<details>
+<summary>Lời giải T86-E2</summary>
+<p>96 × 2 × 98.304 = 18.874.368, khoảng 18,9 triệu tham số. 175.000.000.000 / 18.874.368 ≈ 9.270 lần, khớp với con số khoảng 10.000 lần của bài báo. Với 2 byte mỗi tham số: 18.874.368 × 2 ≈ 37,7 triệu byte, khoảng 36 MiB, gần với 35 MB mà bài báo báo cáo. Bản tinh chỉnh nhỏ đến mức có thể giữ hàng trăm bản cạnh một mô hình gốc.</p>
+</details>
+<h3 id="muc-bai-t86-e3-mot-bit-moi-luot"><span id="t86-e3" class="heading-code" aria-hidden="true"></span>Bài T86-E3 · Một bit mỗi lượt</h3>
+<p>Trong thí nghiệm học tăng cường trên MATH, Thinking Machines dùng khoảng 10.000 bài, mỗi bài lấy 32 lời giải. Nếu mỗi lời giải chỉ cho 1 bit, đúng hay sai, thì tổng cộng có bao nhiêu bit? LoRA hạng 1 trên Llama-3.1-8B có khoảng 3 triệu tham số. Dùng con số 3,6 bit mỗi tham số ở T79 để ước lượng dung lượng của nó. Dung lượng ấy lớn hơn lượng thông tin bao nhiêu lần?</p>
+<details>
+<summary>Lời giải T86-E3</summary>
+<p>10.000 × 32 = 320.000 bit. Dung lượng: 3.000.000 × 3,6 = 10.800.000 bit, lớn hơn khoảng 10.800.000 / 320.000 ≈ 34 lần. Học tăng cường cho quá ít thông tin để lấp đầy ngay cả LoRA hạng 1, nên hạng cao không giúp gì thêm. Học có giám sát thì khác: mỗi lời giải mẫu dài hàng nghìn token cho thông tin ở từng token, nên cần hạng cao hơn.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="85-arc-agi.html">Đọc trước · T85 · ARC-AGI: học quy luật mới từ vài ví dụ</a><a href="87-ky-thi-cuoi.html">Đọc tiếp · T87 · Humanity&#x27;s Last Exam và FrontierMath: những bài thi khó nhất</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>

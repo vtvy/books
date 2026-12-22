@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837 420" width="837" height="420" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>LoRA. The original matrix stays fixed, and only the update B times A with small rank r is learned, so the parameter count falls from d times k to r times d plus k. With supervised learning on lots of data, LoRA learns less but forgets less. With reinforcement learning, each episode gives only about one bit, so rank-1 LoRA already matches full fine-tuning.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="837" height="420" fill="#fffefa"/>
+<path d="M418.5,70.0 L418.5,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M418.5,170.0 L418.5,228.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M374.5,270.0 L253.2,328.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M451.8,270.0 L543.9,328.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="281.5" y="28.0" width="273.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="418.5" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">Original matrix W₀ stays fixed</text>
+<rect x="302.8" y="128.0" width="231.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="418.5" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Learn ΔW = B × A, rank r</text>
+<rect x="239.5" y="228.0" width="357.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="418.5" y="254.0" font-size="14" fill="#24233a" text-anchor="middle">Parameters: r × d plus k instead of d × k</text>
+<rect x="28.0" y="328.0" width="316.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="186.2" y="354.0" font-size="14" fill="#24233a" text-anchor="middle">Supervised learning on lots of data:</text>
+<text x="186.2" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">learns less, forgets less</text>
+<rect x="380.5" y="328.0" width="428.5" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="594.7" y="354.0" font-size="14" fill="#24233a" text-anchor="middle">Reinforcement learning: about one bit per episode,</text>
+<text x="594.7" y="376.0" font-size="14" fill="#24233a" text-anchor="middle">rank 1 already matches full fine-tuning</text>
+</svg>

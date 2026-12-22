@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1264 342" width="1264" height="342" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>The hardest exams. Older benchmarks such as MMLU saturate above 90%. Humanity&#x27;s Last Exam has 2,500 questions filtered using the models themselves; scores rise from 2.7% to 38.3% but models stay overconfident, and about 15% of answers are disputed by experts. FrontierMath consists of new problems that take experts hours; at launch AI solved under 2%, and it has since expanded to real open problems.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="1264" height="342" fill="#fffefa"/>
+<path d="M600.8,70.0 L514.2,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M665.6,70.0 L758.3,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M378.1,192.0 L218.0,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M449.1,192.0 L411.8,261.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M780.7,192.0 L718.6,261.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M872.8,192.0 L1009.5,261.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="516.4" y="28.0" width="231.4" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="632.1" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">MMLU saturated above 90%</text>
+<rect x="307.1" y="128.0" width="318.7" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="466.5" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Humanity&#x27;s Last Exam:</text>
+<text x="466.5" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">2,500 questions filtered with models</text>
+<rect x="661.8" y="128.0" width="295.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="809.4" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">FrontierMath:</text>
+<text x="809.4" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">new problems, hours for an expert</text>
+<rect x="28.0" y="250.0" width="203.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="129.7" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Scores 2.7% to 38.3%,</text>
+<text x="129.7" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">still overconfident</text>
+<rect x="267.4" y="261.0" width="266.1" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="400.4" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">About 15% of answers disputed</text>
+<rect x="569.4" y="261.0" width="260.5" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="699.7" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">At launch AI solved under 2%</text>
+<rect x="865.9" y="261.0" width="370.2" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="1051.0" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">Adds real open problems and Erdős problems</text>
+</svg>

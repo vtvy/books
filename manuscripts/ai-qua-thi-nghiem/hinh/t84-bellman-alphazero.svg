@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Giá trị của năm ô trên một hành lang, phần thưởng 1 khi bước vào đích ở bên phải ô 5, hệ số chiết khấu 0,9: ô 5 bằng 1, ô 4 bằng 0,9, ô 3 bằng 0,81, ô 2 bằng 0,729, ô 1 bằng 0,656</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">Phương trình Bellman: giá trị lan ngược từ đích</text>
+<line x1="60.0" y1="320.0" x2="670.0" y2="320.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="54.0" y="324.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,00</text>
+<line x1="60.0" y1="262.5" x2="670.0" y2="262.5" stroke="#ded8d1" stroke-width="1"/>
+<text x="54.0" y="266.5" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,25</text>
+<line x1="60.0" y1="205.0" x2="670.0" y2="205.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="54.0" y="209.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,50</text>
+<line x1="60.0" y1="147.5" x2="670.0" y2="147.5" stroke="#ded8d1" stroke-width="1"/>
+<text x="54.0" y="151.5" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0,75</text>
+<line x1="60.0" y1="90.0" x2="670.0" y2="90.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="54.0" y="94.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">1,00</text>
+<rect x="92.0" y="169.1" width="60.0" height="150.9" rx="4" fill="#257de0"/>
+<text x="122.0" y="161.1" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0,656</text>
+<text x="122.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">ô 1</text>
+<text x="122.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">cách đích 5</text>
+<rect x="212.0" y="152.3" width="60.0" height="167.7" rx="4" fill="#257de0"/>
+<text x="242.0" y="144.3" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0,729</text>
+<text x="242.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">ô 2</text>
+<text x="242.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">cách đích 4</text>
+<rect x="332.0" y="133.7" width="60.0" height="186.3" rx="4" fill="#257de0"/>
+<text x="362.0" y="125.7" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0,810</text>
+<text x="362.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">ô 3</text>
+<text x="362.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">cách đích 3</text>
+<rect x="452.0" y="113.0" width="60.0" height="207.0" rx="4" fill="#257de0"/>
+<text x="482.0" y="105.0" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">0,900</text>
+<text x="482.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">ô 4</text>
+<text x="482.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">cách đích 2</text>
+<rect x="572.0" y="90.0" width="60.0" height="230.0" rx="4" fill="#257de0"/>
+<text x="602.0" y="82.0" font-size="12" fill="#24233a" text-anchor="middle" font-weight="400">1,000</text>
+<text x="602.0" y="342.0" font-size="14" fill="#24233a" text-anchor="middle" font-weight="400">ô 5</text>
+<text x="602.0" y="360.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">cách đích 1</text>
+<line x1="60.0" y1="320.0" x2="670.0" y2="320.0" stroke="#524e63" stroke-width="1"/>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">V(ô) = 0 + 0,9 × V(ô bên phải); bước vào đích được 1. Đi sang trái chỉ làm xa đích nên không bao giờ tốt hơn.</text>
+</svg>

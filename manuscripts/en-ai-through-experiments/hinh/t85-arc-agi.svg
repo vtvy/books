@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Accuracy on ARC-AGI-2 against cost per task, log scale: the top Kaggle entry 24% at $0.20, Gemini 3 Pro 31% at $0.81, with Poetiq’s refinement loop 54% at $31; human testers succeeded on 66% of attempts</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6f2ee"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ded8d1" stroke-width="3"/></pattern></defs>
+<rect width="720" height="400" fill="#fffefa"/>
+<text x="24.0" y="30.0" font-size="16" fill="#24233a" text-anchor="start" font-weight="650">ARC-AGI-2: scores rise, but costs rise faster</text>
+<line x1="72.0" y1="312.0" x2="520.0" y2="312.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="316.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">0%</text>
+<line x1="72.0" y1="255.0" x2="520.0" y2="255.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="259.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">25%</text>
+<line x1="72.0" y1="198.0" x2="520.0" y2="198.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="202.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">50%</text>
+<line x1="72.0" y1="141.0" x2="520.0" y2="141.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="145.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">75%</text>
+<line x1="72.0" y1="84.0" x2="520.0" y2="84.0" stroke="#ded8d1" stroke-width="1"/>
+<text x="64.0" y="88.0" font-size="12" fill="#524e63" text-anchor="end" font-weight="400">100%</text>
+<line x1="72.0" y1="312.0" x2="72.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="72.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">0.10</text>
+<line x1="221.3" y1="312.0" x2="221.3" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="221.3" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">1</text>
+<line x1="370.7" y1="312.0" x2="370.7" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="370.7" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">10</text>
+<line x1="520.0" y1="312.0" x2="520.0" y2="317.0" stroke="#524e63" stroke-width="1"/>
+<text x="520.0" y="332.0" font-size="12" fill="#524e63" text-anchor="middle" font-weight="400">100</text>
+<line x1="72.0" y1="312.0" x2="520.0" y2="312.0" stroke="#524e63" stroke-width="1"/>
+<text x="296.0" y="356.0" font-size="13" fill="#524e63" text-anchor="middle" font-weight="400">cost per task, dollars</text>
+<text x="16.0" y="54.0" font-size="13" fill="#524e63" text-anchor="start" font-weight="400">accuracy</text>
+<line x1="72.0" y1="161.5" x2="520.0" y2="161.5" stroke="#f47230" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="530.0" y="165.5" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">human testers: 66%</text>
+<path d="M207.7,241.3 L444.0,188.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="117.0" cy="257.3" r="6" fill="#00b894" stroke="#fffefa" stroke-width="2"/>
+<text x="127.0" y="275.3" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Kaggle 24%</text>
+<circle cx="207.7" cy="241.3" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="217.7" y="259.3" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">Gemini 3 Pro 31%</text>
+<circle cx="444.0" cy="188.9" r="6" fill="#257de0" stroke="#fffefa" stroke-width="2"/>
+<text x="454.0" y="206.9" font-size="13" fill="#24233a" text-anchor="start" font-weight="400">+ Poetiq 54%</text>
+<text x="24.0" y="388.0" font-size="12" fill="#524e63" text-anchor="start" font-weight="400" font-style="italic">After the ARC Prize 2025 technical report and the ARC-AGI-2 paper.</text>
+</svg>

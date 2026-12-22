@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 799 342" width="799" height="342" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Group fairness criteria. Demographic parity compares approval rates. Equalized odds and equal opportunity compare errors given the true label. Predictive parity compares the precision of positive predictions. When base rates differ, predictive parity and equalized odds cannot both hold, so the choice depends on context.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="799" height="342" fill="#fffefa"/>
+<path d="M346.9,70.0 L202.2,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M400.6,70.0 L404.1,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M452.9,70.0 L601.1,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M358.2,192.0 L271.4,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M444.0,192.0 L512.9,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M648.3,192.0 L585.5,250.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="258.4" y="28.0" width="281.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="399.3" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">A model deciding for two groups</text>
+<rect x="28.0" y="128.0" width="188.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="122.4" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Demographic parity:</text>
+<text x="122.4" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">equal approval rates</text>
+<rect x="252.8" y="128.0" width="306.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="406.0" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Equalized odds:</text>
+<text x="406.0" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">equal true and false positive rates</text>
+<rect x="595.2" y="128.0" width="175.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="682.9" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Predictive parity:</text>
+<text x="682.9" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">equal PPV</text>
+<rect x="90.0" y="250.0" width="267.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="223.6" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Equal opportunity:</text>
+<text x="223.6" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">equal true positive rates only</text>
+<rect x="393.2" y="250.0" width="315.4" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="550.9" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Different base rates:</text>
+<text x="550.9" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">cannot hold together with equal PPV</text>
+</svg>

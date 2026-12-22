@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1219 342" width="1219" height="342" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title>Những bài thi khó nhất. Phép thử cũ như MMLU bão hòa trên 90%. Humanity&#x27;s Last Exam có 2.500 câu được lọc bằng chính mô hình; điểm tăng từ 2,7% lên 38,3% nhưng mô hình vẫn tự tin quá mức, và khoảng 15% đáp án bị chuyên gia tranh cãi. FrontierMath gồm bài toán mới cần chuyên gia nhiều giờ, lúc ra mắt AI giải dưới 2%, rồi mở rộng sang bài toán mở thật.</title>
+<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#524e63"/></marker><marker id="mm-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="1219" height="342" fill="#fffefa"/>
+<path d="M578.4,70.0 L491.8,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M635.6,70.0 L707.2,128.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M360.9,192.0 L210.1,250.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M431.9,192.0 L405.6,261.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<path d="M732.6,192.0 L702.2,261.0" fill="none" stroke="#524e63" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#mm-arrow)"/>
+<path d="M818.9,192.0 L974.5,261.0" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-width="3" marker-end="url(#mm-arrow-orange)"/>
+<rect x="505.8" y="28.0" width="207.8" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="609.7" y="54.0" font-size="14" fill="#24233a" text-anchor="middle">MMLU bão hòa trên 90%</text>
+<rect x="325.0" y="128.0" width="238.1" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="444.1" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">Humanity&#x27;s Last Exam:</text>
+<text x="444.1" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">2.500 câu lọc bằng mô hình</text>
+<rect x="599.1" y="128.0" width="295.2" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="746.7" y="154.0" font-size="14" fill="#24233a" text-anchor="middle">FrontierMath:</text>
+<text x="746.7" y="176.0" font-size="14" fill="#24233a" text-anchor="middle">bài mới, chuyên gia mất nhiều giờ</text>
+<rect x="28.0" y="250.0" width="197.8" height="64.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="126.9" y="276.0" font-size="14" fill="#24233a" text-anchor="middle">Điểm 2,7% lên 38,3%,</text>
+<text x="126.9" y="298.0" font-size="14" fill="#24233a" text-anchor="middle">vẫn tự tin quá mức</text>
+<rect x="261.8" y="261.0" width="271.7" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="397.6" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">Khoảng 15% đáp án bị tranh cãi</text>
+<rect x="569.4" y="261.0" width="247.0" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="693.0" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">Lúc ra mắt AI giải dưới 2%</text>
+<rect x="852.5" y="261.0" width="338.9" height="42.0" rx="5.0" fill="#eef4fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="1021.9" y="287.0" font-size="14" fill="#24233a" text-anchor="middle">Thêm bài toán mở thật và bài của Erdős</text>
+</svg>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T84 · Bellman, học Q và AlphaZero · AI qua thí nghiệm và phép tính · Thư viện sách tiếng Việt">
+  <title>T84 · Bellman, học Q và AlphaZero · AI qua thí nghiệm và phép tính</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">AI qua thí nghiệm và phép tính</a></nav><a class="lang-switch" href="../en-ai-through-experiments/84-bellman-alphazero.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-gia-tri-va-phuong-trinh-bellman">Giá trị và phương trình Bellman</a></li><li class="h2"><a href="#muc-alphazero-mang-no-ron-dan-duong-cho-tim-kiem">AlphaZero: mạng nơ-ron dẫn đường cho tìm kiếm</a></li><li class="h3"><a href="#t84-e1">Bài T84-E1 · Giá trị lan ngược</a></li><li class="h3"><a href="#t84-e2">Bài T84-E2 · Một bước học Q</a></li><li class="h3"><a href="#t84-e3">Bài T84-E3 · Tìm kiếm có chọn lọc</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần XVIII · Nền móng bổ sung</p><h1>T84 · Bellman, học Q và AlphaZero</h1></header>
+        <p>T18, T27 và T51 dùng học tăng cường để huấn luyện mô hình ngôn ngữ, nhưng sách chưa đi qua nền móng của nó: giá trị của một trạng thái, phương trình Bellman, học Q từ kinh nghiệm, và cách AlphaZero kết hợp mạng nơ-ron với tìm kiếm cây. Năm 2017, AlphaZero, bắt đầu từ nước đi ngẫu nhiên và chỉ biết luật chơi, trong vòng 24 giờ đạt trình siêu nhân ở cờ vua, cờ tướng Nhật và cờ vây. Chương này tính những ý ấy bằng tay. <a href="https://arxiv.org/abs/1712.01815">Bài báo AlphaZero</a></p>
+<h2 id="muc-gia-tri-va-phuong-trinh-bellman">Giá trị và phương trình Bellman</h2>
+<p>Một tác tử ở trạng thái s chọn hành động a, nhận phần thưởng r, rồi sang trạng thái s′. Giá trị V(s) là tổng phần thưởng về sau, mỗi bước xa hơn nhân thêm hệ số chiết khấu γ, chẳng hạn 0,9. Phương trình Bellman nói giá trị tối ưu thỏa V(s) = max theo a của [r(s, a) + γ × V(s′)]: giá trị bây giờ bằng phần thưởng ngay cộng giá trị chiết khấu của nơi đến tiếp. Trên một hành lang năm ô với đích ở bên phải ô 5, bước vào đích được 1, mọi bước khác được 0, ta có V(ô 5) = 1, V(ô 4) = 0,9, V(ô 3) = 0,81, cứ thế lùi dần. Khi không biết trước luật chuyển trạng thái, học Q học thẳng từ kinh nghiệm: sau mỗi bước, cập nhật Q(s, a) ← Q(s, a) + α × [r + γ × max Q(s′, ·) − Q(s, a)], với α là tốc độ học. Đại lượng trong ngoặc vuông là sai số thời gian, cùng một ý với lợi thế mà GRPO ở T51 dùng để cập nhật mô hình.</p>
+<p><img src="hinh/t84-bellman-alphazero.svg" alt="Giá trị của năm ô trên một hành lang, phần thưởng 1 khi bước vào đích, hệ số chiết khấu 0,9: ô 5 bằng 1, ô 4 bằng 0,9, ô 3 bằng 0,81, ô 2 bằng 0,729, ô 1 bằng 0,656." /></p>
+<h2 id="muc-alphazero-mang-no-ron-dan-duong-cho-tim-kiem">AlphaZero: mạng nơ-ron dẫn đường cho tìm kiếm</h2>
+<p>Cờ vua có quá nhiều thế cờ để tính hết, nên phải tìm kiếm có chọn lọc. AlphaZero dùng một mạng nơ-ron nhận thế cờ và trả về hai thứ: xác suất cho từng nước đi, và giá trị ước lượng của thế cờ. Tìm kiếm cây Monte Carlo dùng xác suất ấy để ưu tiên nước hứa hẹn và dùng giá trị ấy thay cho việc chơi đến cuối; khi tự đánh với chính mình để huấn luyện, mỗi nước đi dùng 800 lượt mô phỏng. Kết quả tìm kiếm là mục tiêu tốt hơn để mạng học theo, và trận đấu tự chơi cho biết thắng thua để học giá trị. AlphaZero chỉ xét 80 nghìn thế cờ mỗi giây ở cờ vua và 40 nghìn ở cờ tướng Nhật, so với 70 triệu của Stockfish và 35 triệu của Elmo, mà vẫn thắng thuyết phục: mạng nơ-ron giúp nó tập trung vào số ít biến thể đáng xét. Đây cũng là ý của suy nghĩ lâu hơn lúc chạy ở T46. Đưa tìm kiếm cây kiểu này vào mô hình ngôn ngữ khó hơn, vì mỗi bước có hàng chục nghìn token để chọn và phần thưởng thường chỉ đến ở cuối, và đó vẫn là hướng đang được nghiên cứu.</p>
+<figure class="diagram"><img src="so-do/84-bellman-alphazero-1.svg" alt="Học tăng cường từ nền móng đến AlphaZero. Phương trình Bellman nói giá trị bằng phần thưởng ngay cộng giá trị chiết khấu của trạng thái kế. Học Q cập nhật giá trị từ kinh nghiệm bằng sai số thời gian. AlphaZero dùng mạng nơ-ron cho xác suất nước đi và giá trị, để dẫn đường cho tìm kiếm cây Monte Carlo, rồi học lại từ kết quả tìm kiếm và từ thắng thua khi tự chơi." loading="lazy"><figcaption>Sơ đồ dựng từ mã mermaid trong bản thảo</figcaption></figure>
+<h3 id="muc-bai-t84-e1-gia-tri-lan-nguoc"><span id="t84-e1" class="heading-code" aria-hidden="true"></span>Bài T84-E1 · Giá trị lan ngược</h3>
+<p>Trên hành lang năm ô, bước vào đích ở bên phải ô 5 được 1, mọi bước khác được 0, γ = 0,9. Dùng V(s) = r + γ × V(s′) để tính giá trị của năm ô. Nếu γ = 0,5 thì V(ô 1) là bao nhiêu? γ nhỏ nói gì về tác tử?</p>
+<details>
+<summary>Lời giải T84-E1</summary>
+<p>V(ô 5) = 1. V(ô 4) = 0 + 0,9 × 1 = 0,9. V(ô 3) = 0,9 × 0,9 = 0,81. V(ô 2) = 0,729. V(ô 1) = 0,9⁴ ≈ 0,656. Với γ = 0,5: V(ô 1) = 0,5⁴ = 0,0625. γ nhỏ làm tác tử thiển cận: phần thưởng chỉ cách bốn bước đã gần như không còn giá trị, nên nó khó học những việc cần nhiều bước mới có kết quả.</p>
+</details>
+<h3 id="muc-bai-t84-e2-mot-buoc-hoc-q"><span id="t84-e2" class="heading-code" aria-hidden="true"></span>Bài T84-E2 · Một bước học Q</h3>
+<p>Q(s, a) ban đầu bằng 0. Tác tử thực hiện a, nhận r = 0, sang s′ có max Q(s′, ·) = 0,8. Với α = 0,5 và γ = 0,9, tính Q(s, a) sau lần cập nhật thứ nhất. Nếu tác tử lặp lại đúng bước này và max Q(s′, ·) vẫn bằng 0,8, tính lần thứ hai. Q(s, a) tiến về đâu?</p>
+<details>
+<summary>Lời giải T84-E2</summary>
+<p>Mục tiêu là r + γ × 0,8 = 0 + 0,72 = 0,72. Lần một: Q = 0 + 0,5 × (0,72 − 0) = 0,36. Lần hai: Q = 0,36 + 0,5 × (0,72 − 0,36) = 0,54. Mỗi lần, khoảng cách tới 0,72 giảm một nửa: 0,72, 0,36, 0,18, ... nên Q tiến về 0,72, đúng giá trị Bellman. Học Q không cần biết luật chuyển trạng thái, chỉ cần kinh nghiệm.</p>
+</details>
+<h3 id="muc-bai-t84-e3-tim-kiem-co-chon-loc"><span id="t84-e3" class="heading-code" aria-hidden="true"></span>Bài T84-E3 · Tìm kiếm có chọn lọc</h3>
+<p>Stockfish xét 70 triệu thế cờ mỗi giây, AlphaZero 80 nghìn. Tỉ lệ là bao nhiêu lần? Ở cờ vua, mỗi thế cờ có khoảng 35 nước đi hợp lệ. Tính 35³, 35⁴ và 35⁵. Trong một giây, mỗi chương trình đủ để xét hết mọi biến thể đến độ sâu bao nhiêu?</p>
+<details>
+<summary>Lời giải T84-E3</summary>
+<p>70.000.000 / 80.000 = 875 lần. 35³ = 42.875, 35⁴ = 1.500.625, 35⁵ = 52.521.875. Trong một giây, AlphaZero chỉ đủ xét hết đến độ sâu 3, còn Stockfish đến độ sâu 5. Thực ra cả hai đều tìm sâu hơn nhiều nhờ cắt bỏ nhánh: Stockfish cắt bằng cắt tỉa alpha-beta và các quy tắc viết tay, còn AlphaZero cắt bằng xác suất nước đi của mạng nơ-ron, nên dù xét ít hơn 875 lần nó vẫn đi sâu vào những nước đáng xét.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="83-vi-du-doi-khang.html">Đọc trước · T83 · Ví dụ đối kháng: nhiễu nhỏ, câu trả lời sai</a><a href="85-arc-agi.html">Đọc tiếp · T85 · ARC-AGI: học quy luật mới từ vài ví dụ</a></nav></article></main>
+  </div>
+  <footer class="site-footer">AI qua thí nghiệm và phép tính</footer>
+</body>
+</html>
