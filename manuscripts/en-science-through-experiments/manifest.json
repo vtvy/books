@@ -127,6 +127,192 @@
       "answers": 3
     },
     {
+      "id": "24-carbon-14",
+      "title": "S24 · Carbon-14: working out an age from what is left",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "25-khuc-xa",
+      "title": "S25 · Refraction: the index of water and why pools look shallow",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "26-don-bay",
+      "title": "S26 · Levers: weighing with a ruler",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "27-ap-suat-nuoc",
+      "title": "S27 · Water pressure: straws, depth and a flooded door",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "29-nhom-mau-abo",
+      "title": "S29 · ABO blood groups: three alleles and the odds for each child",
+      "group": "Part IV · Biology",
+      "answers": 3
+    },
+    {
+      "id": "30-anh-mat-troi-qua-lo-nho",
+      "title": "S30 · The Sun through a pinhole: measuring a star with a ruler",
+      "group": "Part V · Earth and Sky",
+      "answers": 3
+    },
+    {
+      "id": "31-sac-ki-giay",
+      "title": "S31 · Paper chromatography: separating ink and the number Rf",
+      "group": "Part III · Chemistry",
+      "answers": 3
+    },
+    {
+      "id": "32-diem-mu",
+      "title": "S32 · The blind spot: measuring what the eye cannot see",
+      "group": "Part IV · Biology",
+      "answers": 3
+    },
+    {
+      "id": "34-do-tan",
+      "title": "S34 · Solubility: saturation, cooling and drying salt",
+      "group": "Part III · Chemistry",
+      "answers": 3
+    },
+    {
+      "id": "35-ma-sat",
+      "title": "S35 · Friction: measuring a coefficient with a tilted board",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "36-quang-hop",
+      "title": "S36 · Photosynthesis: counting bubbles and finding the limiting factor",
+      "group": "Part IV · Biology",
+      "answers": 3
+    },
+    {
+      "id": "37-suc-cang-be-mat",
+      "title": "S37 · Surface tension: weighing a drop of water",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "39-tham-thau",
+      "title": "S39 · Osmosis: weighing potatoes to find the point of no change",
+      "group": "Part IV · Biology",
+      "answers": 3
+    },
+    {
+      "id": "40-dinh-luat-boyle",
+      "title": "S40 · Boyle’s law: a syringe and a hidden volume",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "41-vitamin-c",
+      "title": "S41 · Vitamin C: counting iodine drops and subtracting the blank",
+      "group": "Part III · Chemistry",
+      "answers": 3
+    },
+    {
+      "id": "42-nen-trong-coc",
+      "title": "S42 · The candle in a glass: right number, wrong explanation",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "44-nam-cham-dien",
+      "title": "S44 · Electromagnets: counting paper clips against turns",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "45-gi-sat",
+      "title": "S45 · Rust: taking things away in four test tubes",
+      "group": "Part III · Chemistry",
+      "answers": 3
+    },
+    {
+      "id": "46-hieu-ung-mpemba",
+      "title": "S46 · Does hot water freeze faster? An unsettled question",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "47-pin-chanh",
+      "title": "S47 · The lemon battery: enough volts and no light",
+      "group": "Part III · Chemistry",
+      "answers": 3
+    },
+    {
+      "id": "49-men-no",
+      "title": "S49 · Yeast: two limp balloons are not alike",
+      "group": "Part IV · Biology",
+      "answers": 3
+    },
+    {
+      "id": "50-hieu-ung-doppler",
+      "title": "S50 · The Doppler effect: hearing how fast a vehicle goes",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "51-toc-do-anh-sang-lo-vi-song",
+      "title": "S51 · Measuring the speed of light with chocolate",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "52-re-cay-biet-duong-xuong",
+      "title": "S52 · How does a root know which way is down?",
+      "group": "Part IV · Biology",
+      "answers": 3
+    },
+    {
+      "id": "54-cau-vong",
+      "title": "S54 · Forecasting a rainbow with a stick",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "55-tinh-dien",
+      "title": "S55 · Static electricity: a comb and a dry day",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "56-hieu-ung-stroop",
+      "title": "S56 · The Stroop effect: red word, blue ink",
+      "group": "Part IV · Biology",
+      "answers": 3
+    },
+    {
+      "id": "57-da-tan-trong-nuoc-muoi",
+      "title": "S57 · Ice in salt water: faster or slower?",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "59-cong-huong",
+      "title": "S59 · Resonance: three pendulums on one string",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "60-dan-nhiet",
+      "title": "S60 · Why does steel feel colder than wood? Conduction",
+      "group": "Part II · Physics",
+      "answers": 3
+    },
+    {
+      "id": "61-thi-sai",
+      "title": "S61 · Parallax: from your thumb to the stars",
+      "group": "Part V · Earth and Sky",
+      "answers": 3
+    },
+    {
       "id": "11-lab-bao-cao-thi-nghiem",
       "title": "S11 · Capstone: writing a pendulum lab report",
       "group": "Part VI · Scientific Method",
@@ -135,6 +321,48 @@
     {
       "id": "23-lab-ngay-hoi-khoa-hoc",
       "title": "S23 · Capstone: reviewing three reports from a science day",
+      "group": "Part VI · Scientific Method",
+      "answers": 3
+    },
+    {
+      "id": "28-lab-gieng-co",
+      "title": "S28 · Capstone exercise: surveying an old well",
+      "group": "Part VI · Scientific Method",
+      "answers": 3
+    },
+    {
+      "id": "33-lab-bon-ban-thi-nghiem",
+      "title": "S33 · Capstone exercise: four experiment tables",
+      "group": "Part VI · Scientific Method",
+      "answers": 3
+    },
+    {
+      "id": "38-lab-be-thuy-sinh",
+      "title": "S38 · Capstone exercise: checking three aquarium proposals",
+      "group": "Part VI · Scientific Method",
+      "answers": 3
+    },
+    {
+      "id": "43-lab-can-bep",
+      "title": "S43 · Capstone exercise: three kitchen tips",
+      "group": "Part VI · Scientific Method",
+      "answers": 3
+    },
+    {
+      "id": "48-lab-kiem-quang-cao",
+      "title": "S48 · Capstone exercise: testing four advertisements",
+      "group": "Part VI · Scientific Method",
+      "answers": 3
+    },
+    {
+      "id": "53-lab-dem-khoa-hoc",
+      "title": "S53 · Capstone: four boards on science night",
+      "group": "Part VI · Scientific Method",
+      "answers": 3
+    },
+    {
+      "id": "58-lab-ngay-trai-khoa-hoc",
+      "title": "S58 · Capstone: a timetable for science camp",
       "group": "Part VI · Scientific Method",
       "answers": 3
     }

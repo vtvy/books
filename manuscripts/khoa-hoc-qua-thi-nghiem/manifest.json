@@ -127,6 +127,192 @@
       "answers": 3
     },
     {
+      "id": "24-carbon-14",
+      "title": "S24 · Cacbon-14: tính tuổi từ phần còn lại",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "25-khuc-xa",
+      "title": "S25 · Khúc xạ: chiết suất của nước và đáy hồ trông nông",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "26-don-bay",
+      "title": "S26 · Đòn bẩy: cân một vật bằng thước kẻ",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "27-ap-suat-nuoc",
+      "title": "S27 · Áp suất nước: ống hút, độ sâu và cánh cửa ngập",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "29-nhom-mau-abo",
+      "title": "S29 · Nhóm máu ABO: ba alen và xác suất của từng người con",
+      "group": "Phần IV · Sinh học",
+      "answers": 3
+    },
+    {
+      "id": "30-anh-mat-troi-qua-lo-nho",
+      "title": "S30 · Ảnh Mặt Trời qua lỗ kim: đo một ngôi sao bằng thước kẻ",
+      "group": "Phần V · Trái Đất và bầu trời",
+      "answers": 3
+    },
+    {
+      "id": "31-sac-ki-giay",
+      "title": "S31 · Sắc kí giấy: tách màu mực và con số Rf",
+      "group": "Phần III · Hóa học",
+      "answers": 3
+    },
+    {
+      "id": "32-diem-mu",
+      "title": "S32 · Điểm mù: đo vùng mắt không nhìn thấy",
+      "group": "Phần IV · Sinh học",
+      "answers": 3
+    },
+    {
+      "id": "34-do-tan",
+      "title": "S34 · Độ tan: bão hòa, làm nguội và phơi muối",
+      "group": "Phần III · Hóa học",
+      "answers": 3
+    },
+    {
+      "id": "35-ma-sat",
+      "title": "S35 · Ma sát: đo hệ số bằng một tấm ván nghiêng",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "36-quang-hop",
+      "title": "S36 · Quang hợp: đếm bọt khí và tìm yếu tố giới hạn",
+      "group": "Phần IV · Sinh học",
+      "answers": 3
+    },
+    {
+      "id": "37-suc-cang-be-mat",
+      "title": "S37 · Sức căng bề mặt: cân một giọt nước",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "39-tham-thau",
+      "title": "S39 · Thẩm thấu: cân khoai tây để tìm điểm không đổi",
+      "group": "Phần IV · Sinh học",
+      "answers": 3
+    },
+    {
+      "id": "40-dinh-luat-boyle",
+      "title": "S40 · Định luật Boyle: ống tiêm và thể tích bị giấu",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "41-vitamin-c",
+      "title": "S41 · Vitamin C: đếm giọt iốt và trừ mẫu trắng",
+      "group": "Phần III · Hóa học",
+      "answers": 3
+    },
+    {
+      "id": "42-nen-trong-coc",
+      "title": "S42 · Cây nến trong cốc: số khớp, lời giải thích sai",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "44-nam-cham-dien",
+      "title": "S44 · Nam châm điện: đếm kẹp giấy theo số vòng dây",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "45-gi-sat",
+      "title": "S45 · Gỉ sắt: bớt từng thứ một trong bốn ống nghiệm",
+      "group": "Phần III · Hóa học",
+      "answers": 3
+    },
+    {
+      "id": "46-hieu-ung-mpemba",
+      "title": "S46 · Nước nóng đông nhanh hơn? Một câu hỏi chưa ngã ngũ",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "47-pin-chanh",
+      "title": "S47 · Pin chanh: đủ vôn mà đèn không sáng",
+      "group": "Phần III · Hóa học",
+      "answers": 3
+    },
+    {
+      "id": "49-men-no",
+      "title": "S49 · Men nở: hai quả bóng xẹp không giống nhau",
+      "group": "Phần IV · Sinh học",
+      "answers": 3
+    },
+    {
+      "id": "50-hieu-ung-doppler",
+      "title": "S50 · Hiệu ứng Doppler: nghe ra tốc độ của xe",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "51-toc-do-anh-sang-lo-vi-song",
+      "title": "S51 · Đo tốc độ ánh sáng bằng sô-cô-la",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "52-re-cay-biet-duong-xuong",
+      "title": "S52 · Rễ cây biết đường xuống bằng cách nào?",
+      "group": "Phần IV · Sinh học",
+      "answers": 3
+    },
+    {
+      "id": "54-cau-vong",
+      "title": "S54 · Dự báo cầu vồng bằng một cây gậy",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "55-tinh-dien",
+      "title": "S55 · Tĩnh điện: chiếc lược và ngày hanh khô",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "56-hieu-ung-stroop",
+      "title": "S56 · Hiệu ứng Stroop: chữ đỏ, mực xanh",
+      "group": "Phần IV · Sinh học",
+      "answers": 3
+    },
+    {
+      "id": "57-da-tan-trong-nuoc-muoi",
+      "title": "S57 · Đá tan trong nước muối: nhanh hay chậm?",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "59-cong-huong",
+      "title": "S59 · Cộng hưởng: ba con lắc trên một sợi dây",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "60-dan-nhiet",
+      "title": "S60 · Vì sao thép lạnh hơn gỗ? Dẫn nhiệt",
+      "group": "Phần II · Vật lý",
+      "answers": 3
+    },
+    {
+      "id": "61-thi-sai",
+      "title": "S61 · Thị sai: từ ngón cái đến các ngôi sao",
+      "group": "Phần V · Trái Đất và bầu trời",
+      "answers": 3
+    },
+    {
       "id": "11-lab-bao-cao-thi-nghiem",
       "title": "S11 · Bài tổng hợp: viết báo cáo thí nghiệm con lắc",
       "group": "Phần VI · Phương pháp khoa học",
@@ -135,6 +321,48 @@
     {
       "id": "23-lab-ngay-hoi-khoa-hoc",
       "title": "S23 · Bài tổng hợp: phản biện ba báo cáo của ngày hội khoa học",
+      "group": "Phần VI · Phương pháp khoa học",
+      "answers": 3
+    },
+    {
+      "id": "28-lab-gieng-co",
+      "title": "S28 · Bài tổng hợp: khảo sát một giếng cổ",
+      "group": "Phần VI · Phương pháp khoa học",
+      "answers": 3
+    },
+    {
+      "id": "33-lab-bon-ban-thi-nghiem",
+      "title": "S33 · Bài tổng hợp: bốn bàn thí nghiệm",
+      "group": "Phần VI · Phương pháp khoa học",
+      "answers": 3
+    },
+    {
+      "id": "38-lab-be-thuy-sinh",
+      "title": "S38 · Bài tổng hợp: kiểm ba đề xuất cho bể thủy sinh",
+      "group": "Phần VI · Phương pháp khoa học",
+      "answers": 3
+    },
+    {
+      "id": "43-lab-can-bep",
+      "title": "S43 · Bài tổng hợp: ba lời khuyên trong bếp",
+      "group": "Phần VI · Phương pháp khoa học",
+      "answers": 3
+    },
+    {
+      "id": "48-lab-kiem-quang-cao",
+      "title": "S48 · Bài tổng hợp: kiểm bốn lời quảng cáo",
+      "group": "Phần VI · Phương pháp khoa học",
+      "answers": 3
+    },
+    {
+      "id": "53-lab-dem-khoa-hoc",
+      "title": "S53 · Bài tổng hợp: bốn tấm bảng trong đêm khoa học",
+      "group": "Phần VI · Phương pháp khoa học",
+      "answers": 3
+    },
+    {
+      "id": "58-lab-ngay-trai-khoa-hoc",
+      "title": "S58 · Bài tổng hợp: xếp lịch một ngày trại khoa học",
       "group": "Phần VI · Phương pháp khoa học",
       "answers": 3
     }

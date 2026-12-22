@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="S24 · Carbon-14: working out an age from what is left · Science Through Experiments and Measurement · Self-study library, English edition">
+  <title>S24 · Carbon-14: working out an age from what is left · Science Through Experiments and Measurement</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Science Through Experiments and Measurement</a></nav><a class="lang-switch" href="../khoa-hoc-qua-thi-nghiem/24-carbon-14.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-half-life-and-the-age-formula">Half-life and the age formula</a></li><li class="h2"><a href="#muc-a-coin-simulation-and-the-limits-of-the-method">A coin simulation, and the limits of the method</a></li><li class="h3"><a href="#s24-e1">Exercise S24-E1 · One quarter left</a></li><li class="h3"><a href="#s24-e2">Exercise S24-E2 · Measurement uncertainty</a></li><li class="h3"><a href="#s24-e3">Exercise S24-E3 · One per cent of new carbon</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part II · Physics</p><h1>S24 · Carbon-14: working out an age from what is left</h1></header>
+        <p>A piece of charcoal from an ancient hearth can tell us when the tree died. A living tree takes in carbon from the air, including a tiny amount of carbon-14, a radioactive isotope. When the tree dies it stops taking in more, and the carbon-14 it already holds slowly decays. This chapter calculates an age from the amount left, works out the uncertainty and looks at why the method has limits. <a href="https://en.wikipedia.org/wiki/Radiocarbon_dating">Radiocarbon dating, English Wikipedia</a></p>
+<h2 id="muc-half-life-and-the-age-formula">Half-life and the age formula</h2>
+<p>The half-life of carbon-14 is about 5,730 years. After 5,730 years 50% is left, after 11,460 years 25%, after 17,190 years 12.5%. If a fraction f remains, the age is t = 5,730 × log₂(1/f), or t ≈ 8,267 × ln(1/f). The figure of 8,267 years is the mean lifetime of a carbon-14 atom, equal to 5,730 / ln 2.</p>
+<p>One detail is easy to get wrong. Laboratories still publish a “conventional radiocarbon age” based on the old half-life of 5,568 years, which gives a factor of 8,033, so that new results can be compared with older papers. They then use a calibration curve to convert it to calendar years. The curve also corrects for changes in the carbon-14 content of the air over time. A conventional age is therefore not yet a number of calendar years.</p>
+<h2 id="muc-a-coin-simulation-and-the-limits-of-the-method">A coin simulation, and the limits of the method</h2>
+<p>You can see the pattern with 100 coins. Toss them all, remove the heads, count what is left, and repeat. Each round is like one half-life: on average about 50, 25, then 12 or 13 coins remain. Nobody knows which coin will go, but the number left in the group is fairly predictable. When only a few coins remain, the results swing widely around the prediction.</p>
+<p>Very old samples have the same problem. After 50,000 years only about 0.24% of the original amount is left, and a trace of new carbon shifts the result a long way. That is why the method is usually reliable only to about 50,000 years. It also works only on things that were once alive, such as wood, charcoal, bone and seeds. It gives the time when the organism died, not the time when people used it.</p>
+<h3 id="muc-exercise-s24-e1-one-quarter-left"><span id="s24-e1" class="heading-code" aria-hidden="true"></span>Exercise S24-E1 · One quarter left</h3>
+<p>A piece of charcoal has 25% of its carbon-14 left. Calculate its age with the 5,730-year half-life and its conventional age with the factor 8,033. By what percentage do the two differ?</p>
+<details>
+<summary>Solution S24-E1</summary>
+<p>With the 5,730-year half-life, 25% is two half-lives, so t = 11,460 years. Conventional age: 8,033 × ln 4 ≈ 11,140 years. They differ by about 320 years, nearly 3%, exactly the gap between the half-lives 5,730 and 5,568. When you read an age, check whether it is conventional or has been calibrated to calendar years.</p>
+</details>
+<h3 id="muc-exercise-s24-e2-measurement-uncertainty"><span id="s24-e2" class="heading-code" aria-hidden="true"></span>Exercise S24-E2 · Measurement uncertainty</h3>
+<p>A wood sample has 70% ± 1% of its carbon-14 left. Calculate the conventional age, and its uncertainty by trying both ends, 69% and 71%.</p>
+<details>
+<summary>Solution S24-E2</summary>
+<p>At 70%: 8,033 × ln(1/0.70) ≈ 2,865 years. At 71%: about 2,750 years. At 69%: about 2,980 years. Report the result as 2,870 ± 120 years. One percentage point in the measurement becomes more than a hundred years in the age, so writing “2,865 years” with no uncertainty is false precision.</p>
+</details>
+<h3 id="muc-exercise-s24-e3-one-per-cent-of-new-carbon"><span id="s24-e3" class="heading-code" aria-hidden="true"></span>Exercise S24-E3 · One per cent of new carbon</h3>
+<p>A sample is really 40,000 years old, but 1% of the carbon in it is modern carbon that got in. Calculate the amount of carbon-14 measured and the age it implies with the 5,730-year half-life.</p>
+<details>
+<summary>Solution S24-E3</summary>
+<p>The clean sample has 2^(−40,000/5,730) ≈ 0.79% left. With 1% modern carbon, the measured amount is 0.99 × 0.79% + 1% ≈ 1.78%. The implied age is 5,730 × log₂(1/0.0178) ≈ 33,300 years, nearly 7,000 years too young. In an old sample, the contamination can outweigh the original carbon-14. That is why laboratories clean samples so carefully, and why the person collecting them should not touch them with bare hands.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="22-nghich-dao-binh-phuong.html">Previous · S22 · The inverse-square law: measuring illuminance with a phone</a><a href="25-khuc-xa.html">Next · S25 · Refraction: the index of water and why pools look shallow</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Science Through Experiments and Measurement</footer>
+</body>
+</html>
