@@ -20,7 +20,7 @@ The first three groups exclude the disputed item already assessed individually. 
 
 ## K10.03 · Reading total receivables and the weekly collection plan
 
-The main table deducts the 1.82 adjustment from gross receivables of 32, giving 30.18 under the exercise assumptions. The 30.18 is still a reported value at one point in time. Next week's cash schedule must consider each promise to pay, cut-off date, term and delay scenario. An item likely to be collected in full may arrive later than a payment obligation. Read [F05 on the cash schedule](../tai-chinh-ung-dung/05-von-luu-dong.html) when moving from the accounting table to weekly decisions.
+The main table deducts the 1.82 adjustment from gross receivables of 32, giving 30.18 under the exercise assumptions. The 30.18 is still a reported value at one point in time. Next week's cash schedule must consider each promise to pay, cut-off date, term and delay scenario. An item likely to be collected in full may arrive later than a payment obligation. Read [F05 on the cash schedule](../en-applied-finance/05-von-luu-dong.html) when moving from the accounting table to weekly decisions.
 
 If the adjustment at the end of the previous period was 1.20 and in this period there were no write-offs, separate reversals or other adjustments, the increase to record is 0.62 in the exercise books. When there are write-offs or uses of the amount recorded, prepare a bridge: opening balance, increases and decreases from estimates, amounts used, closing balance. Each line has a source and an approver.
 

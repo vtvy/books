@@ -1,4 +1,4 @@
-**Output.** Build a table of who may perform which action on Mộc library records, then use fake data to test each decision on the server. This lesson connects to the [W11](11-dat-cho-dung-cho.md) records and the data retention table in [L13](../doc-phap-luat-viet-nam/13-luu-giu-va-xoa-du-lieu.html).
+**Output.** Build a table of who may perform which action on Mộc library records, then use fake data to test each decision on the server. This lesson connects to the [W11](11-dat-cho-dung-cho.md) records and the data retention table in [L13](../en-reading-vietnamese-law/13-luu-giu-va-xoa-du-lieu.html).
 
 ## W14.01 · Separate identity, action and scope
 

@@ -6,7 +6,7 @@ The file for the person who made booking B17 has been checked by staff:
 
 > Minh’s booking B17 is confirmed for Thursday at 3 p.m. The original room is unavailable. The session will take place in Room 204 at the same time. Minh received two confirmation emails for the same booking. Only one booking is recorded. The payment team is still checking whether a duplicate charge appears. Send an update by noon on Friday. If Minh cannot attend, ask them to reply with a suitable time.
 
-Sort by purpose. **Confirmed:** the day, time, new room and one booking. **Being checked:** payment. **What the recipient can do:** go to the new room, or reply if they cannot attend. In an email to one person, use only that person's data and avoid forwarding tables, logs or other people's information. For checking the case file, see [L11](../doc-phap-luat-viet-nam/11-ho-so-su-co-dat-cho.html).
+Sort by purpose. **Confirmed:** the day, time, new room and one booking. **Being checked:** payment. **What the recipient can do:** go to the new room, or reply if they cannot attend. In an email to one person, use only that person's data and avoid forwarding tables, logs or other people's information. For checking the case file, see [L11](../en-reading-vietnamese-law/11-ho-so-su-co-dat-cho.html).
 
 ## E13.02 · Use phrases for degree of certainty
 

@@ -20,7 +20,7 @@ An's P1 arrives first, creates booking B17 and commits, but the response is lost
 
 ## W11.03 · Check at the data level before reading a dashboard
 
-A checker program reads the booking records, total available places and the operation log after both connections finish. Logs need the success or rejection status together with the operation ID. Use fake IDs when testing. A marketing table may see duplicate rows caused by the transport, so do not infer the number of bookings from the number of log lines. See [M11](../marketing-thuc-hanh/11-doc-lai-thu-nghiem-dat-cho.html) on units of measurement, [K11](../ke-toan-thuc-hanh/11-dat-cho-va-nhan-truoc.html) on money, and [L11](../doc-phap-luat-viet-nam/11-ho-so-su-co-dat-cho.html) on limits for keeping evidence.
+A checker program reads the booking records, total available places and the operation log after both connections finish. Logs need the success or rejection status together with the operation ID. Use fake IDs when testing. A marketing table may see duplicate rows caused by the transport, so do not infer the number of bookings from the number of log lines. See [M11](../en-practical-marketing/11-doc-lai-thu-nghiem-dat-cho.html) on units of measurement, [K11](../en-practical-accounting/11-dat-cho-va-nhan-truoc.html) on money, and [L11](../en-reading-vietnamese-law/11-ho-so-su-co-dat-cho.html) on limits for keeping evidence.
 
 ### Run the simulation with two connections
 

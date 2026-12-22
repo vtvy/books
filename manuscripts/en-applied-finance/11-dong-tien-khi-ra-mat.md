@@ -2,7 +2,7 @@
 
 ## F11.01 · Accepting the right kind of evidence
 
-Cash available at the end of day 1 is 400. On day 2 you must pay 500 to hire someone to help process bookings; assume there are no other payments. On day 3 you receive exactly 816 from the gateway payout. The end of day 2 will be −100 without another source. To still keep 200, you need a source or a schedule change worth at least 300 before the payment. The end of day 3 under the original schedule is 716, but the day 3 figure does not solve the previous day's shortfall. The 60 still held at the gateway and the 180 received in advance in the accounting books cannot simply be added to cash available. [See K11 on reconciling advance receipts](../ke-toan-thuc-hanh/11-dat-cho-va-nhan-truoc.html)
+Cash available at the end of day 1 is 400. On day 2 you must pay 500 to hire someone to help process bookings; assume there are no other payments. On day 3 you receive exactly 816 from the gateway payout. The end of day 2 will be −100 without another source. To still keep 200, you need a source or a schedule change worth at least 300 before the payment. The end of day 3 under the original schedule is 716, but the day 3 figure does not solve the previous day's shortfall. The 60 still held at the gateway and the 180 received in advance in the accounting books cannot simply be added to cash available. [See K11 on reconciling advance receipts](../en-practical-accounting/11-dat-cho-va-nhan-truoc.html)
 
 ## F11.02 · Putting the two options on the same schedule
 

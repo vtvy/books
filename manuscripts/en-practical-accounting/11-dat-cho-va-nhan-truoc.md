@@ -18,7 +18,7 @@ The recognition date follows the terms and how the service is performed. This ex
 
 The fee of 24 is an expense under the exercise assumptions. The 60 withheld is still a receivable if there is support for the right to collect, the due date and collectability. Move it from the payment clearing account to a withheld sub-account for tracking. The 816 arrives on day 3 under the assumptions. Before the bank credit date, reconcile the payout order status and handle the amount in transit under the policy in use. The detailed bridge template is in [K09](09-doi-soat-kenh-thanh-toan.md).
 
-Once everything has arrived, and ignoring other transactions, the related increase in assets is 816 in the bank + 60 still receivable = 876. The increase in obligations and the result is 180 advance receipts + 720 revenue − 24 fees = 876. This is a check, because net cash flow differs from revenue. [F11](../tai-chinh-ung-dung/11-dong-tien-khi-ra-mat.html) continues from the actual bank schedule.
+Once everything has arrived, and ignoring other transactions, the related increase in assets is 816 in the bank + 60 still receivable = 876. The increase in obligations and the result is 180 advance receipts + 720 revenue − 24 fees = 876. This is a check, because net cash flow differs from revenue. [F11](../en-applied-finance/11-dong-tien-khi-ra-mat.html) continues from the actual bank schedule.
 
 ### Exercise K11-E1 · Lock four figures
 

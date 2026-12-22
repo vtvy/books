@@ -18,7 +18,7 @@ If the whole 10,000 is allocated by output, each unit receives about 83.33. A re
 
 ## K16.03 · Reading decisions through avoidable cost
 
-If product B is dropped, the 6,000 allocated to it does not disappear on its own. Ask which cost pools can be cut right away, which ones are still paid under commitments, and whether freed resources can serve other products. Pricing decisions need to look at contribution and capacity to serve. A management report can keep the activity basis to understand usage, then build a separate cash bridge for a decision. [F13 on bottleneck resources](../tai-chinh-ung-dung/13-co-cau-va-nut-that.html)
+If product B is dropped, the 6,000 allocated to it does not disappear on its own. Ask which cost pools can be cut right away, which ones are still paid under commitments, and whether freed resources can serve other products. Pricing decisions need to look at contribution and capacity to serve. A management report can keep the activity basis to understand usage, then build a separate cash bridge for a decision. [F13 on bottleneck resources](../en-applied-finance/13-co-cau-va-nut-that.html)
 
 ### Exercise K16-E1 · Find the wrong rate
 
