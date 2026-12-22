@@ -127,6 +127,192 @@
       "answers": 3
     },
     {
+      "id": "24-thuong-vo",
+      "title": "V24 · Thương vợ: phép đếm, thân cò và tiếng chửi",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "25-haiku-con-ech",
+      "title": "V25 · Haiku con ếch của Bashō: 17 âm và điều không nói",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "26-cao-tat-thi-chung",
+      "title": "V26 · Cáo tật thị chúng: xuân đi, xuân đến và một cành mai",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "27-con-ve-va-con-kien",
+      "title": "V27 · Con ve và con kiến: xưng hô và lời mỉa bị mất",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "29-moi-trau",
+      "title": "V29 · Mời trầu: ba màu, hai nghĩa và một cái tên",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "30-tinh-da-tu",
+      "title": "V30 · Tĩnh dạ tứ: hai chữ đã đổi và một cái cúi đầu",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "31-treo-bien",
+      "title": "V31 · Treo biển: truyện cười kể bằng phép trừ",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
+      "id": "32-co-be-ban-diem",
+      "title": "V32 · Cô bé bán diêm: thứ tự những que diêm",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
+      "id": "34-hich-tuong-si",
+      "title": "V34 · Hịch tướng sĩ: năm bước của một lời thuyết phục",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "35-thang-bom",
+      "title": "V35 · Thằng Bờm: sợi dây vần và một tiếng cười",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "36-song-lap",
+      "title": "V36 · Sông Lấp: một tiếng ếch và con sông đã mất",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "37-the-non-nuoc",
+      "title": "V37 · Thề non nước: hai giọng và một vòng nước",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "39-day-thon-vi-da",
+      "title": "V39 · Đây thôn Vĩ Dạ: ba câu hỏi và một tấm ảnh",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "40-ozymandias",
+      "title": "V40 · Ozymandias: ba lớp giọng và một câu đổi nghĩa",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "41-kieu-o-lau-ngung-bich",
+      "title": "V41 · Kiều ở lầu Ngưng Bích: bốn lần “Buồn trông”",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "42-con-duong-khong-chon",
+      "title": "V42 · The Road Not Taken: câu trích và bài thơ",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "44-khoc-duong-khue",
+      "title": "V44 · Khóc Dương Khuê: chữ “thôi” và năm chữ “không”",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "45-xe-cut-kit-do",
+      "title": "V45 · Chiếc xe cút kít đỏ: mười sáu chữ và chỗ xuống dòng",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "46-tu-tinh",
+      "title": "V46 · Tự tình: rêu xiên ngang, đá đâm toạc",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "47-muon-lam-thang-cuoi",
+      "title": "V47 · Muốn làm thằng Cuội: khuôn cũ, giọng mới",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "49-le-xuong-danh",
+      "title": "V49 · Lễ xướng danh khoa Đinh Dậu: lá cờ đối với cái váy",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "50-hi-vong-co-long-vu",
+      "title": "V50 · “Hi vọng” có lông vũ: Emily Dickinson và dấu gạch ngang",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "51-son-tinh-thuy-tinh",
+      "title": "V51 · Sơn Tinh, Thủy Tinh: hai người bạn và một cuộc đua",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
+      "id": "52-con-ho-cua-blake",
+      "title": "V52 · The Tyger: mười ba câu hỏi và một chữ đổi",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "54-chi-pheo-tieng-chui",
+      "title": "V54 · Chí Phèo: tiếng chửi không ai đáp",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
+      "id": "55-hoa-thuy-tien-wordsworth",
+      "title": "V55 · Hoa thủy tiên của Wordsworth và nhật ký của em gái",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "56-van-te-can-giuoc",
+      "title": "V56 · Văn tế nghĩa sĩ Cần Giuộc: một manh áo vải",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "57-jabberwocky",
+      "title": "V57 · Jabberwocky: hiểu bằng gì khi không hiểu chữ?",
+      "group": "Phần III · Văn bản và bản dịch",
+      "answers": 3
+    },
+    {
+      "id": "59-hai-dua-tre",
+      "title": "V59 · Hai đứa trẻ: đếm những ngọn đèn",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
+      "id": "60-tien-si-giay",
+      "title": "V60 · Vịnh tiến sĩ giấy: tiếng cười quay lại",
+      "group": "Phần I · Thơ và nhịp điệu",
+      "answers": 3
+    },
+    {
+      "id": "61-con-cao-va-chum-nho",
+      "title": "V61 · Con cáo và chùm nho: không thể hay không muốn",
+      "group": "Phần II · Truyện và người kể",
+      "answers": 3
+    },
+    {
       "id": "09-lab-so-sanh-hai-bai-than-em",
       "title": "V09 · Bài tổng hợp: so sánh hai bài “thân em”",
       "group": "Phần IV · Viết về văn học",
@@ -135,6 +321,48 @@
     {
       "id": "23-lab-hai-ban-tuyen-ngon",
       "title": "V23 · Bài tổng hợp: so sánh Nam quốc sơn hà và Bình Ngô đại cáo",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "28-lab-bon-cau-ket",
+      "title": "V28 · Bài tổng hợp: so sánh bốn câu kết",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "33-lab-dieu-khong-noi",
+      "title": "V33 · Bài tổng hợp: điều không nói ra trong bốn tác phẩm",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "38-lab-ai-noi-voi-ai",
+      "title": "V38 · Bài tổng hợp: ai nói với ai trong bốn tác phẩm",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "43-lab-cau-trich",
+      "title": "V43 · Bài tổng hợp: đưa câu trích về lại bài thơ",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "48-lab-dem-tho",
+      "title": "V48 · Bài tổng hợp: tổ chức một đêm thơ",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "53-lab-chon-ban-in",
+      "title": "V53 · Bài tổng hợp: in bản nào?",
+      "group": "Phần IV · Viết về văn học",
+      "answers": 3
+    },
+    {
+      "id": "58-lab-xuong-viet",
+      "title": "V58 · Bài tổng hợp: xưởng viết với bốn dụng cụ",
       "group": "Phần IV · Viết về văn học",
       "answers": 3
     }
