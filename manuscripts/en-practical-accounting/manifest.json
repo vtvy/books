@@ -2,23 +2,27 @@
   "chapters": [
     {
       "id": "01-chung-tu",
-      "title": "From source documents to transactions",
-      "group": "Part I · Recording"
+      "title": "K01 · From source documents to transactions",
+      "group": "Part I · Recording",
+      "answers": 3
     },
     {
       "id": "02-but-toan",
-      "title": "Debits, credits and subsidiary ledgers",
-      "group": "Part I · Recording"
+      "title": "K02 · Debits, credits and subsidiary ledgers",
+      "group": "Part I · Recording",
+      "answers": 3
     },
     {
       "id": "03-doi-chieu",
-      "title": "Reconciliation and period-end close",
-      "group": "Part II · Reporting"
+      "title": "K03 · Reconciliation and period-end close",
+      "group": "Part II · Reporting",
+      "answers": 3
     },
     {
       "id": "04-bao-cao",
-      "title": "Reading three statements from the same figures",
-      "group": "Part II · Reporting"
+      "title": "K04 · Reading three statements from the same figures",
+      "group": "Part II · Reporting",
+      "answers": 3
     },
     {
       "id": "05-cat-ky-va-tra-hang",

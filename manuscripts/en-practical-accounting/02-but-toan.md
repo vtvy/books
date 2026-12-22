@@ -23,3 +23,46 @@ Create a supplier payable card line for M02 with an increase of 12, a decrease l
 ### Self-check
 
 The store receives a batch worth 4 million, has transferred 1 and owes 3. The correct entry is Debit inventory 4, Credit cash 1, Credit payables 3. When it pays another 2, record Debit payables 2 and Credit cash 2. Match the remaining 1 in the subsidiary ledger against the payment terms. In the main exercise, total debit lines and total credit lines are both 62.1.
+
+### Exercise K02-E1 · Shelving recorded as an expense
+
+A clerk records M06 as Debit expense 6, Credit cash 6, and does not record M08. Do total debits equal total credits? Write the correcting entry. By how much is the pre-tax result wrong?
+
+<details>
+<summary>Solution K02-E1</summary>
+
+The two totals are still equal, so the trial balance gives no warning.
+
+Correction: Debit shelving 6, Credit expense 6. Then record depreciation: Debit depreciation expense 0.5, Credit accumulated depreciation 0.5. The wrong version charges 6 instead of 0.5, so its result is 5.5 too low.
+
+</details>
+
+### Exercise K02-E2 · One entry recorded twice
+
+M05 is entered twice. What do total debits and total credits in the main exercise become? What do the books show for cash and receivables? Which source reveals the error?
+
+<details>
+<summary>Solution K02-E2</summary>
+
+Both totals become 62.1 + 1 = 63.1 and are still equal. The books show cash 24 and receivables 1; the correct figures are 23 and 2.
+
+The bank statement has only one transfer of 1 from the customer, so the cash reconciliation shows a difference of 1. Requiring a unique bank transaction code would also stop the error at entry.
+
+</details>
+
+### Exercise K02-E3 · A stock card with two prices
+
+After the first month 9 reams remain at a value of 9. The store receives 5 more reams for a total of 6, then issues 10 reams. Work out cost of goods sold and closing stock under first in, first out and under the average method.
+
+<details>
+<summary>Solution K02-E3</summary>
+
+There are 14 reams worth 15.
+
+First in, first out: 9 reams at 9 plus 1 ream at 1.2 give a cost of 10.2; 4 reams remain at 4.8.
+
+Average: 15 / 14 ≈ 1.0714 per ream, cost ≈ 10.71; closing stock ≈ 4.29.
+
+Under both methods, cost plus closing stock equals 15. If the total does not come back to 15, the stock card is wrong.
+
+</details>

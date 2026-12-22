@@ -23,3 +23,46 @@ Tạo một dòng thẻ nợ nhà cung cấp cho M02 với số tăng 12, một 
 ### Tự kiểm tra
 
 Kho nhập một lô 4 triệu, đã chuyển 1 và nợ 3. Bút toán đúng là Nợ hàng tồn kho 4, Có tiền 1, Có phải trả 3. Lúc trả thêm 2, ghi Nợ phải trả 2 và Có tiền 2. So khớp sổ chi tiết còn 1 với điều khoản thanh toán. Trong bài chính, tổng các dòng Nợ và tổng các dòng Có đều là 62,1.
+
+### Bài K02-E1 · Ghi nhầm kệ vào chi phí
+
+Nhân viên ghi M06 là Nợ chi phí 6, Có tiền 6, và không ghi M08. Tổng Nợ có bằng tổng Có không? Lập bút toán sửa. Kết quả trước thuế bị lệch bao nhiêu?
+
+<details>
+<summary>Lời giải K02-E1</summary>
+
+Tổng hai bên vẫn bằng nhau, nên bảng cân đối thử không báo lỗi.
+
+Sửa: Nợ kệ 6, Có chi phí 6. Sau đó ghi khấu hao: Nợ chi phí khấu hao 0,5, Có hao mòn lũy kế 0,5. Bản sai tính chi phí 6 thay vì 0,5, nên kết quả thấp hơn 5,5 so với bản đúng.
+
+</details>
+
+### Bài K02-E2 · Một bút toán ghi hai lần
+
+M05 bị nhập hai lần. Tổng Nợ và tổng Có của bài chính thành bao nhiêu? Sổ cho tiền và phải thu bằng bao nhiêu? Nguồn nào giúp tìm ra lỗi?
+
+<details>
+<summary>Lời giải K02-E2</summary>
+
+Cả hai tổng là 62,1 + 1 = 63,1, vẫn bằng nhau. Sổ cho tiền 24 và phải thu 1; số đúng là 23 và 2.
+
+Sao kê chỉ có một lần khách chuyển 1, nên đối chiếu tiền lộ chênh lệch 1. Mã giao dịch ngân hàng duy nhất cũng chặn được lỗi này ngay khi nhập.
+
+</details>
+
+### Bài K02-E3 · Thẻ kho khi có hai giá
+
+Sau tháng đầu còn 9 ram giá 9. Kho nhận thêm 5 ram, tổng giá 6, rồi xuất 10 ram. Tính giá vốn và tồn cuối theo nhập trước xuất trước và theo bình quân.
+
+<details>
+<summary>Lời giải K02-E3</summary>
+
+Có 14 ram trị giá 15.
+
+Nhập trước xuất trước: 9 ram giá 9 cộng 1 ram giá 1,2, giá vốn 10,2; còn 4 ram giá 4,8.
+
+Bình quân: 15 / 14 ≈ 1,0714 mỗi ram, giá vốn ≈ 10,71; tồn ≈ 4,29.
+
+Cả hai cách đều có giá vốn cộng tồn bằng 15. Nếu tổng không về 15 thì thẻ kho tính sai.
+
+</details>

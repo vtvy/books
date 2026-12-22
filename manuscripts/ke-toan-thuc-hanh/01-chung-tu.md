@@ -22,3 +22,40 @@ Ví dụ thẻ hồ sơ cho M03: “Phiếu giao G08 và bảng giá, ngày 08, 
 ### Tự kiểm tra
 
 Gắn M02, M04 và M07 với loại chứng từ vừa nêu. Với M05, hãy trả lời điều gì xảy ra cho tiền và phải thu. Tiền tăng 1, phải thu giảm 1. M05 thanh toán một phần sự kiện M03, do đó trên thẻ khách phải còn 2. M07 cần căn cứ mức đã dùng trong kỳ và trạng thái chưa thanh toán.
+
+### Bài K01-E1 · Ba dòng “tiền vào 2 triệu”
+
+Sao kê có ba dòng, mỗi dòng 2 triệu: (a) khách cũ trả nợ tháng trước; (b) khách mới chuyển trước cho đơn giấy chưa giao; (c) ngân hàng giải ngân khoản vay. Dòng nào là doanh thu? Ngoài tiền, khoản nào thay đổi?
+
+<details>
+<summary>Lời giải K01-E1</summary>
+
+Không dòng nào là doanh thu của ngày nhận tiền. Tiền đều tăng 2. Với (a), phải thu giảm 2. Với (b), nghĩa vụ giao hàng cho khách tăng 2. Với (c), nợ vay tăng 2.
+
+Ba dòng sao kê giống nhau về số tiền. Thẻ công nợ, đơn đặt hàng và hợp đồng vay mới phân biệt được chúng.
+
+</details>
+
+### Bài K01-E2 · Ba ngày của một đơn
+
+Khách ký đơn giá 3 triệu ngày 28, nhận hàng ngày 30 và chuyển tiền ngày 4 tháng sau. Theo giả định của sách, doanh thu ghi khi giao hàng. Cuối tháng có bao nhiêu doanh thu, tiền và phải thu từ đơn này? Mỗi số cần chứng từ nào?
+
+<details>
+<summary>Lời giải K01-E2</summary>
+
+Doanh thu 3, tiền 0, phải thu 3. Phiếu giao có xác nhận ngày 30 bảo vệ doanh thu và phải thu; bảng giá hoặc đơn đặt hàng bảo vệ số tiền. Sao kê ngày 4 thuộc tháng sau: nó ghi việc thu nợ, không tạo thêm doanh thu.
+
+</details>
+
+### Bài K01-E3 · Lọc các sự kiện có tiền
+
+Trong M01–M08, sự kiện nào làm tiền thay đổi? Tính số tiền cuối tháng khi đầu kỳ bằng 0. Vì sao không thể cộng cả cột “Giá trị”?
+
+<details>
+<summary>Lời giải K01-E3</summary>
+
+M01 +30, M03 +2, M04 −4, M05 +1, M06 −6. Tiền cuối tháng là 23. M02 mua chịu, M07 chưa thanh toán và M08 là phân bổ nên không làm tiền thay đổi.
+
+Cột “Giá trị” trộn tiền vào, tiền ra và sự kiện không có tiền. M03 trị giá 5 nhưng lúc đó chỉ thu 2.
+
+</details>
