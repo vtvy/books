@@ -2,23 +2,27 @@
   "chapters": [
     {
       "id": "01-khao-sat",
-      "title": "Asking about and observing needs",
-      "group": "Part I · Research"
+      "title": "M01 · Asking about and observing needs",
+      "group": "Part I · Research",
+      "answers": 3
     },
     {
       "id": "02-dinh-vi",
-      "title": "Segmentation, positioning and value proposition",
-      "group": "Part I · Research"
+      "title": "M02 · Segmentation, positioning and value proposition",
+      "group": "Part I · Research",
+      "answers": 3
     },
     {
       "id": "03-noi-dung",
-      "title": "Messages, content and channels",
-      "group": "Part II · Practice"
+      "title": "M03 · Messages, content and channels",
+      "group": "Part II · Practice",
+      "answers": 3
     },
     {
       "id": "04-thu-nghiem",
-      "title": "Metrics, experiments and retention",
-      "group": "Part II · Practice"
+      "title": "M04 · Metrics, experiments and retention",
+      "group": "Part II · Practice",
+      "answers": 3
     },
     {
       "id": "05-mau-va-bang-hoi",

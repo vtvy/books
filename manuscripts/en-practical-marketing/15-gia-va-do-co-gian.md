@@ -15,7 +15,7 @@ The direct variable cost in the lesson is 60 per unit in both groups. Ignore cha
 | A, price 100 | 100 | 10,000 | (100 − 60) × 100 = 4,000 |
 | B, price 110 | 82 | 9,020 | (110 − 60) × 82 = 4,100 |
 
-Quantity and revenue fall, while contribution rises by 100 under the lesson's conditions. To keep a contribution of 4,000 at a price of 110, you need 4,000/50 = 80 units. The result is only two units above the threshold, so an adjustment for returns, channel fees or measurement uncertainty could reverse the ranking. [F02 on contribution margin](../tai-chinh-ung-dung/02-bien-dong-gop.html)
+Quantity and revenue fall, while contribution rises by 100 under the lesson's conditions. To keep a contribution of 4,000 at a price of 110, you need 4,000/50 = 80 units. The result is only two units above the threshold, so an adjustment for returns, channel fees or measurement uncertainty could reverse the ranking. [F02 on contribution margin](../en-applied-finance/02-bien-dong-gop.html)
 
 ## M15.03 · Choose the metric before scaling
 

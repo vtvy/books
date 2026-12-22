@@ -19,7 +19,7 @@ Track customers who joined in the same campaign separately. For each month since
 | Month 3 contribution | 1.8 | 1.4 |
 | Total through month 3 | 6.3 | 4.8 |
 
-A passes 6.0 during month 3. B is still 0.6 short at the end of month 3. Interpolate only with an assumption about the month: with an even rate during month 3, A takes about `2 + (6.0 − 4.5)/1.8 ≈ 2.83` months. If contribution arrives mostly at month end, use daily data or report only the month 3 milestone. To move to cash payback, build the actual cash inflow curve following [F05](../tai-chinh-ung-dung/05-von-luu-dong.html). Amounts recorded on an accrual basis can reach the bank later.
+A passes 6.0 during month 3. B is still 0.6 short at the end of month 3. Interpolate only with an assumption about the month: with an even rate during month 3, A takes about `2 + (6.0 − 4.5)/1.8 ≈ 2.83` months. If contribution arrives mostly at month end, use daily data or report only the month 3 milestone. To move to cash payback, build the actual cash inflow curve following [F05](../en-applied-finance/05-von-luu-dong.html). Amounts recorded on an accrual basis can reach the bank later.
 
 ## M14.03 · Read results with maturity and risk
 

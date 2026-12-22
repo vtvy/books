@@ -9,7 +9,7 @@ The team randomly assigns 400 people per arm who have activity data under the le
 | Mistaking raw B rows for people | 64/400 = 16% | 92/400 = 23% | +7 points |
 | By eligible people and window | 64/400 = 16% | 80/400 = 20% | +4 points |
 
-Use IDs you are permitted to log and the measurement scope you chose. See [M10](10-dac-ta-su-kien.md) on event contracts and [W11](../web-va-ung-dung/11-dat-cho-dung-cho.html) on the difference between a resend and a state change.
+Use IDs you are permitted to log and the measurement scope you chose. See [M10](10-dac-ta-su-kien.md) on event contracts and [W11](../en-web-and-apps/11-dat-cho-dung-cho.html) on the difference between a resend and a state change.
 
 ## M11.02 · Write what you can conclude
 
@@ -39,7 +39,7 @@ B has 80 openers and 20 bookings in the team report. The day's accounting ledger
 <details>
 <summary>Solution M11-E2</summary>
 
-Compare the scopes: one number is within arm B, counted by person or by booking depending on the contract. The other is a batch collected through the payment gateway and may include other arms and people outside the experiment. To reconcile them, you need a permitted join key, a shared window and consistent statuses. [K11 on gateway collection batches](../ke-toan-thuc-hanh/11-dat-cho-va-nhan-truoc.html)
+Compare the scopes: one number is within arm B, counted by person or by booking depending on the contract. The other is a batch collected through the payment gateway and may include other arms and people outside the experiment. To reconcile them, you need a permitted join key, a shared window and consistent statuses. [K11 on gateway collection batches](../en-practical-accounting/11-dat-cho-va-nhan-truoc.html)
 
 </details>
 

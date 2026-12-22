@@ -40,7 +40,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Use IDs you are permitted to log and the measurement scope you chose. See <a href="10-dac-ta-su-kien.html">M10</a> on event contracts and <a href="../web-va-ung-dung/11-dat-cho-dung-cho.html">W11</a> on the difference between a resend and a state change.</p>
+<p>Use IDs you are permitted to log and the measurement scope you chose. See <a href="10-dac-ta-su-kien.html">M10</a> on event contracts and <a href="../en-web-and-apps/11-dat-cho-dung-cho.html">W11</a> on the difference between a resend and a state change.</p>
 <h2 id="muc-m11-02-write-what-you-can-conclude"><span id="m11.02" class="heading-code" aria-hidden="true"></span>M11.02 · Write what you can conclude</h2>
 <p>Under a model of two independent proportions, the standard error of the difference is <code>sqrt((0.16×0.84 + 0.20×0.80)/400)</code> ≈ 0.02713. The rough 95% interval for the +0.04 difference is about −1.32 to +9.32 percentage points. The point estimate is 16 additional openers among the 400 people in B, if assignment and measurement are reliable. This is page opens counted by person; it does not show that confirmed, paid or used seats increased.</p>
 <p>In a real experiment, check measurement errors by arm, window completeness and the denominator definition before using the interval. This example only illustrates correcting the counts and calculating the interval. To decide on rollout, apply the useful threshold and check the guardrail metrics from the plan, such as the confirmation rate when seats remain or the cancellation rate. <a href="https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/diffprop.htm">NIST on the normal approximation for the difference of two proportions</a></p>
@@ -56,7 +56,7 @@
 <p>B has 80 openers and 20 bookings in the team report. The day's accounting ledger also has 20 paid bookings. Can the two 20s be used interchangeably?</p>
 <details>
 <summary>Solution M11-E2</summary>
-<p>Compare the scopes: one number is within arm B, counted by person or by booking depending on the contract. The other is a batch collected through the payment gateway and may include other arms and people outside the experiment. To reconcile them, you need a permitted join key, a shared window and consistent statuses. <a href="../ke-toan-thuc-hanh/11-dat-cho-va-nhan-truoc.html">K11 on gateway collection batches</a></p>
+<p>Compare the scopes: one number is within arm B, counted by person or by booking depending on the contract. The other is a batch collected through the payment gateway and may include other arms and people outside the experiment. To reconcile them, you need a permitted join key, a shared window and consistent statuses. <a href="../en-practical-accounting/11-dat-cho-va-nhan-truoc.html">K11 on gateway collection batches</a></p>
 </details>
 <h3 id="muc-exercise-m11-e3-write-a-two-sentence-summary"><span id="m11-e3" class="heading-code" aria-hidden="true"></span>Exercise M11-E3 · Write a two-sentence summary</h3>
 <p>State the result after reconciliation and one thing to do before deciding to expand.</p>
