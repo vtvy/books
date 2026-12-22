@@ -2,6 +2,8 @@
 
 import json
 import re
+import sys
+from concurrent.futures import ProcessPoolExecutor
 from functools import cache
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
@@ -37,6 +39,13 @@ class Page(HTMLParser):
                 self.urls.append(attrs[key])
 
 
+def read_pages():
+    """Parse every published page; several processes keep this quick on Windows."""
+    paths = [path.resolve() for path in PUBLIC.rglob("*.html")]
+    with ProcessPoolExecutor(6) as pool:
+        return dict(zip(paths, pool.map(Page, paths, chunksize=40)))
+
+
 @cache
 def local_target(directory, link):
     """Resolve a link once per directory; return None if it leaves docs/ or has no file."""
@@ -46,7 +55,7 @@ def local_target(directory, link):
 
 def check():
     manifest = json.loads((SOURCE / "manifest.json").read_text(encoding="utf-8"))
-    pages = {path.resolve(): Page(path) for path in PUBLIC.rglob("*.html")}
+    pages = read_pages()
     actual = {path.stem for path in pages if path.parent == BOOK.resolve()}
     expected = {chapter["id"].lower() for chapter in manifest["chapters"]}
     assert actual == expected | {"index", "tra-cuu", "tinh-huong"}
@@ -100,4 +109,5 @@ def check():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     check()

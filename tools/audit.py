@@ -5,6 +5,7 @@ Run from the repo root: python -X utf8 tools/audit.py
 
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,4 +92,5 @@ def audit():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     audit()
