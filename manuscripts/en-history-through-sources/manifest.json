@@ -133,8 +133,242 @@
       "answers": 3
     },
     {
+      "id": "25-nan-doi-at-dau",
+      "title": "H25 · The Ất Dậu famine of 1945: five figures for one loss",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "26-dien-bien-phu",
+      "title": "H26 · Điện Biên Phủ: counting days and reading casualties",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "27-lam-phat-1986",
+      "title": "H27 · Inflation in 1986: a price index and a price rise",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "28-titanic",
+      "title": "H28 · Titanic: who survived, and what a table can tell us",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "30-tuoi-trang-nguyen",
+      "title": "H30 · The youngest laureate: two ways to count age, and an anachronism",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "31-semmelweis",
+      "title": "H31 · Semmelweis and handwashing: which months to compare",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "32-phien-da-rosetta",
+      "title": "H32 · The Rosetta Stone: one decree, three texts",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "33-magellan",
+      "title": "H33 · Magellan’s voyage: counting survivors, and a missing day",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "35-coc-bach-dang",
+      "title": "H35 · The Bạch Đằng stakes: tying an object to a battle",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "36-con-sot-hoa-tulip",
+      "title": "H36 · Tulip mania: how an anecdote grows",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "37-hoa-hoan-london",
+      "title": "H37 · The Great Fire of London: when sources are silent",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "38-hay-an-banh-ngot",
+      "title": "H38 · “Let them eat cake”: checking a quotation by subtraction",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "40-tau-vasa",
+      "title": "H40 · The Vasa: testimony from people and from a ship",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "41-ban-do-minard",
+      "title": "H41 · Minard’s map: reading a graphic as a source",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "42-nguoi-sao-hoa-tren-radio",
+      "title": "H42 · Martians on the radio: who counted the crowd?",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "43-van-li-truong-thanh",
+      "title": "H43 · The Great Wall from the Moon: a claim nobody checked",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "45-mu-sung-viking",
+      "title": "H45 · Horned Viking helmets: what five objects can tell us",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "46-duoi-chuot-ha-noi",
+      "title": "H46 · Hanoi’s rat tails, 1902: when a number misses its aim",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "47-chieu-cao-napoleon",
+      "title": "H47 · How tall was Napoleon? Units and cartoons",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "48-nguoi-chay-marathon",
+      "title": "H48 · The runner from Marathon: how a legend grew",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "50-ban-do-vinland",
+      "title": "H50 · The Vinland Map: old parchment, new ink",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "51-dich-nhay-mua-1518",
+      "title": "H51 · The dancing plague of 1518: what is firm and what was added",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "52-chien-tranh-da-dieu-emu",
+      "title": "H52 · The Emu “War”, 1932: numbers too neat",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "53-cau-long-bien",
+      "title": "H53 · Is Long Biên Bridge Eiffel’s?",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "55-columbus-va-trai-dat-phang",
+      "title": "H55 · Columbus and the myth of the flat Earth",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "56-thu-vien-alexandria",
+      "title": "H56 · Who burnt the Library of Alexandria?",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "57-qua-tao-newton",
+      "title": "H57 · Newton’s apple: how much is true?",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "58-hai-ba-trung-qua-nguon",
+      "title": "H58 · The Trưng sisters in the books of both sides",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "60-nguoi-piltdown",
+      "title": "H60 · Piltdown Man: a fake that lived forty-one years",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "61-pompeii-ngay-nao",
+      "title": "H61 · On what day was Pompeii buried?",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
+      "id": "62-nguoi-sao-hoa-tren-radio",
+      "title": "H62 · Martians on the radio: who panicked?",
+      "group": "Part IV · More kinds of history",
+      "answers": 3
+    },
+    {
       "id": "16-lab-dong-thoi-gian",
       "title": "H16 · Capstone exercise: building a sourced timeline",
+      "group": "Part V · Doing history yourself",
+      "answers": 3
+    },
+    {
+      "id": "24-lab-bien-tap-bao-tuong",
+      "title": "H24 · Capstone exercise: editing three history wall pieces",
+      "group": "Part V · Doing history yourself",
+      "answers": 3
+    },
+    {
+      "id": "29-lab-phong-trung-bay",
+      "title": "H29 · Capstone exercise: checking three display boards",
+      "group": "Part V · Doing history yourself",
+      "answers": 3
+    },
+    {
+      "id": "34-lab-kich-ban-phat-thanh",
+      "title": "H34 · Capstone exercise: editing a radio script",
+      "group": "Part V · Doing history yourself",
+      "answers": 3
+    },
+    {
+      "id": "39-lab-trang-gioi-thieu-lang",
+      "title": "H39 · Capstone exercise: editing a village history page",
+      "group": "Part V · Doing history yourself",
+      "answers": 3
+    },
+    {
+      "id": "44-lab-sua-de-thi",
+      "title": "H44 · Capstone exercise: reviewing a test paper",
+      "group": "Part V · Doing history yourself",
+      "answers": 3
+    },
+    {
+      "id": "49-lab-kiem-video",
+      "title": "H49 · Capstone exercise: fact-checking a video",
+      "group": "Part V · Doing history yourself",
+      "answers": 3
+    },
+    {
+      "id": "54-lab-ho-so-hien-tang",
+      "title": "H54 · Capstone: a box of gifts for the village museum",
+      "group": "Part V · Doing history yourself",
+      "answers": 3
+    },
+    {
+      "id": "59-lab-vo-kich-lich-su",
+      "title": "H59 · Capstone: reviewing a history play",
       "group": "Part V · Doing history yourself",
       "answers": 3
     }

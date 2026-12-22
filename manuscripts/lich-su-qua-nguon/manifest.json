@@ -133,8 +133,242 @@
       "answers": 3
     },
     {
+      "id": "25-nan-doi-at-dau",
+      "title": "H25 · Nạn đói Ất Dậu 1945: năm con số cho một mất mát",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "26-dien-bien-phu",
+      "title": "H26 · Điện Biên Phủ: đếm ngày và đọc thương vong",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "27-lam-phat-1986",
+      "title": "H27 · Lạm phát 1986: chỉ số giá và mức tăng giá",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "28-titanic",
+      "title": "H28 · Titanic: ai sống sót, và bảng số liệu nói được gì",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "30-tuoi-trang-nguyen",
+      "title": "H30 · Trạng nguyên trẻ nhất: tuổi ta, tuổi tây và lỗi niên đại",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "31-semmelweis",
+      "title": "H31 · Semmelweis và việc rửa tay: chọn tháng nào để so",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "32-phien-da-rosetta",
+      "title": "H32 · Phiến đá Rosetta: một sắc lệnh, ba bản chữ",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "33-magellan",
+      "title": "H33 · Chuyến đi của Magellan: đếm người sống sót và một ngày bị mất",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "35-coc-bach-dang",
+      "title": "H35 · Cọc Bạch Đằng: nối một hiện vật với một trận đánh",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "36-con-sot-hoa-tulip",
+      "title": "H36 · Cơn sốt hoa tulip: một giai thoại lớn lên thế nào",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "37-hoa-hoan-london",
+      "title": "H37 · Đại hỏa hoạn London: khi nguồn im lặng",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "38-hay-an-banh-ngot",
+      "title": "H38 · “Hãy ăn bánh ngọt”: kiểm một câu trích dẫn bằng phép trừ",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "40-tau-vasa",
+      "title": "H40 · Tàu Vasa: lời khai của người và của con tàu",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "41-ban-do-minard",
+      "title": "H41 · Bản đồ Minard: đọc một hình vẽ như một nguồn",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "42-nguoi-sao-hoa-tren-radio",
+      "title": "H42 · Người Sao Hỏa trên radio: ai đã đếm đám đông?",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "43-van-li-truong-thanh",
+      "title": "H43 · Vạn Lý Trường Thành từ Mặt Trăng: một câu nói không ai kiểm",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "45-mu-sung-viking",
+      "title": "H45 · Mũ có sừng của người Viking: năm hiện vật nói được gì",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "46-duoi-chuot-ha-noi",
+      "title": "H46 · Đuôi chuột Hà Nội, 1902: khi con số đo nhầm mục đích",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "47-chieu-cao-napoleon",
+      "title": "H47 · Napoleon cao bao nhiêu? Đơn vị đo và tranh biếm họa",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "48-nguoi-chay-marathon",
+      "title": "H48 · Người chạy từ Marathon: một truyền thuyết lớn dần",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "50-ban-do-vinland",
+      "title": "H50 · Bản đồ Vinland: da cũ, mực mới",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "51-dich-nhay-mua-1518",
+      "title": "H51 · Dịch nhảy múa năm 1518: phần chắc và phần thêm vào",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "52-chien-tranh-da-dieu-emu",
+      "title": "H52 · “Chiến tranh” Emu, 1932: những con số quá tròn",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "53-cau-long-bien",
+      "title": "H53 · Cầu Long Biên có phải của Eiffel?",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "55-columbus-va-trai-dat-phang",
+      "title": "H55 · Columbus và huyền thoại Trái Đất phẳng",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "56-thu-vien-alexandria",
+      "title": "H56 · Ai đốt thư viện Alexandria?",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "57-qua-tao-newton",
+      "title": "H57 · Quả táo của Newton: thật đến đâu?",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "58-hai-ba-trung-qua-nguon",
+      "title": "H58 · Hai Bà Trưng qua sách của hai phía",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "60-nguoi-piltdown",
+      "title": "H60 · Người Piltdown: trò giả sống bốn mươi mốt năm",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "61-pompeii-ngay-nao",
+      "title": "H61 · Pompeii bị chôn vùi ngày nào?",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
+      "id": "62-nguoi-sao-hoa-tren-radio",
+      "title": "H62 · Người Sao Hỏa trên radio: ai đã hoảng loạn?",
+      "group": "Phần IV · Thêm nhiều loại lịch sử",
+      "answers": 3
+    },
+    {
       "id": "16-lab-dong-thoi-gian",
       "title": "H16 · Bài tổng hợp: dựng dòng thời gian có nguồn",
+      "group": "Phần V · Tự làm sử",
+      "answers": 3
+    },
+    {
+      "id": "24-lab-bien-tap-bao-tuong",
+      "title": "H24 · Bài tổng hợp: biên tập ba bài báo tường lịch sử",
+      "group": "Phần V · Tự làm sử",
+      "answers": 3
+    },
+    {
+      "id": "29-lab-phong-trung-bay",
+      "title": "H29 · Bài tổng hợp: kiểm ba tấm bảng trưng bày",
+      "group": "Phần V · Tự làm sử",
+      "answers": 3
+    },
+    {
+      "id": "34-lab-kich-ban-phat-thanh",
+      "title": "H34 · Bài tổng hợp: sửa kịch bản phát thanh",
+      "group": "Phần V · Tự làm sử",
+      "answers": 3
+    },
+    {
+      "id": "39-lab-trang-gioi-thieu-lang",
+      "title": "H39 · Bài tổng hợp: biên tập trang giới thiệu lịch sử làng",
+      "group": "Phần V · Tự làm sử",
+      "answers": 3
+    },
+    {
+      "id": "44-lab-sua-de-thi",
+      "title": "H44 · Bài tổng hợp: phản biện một đề kiểm tra",
+      "group": "Phần V · Tự làm sử",
+      "answers": 3
+    },
+    {
+      "id": "49-lab-kiem-video",
+      "title": "H49 · Bài tổng hợp: kiểm chứng một video",
+      "group": "Phần V · Tự làm sử",
+      "answers": 3
+    },
+    {
+      "id": "54-lab-ho-so-hien-tang",
+      "title": "H54 · Bài tổng hợp: thùng quà tặng bảo tàng làng",
+      "group": "Phần V · Tự làm sử",
+      "answers": 3
+    },
+    {
+      "id": "59-lab-vo-kich-lich-su",
+      "title": "H59 · Bài tổng hợp: đọc trước một vở kịch lịch sử",
       "group": "Phần V · Tự làm sử",
       "answers": 3
     }
