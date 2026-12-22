@@ -2,6 +2,7 @@
 
 import json
 import re
+from functools import cache
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
@@ -34,6 +35,13 @@ class Page(HTMLParser):
         for key in ("href", "src"):
             if key in attrs:
                 self.urls.append(attrs[key])
+
+
+@cache
+def local_target(directory, link):
+    """Resolve a link once per directory; return None if it leaves docs/ or has no file."""
+    target = (directory / unquote(link)).resolve()
+    return target if target.is_relative_to(PUBLIC.resolve()) and target.is_file() else None
 
 
 def check():
@@ -72,8 +80,8 @@ def check():
             if parts.scheme == "https":
                 continue
             assert not (parts.scheme or parts.netloc or parts.path.startswith("/")), (path, url)
-            target = (path.parent / unquote(parts.path)).resolve() if parts.path else path
-            assert target.is_relative_to(PUBLIC.resolve()) and target.is_file(), (path, url)
+            target = local_target(path.parent, parts.path) if parts.path else path
+            assert target, (path, url)
             if parts.fragment:
                 assert unquote(parts.fragment) in pages[target].ids, (path, url)
 

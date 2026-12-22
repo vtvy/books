@@ -5,7 +5,6 @@ import re
 import unicodedata
 from html import escape
 from pathlib import Path
-from shutil import copyfile
 
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
@@ -44,6 +43,13 @@ UI = {
         "cover": "Cover of", "other": "Tiếng Việt", "other_label": "Đọc trang này bằng tiếng Việt",
     },
 }
+
+
+def save(path, content):
+    """Write a file only when its bytes change; opening every page for writing is slow on Windows."""
+    data = content.encode("utf-8") if isinstance(content, str) else content
+    if not path.is_file() or path.read_bytes() != data:
+        path.write_bytes(data)
 
 
 def link(url, label):
@@ -128,7 +134,7 @@ def render(text, routes, page, heading_links=False, lang="vi", diagram_dir=None)
             svg, alt = mermaid_lite.render(token.content)
             name = f"{page}-{diagrams}.svg"
             diagram_dir.mkdir(parents=True, exist_ok=True)
-            (diagram_dir / name).write_text(svg, encoding="utf-8", newline="\n")
+            save(diagram_dir / name, svg)
             token.type = "html_block"
             caption = "Sơ đồ dựng từ mã mermaid trong bản thảo" if lang == "vi" else "Diagram drawn from mermaid code in the manuscript"
             token.content = (f'<figure class="diagram"><img src="{diagram_dir.name}/{name}" alt="{escape(alt, quote=True)}" loading="lazy">'
@@ -180,8 +186,8 @@ def build_programming(twin=None):
     assets = PUBLIC / "assets"
     assets.mkdir(exist_ok=True)
     for filename in ("book.css", "b06.png", "d07.png", "noto-serif.woff2", "NOTO-SERIF-OFL.txt", "toc-filter.js"):
-        copyfile(ROOT / "web" / filename, assets / filename)
-    copyfile(SOURCE / "manifest.json", BOOK / "manifest.json")
+        save(assets / filename, (ROOT / "web" / filename).read_bytes())
+    save(BOOK / "manifest.json", (SOURCE / "manifest.json").read_bytes())
     (PUBLIC / ".nojekyll").touch()
 
     intro, _ = render(front, routes, "index")
@@ -206,7 +212,7 @@ def build_programming(twin=None):
       <div class="toc-grid">{''.join(groups)}</div>
       <section class="toc-group"><h3>Phụ lục</h3><ul>{appendices}</ul></section>
     </nav>'''
-    (BOOK / "index.html").write_text(layout(TITLE, 1, home, other=f"../{twin}/index.html" if twin else None), encoding="utf-8", newline="\n")
+    save(BOOK / "index.html", layout(TITLE, 1, home, other=f"../{twin}/index.html" if twin else None))
 
     for index, code in enumerate(reading_order):
         text = pages[code]
@@ -221,12 +227,12 @@ def build_programming(twin=None):
         </article>'''
         other = f"../{twin}/{code}.html" if twin and (ROOT / "manuscripts" / twin / f"{code}.md").exists() else None
         page = layout(titles[code], 1, article, page_outline(contents), book_link="index.html", other=other)
-        (BOOK / f"{code}.html").write_text(page, encoding="utf-8", newline="\n")
+        save(BOOK / f"{code}.html", page)
 
 
 def write_page(path, html):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(html, encoding="utf-8", newline="\n")
+    save(path, html)
 
 
 def build_reading_collection(collection, counterparts):
@@ -248,7 +254,7 @@ def build_reading_collection(collection, counterparts):
     for asset in manifest.get("assets", []):
         target = destination / asset
         target.parent.mkdir(parents=True, exist_ok=True)
-        copyfile(source / asset, target)
+        save(target, (source / asset).read_bytes())
     intro, _ = render((source / "README.md").read_text(encoding="utf-8"), routes, "index", lang=lang)
     grouped = {}
     for chapter in chapters:
