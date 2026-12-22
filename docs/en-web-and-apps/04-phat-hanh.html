@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Testing and release · Web and Apps in Practice · Self-study library, English edition">
-  <title>Testing and release · Web and Apps in Practice</title>
+  <meta name="description" content="W04 · Testing and release · Web and Apps in Practice · Self-study library, English edition">
+  <title>W04 · Testing and release · Web and Apps in Practice</title>
   <link rel="stylesheet" href="../assets/book.css">
 </head>
 <body>
   <a class="skip" href="#noi-dung">Skip to main content</a>
   <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/04-phat-hanh.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
-  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-from-running-on-your-machine-to-an-address-people-can-open">From running on your machine to an address people can open</a></li><li class="h3"><a href="#muc-process-checklist">Process checklist</a></li><li class="h3"><a href="#muc-final-course-project">Final course project</a></li></ul></nav></details></aside>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-from-running-on-your-machine-to-an-address-people-can-open">From running on your machine to an address people can open</a></li><li class="h3"><a href="#muc-process-checklist">Process checklist</a></li><li class="h3"><a href="#muc-final-course-project">Final course project</a></li><li class="h3"><a href="#w04-e1">Exercise W04-E1 · Deleting the wrong item while filtering</a></li><li class="h3"><a href="#w04-e2">Exercise W04-E2 · Paths under a repo name</a></li><li class="h3"><a href="#w04-e3">Exercise W04-E3 · “My notes have disappeared”</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
-        <p class="eyebrow">Part II · The server</p><h1>Testing and release</h1></header>
+        <p class="eyebrow">Part II · The server</p><h1>W04 · Testing and release</h1></header>
         <h2 id="muc-from-running-on-your-machine-to-an-address-people-can-open">From running on your machine to an address people can open</h2>
 <p>The single-device version uses static HTML, CSS and JavaScript, so it can go on GitHub Pages. The multi-device version needs an application server, a database, an HTTPS certificate, configuration management and data recovery. Freeze the version to release before you create the environment. Keep a set of examples with fake data so everyone can reproduce a bug.</p>
 <h3 id="muc-process-checklist">Process checklist</h3>
@@ -26,7 +26,33 @@
 <p>Add a delete button with confirmation and the ability to export JSON. Run these three cases: add then reload; search with no results then clear the filter; delete an item while the list is filtered. In the third case, keep the ID of the item to delete. Using its position in the filtered results can delete a different item when the order of the source data differs from the display order.</p>
 <p>Give the test version to one person with only the URL and two tasks: &quot;write down tomorrow's task&quot; and &quot;find the task you just wrote&quot;. They must complete both and show how they can tell the note was saved. If they ask &quot;Where is my task?&quot;, check how the interface responds and follow it through to the fix.</p>
 <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Docs on configuring a publishing source</a></p>
-<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="03-du-lieu.html">Previous · SQL, APIs and data sync</a><a href="05-ghi-khi-mat-mang.html">Next · W05 · Local data and syncing while offline</a></nav></article></main>
+<h3 id="muc-exercise-w04-e1-deleting-the-wrong-item-while-filtering"><span id="w04-e1" class="heading-code" aria-hidden="true"></span>Exercise W04-E1 · Deleting the wrong item while filtering</h3>
+<p>The source data, in order: <code>n1</code> “Tưới cây” (Water the plants), <code>n2</code> “Mua sữa” (Buy milk), <code>n3</code> “Cắt cây” (Trim the plants). With the filter “cây” on, the user deletes the second item on the screen. If the code deletes by position, which note is lost? Write a correct delete function.</p>
+<details>
+<summary>Solution W04-E1</summary>
+<p>The screen shows two items, <code>n1</code> and <code>n3</code>. The second has position 1, counting from 0. In the source data position 1 is <code>n2</code>, so “Mua sữa” is lost although it was not on the screen at all.</p>
+<pre><code class="language-js">const remove = (notes, id) =&gt; notes.filter((note) =&gt; note.id !== id);
+</code></pre>
+<p>Called with <code>&quot;n3&quot;</code>, it leaves <code>n1</code> and <code>n2</code>. After deleting, clear the filter and look at the whole list. A tester who sees only the filtered list may notice something odd without knowing that “Mua sữa” has gone.</p>
+</details>
+<h3 id="muc-exercise-w04-e2-paths-under-a-repo-name"><span id="w04-e2" class="heading-code" aria-hidden="true"></span>Exercise W04-E2 · Paths under a repo name</h3>
+<p>The page is at <code>https://ten.github.io/so-tay/index.html</code>. The real file is <code>so-tay/app.js</code>. Which address does the browser load for <code>src=&quot;app.js&quot;</code>, <code>src=&quot;/app.js&quot;</code> and <code>src=&quot;../app.js&quot;</code>? Why might <code>src=&quot;App.js&quot;</code> work on your Windows machine and break online?</p>
+<details>
+<summary>Solution W04-E2</summary>
+<p><code>app.js</code> → <code>https://ten.github.io/so-tay/app.js</code>: correct.</p>
+<p><code>/app.js</code> → <code>https://ten.github.io/app.js</code>: wrong, because a leading slash goes to the root of the domain. <code>../app.js</code> gives that same address.</p>
+<p>The <code>/app.js</code> mistake is easy to miss in local testing, because there the project folder is itself the root.</p>
+<p>Windows usually ignores upper and lower case in file names, but GitHub Pages does not. Open the Network panel on the released page and look for a 404.</p>
+</details>
+<h3 id="muc-exercise-w04-e3-my-notes-have-disappeared"><span id="w04-e3" class="heading-code" aria-hidden="true"></span>Exercise W04-E3 · “My notes have disappeared”</h3>
+<p>A tester writes: “I made notes on my computer yesterday. Today I opened my phone and my notes have disappeared.” This is the single-device version, which uses <code>localStorage</code>. Is it a bug? Rewrite the message as a report following step 4 of the checklist.</p>
+<details>
+<summary>Solution W04-E3</summary>
+<p>The code works as designed: the store lives in each browser, so the phone has its own. But the user understood something else, and the page said nothing. The fault is in what the interface promises.</p>
+<p><em>Environment:</em> Chrome on a computer, then the browser on a phone, same address; the commit hash in use. <em>Steps:</em> save “Tomorrow's task” on the computer, open the page on the phone. <em>Expected:</em> the note is there. <em>Actual:</em> an empty list with no explanation. <em>Further check:</em> reopen on the computer; the note is still there.</p>
+<p>A small repair: write “Notes are saved only in this browser” next to the list, and move the JSON export button where people can see it. Syncing is a separate project that needs a server, as in chapter 3.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="03-du-lieu.html">Previous · W03 · SQL, APIs and data sync</a><a href="05-ghi-khi-mat-mang.html">Next · W05 · Local data and syncing while offline</a></nav></article></main>
   </div>
   <footer class="site-footer">Web and Apps in Practice</footer>
 </body>

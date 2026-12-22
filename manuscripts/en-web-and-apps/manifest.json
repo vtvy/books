@@ -2,23 +2,27 @@
   "chapters": [
     {
       "id": "01-giao-dien",
-      "title": "Interface, accessibility and forms",
-      "group": "Part I · The browser"
+      "title": "W01 · Interface, accessibility and forms",
+      "group": "Part I · The browser",
+      "answers": 3
     },
     {
       "id": "02-trang-thai",
-      "title": "JavaScript, state and local data",
-      "group": "Part I · The browser"
+      "title": "W02 · JavaScript, state and local data",
+      "group": "Part I · The browser",
+      "answers": 3
     },
     {
       "id": "03-du-lieu",
-      "title": "SQL, APIs and data sync",
-      "group": "Part II · The server"
+      "title": "W03 · SQL, APIs and data sync",
+      "group": "Part II · The server",
+      "answers": 3
     },
     {
       "id": "04-phat-hanh",
-      "title": "Testing and release",
-      "group": "Part II · The server"
+      "title": "W04 · Testing and release",
+      "group": "Part II · The server",
+      "answers": 3
     },
     {
       "id": "05-ghi-khi-mat-mang",

@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="JavaScript, trạng thái và dữ liệu cục bộ · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
-  <title>JavaScript, trạng thái và dữ liệu cục bộ · Thực hành web và ứng dụng</title>
+  <meta name="description" content="W02 · JavaScript, trạng thái và dữ liệu cục bộ · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W02 · JavaScript, trạng thái và dữ liệu cục bộ · Thực hành web và ứng dụng</title>
   <link rel="stylesheet" href="../assets/book.css">
 </head>
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav><a class="lang-switch" href="../en-web-and-apps/02-trang-thai.html" lang="en" aria-label="Read this page in English">English</a></header>
-  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-tu-mot-lan-bam-den-trang-thai-co-the-doc-lai">Từ một lần bấm đến trạng thái có thể đọc lại</a></li><li class="h3"><a href="#muc-bai-tap">Bài tập</a></li></ul></nav></details></aside>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-tu-mot-lan-bam-den-trang-thai-co-the-doc-lai">Từ một lần bấm đến trạng thái có thể đọc lại</a></li><li class="h3"><a href="#muc-bai-tap">Bài tập</a></li><li class="h3"><a href="#w02-e1">Bài W02-E1 · Ô lọc tìm được “CÂY”</a></li><li class="h3"><a href="#w02-e2">Bài W02-E2 · Đổi chỗ hai dòng</a></li><li class="h3"><a href="#w02-e3">Bài W02-E3 · Kho cũ chứa gì?</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
-        <p class="eyebrow">Phần I · Trình duyệt</p><h1>JavaScript, trạng thái và dữ liệu cục bộ</h1></header>
+        <p class="eyebrow">Phần I · Trình duyệt</p><h1>W02 · JavaScript, trạng thái và dữ liệu cục bộ</h1></header>
         <h2 id="muc-tu-mot-lan-bam-den-trang-thai-co-the-doc-lai">Từ một lần bấm đến trạng thái có thể đọc lại</h2>
 <p>Trạng thái là mảng ghi chú. Khi người dùng lưu, ứng dụng tạo mảng kế tiếp, ghi nó xuống bộ nhớ cục bộ rồi vẽ lại danh sách. ID sinh một lần khi tạo. Sau này, dù đổi tiêu đề hay sắp xếp, ID vẫn được dùng để tìm đúng bản ghi.</p>
 <p>Tạo <code>app.js</code> bên cạnh tệp HTML của chương trước. Chạy <code>python -m http.server 8000 --bind 127.0.0.1</code> từ thư mục đó.</p>
@@ -75,7 +75,43 @@ render();
 <h3 id="muc-bai-tap">Bài tập</h3>
 <p>Thêm một ô lọc. Dùng <code>trim()</code> và <code>toLocaleLowerCase(&quot;vi&quot;)</code> trên cả truy vấn và tiêu đề. Trả danh sách đầy đủ nếu truy vấn rỗng. Thử lưu tiêu đề “Tưới cây”, rồi tìm “CÂY”. Để thử lỗi dữ liệu, sao lưu giá trị thật của khóa trước, gán chuỗi <code>{</code> trong DevTools rồi tải lại. Bạn cần thấy lời nhắc và dữ liệu lỗi vẫn được giữ nguyên cho việc khôi phục.</p>
 <p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">MDN về localStorage</a></p>
-<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="01-giao-dien.html">Đọc trước · Giao diện, accessibility và biểu mẫu</a><a href="03-du-lieu.html">Đọc tiếp · SQL, API và đồng bộ dữ liệu</a></nav></article></main>
+<h3 id="muc-bai-w02-e1-o-loc-tim-duoc-cay"><span id="w02-e1" class="heading-code" aria-hidden="true"></span>Bài W02-E1 · Ô lọc tìm được “CÂY”</h3>
+<p>Viết hàm <code>search(notes, query)</code> theo yêu cầu ở phần bài tập. Có ghi chú “Tưới cây”, “Mua sữa” và “Cắt cành”. Tìm “ CÂY ”, tìm chuỗi rỗng và tìm “cay” cho kết quả gì? Muốn “cay” cũng tìm ra “Tưới cây” thì thêm gì?</p>
+<details>
+<summary>Lời giải W02-E1</summary>
+<pre><code class="language-js">const fold = (text) =&gt; text.trim().toLocaleLowerCase(&quot;vi&quot;);
+
+function search(notes, query) {
+  const wanted = fold(query);
+  return notes.filter((note) =&gt; fold(note.title).includes(wanted));
+}
+</code></pre>
+<p>“ CÂY ” cho “Tưới cây”. Chuỗi rỗng cho cả ba, vì chuỗi nào cũng chứa chuỗi rỗng. “cay” không cho gì: “â” và “a” là hai chữ khác nhau.</p>
+<p>Để tìm không dấu, bỏ dấu ở cả hai phía:</p>
+<pre><code class="language-js">const plain = (text) =&gt; fold(text)
+  .normalize(&quot;NFD&quot;)
+  .replace(/\p{M}/gu, &quot;&quot;)
+  .replaceAll(&quot;đ&quot;, &quot;d&quot;);
+</code></pre>
+<p>Chữ “đ” phải thay riêng vì nó không tách được thành “d” và một dấu. Đổi lại, tìm “cay” sẽ ra cả “cây”, “cày” và “cấy”. Có thể đưa kết quả khớp đúng dấu lên trước.</p>
+</details>
+<h3 id="muc-bai-w02-e2-doi-cho-hai-dong"><span id="w02-e2" class="heading-code" aria-hidden="true"></span>Bài W02-E2 · Đổi chỗ hai dòng</h3>
+<p>Trong mã của chương, <code>localStorage.setItem</code> chạy trước <code>notes = next</code>. Giả sử ai đó đặt <code>notes = next; render();</code> lên trước, rồi mới ghi xuống bộ nhớ. Kho đầy nên lệnh ghi báo lỗi. Người dùng thấy gì, và thấy gì sau khi tải lại trang?</p>
+<details>
+<summary>Lời giải W02-E2</summary>
+<p>Ghi chú mới đã hiện trong danh sách, dù có dòng báo chưa lưu được. Người dùng dễ tin vào danh sách hơn dòng chữ nhỏ. Sau khi tải lại, ghi chú biến mất.</p>
+<p>Thứ tự trong chương tránh điều này: ghi lỗi thì hàm dừng, danh sách không đổi, và biểu mẫu vẫn giữ nội dung đang nhập để sao chép.</p>
+<p>Có những ứng dụng cố ý hiện trước, lưu sau cho nhanh. Khi ấy mỗi ghi chú cần trạng thái riêng như “đang lưu” hoặc “chưa lưu”.</p>
+</details>
+<h3 id="muc-bai-w02-e3-kho-cu-chua-gi"><span id="w02-e3" class="heading-code" aria-hidden="true"></span>Bài W02-E3 · Kho cũ chứa gì?</h3>
+<p>Đoạn đọc dữ liệu xử lý thế nào khi khóa <code>so-tay.v1</code>: (a) chưa có; (b) chứa <code>[]</code>; (c) chứa <code>null</code>; (d) chứa <code>{}</code>; (e) chứa <code>[{&quot;id&quot;:1,&quot;title&quot;:&quot;Tưới cây&quot;,&quot;body&quot;:&quot;&quot;}]</code>? Vì sao không nên tự thay dữ liệu lỗi bằng <code>[]</code>?</p>
+<details>
+<summary>Lời giải W02-E3</summary>
+<p>(a) <code>getItem</code> trả <code>null</code>, toán tử <code>??</code> đổi thành <code>&quot;[]&quot;</code>, danh sách rỗng và chạy bình thường. (b) Cũng vậy.</p>
+<p>(c) Khóa có tồn tại và chứa chữ <code>null</code>. <code>JSON.parse</code> cho giá trị <code>null</code>, không phải mảng, nên hiện lời nhắc và khóa nút lưu. (d) Là đối tượng, không phải mảng: cũng báo lỗi. (e) <code>id</code> là số chứ không phải chuỗi: cũng báo lỗi.</p>
+<p>Ở (e), dữ liệu gần như còn nguyên; chỉ sai kiểu. Nếu mã tự ghi <code>[]</code>, ghi chú ấy mất hẳn. Dừng lại và giữ nguyên cho phép sao chép rồi sửa.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="01-giao-dien.html">Đọc trước · W01 · Giao diện, accessibility và biểu mẫu</a><a href="03-du-lieu.html">Đọc tiếp · W03 · SQL, API và đồng bộ dữ liệu</a></nav></article></main>
   </div>
   <footer class="site-footer">Thực hành web và ứng dụng</footer>
 </body>

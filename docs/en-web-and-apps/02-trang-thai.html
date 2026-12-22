@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="JavaScript, state and local data · Web and Apps in Practice · Self-study library, English edition">
-  <title>JavaScript, state and local data · Web and Apps in Practice</title>
+  <meta name="description" content="W02 · JavaScript, state and local data · Web and Apps in Practice · Self-study library, English edition">
+  <title>W02 · JavaScript, state and local data · Web and Apps in Practice</title>
   <link rel="stylesheet" href="../assets/book.css">
 </head>
 <body>
   <a class="skip" href="#noi-dung">Skip to main content</a>
   <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/02-trang-thai.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
-  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-from-one-click-to-state-you-can-read-back">From one click to state you can read back</a></li><li class="h3"><a href="#muc-exercise">Exercise</a></li></ul></nav></details></aside>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-from-one-click-to-state-you-can-read-back">From one click to state you can read back</a></li><li class="h3"><a href="#muc-exercise">Exercise</a></li><li class="h3"><a href="#w02-e1">Exercise W02-E1 · A filter that finds “CÂY”</a></li><li class="h3"><a href="#w02-e2">Exercise W02-E2 · Swapping two lines</a></li><li class="h3"><a href="#w02-e3">Exercise W02-E3 · What is in the old store?</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
-        <p class="eyebrow">Part I · The browser</p><h1>JavaScript, state and local data</h1></header>
+        <p class="eyebrow">Part I · The browser</p><h1>W02 · JavaScript, state and local data</h1></header>
         <h2 id="muc-from-one-click-to-state-you-can-read-back">From one click to state you can read back</h2>
 <p>The state is an array of notes. When the user saves, the app builds the next array, writes it to local storage, then redraws the list. The ID is generated once, at creation. Later, even after the title changes or the list is re-sorted, the ID is still used to find the right record.</p>
 <p>Create <code>app.js</code> next to the HTML file from the previous chapter. Run <code>python -m http.server 8000 --bind 127.0.0.1</code> from that folder.</p>
@@ -75,7 +75,43 @@ render();
 <h3 id="muc-exercise">Exercise</h3>
 <p>Add a filter box. Apply <code>trim()</code> and <code>toLocaleLowerCase(&quot;vi&quot;)</code> to both the query and the title. Return the full list if the query is empty. Save the title &quot;Tưới cây&quot; (Water the plants), then search for &quot;CÂY&quot;. To test bad data, first back up the real value of the key, set it to the string <code>{</code> in DevTools, then reload. You should see the warning, and the bad data should stay untouched for recovery.</p>
 <p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">MDN on localStorage</a></p>
-<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="01-giao-dien.html">Previous · Interface, accessibility and forms</a><a href="03-du-lieu.html">Next · SQL, APIs and data sync</a></nav></article></main>
+<h3 id="muc-exercise-w02-e1-a-filter-that-finds-cay"><span id="w02-e1" class="heading-code" aria-hidden="true"></span>Exercise W02-E1 · A filter that finds “CÂY”</h3>
+<p>Write a function <code>search(notes, query)</code> as the exercise section asks. The notes are “Tưới cây” (Water the plants), “Mua sữa” (Buy milk) and “Cắt cành” (Prune branches). What do you get for “ CÂY ”, for an empty string and for “cay”? What would you add so that “cay” also finds “Tưới cây”?</p>
+<details>
+<summary>Solution W02-E1</summary>
+<pre><code class="language-js">const fold = (text) =&gt; text.trim().toLocaleLowerCase(&quot;vi&quot;);
+
+function search(notes, query) {
+  const wanted = fold(query);
+  return notes.filter((note) =&gt; fold(note.title).includes(wanted));
+}
+</code></pre>
+<p>“ CÂY ” gives “Tưới cây”. The empty string gives all three, because every string contains the empty string. “cay” gives nothing: “â” and “a” are different letters.</p>
+<p>To search without diacritics, remove them on both sides:</p>
+<pre><code class="language-js">const plain = (text) =&gt; fold(text)
+  .normalize(&quot;NFD&quot;)
+  .replace(/\p{M}/gu, &quot;&quot;)
+  .replaceAll(&quot;đ&quot;, &quot;d&quot;);
+</code></pre>
+<p>The letter “đ” needs its own replacement because it does not decompose into “d” and a mark. The price is that “cay” now finds “cây” (plant), “cày” (plough) and “cấy” (transplant) alike. You could list exact matches first.</p>
+</details>
+<h3 id="muc-exercise-w02-e2-swapping-two-lines"><span id="w02-e2" class="heading-code" aria-hidden="true"></span>Exercise W02-E2 · Swapping two lines</h3>
+<p>In the chapter's code, <code>localStorage.setItem</code> runs before <code>notes = next</code>. Suppose that someone moves <code>notes = next; render();</code> in front and writes to storage afterwards. The store is full, so the write fails. What does the user see, and what after reloading the page?</p>
+<details>
+<summary>Solution W02-E2</summary>
+<p>The new note is already in the list, even though a line says that it could not be saved. People tend to believe the list rather than a small line of text. After a reload the note is gone.</p>
+<p>The order in the chapter avoids this: if the write fails, the function stops, the list does not change, and the form still holds the typed text for copying.</p>
+<p>Some apps deliberately show first and save later, to feel faster. Each note then needs its own status, such as “saving” or “not saved”.</p>
+</details>
+<h3 id="muc-exercise-w02-e3-what-is-in-the-old-store"><span id="w02-e3" class="heading-code" aria-hidden="true"></span>Exercise W02-E3 · What is in the old store?</h3>
+<p>What does the loading code do when the key <code>so-tay.v1</code> (a) does not exist; (b) holds <code>[]</code>; (c) holds <code>null</code>; (d) holds <code>{}</code>; (e) holds <code>[{&quot;id&quot;:1,&quot;title&quot;:&quot;Tưới cây&quot;,&quot;body&quot;:&quot;&quot;}]</code>? Why should it not replace bad data with <code>[]</code> by itself?</p>
+<details>
+<summary>Solution W02-E3</summary>
+<p>(a) <code>getItem</code> returns <code>null</code>, the <code>??</code> operator turns that into <code>&quot;[]&quot;</code>, and the app runs normally with an empty list. (b) The same.</p>
+<p>(c) The key exists and holds the text <code>null</code>. <code>JSON.parse</code> gives the value <code>null</code>, which is not an array, so the warning appears and the save button is disabled. (d) An object, not an array: the same warning. (e) The <code>id</code> is a number, not a string: the same warning.</p>
+<p>In (e) the data are almost intact; only a type is wrong. If the code wrote <code>[]</code> by itself, that note would be lost for good. Stopping and leaving the data alone lets you copy and repair them.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="01-giao-dien.html">Previous · W01 · Interface, accessibility and forms</a><a href="03-du-lieu.html">Next · W03 · SQL, APIs and data sync</a></nav></article></main>
   </div>
   <footer class="site-footer">Web and Apps in Practice</footer>
 </body>

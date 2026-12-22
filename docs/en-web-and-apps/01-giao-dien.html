@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interface, accessibility and forms · Web and Apps in Practice · Self-study library, English edition">
-  <title>Interface, accessibility and forms · Web and Apps in Practice</title>
+  <meta name="description" content="W01 · Interface, accessibility and forms · Web and Apps in Practice · Self-study library, English edition">
+  <title>W01 · Interface, accessibility and forms · Web and Apps in Practice</title>
   <link rel="stylesheet" href="../assets/book.css">
 </head>
 <body>
   <a class="skip" href="#noi-dung">Skip to main content</a>
   <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Web and Apps in Practice</a></nav><a class="lang-switch" href="../web-va-ung-dung/01-giao-dien.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
-  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-start-from-the-reader-s-two-actions">Start from the reader&#x27;s two actions</a></li><li class="h3"><a href="#muc-create-the-html-skeleton">Create the HTML skeleton</a></li><li class="h3"><a href="#muc-check-yourself">Check yourself</a></li></ul></nav></details></aside>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-start-from-the-reader-s-two-actions">Start from the reader&#x27;s two actions</a></li><li class="h3"><a href="#muc-create-the-html-skeleton">Create the HTML skeleton</a></li><li class="h3"><a href="#muc-check-yourself">Check yourself</a></li><li class="h3"><a href="#w01-e1">Exercise W01-E1 · Three lines of HTML that look right</a></li><li class="h3"><a href="#w01-e2">Exercise W01-E2 · Do three spaces get through?</a></li><li class="h3"><a href="#w01-e3">Exercise W01-E3 · A 320 px screen</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
-        <p class="eyebrow">Part I · The browser</p><h1>Interface, accessibility and forms</h1></header>
+        <p class="eyebrow">Part I · The browser</p><h1>W01 · Interface, accessibility and forms</h1></header>
         <h2 id="muc-start-from-the-reader-s-two-actions">Start from the reader's two actions</h2>
 <p>People open the app to remember a task and to find a task they wrote down. So the first page has a form at the top and a list below it. The save button works with a mouse, touch and the keyboard. Note titles still make sense when assistive technology reads the list aloud. Write two scenarios before you choose a UI library: &quot;Open the page, write Tưới cây (Water the plants) and save&quot; and &quot;Search for the word cây (plants), read the note again&quot;.</p>
 <h3 id="muc-create-the-html-skeleton">Create the HTML skeleton</h3>
@@ -39,7 +39,40 @@
 <h3 id="muc-check-yourself">Check yourself</h3>
 <p>Try pressing Save with the title empty, Tab to the button, then go back with Shift + Tab. Click a label with the mouse to check the link between label and field. Record the focus order and any errors you hit. A pass means the order title field, body field, save button matches the reading order. The web has built-in input validation in the browser. The data chapter repeats these constraints on the server to keep the data consistent.</p>
 <p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms">MDN on HTML forms</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility">MDN on accessibility</a></p>
-<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="02-trang-thai.html">Next · JavaScript, state and local data</a></nav></article></main>
+<h3 id="muc-exercise-w01-e1-three-lines-of-html-that-look-right"><span id="w01-e1" class="heading-code" aria-hidden="true"></span>Exercise W01-E1 · Three lines of HTML that look right</h3>
+<p>This snippet looks almost like the form in the chapter. Find three places that make life hard for people using a keyboard or a screen reader, then repair them.</p>
+<pre><code class="language-html">&lt;p&gt;Tiêu đề&lt;/p&gt;
+&lt;input name=&quot;title&quot; placeholder=&quot;Tiêu đề&quot;&gt;
+&lt;div onclick=&quot;save()&quot;&gt;Lưu&lt;/div&gt;
+</code></pre>
+<details>
+<summary>Solution W01-E1</summary>
+<p>One: the text “Tiêu đề” (Title) in a <code>p</code> element is not linked to the field, so clicking it does not move the cursor into the field.</p>
+<p>Two: a <code>placeholder</code> disappears as soon as you type. It is an example and cannot replace a label.</p>
+<p>Three: a <code>div</code> does not receive focus with Tab, and neither Enter nor Space activates it.</p>
+<pre><code class="language-html">&lt;label for=&quot;tieu-de&quot;&gt;Tiêu đề&lt;/label&gt;
+&lt;input id=&quot;tieu-de&quot; name=&quot;title&quot; required maxlength=&quot;80&quot;&gt;
+&lt;button type=&quot;submit&quot;&gt;Lưu ghi chú&lt;/button&gt;
+</code></pre>
+<p>Put all three inside a <code>form</code>. A real button also lets people press Enter in the title field to save.</p>
+</details>
+<h3 id="muc-exercise-w01-e2-do-three-spaces-get-through"><span id="w01-e2" class="heading-code" aria-hidden="true"></span>Exercise W01-E2 · Do three spaces get through?</h3>
+<p>A user types three spaces in the title field and presses Save. Does the <code>required</code> attribute stop them? What if someone pastes a title of 100 characters? Can the server trust these two checks?</p>
+<details>
+<summary>Solution W01-E2</summary>
+<p><code>required</code> only stops an empty value. Three spaces are not empty, so they pass. That is why the code in the next chapter calls <code>trim()</code> and checks again.</p>
+<p>With <code>maxlength=&quot;80&quot;</code>, the browser cuts the pasted text to 80 characters, usually without a word. The user may lose the ending without noticing, so showing the number of characters left is useful.</p>
+<p>The server can trust neither: anyone can send a request without going through the form. Chapter 3 sets both limits again in the database.</p>
+</details>
+<h3 id="muc-exercise-w01-e3-a-320-px-screen"><span id="w01-e3" class="heading-code" aria-hidden="true"></span>Exercise W01-E3 · A 320 px screen</h3>
+<p>One version has <code>main { width: 42rem; padding: 1rem; }</code> instead of <code>max-width</code>. Assume that 1rem is 16 px, that <code>body</code> has no margin and that sizes follow the CSS defaults. On a screen 320 px wide, by how much does the page overflow? With <code>max-width</code>, how wide is the text? What if the user sets the root font size to 32 px?</p>
+<details>
+<summary>Solution W01-E3</summary>
+<p>With <code>width</code>: 42 × 16 = 672 px, plus 32 px of padding on the two sides, makes 704 px. The page overflows by 704 − 320 = 384 px, and the reader must scroll sideways on every line.</p>
+<p>With <code>max-width</code>: the text is 320 − 32 = 288 px wide and fits the screen.</p>
+<p>With a root font size of 32 px, the padding becomes 32 px on each side and the text has 320 − 64 = 256 px. The page still does not overflow, because <code>max-width</code> only sets an upper limit. Text twice as large in a narrower box wraps often, so test the long words on buttons.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="02-trang-thai.html">Next · W02 · JavaScript, state and local data</a></nav></article></main>
   </div>
   <footer class="site-footer">Web and Apps in Practice</footer>
 </body>

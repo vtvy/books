@@ -2,23 +2,27 @@
   "chapters": [
     {
       "id": "01-giao-dien",
-      "title": "Giao diện, accessibility và biểu mẫu",
-      "group": "Phần I · Trình duyệt"
+      "title": "W01 · Giao diện, accessibility và biểu mẫu",
+      "group": "Phần I · Trình duyệt",
+      "answers": 3
     },
     {
       "id": "02-trang-thai",
-      "title": "JavaScript, trạng thái và dữ liệu cục bộ",
-      "group": "Phần I · Trình duyệt"
+      "title": "W02 · JavaScript, trạng thái và dữ liệu cục bộ",
+      "group": "Phần I · Trình duyệt",
+      "answers": 3
     },
     {
       "id": "03-du-lieu",
-      "title": "SQL, API và đồng bộ dữ liệu",
-      "group": "Phần II · Máy chủ"
+      "title": "W03 · SQL, API và đồng bộ dữ liệu",
+      "group": "Phần II · Máy chủ",
+      "answers": 3
     },
     {
       "id": "04-phat-hanh",
-      "title": "Kiểm thử và phát hành",
-      "group": "Phần II · Máy chủ"
+      "title": "W04 · Kiểm thử và phát hành",
+      "group": "Phần II · Máy chủ",
+      "answers": 3
     },
     {
       "id": "05-ghi-khi-mat-mang",

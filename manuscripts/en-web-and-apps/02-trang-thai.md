@@ -68,3 +68,64 @@ Typed text is assigned with `textContent` so the browser displays it as text. Lo
 Add a filter box. Apply `trim()` and `toLocaleLowerCase("vi")` to both the query and the title. Return the full list if the query is empty. Save the title "Tưới cây" (Water the plants), then search for "CÂY". To test bad data, first back up the real value of the key, set it to the string `{` in DevTools, then reload. You should see the warning, and the bad data should stay untouched for recovery.
 
 [MDN on localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
+
+### Exercise W02-E1 · A filter that finds “CÂY”
+
+Write a function `search(notes, query)` as the exercise section asks. The notes are “Tưới cây” (Water the plants), “Mua sữa” (Buy milk) and “Cắt cành” (Prune branches). What do you get for “ CÂY ”, for an empty string and for “cay”? What would you add so that “cay” also finds “Tưới cây”?
+
+<details>
+<summary>Solution W02-E1</summary>
+
+~~~js
+const fold = (text) => text.trim().toLocaleLowerCase("vi");
+
+function search(notes, query) {
+  const wanted = fold(query);
+  return notes.filter((note) => fold(note.title).includes(wanted));
+}
+~~~
+
+“ CÂY ” gives “Tưới cây”. The empty string gives all three, because every string contains the empty string. “cay” gives nothing: “â” and “a” are different letters.
+
+To search without diacritics, remove them on both sides:
+
+~~~js
+const plain = (text) => fold(text)
+  .normalize("NFD")
+  .replace(/\p{M}/gu, "")
+  .replaceAll("đ", "d");
+~~~
+
+The letter “đ” needs its own replacement because it does not decompose into “d” and a mark. The price is that “cay” now finds “cây” (plant), “cày” (plough) and “cấy” (transplant) alike. You could list exact matches first.
+
+</details>
+
+### Exercise W02-E2 · Swapping two lines
+
+In the chapter's code, `localStorage.setItem` runs before `notes = next`. Suppose that someone moves `notes = next; render();` in front and writes to storage afterwards. The store is full, so the write fails. What does the user see, and what after reloading the page?
+
+<details>
+<summary>Solution W02-E2</summary>
+
+The new note is already in the list, even though a line says that it could not be saved. People tend to believe the list rather than a small line of text. After a reload the note is gone.
+
+The order in the chapter avoids this: if the write fails, the function stops, the list does not change, and the form still holds the typed text for copying.
+
+Some apps deliberately show first and save later, to feel faster. Each note then needs its own status, such as “saving” or “not saved”.
+
+</details>
+
+### Exercise W02-E3 · What is in the old store?
+
+What does the loading code do when the key `so-tay.v1` (a) does not exist; (b) holds `[]`; (c) holds `null`; (d) holds `{}`; (e) holds `[{"id":1,"title":"Tưới cây","body":""}]`? Why should it not replace bad data with `[]` by itself?
+
+<details>
+<summary>Solution W02-E3</summary>
+
+(a) `getItem` returns `null`, the `??` operator turns that into `"[]"`, and the app runs normally with an empty list. (b) The same.
+
+(c) The key exists and holds the text `null`. `JSON.parse` gives the value `null`, which is not an array, so the warning appears and the save button is disabled. (d) An object, not an array: the same warning. (e) The `id` is a number, not a string: the same warning.
+
+In (e) the data are almost intact; only a type is wrong. If the code wrote `[]` by itself, that note would be lost for good. Stopping and leaving the data alone lets you copy and repair them.
+
+</details>

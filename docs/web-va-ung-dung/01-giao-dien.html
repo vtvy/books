@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Giao diện, accessibility và biểu mẫu · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
-  <title>Giao diện, accessibility và biểu mẫu · Thực hành web và ứng dụng</title>
+  <meta name="description" content="W01 · Giao diện, accessibility và biểu mẫu · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W01 · Giao diện, accessibility và biểu mẫu · Thực hành web và ứng dụng</title>
   <link rel="stylesheet" href="../assets/book.css">
 </head>
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav><a class="lang-switch" href="../en-web-and-apps/01-giao-dien.html" lang="en" aria-label="Read this page in English">English</a></header>
-  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-bat-dau-tu-hai-thao-tac-cua-nguoi-doc">Bắt đầu từ hai thao tác của người đọc</a></li><li class="h3"><a href="#muc-tao-khung-html">Tạo khung HTML</a></li><li class="h3"><a href="#muc-tu-kiem-tra">Tự kiểm tra</a></li></ul></nav></details></aside>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-bat-dau-tu-hai-thao-tac-cua-nguoi-doc">Bắt đầu từ hai thao tác của người đọc</a></li><li class="h3"><a href="#muc-tao-khung-html">Tạo khung HTML</a></li><li class="h3"><a href="#muc-tu-kiem-tra">Tự kiểm tra</a></li><li class="h3"><a href="#w01-e1">Bài W01-E1 · Ba dòng HTML nhìn thì đúng</a></li><li class="h3"><a href="#w01-e2">Bài W01-E2 · Ba dấu cách có qua được không?</a></li><li class="h3"><a href="#w01-e3">Bài W01-E3 · Màn hình 320 px</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
-        <p class="eyebrow">Phần I · Trình duyệt</p><h1>Giao diện, accessibility và biểu mẫu</h1></header>
+        <p class="eyebrow">Phần I · Trình duyệt</p><h1>W01 · Giao diện, accessibility và biểu mẫu</h1></header>
         <h2 id="muc-bat-dau-tu-hai-thao-tac-cua-nguoi-doc">Bắt đầu từ hai thao tác của người đọc</h2>
 <p>Người dùng mở ứng dụng để nhớ một việc và để tìm lại việc đã ghi. Vì vậy trang đầu có biểu mẫu ở trên và danh sách ở dưới. Nút lưu hoạt động bằng chuột, cảm ứng và bàn phím. Tiêu đề của ghi chú vẫn có nghĩa khi danh sách được đọc bằng công nghệ hỗ trợ. Viết hai kịch bản trước khi chọn thư viện giao diện: “Mở trang, ghi Tưới cây và lưu” và “Tìm từ cây, đọc lại ghi chú”.</p>
 <h3 id="muc-tao-khung-html">Tạo khung HTML</h3>
@@ -39,7 +39,40 @@
 <h3 id="muc-tu-kiem-tra">Tự kiểm tra</h3>
 <p>Thử bấm Lưu khi bỏ trống tiêu đề, dùng Tab tới nút, rồi quay lại bằng Shift + Tab. Thử kích hoạt nhãn bằng chuột để kiểm tra mối nối. Ghi thứ tự focus và lỗi đã gặp. Một kết quả đạt là thứ tự trường tiêu đề, trường nội dung, nút lưu tương ứng với thứ tự đọc. Web có sẵn kiểm tra đầu vào phía trình duyệt. Chương dữ liệu sẽ lặp lại các ràng buộc ở máy chủ để bảo đảm tính nhất quán.</p>
 <p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms">MDN về biểu mẫu HTML</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility">MDN về khả năng tiếp cận</a></p>
-<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="02-trang-thai.html">Đọc tiếp · JavaScript, trạng thái và dữ liệu cục bộ</a></nav></article></main>
+<h3 id="muc-bai-w01-e1-ba-dong-html-nhin-thi-dung"><span id="w01-e1" class="heading-code" aria-hidden="true"></span>Bài W01-E1 · Ba dòng HTML nhìn thì đúng</h3>
+<p>Đoạn sau hiện lên gần giống biểu mẫu trong chương. Tìm ba chỗ gây khó cho người dùng bàn phím hoặc trình đọc màn hình, rồi sửa.</p>
+<pre><code class="language-html">&lt;p&gt;Tiêu đề&lt;/p&gt;
+&lt;input name=&quot;title&quot; placeholder=&quot;Tiêu đề&quot;&gt;
+&lt;div onclick=&quot;save()&quot;&gt;Lưu&lt;/div&gt;
+</code></pre>
+<details>
+<summary>Lời giải W01-E1</summary>
+<p>Một: chữ “Tiêu đề” trong thẻ <code>p</code> không nối với ô nhập, nên bấm vào chữ không đưa con trỏ vào ô.</p>
+<p>Hai: <code>placeholder</code> biến mất khi bắt đầu gõ. Nó là ví dụ, không thay được nhãn.</p>
+<p>Ba: <code>div</code> không nhận focus khi bấm Tab, và phím Enter hay Space không kích hoạt được nó.</p>
+<pre><code class="language-html">&lt;label for=&quot;tieu-de&quot;&gt;Tiêu đề&lt;/label&gt;
+&lt;input id=&quot;tieu-de&quot; name=&quot;title&quot; required maxlength=&quot;80&quot;&gt;
+&lt;button type=&quot;submit&quot;&gt;Lưu ghi chú&lt;/button&gt;
+</code></pre>
+<p>Đặt cả ba trong <code>form</code>. Nút thật còn cho phép bấm Enter ngay từ ô tiêu đề để lưu.</p>
+</details>
+<h3 id="muc-bai-w01-e2-ba-dau-cach-co-qua-duoc-khong"><span id="w01-e2" class="heading-code" aria-hidden="true"></span>Bài W01-E2 · Ba dấu cách có qua được không?</h3>
+<p>Người dùng gõ ba dấu cách vào ô tiêu đề rồi bấm Lưu. Thuộc tính <code>required</code> có chặn không? Người khác dán một tiêu đề 100 ký tự thì sao? Máy chủ có thể tin hai kiểm tra này không?</p>
+<details>
+<summary>Lời giải W01-E2</summary>
+<p><code>required</code> chỉ chặn giá trị rỗng. Ba dấu cách là giá trị không rỗng nên đi qua. Vì vậy mã ở chương sau gọi <code>trim()</code> rồi kiểm lại.</p>
+<p>Với <code>maxlength=&quot;80&quot;</code>, trình duyệt cắt phần dán vào còn 80 ký tự, thường không báo gì. Người dùng có thể mất phần cuối mà không biết, nên hiện số ký tự còn lại sẽ có ích.</p>
+<p>Máy chủ không thể tin cả hai: ai cũng có thể gửi yêu cầu mà không qua biểu mẫu. Chương 3 đặt lại hai giới hạn này trong cơ sở dữ liệu.</p>
+</details>
+<h3 id="muc-bai-w01-e3-man-hinh-320-px"><span id="w01-e3" class="heading-code" aria-hidden="true"></span>Bài W01-E3 · Màn hình 320 px</h3>
+<p>Một bản viết <code>main { width: 42rem; padding: 1rem; }</code> thay vì <code>max-width</code>. Giả sử 1rem là 16 px, <code>body</code> không có lề và kích thước tính theo mặc định của CSS. Trên màn hình rộng 320 px, trang tràn bao nhiêu? Với <code>max-width</code>, phần chữ rộng bao nhiêu? Nếu người dùng đặt cỡ chữ gốc thành 32 px thì sao?</p>
+<details>
+<summary>Lời giải W01-E3</summary>
+<p>Với <code>width</code>: 42 × 16 = 672 px, cộng lề trong hai bên 32 px là 704 px. Trang tràn 704 − 320 = 384 px, người đọc phải cuộn ngang ở mỗi dòng.</p>
+<p>Với <code>max-width</code>: phần chữ rộng 320 − 32 = 288 px, vừa màn hình.</p>
+<p>Khi cỡ chữ gốc là 32 px, lề trong thành 32 px mỗi bên và phần chữ còn 320 − 64 = 256 px. Trang vẫn không tràn, vì <code>max-width</code> chỉ đặt mức trên. Chữ lớn gấp đôi trong khung hẹp hơn sẽ xuống dòng nhiều, nên cần thử những từ dài trên nút.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="02-trang-thai.html">Đọc tiếp · W02 · JavaScript, trạng thái và dữ liệu cục bộ</a></nav></article></main>
   </div>
   <footer class="site-footer">Thực hành web và ứng dụng</footer>
 </body>

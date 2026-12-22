@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kiểm thử và phát hành · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
-  <title>Kiểm thử và phát hành · Thực hành web và ứng dụng</title>
+  <meta name="description" content="W04 · Kiểm thử và phát hành · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W04 · Kiểm thử và phát hành · Thực hành web và ứng dụng</title>
   <link rel="stylesheet" href="../assets/book.css">
 </head>
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav><a class="lang-switch" href="../en-web-and-apps/04-phat-hanh.html" lang="en" aria-label="Read this page in English">English</a></header>
-  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-tu-chay-tren-may-den-mot-dia-chi-doc-duoc">Từ chạy trên máy đến một địa chỉ đọc được</a></li><li class="h3"><a href="#muc-danh-sach-quy-trinh">Danh sách quy trình</a></li><li class="h3"><a href="#muc-du-an-cuoi-khoa">Dự án cuối khóa</a></li></ul></nav></details></aside>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-tu-chay-tren-may-den-mot-dia-chi-doc-duoc">Từ chạy trên máy đến một địa chỉ đọc được</a></li><li class="h3"><a href="#muc-danh-sach-quy-trinh">Danh sách quy trình</a></li><li class="h3"><a href="#muc-du-an-cuoi-khoa">Dự án cuối khóa</a></li><li class="h3"><a href="#w04-e1">Bài W04-E1 · Xóa nhầm khi đang lọc</a></li><li class="h3"><a href="#w04-e2">Bài W04-E2 · Đường dẫn dưới tên repo</a></li><li class="h3"><a href="#w04-e3">Bài W04-E3 · “Ghi chú của tôi biến mất”</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
-        <p class="eyebrow">Phần II · Máy chủ</p><h1>Kiểm thử và phát hành</h1></header>
+        <p class="eyebrow">Phần II · Máy chủ</p><h1>W04 · Kiểm thử và phát hành</h1></header>
         <h2 id="muc-tu-chay-tren-may-den-mot-dia-chi-doc-duoc">Từ chạy trên máy đến một địa chỉ đọc được</h2>
 <p>Bản một thiết bị dùng HTML, CSS và JavaScript tĩnh nên có thể đưa lên GitHub Pages. Bản nhiều thiết bị cần máy chủ ứng dụng, cơ sở dữ liệu, chứng chỉ HTTPS, quản lý cấu hình và khôi phục dữ liệu. Chốt bản cần phát hành trước khi tạo môi trường. Giữ bộ ví dụ chứa dữ liệu giả để mọi người có thể tái hiện ca lỗi.</p>
 <h3 id="muc-danh-sach-quy-trinh">Danh sách quy trình</h3>
@@ -26,7 +26,33 @@
 <p>Bổ sung nút xóa có xác nhận và khả năng xuất JSON. Chạy ba ca sau: thêm rồi tải lại, tìm không ra rồi xóa bộ lọc, xóa một mục khi danh sách đang lọc. Ở ca thứ ba, giữ ID của mục cần xóa. Dùng vị trí trong kết quả lọc có thể làm mất một mục khác khi thứ tự dữ liệu gốc khác với thứ tự hiển thị.</p>
 <p>Giao bản thử cho một người chỉ với URL và hai nhiệm vụ “ghi việc ngày mai” và “tìm lại việc vừa ghi”. Họ phải hoàn thành được cả hai và chỉ ra cách biết rằng ghi chú đã lưu. Nếu họ hỏi “Việc của mình ở đâu?”, kiểm cách giao diện phản hồi và theo dõi tới bản sửa.</p>
 <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Docs về cấu hình nguồn xuất bản</a></p>
-<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="03-du-lieu.html">Đọc trước · SQL, API và đồng bộ dữ liệu</a><a href="05-ghi-khi-mat-mang.html">Đọc tiếp · W05 · Dữ liệu cục bộ và đồng bộ khi mất mạng</a></nav></article></main>
+<h3 id="muc-bai-w04-e1-xoa-nham-khi-dang-loc"><span id="w04-e1" class="heading-code" aria-hidden="true"></span>Bài W04-E1 · Xóa nhầm khi đang lọc</h3>
+<p>Dữ liệu gốc theo thứ tự: <code>n1</code> “Tưới cây”, <code>n2</code> “Mua sữa”, <code>n3</code> “Cắt cây”. Đang lọc “cây”, người dùng bấm xóa mục thứ hai trên màn hình. Nếu mã xóa theo vị trí thì mục nào mất? Viết hàm xóa đúng.</p>
+<details>
+<summary>Lời giải W04-E1</summary>
+<p>Màn hình có hai mục: <code>n1</code> và <code>n3</code>. Mục thứ hai có vị trí 1, tính từ 0. Trong dữ liệu gốc, vị trí 1 là <code>n2</code>, nên “Mua sữa” mất, dù nó không hề hiện trên màn hình.</p>
+<pre><code class="language-js">const remove = (notes, id) =&gt; notes.filter((note) =&gt; note.id !== id);
+</code></pre>
+<p>Gọi với <code>&quot;n3&quot;</code>, kết quả còn <code>n1</code> và <code>n2</code>. Sau khi xóa, phải bỏ bộ lọc rồi nhìn lại toàn bộ danh sách. Nếu chỉ nhìn danh sách đang lọc, người thử có thể thấy có gì đó lạ mà không biết “Mua sữa” đã mất.</p>
+</details>
+<h3 id="muc-bai-w04-e2-duong-dan-duoi-ten-repo"><span id="w04-e2" class="heading-code" aria-hidden="true"></span>Bài W04-E2 · Đường dẫn dưới tên repo</h3>
+<p>Trang nằm ở <code>https://ten.github.io/so-tay/index.html</code>. Tệp thật là <code>so-tay/app.js</code>. Trình duyệt sẽ tải địa chỉ nào với <code>src=&quot;app.js&quot;</code>, <code>src=&quot;/app.js&quot;</code> và <code>src=&quot;../app.js&quot;</code>? Vì sao <code>src=&quot;App.js&quot;</code> có thể chạy trên máy Windows của bạn mà hỏng khi lên mạng?</p>
+<details>
+<summary>Lời giải W04-E2</summary>
+<p><code>app.js</code> → <code>https://ten.github.io/so-tay/app.js</code>: đúng.</p>
+<p><code>/app.js</code> → <code>https://ten.github.io/app.js</code>: sai, vì dấu gạch đầu đưa về gốc của tên miền. <code>../app.js</code> cũng ra địa chỉ ấy.</p>
+<p>Lỗi <code>/app.js</code> dễ bị bỏ qua khi thử trên máy, vì ở đó thư mục dự án chính là gốc.</p>
+<p>Windows thường không phân biệt chữ hoa và chữ thường trong tên tệp, còn GitHub Pages thì có. Mở bảng Network trên trang đã phát hành và tìm dòng 404.</p>
+</details>
+<h3 id="muc-bai-w04-e3-ghi-chu-cua-toi-bien-mat"><span id="w04-e3" class="heading-code" aria-hidden="true"></span>Bài W04-E3 · “Ghi chú của tôi biến mất”</h3>
+<p>Người thử nhắn: “Hôm qua tôi ghi trên máy tính, hôm nay mở điện thoại thì ghi chú của tôi biến mất.” Đây là bản một thiết bị dùng <code>localStorage</code>. Đó có phải lỗi không? Viết lại thành một báo cáo theo mục 4 của quy trình.</p>
+<details>
+<summary>Lời giải W04-E3</summary>
+<p>Mã chạy đúng thiết kế: kho nằm trong từng trình duyệt, nên điện thoại có kho riêng. Nhưng người dùng đã hiểu khác, và trang không nói gì. Đó là lỗi của lời hứa trên giao diện.</p>
+<p><em>Môi trường:</em> Chrome trên máy tính, rồi trình duyệt trên điện thoại, cùng địa chỉ; mã commit đang chạy. <em>Thao tác:</em> lưu “Việc ngày mai” trên máy tính, mở trang trên điện thoại. <em>Mong đợi:</em> thấy ghi chú. <em>Thực tế:</em> danh sách rỗng, không có giải thích. <em>Kiểm thêm:</em> mở lại trên máy tính, ghi chú vẫn còn.</p>
+<p>Sửa nhỏ: ghi cạnh danh sách “Ghi chú chỉ lưu trên trình duyệt này”, và đưa nút xuất JSON ra chỗ dễ thấy. Đồng bộ là một dự án khác, cần máy chủ như chương 3.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="03-du-lieu.html">Đọc trước · W03 · SQL, API và đồng bộ dữ liệu</a><a href="05-ghi-khi-mat-mang.html">Đọc tiếp · W05 · Dữ liệu cục bộ và đồng bộ khi mất mạng</a></nav></article></main>
   </div>
   <footer class="site-footer">Thực hành web và ứng dụng</footer>
 </body>

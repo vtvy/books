@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SQL, API và đồng bộ dữ liệu · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
-  <title>SQL, API và đồng bộ dữ liệu · Thực hành web và ứng dụng</title>
+  <meta name="description" content="W03 · SQL, API và đồng bộ dữ liệu · Thực hành web và ứng dụng · Thư viện sách tiếng Việt">
+  <title>W03 · SQL, API và đồng bộ dữ liệu · Thực hành web và ứng dụng</title>
   <link rel="stylesheet" href="../assets/book.css">
 </head>
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Thực hành web và ứng dụng</a></nav><a class="lang-switch" href="../en-web-and-apps/03-du-lieu.html" lang="en" aria-label="Read this page in English">English</a></header>
-  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-mo-hinh-du-lieu-va-ranh-gioi-trach-nhiem">Mô hình dữ liệu và ranh giới trách nhiệm</a></li><li class="h3"><a href="#muc-hop-dong-http-toi-thieu">Hợp đồng HTTP tối thiểu</a></li><li class="h3"><a href="#muc-bai-tap-sql">Bài tập SQL</a></li></ul></nav></details></aside>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-mo-hinh-du-lieu-va-ranh-gioi-trach-nhiem">Mô hình dữ liệu và ranh giới trách nhiệm</a></li><li class="h3"><a href="#muc-hop-dong-http-toi-thieu">Hợp đồng HTTP tối thiểu</a></li><li class="h3"><a href="#muc-bai-tap-sql">Bài tập SQL</a></li><li class="h3"><a href="#w03-e1">Bài W03-E1 · Năm lệnh sửa</a></li><li class="h3"><a href="#w03-e2">Bài W03-E2 · Bỏ điều kiện phiên bản</a></li><li class="h3"><a href="#w03-e3">Bài W03-E3 · Chọn câu trả lời HTTP</a></li></ul></nav></details></aside>
     <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
-        <p class="eyebrow">Phần II · Máy chủ</p><h1>SQL, API và đồng bộ dữ liệu</h1></header>
+        <p class="eyebrow">Phần II · Máy chủ</p><h1>W03 · SQL, API và đồng bộ dữ liệu</h1></header>
         <h2 id="muc-mo-hinh-du-lieu-va-ranh-gioi-trach-nhiem">Mô hình dữ liệu và ranh giới trách nhiệm</h2>
 <p>Khi cần đồng bộ nhiều thiết bị, máy chủ giữ bản ghi chính và mỗi thiết bị gửi yêu cầu cập nhật. Bắt đầu bằng hai câu hỏi: ai sở hữu ghi chú và khi hai thiết bị sửa cùng lúc thì bản nào được lưu? Dưới đây là lược đồ SQLite cho bài tập. <code>owner_id</code> lấy từ phiên đã xác thực trên máy chủ. <code>version</code> phục vụ phát hiện ghi đè.</p>
 <pre><code class="language-sql">CREATE TABLE note (
@@ -39,7 +39,31 @@ WHERE id = :id AND owner_id = :owner_id AND version = :version;
 <h3 id="muc-bai-tap-sql">Bài tập SQL</h3>
 <p>Tạo bản ghi <code>n1</code> cho người A với phiên bản 1. Mô phỏng hai thiết bị đọc phiên bản 1. Thiết bị thứ nhất sửa thành “Hạt giống” và truy vấn thay đổi một hàng. Thiết bị thứ hai dùng cùng phiên bản, truy vấn thay đổi 0 hàng. Đọc lại phiên bản 2 và thử thông tin của người B, truy vấn vẫn thay đổi 0 hàng. Dùng biến liên kết ở thư viện truy cập dữ liệu để giữ câu lệnh và giá trị tách biệt.</p>
 <p><a href="https://www.sqlite.org/lang_createtable.html">SQLite CREATE TABLE</a> · <a href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110 về HTTP</a></p>
-<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="02-trang-thai.html">Đọc trước · JavaScript, trạng thái và dữ liệu cục bộ</a><a href="04-phat-hanh.html">Đọc tiếp · Kiểm thử và phát hành</a></nav></article></main>
+<h3 id="muc-bai-w03-e1-nam-lenh-sua"><span id="w03-e1" class="heading-code" aria-hidden="true"></span>Bài W03-E1 · Năm lệnh sửa</h3>
+<p>Bản ghi <code>n1</code> của người A đang ở phiên bản 1. Chạy lần lượt câu <code>UPDATE</code> của chương với: (1) A, phiên bản 1; (2) A, phiên bản 1; (3) A, phiên bản 2; (4) B, phiên bản 3; (5) A, phiên bản 3, tiêu đề chỉ có dấu cách. Mỗi lần có bao nhiêu hàng đổi, và phiên bản cuối là bao nhiêu?</p>
+<details>
+<summary>Lời giải W03-E1</summary>
+<p>(1) một hàng, phiên bản thành 2. (2) không hàng nào: phiên bản 1 đã cũ. (3) một hàng, thành 3. (4) không hàng nào: B không sở hữu <code>n1</code>.</p>
+<p>(5) khác hẳn: SQLite báo lỗi ràng buộc <code>CHECK</code>, vì <code>length(trim(title))</code> bằng 0. Phiên bản cuối là 3.</p>
+<p>Không hàng nào đổi và báo lỗi là hai tình huống khác nhau. Máy chủ cần đọc cả hai: một bên là xung đột hoặc không tìm thấy, bên kia là dữ liệu không hợp lệ.</p>
+</details>
+<h3 id="muc-bai-w03-e2-bo-dieu-kien-phien-ban"><span id="w03-e2" class="heading-code" aria-hidden="true"></span>Bài W03-E2 · Bỏ điều kiện phiên bản</h3>
+<p>Hai thiết bị cùng đọc ghi chú “Tưới cây”, thân bài rỗng. Thiết bị một đổi tiêu đề thành “Hạt giống”. Thiết bị hai giữ tiêu đề cũ và ghi thân bài “Mua đất”. Mỗi lần lưu gửi cả hai trường. Nếu bỏ <code>AND version = :version</code>, bản cuối là gì? Có điều kiện thì sao?</p>
+<details>
+<summary>Lời giải W03-E2</summary>
+<p>Không có điều kiện: thiết bị hai ghi đè cả hai trường. Bản cuối là “Tưới cây” với thân bài “Mua đất”. Tiêu đề “Hạt giống” mất, và cả hai thiết bị đều đã báo lưu thành công.</p>
+<p>Có điều kiện: lệnh thứ hai đổi 0 hàng. Máy chủ trả <code>412</code>, thiết bị hai tải phiên bản 2 rồi hợp nhất. Ở đây hai người sửa hai trường khác nhau, nên có thể giữ “Hạt giống” và “Mua đất”. Nếu cùng sửa một trường, phải để người dùng chọn.</p>
+</details>
+<h3 id="muc-bai-w03-e3-chon-cau-tra-loi-http"><span id="w03-e3" class="heading-code" aria-hidden="true"></span>Bài W03-E3 · Chọn câu trả lời HTTP</h3>
+<p>Theo hợp đồng trong chương, máy chủ nên trả gì khi: (a) <code>PATCH</code> gửi <code>If-Match</code> với phiên bản cũ; (b) người B <code>GET /notes/n1</code> của người A; (c) trình duyệt gửi lại <code>POST /notes</code> với cùng khóa tạo, vì chưa nhận được phản hồi lần đầu; (d) tiêu đề dài 90 ký tự?</p>
+<details>
+<summary>Lời giải W03-E3</summary>
+<p>(a) <code>412</code>, kèm hướng dẫn tải lại hoặc hợp nhất.</p>
+<p>(b) Trả giống như bản ghi không tồn tại, thường là <code>404</code>. Nếu trả <code>403</code>, B biết rằng <code>n1</code> có thật.</p>
+<p>(c) Không tạo bản thứ hai. Trả lại kết quả của lần tạo đầu, cùng địa chỉ bản ghi.</p>
+<p>(d) Một mã lỗi phía máy khách như <code>400</code> hoặc <code>422</code>, nêu rõ trường và giới hạn 80 ký tự. Chương không chốt mã nào; điều cần là cả API dùng thống nhất một mã. Đừng để lỗi <code>CHECK</code> thoát ra thành <code>500</code>.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="02-trang-thai.html">Đọc trước · W02 · JavaScript, trạng thái và dữ liệu cục bộ</a><a href="04-phat-hanh.html">Đọc tiếp · W04 · Kiểm thử và phát hành</a></nav></article></main>
   </div>
   <footer class="site-footer">Thực hành web và ứng dụng</footer>
 </body>
