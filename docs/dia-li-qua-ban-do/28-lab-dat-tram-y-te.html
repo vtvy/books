@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G28 · Bài tổng hợp: chọn nơi đặt trạm y tế · Địa lí qua bản đồ và số liệu · Thư viện sách tiếng Việt">
+  <title>G28 · Bài tổng hợp: chọn nơi đặt trạm y tế · Địa lí qua bản đồ và số liệu</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Địa lí qua bản đồ và số liệu</a></nav><a class="lang-switch" href="../en-geography-through-maps/28-lab-dat-tram-y-te.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-ho-so-cua-huyen">Hồ sơ của huyện</a></li><li class="h2"><a href="#muc-chon-theo-tieu-chi-nao">Chọn theo tiêu chí nào?</a></li><li class="h3"><a href="#g28-e1">Bài G28-E1 · Giờ ra đảo</a></li><li class="h3"><a href="#g28-e2">Bài G28-E2 · Đặt ở xã nào?</a></li><li class="h3"><a href="#g28-e3">Bài G28-E3 · Khu đất nào?</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IV · Thực hành</p><h1>G28 · Bài tổng hợp: chọn nơi đặt trạm y tế</h1></header>
+        <p>Bài tổng hợp này chọn nơi đặt một trạm y tế mới cho một huyện ven biển. Huyện và số liệu là giả định. Bài dùng lại thủy triều ở G24, chỉ số không khí ở G25, cách thay khoảng cách bằng thời gian ở G26 và mạng lưới đường ở G27. Không có đáp án hoàn hảo: mỗi tiêu chí có thể chọn một nơi khác, và người làm phải nói rõ mình ưu tiên điều gì. <a href="https://transportgeography.org/contents/methods/graph-theory-measures-indices/">Các chỉ số mạng lưới, The Geography of Transport Systems (tiếng Anh)</a></p>
+<h2 id="muc-ho-so-cua-huyen">Hồ sơ của huyện</h2>
+<p>Huyện có năm xã trên đất liền, đánh số từ 1 đến 5, nối bằng năm đoạn đường: 1–2 dài 10 km, 2–3 dài 8 km, 3–4 dài 12 km, 4–1 dài 15 km, 3–5 dài 6 km. Mùa mưa, đoạn 2–3 thường bị ngập.</p>
+<p>Quãng đường ngắn nhất giữa các xã khi đường thông:</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Từ / đến</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>10</td>
+<td>18</td>
+<td>15</td>
+<td>24</td>
+</tr>
+<tr>
+<td>2</td>
+<td>10</td>
+<td>0</td>
+<td>8</td>
+<td>20</td>
+<td>14</td>
+</tr>
+<tr>
+<td>3</td>
+<td>18</td>
+<td>8</td>
+<td>0</td>
+<td>12</td>
+<td>6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>15</td>
+<td>20</td>
+<td>12</td>
+<td>0</td>
+<td>18</td>
+</tr>
+<tr>
+<td>5</td>
+<td>24</td>
+<td>14</td>
+<td>6</td>
+<td>18</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ngoài khơi có một đảo nhỏ. Tàu y tế chỉ cập bến đảo khi mực triều từ 1,5 m trở lên. Hôm khảo sát, nước ròng lúc 7:00 cao 0,5 m, nước lớn lúc 13:00 cao 2,9 m, nước ròng tiếp theo lúc 19:00 cao 0,5 m.</p>
+<p>Ở xã 3 có hai khu đất. Khu P cạnh quốc lộ đo được PM2.5 là 60 µg/m³. Khu Q cách đường 800 m đo được 20 µg/m³. Mỗi nơi chỉ đo trong một ngày.</p>
+<h2 id="muc-chon-theo-tieu-chi-nao">Chọn theo tiêu chí nào?</h2>
+<p>Có hai cách hiểu “gần dân”. Cách thứ nhất lấy tổng quãng đường từ mọi xã nhỏ nhất, tốt cho số đông. Cách thứ hai lấy quãng đường xa nhất là nhỏ nhất, để không xã nào bị bỏ quá xa. Hai cách không phải lúc nào cũng chọn cùng một nơi. Bảng trên cũng coi mỗi xã như một điểm và có số dân như nhau, nên khi làm thật phải nhân thêm số dân.</p>
+<h3 id="muc-bai-g28-e1-gio-ra-dao"><span id="g28-e1" class="heading-code" aria-hidden="true"></span>Bài G28-E1 · Giờ ra đảo</h3>
+<p>Dùng quy tắc phần mười hai để tìm khoảng thời gian tàu cập được bến đảo. Nếu mỗi lượt khám trên đảo cần 5 giờ thì tàu có kịp về trong cùng con nước không?</p>
+<details>
+<summary>Lời giải G28-E1</summary>
+<p>Độ lớn triều là 2,4 m, một phần mười hai là 0,2 m. Mực nước: 7:00 là 0,5; 8:00 là 0,7; 9:00 là 1,1; 10:00 là 1,7; 11:00 là 2,3; 12:00 là 2,7; 13:00 là 2,9 m. Mức 1,5 m nằm giữa 9:00 và 10:00: (1,5 − 1,1) / 0,6 ≈ 0,67 giờ, nên khoảng 9:40. Nước xuống đối xứng, nên tàu còn rời bến được đến khoảng 16:20. Khoảng thời gian là 6 giờ 40 phút, đủ cho 5 giờ khám nếu tàu đến sớm.</p>
+<p>Nên chừa lề an toàn, chẳng hạn chỉ tính từ 10:00 đến 16:00, vì quy tắc là gần đúng. Đi thật phải dùng bảng triều chính thức. Đọc lại G24.</p>
+</details>
+<h3 id="muc-bai-g28-e2-dat-o-xa-nao"><span id="g28-e2" class="heading-code" aria-hidden="true"></span>Bài G28-E2 · Đặt ở xã nào?</h3>
+<p>Với mỗi xã, tính tổng quãng đường từ các xã khác và quãng đường xa nhất. Chọn nơi đặt trạm. Sau đó giả sử đoạn 2–3 bị ngập: xã 3 và xã 4, nơi nào tốt hơn?</p>
+<details>
+<summary>Lời giải G28-E2</summary>
+<p>Tổng và xa nhất, tính bằng km: xã 1 là 67 và 24; xã 2 là 52 và 20; xã 3 là 44 và 18; xã 4 là 65 và 20; xã 5 là 62 và 24. Xã 3 tốt nhất theo cả hai cách.</p>
+<p>Khi mất đoạn 2–3, từ xã 3 đến xã 1 phải đi 3–4–1, dài 27 km, đến xã 2 dài 37 km. Tổng của xã 3 là 27 + 37 + 12 + 6 = 82, xa nhất 37. Từ xã 4: đến xã 1 là 15, xã 2 là 25, xã 3 là 12, xã 5 là 18, tổng 70, xa nhất 25. Vậy trong mùa ngập, xã 4 tốt hơn theo cả hai cách.</p>
+<p>Có thể đặt trạm ở xã 3 rồi nâng cao đoạn 2–3, hoặc đặt trạm ở xã 3 và mở điểm trực mùa mưa ở xã 1 hoặc xã 2. Quyết định phụ thuộc số ngày ngập trong năm và chi phí. Đọc lại G27.</p>
+</details>
+<h3 id="muc-bai-g28-e3-khu-dat-nao"><span id="g28-e3" class="heading-code" aria-hidden="true"></span>Bài G28-E3 · Khu đất nào?</h3>
+<p>Dùng bảng của EPA ở G25 để tính AQI của hai khu đất. Một bạn viết: “AQI ở P gấp hơn hai lần ở Q nên bụi gấp hơn hai lần. Chọn Q.” Kiểm câu này và nêu điều còn thiếu trước khi quyết định.</p>
+<details>
+<summary>Lời giải G28-E3</summary>
+<p>P: 151 + 49 × (60 − 55,5) / 69,9 ≈ 154, không tốt cho sức khỏe. Q: 51 + 49 × (20 − 9,1) / 26,3 ≈ 71, trung bình. AQI gấp khoảng 2,2 lần nhưng nồng độ bụi gấp 60 / 20 = 3 lần. Thang AQI không đều, nên số lần phải tính bằng nồng độ.</p>
+<p>Chọn Q có thể đúng, nhưng lý do chưa đủ. Mỗi nơi mới đo một ngày, nên gió và lượng xe hôm đó có thể khác thường. Khu Q xa đường hơn 800 m: xe cứu thương mất thêm bao lâu, đường vào có ngập không? Đề xuất: đo thêm nhiều ngày ở cả hai mùa, và so thời gian vào trạm của hai khu. Đọc lại G25 và G26.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="23-lab-diem-so-tan.html">Đọc trước · G23 · Bài tổng hợp: chọn điểm sơ tán trước bão</a><a href="33-lab-khu-dan-cu-moi.html">Đọc tiếp · G33 · Bài tổng hợp: góp ý cho một khu dân cư mới</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Địa lí qua bản đồ và số liệu</footer>
+</body>
+</html>

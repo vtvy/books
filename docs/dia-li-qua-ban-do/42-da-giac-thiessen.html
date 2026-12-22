@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G42 · Đa giác Thiessen: chia bản đồ cho ba trạm mưa · Địa lí qua bản đồ và số liệu · Thư viện sách tiếng Việt">
+  <title>G42 · Đa giác Thiessen: chia bản đồ cho ba trạm mưa · Địa lí qua bản đồ và số liệu</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Địa lí qua bản đồ và số liệu</a></nav><a class="lang-switch" href="../en-geography-through-maps/42-da-giac-thiessen.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-ve-ranh-gioi">Vẽ ranh giới</a></li><li class="h2"><a href="#muc-trung-binh-co-trong-so">Trung bình có trọng số</a></li><li class="h3"><a href="#g42-e1">Bài G42-E1 · Bao nhiêu nước?</a></li><li class="h3"><a href="#g42-e2">Bài G42-E2 · Thung lũng một chiều</a></li><li class="h3"><a href="#g42-e3">Bài G42-E3 · Trạm B hỏng</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần II · Địa lí tự nhiên</p><h1>G42 · Đa giác Thiessen: chia bản đồ cho ba trạm mưa</h1></header>
+        <p>Một trận mưa rơi trên lưu vực rộng 100 km², nhưng chỉ có ba trạm đo. Lấy trung bình ba con số thì dễ, nhưng ba trạm không đại diện cho ba vùng rộng bằng nhau. Năm 1911, nhà khí tượng Mỹ Alfred Thiessen đề xuất một cách chia: mỗi điểm trên bản đồ dùng số liệu của trạm gần nó nhất. Bài này vẽ các đa giác ấy và xem chúng hỏng ở đâu. Lưu vực và số liệu là giả định. <a href="https://en.wikipedia.org/wiki/Voronoi_diagram">Sơ đồ Voronoi, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-ve-ranh-gioi">Vẽ ranh giới</h2>
+<p>Nối hai trạm cạnh nhau bằng một đoạn thẳng. Vẽ đường trung trực của đoạn ấy: mọi điểm trên đường này cách đều hai trạm. Các đường trung trực cắt nhau và chia bản đồ thành các đa giác, mỗi đa giác có một trạm. Đo diện tích từng đa giác nằm trong lưu vực, chẳng hạn bằng lưới chấm ở G40.</p>
+<h2 id="muc-trung-binh-co-trong-so">Trung bình có trọng số</h2>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Trạm</th>
+<th>Mưa (mm)</th>
+<th>Diện tích đa giác (km²)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A, trên núi</td>
+<td>120</td>
+<td>10</td>
+</tr>
+<tr>
+<td>B, ở chân núi</td>
+<td>60</td>
+<td>30</td>
+</tr>
+<tr>
+<td>C, dưới đồng bằng</td>
+<td>30</td>
+<td>60</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mưa trung bình = (120 × 10 + 60 × 30 + 30 × 60) / 100 = 4.800 / 100 = 48 mm.</p>
+<p>Trung bình cộng đơn giản là (120 + 60 + 30) / 3 = 70 mm. Nó cao hơn nhiều vì cho trạm A, chỉ đại diện 10 km², sức nặng bằng trạm C.</p>
+<h3 id="muc-bai-g42-e1-bao-nhieu-nuoc"><span id="g42-e1" class="heading-code" aria-hidden="true"></span>Bài G42-E1 · Bao nhiêu nước?</h3>
+<p>1 mm mưa trên 1 km² là 1.000 m³. Tính lượng nước rơi xuống lưu vực theo mỗi cách tính trung bình. Chênh lệch là bao nhiêu? Nếu số này dùng để vận hành hồ chứa, sai theo hướng nào nguy hiểm hơn?</p>
+<details>
+<summary>Lời giải G42-E1</summary>
+<p>48 × 100 × 1.000 = 4,8 triệu m³. 70 × 100 × 1.000 = 7,0 triệu m³. Chênh 2,2 triệu m³, tức cao hơn khoảng 46%.</p>
+<p>Đánh giá quá cao có thể khiến người ta xả nước không cần thiết, gây lũ ở hạ lưu và thiếu nước về sau. Đánh giá quá thấp có thể khiến hồ không kịp chừa chỗ cho lũ. Cả hai đều có hại; vì thế nên báo cáo kèm khoảng sai số. Không phải toàn bộ nước mưa đều chảy vào hồ: một phần ngấm và bốc hơi, như ở G08.</p>
+</details>
+<h3 id="muc-bai-g42-e2-thung-lung-mot-chieu"><span id="g42-e2" class="heading-code" aria-hidden="true"></span>Bài G42-E2 · Thung lũng một chiều</h3>
+<p>Một thung lũng hẹp dài 12 km, bề rộng đều. Trạm A ở km 0 (120 mm), B ở km 4 (60 mm), C ở km 10 (30 mm). Tìm ranh giới các vùng và mưa trung bình.</p>
+<details>
+<summary>Lời giải G42-E2</summary>
+<p>Giữa A và B: km 2. Giữa B và C: km 7. A phụ trách 2 km, B 5 km, C 5 km. Trung bình = (120 × 2 + 60 × 5 + 30 × 5) / 12 = 690 / 12 = 57,5 mm. Vì bề rộng đều, chiều dài thay được cho diện tích.</p>
+</details>
+<h3 id="muc-bai-g42-e3-tram-b-hong"><span id="g42-e3" class="heading-code" aria-hidden="true"></span>Bài G42-E3 · Trạm B hỏng</h3>
+<p>Trong thung lũng ở E2, trạm B mất số liệu. Tính lại chỉ với A và C. Kết quả đổi bao nhiêu? Vì sao phương pháp này yếu ở vùng núi, và có thể làm gì?</p>
+<details>
+<summary>Lời giải G42-E3</summary>
+<p>Ranh giới A–C ở km 5. Trung bình = (120 × 5 + 30 × 7) / 12 = 810 / 12 = 67,5 mm, cao hơn 10 mm, khoảng 17%, dù trận mưa không đổi. Khi so các năm, phải xem mạng trạm có đổi không; nếu có, sự “tăng” có thể chỉ do trạm.</p>
+<p>Ở vùng núi, mưa đổi theo độ cao và hướng sườn, còn phương pháp chỉ biết khoảng cách. Mưa cũng nhảy đột ngột ở ranh giới đa giác, điều không có ngoài thực địa. Có thể thêm trạm ở độ cao khác nhau, dùng radar mưa, hoặc tính theo quan hệ giữa mưa và độ cao. Khi không có gì khác, đa giác Thiessen vẫn tốt hơn trung bình cộng khi các trạm phân bố không đều.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="41-do-uon-khuc.html">Đọc trước · G41 · Độ uốn khúc: sông thẳng hay quanh co</a><a href="44-quy-tac-naismith.html">Đọc tiếp · G44 · Quy tắc Naismith: đọc thời gian đi bộ trên bản đồ</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Địa lí qua bản đồ và số liệu</footer>
+</body>
+</html>

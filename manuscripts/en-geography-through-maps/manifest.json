@@ -127,6 +127,192 @@
       "answers": 3
     },
     {
+      "id": "24-thuy-trieu",
+      "title": "G24 · Tides: the rule of twelfths and when to enter harbour",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "25-chi-so-khong-khi",
+      "title": "G25 · Air quality index: an uneven scale and a map of stations",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "26-mo-hinh-trong-luc",
+      "title": "G26 · The gravity model: the boundary between two trade areas",
+      "group": "Part III · Population geography",
+      "answers": 3
+    },
+    {
+      "id": "27-mang-luoi-duong",
+      "title": "G27 · Road networks: nodes, links and cut-off communes",
+      "group": "Part III · Population geography",
+      "answers": 3
+    },
+    {
+      "id": "29-dao-nhiet-do-thi",
+      "title": "G29 · Urban heat islands: comparing two stations fairly",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "30-trong-tam-dan-so",
+      "title": "G30 · Centre of population: where the map balances",
+      "group": "Part III · Population geography",
+      "answers": 3
+    },
+    {
+      "id": "31-lu-tram-nam",
+      "title": "G31 · The hundred-year flood: a probability, not an appointment",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "32-nuoc-tren-dau-nguoi",
+      "title": "G32 · Water per person: the Falkenmark threshold and three hidden things",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "34-ndvi",
+      "title": "G34 · The vegetation index NDVI: measuring green from space",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "35-duong-chan-troi",
+      "title": "G35 · The horizon: how far can you see from here",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "36-duong-cong-lorenz",
+      "title": "G36 · The Lorenz curve and Gini: how the land is shared",
+      "group": "Part III · Population geography",
+      "answers": 3
+    },
+    {
+      "id": "37-mat-do-song-suoi",
+      "title": "G37 · Drainage density: measuring streams on a map",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "39-luu-luong-bang-qua-cam",
+      "title": "G39 · Stream discharge: measuring with an orange",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "40-dem-cham-dien-tich",
+      "title": "G40 · Counting dots: measuring a lake on a map",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "41-do-uon-khuc",
+      "title": "G41 · Sinuosity: how winding is a river?",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "42-da-giac-thiessen",
+      "title": "G42 · Thiessen polygons: dividing a map among three rain gauges",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "44-quy-tac-naismith",
+      "title": "G44 · Naismith’s rule: reading walking time from a map",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "45-gio-phon",
+      "title": "G45 · The Laos wind: why air comes down hotter than it went up",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "46-diem-doi-tam",
+      "title": "G46 · Antipodes: the other side of the Earth",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "47-ban-do-dang-thoi",
+      "title": "G47 · Isochrone maps: measuring distance in minutes",
+      "group": "Part III · Population geography",
+      "answers": 3
+    },
+    {
+      "id": "49-dao-sandy",
+      "title": "G49 · Sandy Island: an island only on maps",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "50-chuoi-dao-hawaii",
+      "title": "G50 · The Hawaiian chain: a clock for a moving plate",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "51-ban-do-tau-dien-ngam",
+      "title": "G51 · The Tube map: wrong distances and still right",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "52-do-cao-everest",
+      "title": "G52 · Measuring Everest from afar: 29,000 or 29,002 feet?",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "54-bien-aral",
+      "title": "G54 · The Aral Sea: the water goes, the salt stays",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "55-dao-null",
+      "title": "G55 · Null Island: where lost coordinates wash up",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "56-diem-nemo",
+      "title": "G56 · Point Nemo: the farthest place from land",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "57-bon-mau-to-ban-do",
+      "title": "G57 · Four colours for every map",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "59-vit-nhua-va-hai-luu",
+      "title": "G59 · Plastic ducks map the ocean currents",
+      "group": "Part II · Physical geography",
+      "answers": 3
+    },
+    {
+      "id": "60-bay-cay-cau",
+      "title": "G60 · The seven bridges of Königsberg",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
+      "id": "61-kinh-do-va-dong-ho",
+      "title": "G61 · Finding longitude with a clock",
+      "group": "Part I · Reading maps",
+      "answers": 3
+    },
+    {
       "id": "09-lab-ke-hoach-khao-sat",
       "title": "G09 · Capstone: planning a field trip",
       "group": "Part IV · Practice",
@@ -135,6 +321,48 @@
     {
       "id": "23-lab-diem-so-tan",
       "title": "G23 · Capstone: choosing an evacuation point before a storm",
+      "group": "Part IV · Practice",
+      "answers": 3
+    },
+    {
+      "id": "28-lab-dat-tram-y-te",
+      "title": "G28 · Capstone exercise: siting a clinic",
+      "group": "Part IV · Practice",
+      "answers": 3
+    },
+    {
+      "id": "33-lab-khu-dan-cu-moi",
+      "title": "G33 · Capstone exercise: reviewing a new housing plan",
+      "group": "Part IV · Practice",
+      "answers": 3
+    },
+    {
+      "id": "38-lab-phong-chay-rung",
+      "title": "G38 · Capstone exercise: reviewing a forest-fire plan",
+      "group": "Part IV · Practice",
+      "answers": 3
+    },
+    {
+      "id": "43-lab-ho-chua-nho",
+      "title": "G43 · Capstone exercise: a small reservoir before the rains",
+      "group": "Part IV · Practice",
+      "answers": 3
+    },
+    {
+      "id": "48-lab-chuyen-di-nui",
+      "title": "G48 · Capstone exercise: a walk up the mountain",
+      "group": "Part IV · Practice",
+      "answers": 3
+    },
+    {
+      "id": "53-lab-quan-dao-hai-au",
+      "title": "G53 · Capstone: checking the map of the Seagull Islands",
+      "group": "Part IV · Practice",
+      "answers": 3
+    },
+    {
+      "id": "58-lab-ho-so-ho-thanh",
+      "title": "G58 · Capstone: the Lake Thanh file",
       "group": "Part IV · Practice",
       "answers": 3
     }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G55 · Null Island: where lost coordinates wash up · Geography Through Maps and Numbers · Self-study library, English edition">
+  <title>G55 · Null Island: where lost coordinates wash up · Geography Through Maps and Numbers</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Geography Through Maps and Numbers</a></nav><a class="lang-switch" href="../dia-li-qua-ban-do/55-dao-null.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-a-useful-joke">A useful joke</a></li><li class="h2"><a href="#muc-errors-leave-traces">Errors leave traces</a></li><li class="h3"><a href="#g55-e1">Exercise G55-E1 · Why is swapping easy to see?</a></li><li class="h3"><a href="#g55-e2">Exercise G55-E2 · One zero drags the average</a></li><li class="h3"><a href="#g55-e3">Exercise G55-E3 · Delete every 0, 0?</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part I · Reading maps</p><h1>G55 · Null Island: where lost coordinates wash up</h1></header>
+        <p>There is an “island” that turns up in a great many map datasets: photographs taken in Hanoi, restaurants in Paris and running routes in Brazil all lie on it. It is at latitude 0, longitude 0, in the Gulf of Guinea, where the sea is nearly 5 km deep. There is no island. Null Island is where lost coordinates wash up. This chapter uses it to learn how to find errors in map data. The list in the exercises is invented. <a href="https://en.wikipedia.org/wiki/Null_Island">Null Island, English Wikipedia</a></p>
+<h2 id="muc-a-useful-joke">A useful joke</h2>
+<p>In computing “null” means <em>no data</em>. But many programs turn an empty cell into the number 0. So “we don't know where” becomes “at 0°, 0°”, which is a real place. In about 2010 the Natural Earth dataset added an island of one square metre at that point, to help mapmakers notice errors.</p>
+<p>Something real did once float there: a weather buoy called Soul, 3.8 m high, moved away in 2021.</p>
+<h2 id="muc-errors-leave-traces">Errors leave traces</h2>
+<p>Each kind of error pushes a point to a place of its own. Hanoi is at about 21.0° north, 105.8° east.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Error</th>
+<th>Coordinates recorded</th>
+<th>Where the point lands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty cell becomes 0</td>
+<td>0, 0</td>
+<td>Null Island</td>
+</tr>
+<tr>
+<td>Longitude forgotten</td>
+<td>21.0, 0</td>
+<td>the Sahara</td>
+</tr>
+<tr>
+<td>Wrong sign for longitude</td>
+<td>21.0, −105.8</td>
+<td>near the west coast of Mexico</td>
+</tr>
+<tr>
+<td>The two swapped</td>
+<td>105.8, 21.0</td>
+<td>nowhere at all</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-exercise-g55-e1-why-is-swapping-easy-to-see"><span id="g55-e1" class="heading-code" aria-hidden="true"></span>Exercise G55-E1 · Why is swapping easy to see?</h3>
+<p>Why is (105.8, 21.0) certainly wrong? If you swapped the coordinates of Paris, (48.9, 2.4), would a computer complain? Draw out a rule.</p>
+<details>
+<summary>Solution G55-E1</summary>
+<p>Latitude runs only from −90 to 90, so 105.8 is impossible. Paris swapped gives (2.4, 48.9): both numbers are valid, and the point falls in the Indian Ocean off Somalia. The computer says nothing.</p>
+<p>The rule: checking “is the number valid?” catches only some errors. Check “is it plausible?” too: is the restaurant on land, in the right country? In mainland Vietnam latitude is about 8–24 and longitude about 102–110, so the two are hard to confuse.</p>
+</details>
+<h3 id="muc-exercise-g55-e2-one-zero-drags-the-average"><span id="g55-e2" class="heading-code" aria-hidden="true"></span>Exercise G55-E2 · One zero drags the average</h3>
+<p>The latitudes of five schools: 21.02, 21.04, 20.98, 21.00, 0. Calculate the average latitude with and without the 0. How many km is the wrong average from the right one, if a degree of latitude is about 111 km?</p>
+<details>
+<summary>Solution G55-E2</summary>
+<p>With it: 84.04 / 5 = 16.81. Without: 84.04 / 4 = 21.01. They differ by 4.20 degrees ≈ 466 km: “the centre of Hanoi's schools” lands as far south as Huế and Đà Nẵng, if the longitude is still right.</p>
+<p>The median does better: in order 0, 20.98, 21.00, 21.02, 21.04, the middle value is 21.00. But a median only hides the error and does not mend it. Plot the points before calculating: the eye finds the stray at once.</p>
+</details>
+<h3 id="muc-exercise-g55-e3-delete-every-0-0"><span id="g55-e3" class="heading-code" aria-hidden="true"></span>Exercise G55-E3 · Delete every 0, 0?</h3>
+<p>A classmate writes a command that deletes every row containing a 0. The data include ocean stations, schools and restaurants all over the world. What would be deleted by mistake? Write a better rule. And why do some people enter 0, 0 on purpose?</p>
+<details>
+<summary>Solution G55-E3</summary>
+<p>Deleted by mistake: real places exactly on the equator or the prime meridian, and the Soul buoy before 2021.</p>
+<p>The rule: if <em>both</em> are 0, mark the row “to check” and do not delete it; if one is 0, check whether it fits the address. Keep the original and record every change. Best of all, mend it at the source: allow empty cells, and leave a cell empty when you do not know. “Unknown” is a correct answer; 0 is not.</p>
+<p>Some users of running apps enter 0, 0 to hide where they live. So an “error” may be a choice that protects privacy: do not try to work out their real address.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="54-bien-aral.html">Previous · G54 · The Aral Sea: the water goes, the salt stays</a><a href="56-diem-nemo.html">Next · G56 · Point Nemo: the farthest place from land</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Geography Through Maps and Numbers</footer>
+</body>
+</html>

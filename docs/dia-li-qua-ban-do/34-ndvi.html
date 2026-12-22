@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G34 · Chỉ số thực vật NDVI: đo màu xanh từ vệ tinh · Địa lí qua bản đồ và số liệu · Thư viện sách tiếng Việt">
+  <title>G34 · Chỉ số thực vật NDVI: đo màu xanh từ vệ tinh · Địa lí qua bản đồ và số liệu</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Địa lí qua bản đồ và số liệu</a></nav><a class="lang-switch" href="../en-geography-through-maps/34-ndvi.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-mot-phep-tru-chia-cho-mot-phep-cong">Một phép trừ chia cho một phép cộng</a></li><li class="h2"><a href="#muc-con-so-khong-biet-do-la-cay-gi">Con số không biết đó là cây gì</a></li><li class="h3"><a href="#g34-e1">Bài G34-E1 · Tính ba ô ảnh</a></li><li class="h3"><a href="#g34-e2">Bài G34-E2 · Mất rừng hay gặt lúa?</a></li><li class="h3"><a href="#g34-e3">Bài G34-E3 · Một ô nửa cây, nửa đất</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần II · Địa lí tự nhiên</p><h1>G34 · Chỉ số thực vật NDVI: đo màu xanh từ vệ tinh</h1></header>
+        <p>Vệ tinh nhìn rừng bằng một thứ ánh sáng mà mắt ta không thấy. Lá cây khỏe hấp thụ ánh sáng đỏ để quang hợp, nhưng phản xạ mạnh ánh sáng cận hồng ngoại. So hai lượng ánh sáng ấy, ta được một con số cho biết nơi nào có nhiều lá: chỉ số thực vật NDVI. Bài này tính NDVI, đọc bản đồ của nó và xem khi nào một vùng “mất xanh” không phải là mất rừng. Số liệu trong bài là giả định. <a href="https://en.wikipedia.org/wiki/Normalized_difference_vegetation_index">Chỉ số thực vật NDVI, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-mot-phep-tru-chia-cho-mot-phep-cong">Một phép trừ chia cho một phép cộng</h2>
+<p>NDVI = (cận hồng ngoại − đỏ) / (cận hồng ngoại + đỏ)</p>
+<p>Hai đại lượng là phần ánh sáng được phản xạ, từ 0 đến 1. Kết quả nằm giữa −1 và 1:</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Mặt đất</th>
+<th>Cận hồng ngoại</th>
+<th>Đỏ</th>
+<th>NDVI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rừng rậm</td>
+<td>0,45</td>
+<td>0,05</td>
+<td>0,80</td>
+</tr>
+<tr>
+<td>Đất trống</td>
+<td>0,25</td>
+<td>0,20</td>
+<td>0,11</td>
+</tr>
+<tr>
+<td>Mặt hồ</td>
+<td>0,02</td>
+<td>0,05</td>
+<td>−0,43</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nhờ chia cho tổng, chỉ số ít bị ảnh hưởng hơn khi nắng mạnh hay yếu đều nhau ở cả hai dải ánh sáng. Theo nguồn, cây bụi và đồng cỏ thường có giá trị khoảng 0,2–0,4; rừng rậm cao hơn nhiều; đá, cát và tuyết gần 0; nước thường âm hoặc gần 0.</p>
+<h2 id="muc-con-so-khong-biet-do-la-cay-gi">Con số không biết đó là cây gì</h2>
+<p>NDVI cho biết <em>có bao nhiêu lá xanh</em>, không cho biết đó là rừng tự nhiên, đồn điền cao su hay ruộng lúa sắp trổ. Ruộng lúa có thể xanh như rừng vào tháng này và trơ gốc rạ vào tháng sau. Mây che cũng làm chỉ số tụt xuống.</p>
+<p>Vì thế người ta so ảnh cùng mùa của nhiều năm, xem cả một chuỗi thời gian, và đi kiểm tra thực địa ở một số điểm. Bản đồ NDVI chỉ ra <em>nơi cần đến xem</em>, chưa phải là câu trả lời.</p>
+<h3 id="muc-bai-g34-e1-tinh-ba-o-anh"><span id="g34-e1" class="heading-code" aria-hidden="true"></span>Bài G34-E1 · Tính ba ô ảnh</h3>
+<p>Ô A: cận hồng ngoại 0,40, đỏ 0,08. Ô B: 0,30 và 0,24. Ô C: 0,03 và 0,06. Tính NDVI và đoán mặt đất. Nếu mây mỏng làm cả hai giá trị của ô A giảm đúng một nửa thì NDVI đổi thế nào?</p>
+<details>
+<summary>Lời giải G34-E1</summary>
+<p>A: 0,32 / 0,48 ≈ 0,67, nhiều lá xanh. B: 0,06 / 0,54 ≈ 0,11, đất trống hoặc ít cây. C: −0,03 / 0,09 ≈ −0,33, có thể là nước. Nếu cả hai giá trị của A giảm một nửa: (0,20 − 0,04) / (0,20 + 0,04) ≈ 0,67, không đổi. Mây thật không giảm hai dải ánh sáng đều nhau như vậy, và còn tự phản xạ ánh sáng, nên ảnh có mây vẫn phải loại bỏ hoặc sửa.</p>
+</details>
+<h3 id="muc-bai-g34-e2-mat-rung-hay-gat-lua"><span id="g34-e2" class="heading-code" aria-hidden="true"></span>Bài G34-E2 · Mất rừng hay gặt lúa?</h3>
+<p>Hai vùng có NDVI như sau. Vùng M: tháng 5/2024 là 0,78; tháng 6/2024 là 0,22; tháng 5/2025 là 0,77. Vùng N: tháng 5/2024 là 0,80; tháng 6/2024 là 0,30; tháng 5/2025 là 0,31. Vùng nào có thể đã mất rừng? Cần làm gì trước khi báo tin?</p>
+<details>
+<summary>Lời giải G34-E2</summary>
+<p>Vùng M tụt rồi trở lại đúng mức cũ sau một năm, giống ruộng lúa được gặt rồi cấy lại. Vùng N tụt và ở lại mức thấp vào cùng mùa năm sau, nên có thể đã mất rừng, hoặc đã đổi sang loại đất khác. Trước khi báo tin: xem ảnh màu thường của cùng ngày, kiểm mây, xem thêm các tháng ở giữa, và nhờ người đến tận nơi. Nếu chỉ so tháng 5 với tháng 6/2024, cả hai vùng đều bị gọi nhầm là “mất rừng”.</p>
+</details>
+<h3 id="muc-bai-g34-e3-mot-o-nua-cay-nua-dat"><span id="g34-e3" class="heading-code" aria-hidden="true"></span>Bài G34-E3 · Một ô nửa cây, nửa đất</h3>
+<p>Một ô ảnh rộng 30 m có một nửa là rừng rậm và một nửa là đất trống, với số liệu trong bảng. Tính NDVI của cả ô từ giá trị phản xạ trung bình. Nó có bằng trung bình của 0,80 và 0,11 không? Điều này nhắc ta gì khi đọc bản đồ?</p>
+<details>
+<summary>Lời giải G34-E3</summary>
+<p>Trung bình cận hồng ngoại: (0,45 + 0,25) / 2 = 0,35. Trung bình đỏ: (0,05 + 0,20) / 2 = 0,125. NDVI = 0,225 / 0,475 ≈ 0,47. Trung bình của hai NDVI là khoảng 0,46: gần nhưng không bằng, vì NDVI là một tỷ số, không cộng chia đơn giản được.</p>
+<p>Điều quan trọng hơn: giá trị 0,47 không giống rừng rậm, cũng không giống đất trống. Người đọc có thể tưởng đó là một vùng cây thưa đều nhau. Một ô ảnh lớn che mất ranh giới bên trong nó, giống như cách chia vùng ở G07.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="32-nuoc-tren-dau-nguoi.html">Đọc trước · G32 · Nước trên đầu người: ngưỡng Falkenmark và ba điều bị giấu</a><a href="35-duong-chan-troi.html">Đọc tiếp · G35 · Đường chân trời: đứng ở đây thấy được bao xa</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Địa lí qua bản đồ và số liệu</footer>
+</body>
+</html>

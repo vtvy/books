@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G34 · The vegetation index NDVI: measuring green from space · Geography Through Maps and Numbers · Self-study library, English edition">
+  <title>G34 · The vegetation index NDVI: measuring green from space · Geography Through Maps and Numbers</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Geography Through Maps and Numbers</a></nav><a class="lang-switch" href="../dia-li-qua-ban-do/34-ndvi.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-a-difference-divided-by-a-sum">A difference divided by a sum</a></li><li class="h2"><a href="#muc-the-number-does-not-know-which-plant-it-is">The number does not know which plant it is</a></li><li class="h3"><a href="#g34-e1">Exercise G34-E1 · Three pixels</a></li><li class="h3"><a href="#g34-e2">Exercise G34-E2 · Lost forest or harvested rice?</a></li><li class="h3"><a href="#g34-e3">Exercise G34-E3 · Half trees, half soil</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part II · Physical geography</p><h1>G34 · The vegetation index NDVI: measuring green from space</h1></header>
+        <p>Satellites look at forests in a kind of light our eyes cannot see. Healthy leaves absorb red light for photosynthesis but strongly reflect near-infrared light. Comparing the two gives one number that shows where there are many leaves: the vegetation index NDVI. This chapter calculates NDVI, reads a map of it and asks when a place that “loses its green” has not lost a forest. The data are invented. <a href="https://en.wikipedia.org/wiki/Normalized_difference_vegetation_index">Normalized difference vegetation index, English Wikipedia</a></p>
+<h2 id="muc-a-difference-divided-by-a-sum">A difference divided by a sum</h2>
+<p>NDVI = (near-infrared − red) / (near-infrared + red)</p>
+<p>Both quantities are the share of light reflected, from 0 to 1. The result lies between −1 and 1:</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Surface</th>
+<th>Near-infrared</th>
+<th>Red</th>
+<th>NDVI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dense forest</td>
+<td>0.45</td>
+<td>0.05</td>
+<td>0.80</td>
+</tr>
+<tr>
+<td>Bare soil</td>
+<td>0.25</td>
+<td>0.20</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>Lake</td>
+<td>0.02</td>
+<td>0.05</td>
+<td>−0.43</td>
+</tr>
+</tbody>
+</table></div>
+<p>Because we divide by the sum, the index is less affected when sunlight is equally stronger or weaker in both bands. According to the source, shrubs and grassland usually give about 0.2–0.4; dense forest is much higher; rock, sand and snow are near 0; water is usually negative or near 0.</p>
+<h2 id="muc-the-number-does-not-know-which-plant-it-is">The number does not know which plant it is</h2>
+<p>NDVI tells you <em>how much green leaf there is</em>, not whether it is natural forest, a rubber plantation or rice about to flower. A rice field can be as green as a forest this month and bare stubble the next. Cloud also pulls the index down.</p>
+<p>So people compare images from the same season in different years, look at a whole series over time and check some points on the ground. An NDVI map shows <em>where to go and look</em>; it is not yet the answer.</p>
+<h3 id="muc-exercise-g34-e1-three-pixels"><span id="g34-e1" class="heading-code" aria-hidden="true"></span>Exercise G34-E1 · Three pixels</h3>
+<p>Pixel A: near-infrared 0.40, red 0.08. Pixel B: 0.30 and 0.24. Pixel C: 0.03 and 0.06. Calculate the NDVI and guess the surface. If thin cloud cut both of pixel A's values exactly in half, how would its NDVI change?</p>
+<details>
+<summary>Solution G34-E1</summary>
+<p>A: 0.32 / 0.48 ≈ 0.67, plenty of green leaf. B: 0.06 / 0.54 ≈ 0.11, bare soil or few plants. C: −0.03 / 0.09 ≈ −0.33, perhaps water. With both of A's values halved: (0.20 − 0.04) / (0.20 + 0.04) ≈ 0.67, unchanged. Real cloud does not cut the two bands equally, and it reflects light itself, so cloudy images still have to be discarded or corrected.</p>
+</details>
+<h3 id="muc-exercise-g34-e2-lost-forest-or-harvested-rice"><span id="g34-e2" class="heading-code" aria-hidden="true"></span>Exercise G34-E2 · Lost forest or harvested rice?</h3>
+<p>Two areas have these NDVI values. Area M: 0.78 in May 2024, 0.22 in June 2024, 0.77 in May 2025. Area N: 0.80 in May 2024, 0.30 in June 2024, 0.31 in May 2025. Which may have lost forest? What should be done before reporting it?</p>
+<details>
+<summary>Solution G34-E2</summary>
+<p>Area M falls and is back at its old level a year later, like rice that is harvested and replanted. Area N falls and is still low in the same season the next year, so it may have lost forest or changed to another land use. Before reporting it, look at an ordinary colour image from the same day, check for cloud, look at the months in between and have someone visit the place. Comparing only May with June 2024, you would wrongly call both areas “lost forest”.</p>
+</details>
+<h3 id="muc-exercise-g34-e3-half-trees-half-soil"><span id="g34-e3" class="heading-code" aria-hidden="true"></span>Exercise G34-E3 · Half trees, half soil</h3>
+<p>A pixel 30 m wide is half dense forest and half bare soil, with the values in the table. Calculate the NDVI of the whole pixel from the average reflectances. Is it equal to the average of 0.80 and 0.11? What does this tell us about reading the map?</p>
+<details>
+<summary>Solution G34-E3</summary>
+<p>Average near-infrared: (0.45 + 0.25) / 2 = 0.35. Average red: (0.05 + 0.20) / 2 = 0.125. NDVI = 0.225 / 0.475 ≈ 0.47. The average of the two NDVI values is about 0.46: close but not equal, because NDVI is a ratio and cannot simply be averaged.</p>
+<p>More important, 0.47 looks like neither dense forest nor bare soil. A reader might take it for an area evenly covered with sparse trees. A large pixel hides the boundary inside it, like the choice of areas in G07.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="32-nuoc-tren-dau-nguoi.html">Previous · G32 · Water per person: the Falkenmark threshold and three hidden things</a><a href="35-duong-chan-troi.html">Next · G35 · The horizon: how far can you see from here</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Geography Through Maps and Numbers</footer>
+</body>
+</html>

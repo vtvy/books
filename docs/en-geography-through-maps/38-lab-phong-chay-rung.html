@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G38 · Capstone exercise: reviewing a forest-fire plan · Geography Through Maps and Numbers · Self-study library, English edition">
+  <title>G38 · Capstone exercise: reviewing a forest-fire plan · Geography Through Maps and Numbers</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Geography Through Maps and Numbers</a></nav><a class="lang-switch" href="../dia-li-qua-ban-do/38-lab-phong-chay-rung.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-the-plan">The plan</a></li><li class="h2"><a href="#muc-how-to-review">How to review</a></li><li class="h3"><a href="#g38-e1">Exercise G38-E1 · The lookout tower</a></li><li class="h3"><a href="#g38-e2">Exercise G38-E2 · Forest plot 7</a></li><li class="h3"><a href="#g38-e3">Exercise G38-E3 · Twenty water tanks</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · Practice</p><h1>G38 · Capstone exercise: reviewing a forest-fire plan</h1></header>
+        <p>The commune of Đồi Thông is preparing for the dry season. Its committee has received a forest-fire plan in three parts: a lookout tower, satellite images and water tanks. This capstone reviews the plan, reusing NDVI from G34, the horizon from G35, the Gini coefficient from G36 and drainage density from G37. The commune, its maps and its data are invented. <a href="https://en.wikipedia.org/wiki/Wildfire">Wildfire, English Wikipedia</a></p>
+<h2 id="muc-the-plan">The plan</h2>
+<p><em>Part 1 · Lookout tower.</em> “The tower puts the lookout's eyes 36 m above a flat plain. The furthest edge of the forest is 25 km away, beyond the horizon, so the tower is useless for that area.” The trees at the edge are 4 m tall. A column of smoke is usually clear once it reaches 100 m.</p>
+<p><em>Part 2 · Satellite images.</em> “The NDVI of forest plot 7 fell from 0.71 in September last year to 0.45 in March this year. The forest has been cleared.” The file: March this year, near-infrared 0.29 and red 0.11; March last year, 0.30 and 0.11. Plot 7 is a forest that sheds its leaves in the dry season.</p>
+<p><em>Part 3 · Water tanks.</em> Five hamlets with equal numbers of households have 4, 6, 10, 30 and 50 tanks. The commune has money for 20 more. “Giving each hamlet 4 is the fairest. Besides, the 1:250,000 map shows a drainage density of only 0.8 km/km², so stream water cannot be used.” On the 1:50,000 map the density is 2.0 km/km².</p>
+<h2 id="muc-how-to-review">How to review</h2>
+<p>For each part, recalculate the figure and ask which question it answers. If a fire plan is wrong, the people who suffer live in the commune itself, so every comment must end with something to check on the ground.</p>
+<h3 id="muc-exercise-g38-e1-the-lookout-tower"><span id="g38-e1" class="heading-code" aria-hidden="true"></span>Exercise G38-E1 · The lookout tower</h3>
+<p>How far is the tower's horizon? Can treetops 25 km away be seen from it? From how far at most can a 100 m column of smoke be seen? What does the formula leave out?</p>
+<details>
+<summary>Solution G38-E1</summary>
+<p>Horizon: 3.57 × √36 ≈ 21.4 km. Treetops at 4 m: 3.57 × (6 + 2) ≈ 28.6 km, more than 25 km, so they are still within range. Smoke at 100 m: 3.57 × (6 + 10) ≈ 57.1 km. The plan is wrong because it uses only one horizon, when two have to be added.</p>
+<p>The formula assumes smooth ground and clear air. A hill, a row of trees near the tower or dry haze can cut the view much shorter. What to do: make controlled smoke or hang a coloured flag at the forest edge, and look from the planned height on a hazy day.</p>
+</details>
+<h3 id="muc-exercise-g38-e2-forest-plot-7"><span id="g38-e2" class="heading-code" aria-hidden="true"></span>Exercise G38-E2 · Forest plot 7</h3>
+<p>Calculate the NDVI for the two Marches. Does the conclusion “the forest has been cleared” hold? How is the number still useful for fire prevention?</p>
+<details>
+<summary>Solution G38-E2</summary>
+<p>This year: 0.18 / 0.40 = 0.45. Last year: 0.19 / 0.41 ≈ 0.46. The same month in the two years is almost equal. The fall from September to March comes from the dry-season loss of leaves. There is no sign of clearing, although one comparison cannot rule out small patches inside the plot.</p>
+<p>The number is still useful: a low NDVI tells you that the canopy has thinned, and dry fallen leaves may be covering the ground. Visit plot 7, check how much dry litter there is and then decide about clearing firebreaks. NDVI does not directly measure how dry the leaves on the ground are.</p>
+</details>
+<h3 id="muc-exercise-g38-e3-twenty-water-tanks"><span id="g38-e3" class="heading-code" aria-hidden="true"></span>Exercise G38-E3 · Twenty water tanks</h3>
+<p>Calculate the Gini coefficient now, after giving 4 tanks to each hamlet, and after giving 10 to each of the two hamlets with fewest. Which option reduces inequality more? Is Gini enough for the decision? Check the sentence about stream water too.</p>
+<details>
+<summary>Solution G38-E3</summary>
+<p>Now (100 tanks): running totals 4, 10, 20, 50, 100%. Sum 0.04 + 0.14 + 0.30 + 0.70 + 1.50 = 2.68; Gini = 1 − 2.68 / 5 ≈ 0.46.</p>
+<p>Equal shares: 8, 10, 14, 34, 54 tanks out of 120. Running totals 8, 18, 32, 66, 120. Sum (8 + 26 + 50 + 98 + 186) / 120 ≈ 3.07; Gini ≈ 0.39.</p>
+<p>Adding to the two lowest: 14, 16, 10, 30, 50; in order 10, 14, 16, 30, 50. Running totals 10, 24, 40, 70, 120. Sum (10 + 34 + 64 + 110 + 190) / 120 = 3.40; Gini = 0.32. This option reduces it more.</p>
+<p>Gini is not enough: a hamlet right beside the forest may need more tanks even with the same number of households, and an empty tank does not count. Look at the distance to the forest and the water level in the tanks.</p>
+<p>On streams: the figure 0.8 comes from a map that leaves out small streams. With 2.0 km/km², the average distance to a stream is about 1 / (2 × 2.0) = 0.25 km. But many may be dry in exactly the fire season, so go and look in March before writing them into the plan.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="33-lab-khu-dan-cu-moi.html">Previous · G33 · Capstone exercise: reviewing a new housing plan</a><a href="43-lab-ho-chua-nho.html">Next · G43 · Capstone exercise: a small reservoir before the rains</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Geography Through Maps and Numbers</footer>
+</body>
+</html>

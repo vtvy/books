@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G36 · The Lorenz curve and Gini: how the land is shared · Geography Through Maps and Numbers · Self-study library, English edition">
+  <title>G36 · The Lorenz curve and Gini: how the land is shared · Geography Through Maps and Numbers</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Geography Through Maps and Numbers</a></nav><a class="lang-switch" href="../dia-li-qua-ban-do/36-duong-cong-lorenz.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-line-up-then-add-up">Line up, then add up</a></li><li class="h2"><a href="#muc-from-a-curve-to-a-number">From a curve to a number</a></li><li class="h3"><a href="#g36-e1">Exercise G36-E1 · Commune B</a></li><li class="h3"><a href="#g36-e2">Exercise G36-E2 · One number, two communes</a></li><li class="h3"><a href="#g36-e3">Exercise G36-E3 · Is a falling Gini good?</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part III · Population geography</p><h1>G36 · The Lorenz curve and Gini: how the land is shared</h1></header>
+        <p>Two communes have the same average area of farmland per household. In one, the households are all much alike; in the other, a few hold half the land. The average cannot tell the two apart. The Lorenz curve and the Gini coefficient can, up to a point. This chapter draws the curve, calculates the coefficient and shows what both of them still hide. The communes and their data are invented. <a href="https://en.wikipedia.org/wiki/Gini_coefficient">Gini coefficient, English Wikipedia</a> · <a href="https://data.worldbank.org/indicator/SI.POV.GINI?locations=VN">Gini index for Vietnam, World Bank</a></p>
+<h2 id="muc-line-up-then-add-up">Line up, then add up</h2>
+<p>Line up the households from least land to most, divide them into five groups of equal size and add up their shares of the land. In commune A:</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Group of households</th>
+<th>Share of land</th>
+<th>Running total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lowest 20%</td>
+<td>5%</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>Next 20%</td>
+<td>10%</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Middle 20%</td>
+<td>15%</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>Next 20%</td>
+<td>20%</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>Highest 20%</td>
+<td>50%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Plot the percentage of households along the horizontal axis and the running total of land up the vertical one. That is the Lorenz curve. If all households were equal, it would be the diagonal. The more it sags, the more the land is concentrated.</p>
+<h2 id="muc-from-a-curve-to-a-number">From a curve to a number</h2>
+<p>The Gini coefficient is the area between the diagonal and the curve, divided by the whole area under the diagonal. It runs from 0 (complete equality) to 1 (one household holds everything). With five equal groups:</p>
+<p>Gini = 1 − (sum of [running total at the start of each group + running total at its end]) / 5</p>
+<p>Commune A: (0 + 0.05) + (0.05 + 0.15) + (0.15 + 0.30) + (0.30 + 0.50) + (0.50 + 1) = 3.00. Gini = 1 − 3.00 / 5 = 0.40.</p>
+<p>The World Bank publishes the figure for whole countries on a scale from 0 to 100. In 2022 Vietnam's was 36.1, Brazil's 51.9 and Sweden's 31.6. These measure people's living standards, not land. Some countries survey income and others spending, so check the notes before comparing.</p>
+<h3 id="muc-exercise-g36-e1-commune-b"><span id="g36-e1" class="heading-code" aria-hidden="true"></span>Exercise G36-E1 · Commune B</h3>
+<p>The land shares of the five groups in commune B are 10, 15, 20, 25 and 30%. Calculate the running totals and the Gini coefficient. Compare with commune A.</p>
+<details>
+<summary>Solution G36-E1</summary>
+<p>Running totals: 10, 25, 45, 70, 100%. Sum: 0.10 + 0.35 + 0.70 + 1.15 + 1.70 = 4.00. Gini = 1 − 4.00 / 5 = 0.20. Land in commune B is shared much more evenly than in A. Because it uses five groups, this figure is slightly lower than one calculated household by household: it treats all households in a group as alike.</p>
+</details>
+<h3 id="muc-exercise-g36-e2-one-number-two-communes"><span id="g36-e2" class="heading-code" aria-hidden="true"></span>Exercise G36-E2 · One number, two communes</h3>
+<p>Commune P: 5, 10, 15, 30, 40%. Commune Q: 8, 8, 8, 38, 38%. Calculate the two coefficients. Which group should be helped in each commune?</p>
+<details>
+<summary>Solution G36-E2</summary>
+<p>Commune P: running totals 5, 15, 30, 60, 100. Sum 0.05 + 0.20 + 0.45 + 0.90 + 1.60 = 3.20, Gini = 0.36. Commune Q: running totals 8, 16, 24, 62, 100. Sum 0.08 + 0.24 + 0.40 + 0.86 + 1.62 = 3.20, Gini = 0.36.</p>
+<p>The coefficients are equal but the curves have different shapes. In P the poorest group has only 5%, so it needs attention of its own. In Q 60% of households share the same low level, so a programme aimed only at the poorest 20% would miss another 40% in exactly the same position. The coefficient tells you <em>how much</em> inequality there is; the curve tells you <em>where</em> it lies.</p>
+</details>
+<h3 id="muc-exercise-g36-e3-is-a-falling-gini-good"><span id="g36-e3" class="heading-code" aria-hidden="true"></span>Exercise G36-E3 · Is a falling Gini good?</h3>
+<p>After a great flood, the Gini coefficient for usable farmland in commune A falls from 0.40 to 0.30. A report says: “People's lives have become fairer.” Describe one way in which Gini could fall without anyone being better off. What other data are needed?</p>
+<details>
+<summary>Solution G36-E3</summary>
+<p>The flood may have ruined the riverside fields of the households with most land. They lost a great deal, those with little gained nothing, and Gini still fell. Everyone can be poorer and yet more equal.</p>
+<p>The coefficient speaks only of how the cake is divided, not of how big it is. You also need the average usable area before and after the flood, the income of the poorest group and the number of households that lost all their land. Nor is land the whole of life: some households live by other work. A correct version: “Usable farmland is more evenly divided, mainly because households with much land lost some of it.”</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="35-duong-chan-troi.html">Previous · G35 · The horizon: how far can you see from here</a><a href="37-mat-do-song-suoi.html">Next · G37 · Drainage density: measuring streams on a map</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Geography Through Maps and Numbers</footer>
+</body>
+</html>

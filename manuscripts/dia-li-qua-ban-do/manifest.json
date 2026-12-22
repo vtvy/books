@@ -127,6 +127,192 @@
       "answers": 3
     },
     {
+      "id": "24-thuy-trieu",
+      "title": "G24 · Thủy triều: quy tắc phần mười hai và giờ vào cảng",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "25-chi-so-khong-khi",
+      "title": "G25 · Chỉ số không khí AQI: thang không đều và bản đồ trạm đo",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "26-mo-hinh-trong-luc",
+      "title": "G26 · Mô hình trọng lực: ranh giới giữa hai vùng thị trường",
+      "group": "Phần III · Địa lí dân cư",
+      "answers": 3
+    },
+    {
+      "id": "27-mang-luoi-duong",
+      "title": "G27 · Mạng lưới đường: nút, đoạn nối và xã bị cô lập",
+      "group": "Phần III · Địa lí dân cư",
+      "answers": 3
+    },
+    {
+      "id": "29-dao-nhiet-do-thi",
+      "title": "G29 · Đảo nhiệt đô thị: so hai trạm đo cho công bằng",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "30-trong-tam-dan-so",
+      "title": "G30 · Trọng tâm dân số: điểm thăng bằng của bản đồ",
+      "group": "Phần III · Địa lí dân cư",
+      "answers": 3
+    },
+    {
+      "id": "31-lu-tram-nam",
+      "title": "G31 · Lũ trăm năm: xác suất, không phải lịch hẹn",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "32-nuoc-tren-dau-nguoi",
+      "title": "G32 · Nước trên đầu người: ngưỡng Falkenmark và ba điều bị giấu",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "34-ndvi",
+      "title": "G34 · Chỉ số thực vật NDVI: đo màu xanh từ vệ tinh",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "35-duong-chan-troi",
+      "title": "G35 · Đường chân trời: đứng ở đây thấy được bao xa",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "36-duong-cong-lorenz",
+      "title": "G36 · Đường cong Lorenz và hệ số Gini: ruộng chia thế nào",
+      "group": "Phần III · Địa lí dân cư",
+      "answers": 3
+    },
+    {
+      "id": "37-mat-do-song-suoi",
+      "title": "G37 · Mật độ sông suối: đếm dòng chảy trên bản đồ",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "39-luu-luong-bang-qua-cam",
+      "title": "G39 · Lưu lượng suối: đo bằng một quả cam",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "40-dem-cham-dien-tich",
+      "title": "G40 · Đếm chấm: đo diện tích một cái hồ trên bản đồ",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "41-do-uon-khuc",
+      "title": "G41 · Độ uốn khúc: sông thẳng hay quanh co",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "42-da-giac-thiessen",
+      "title": "G42 · Đa giác Thiessen: chia bản đồ cho ba trạm mưa",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "44-quy-tac-naismith",
+      "title": "G44 · Quy tắc Naismith: đọc thời gian đi bộ trên bản đồ",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "45-gio-phon",
+      "title": "G45 · Gió Lào: vì sao không khí xuống núi nóng hơn lúc lên",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "46-diem-doi-tam",
+      "title": "G46 · Điểm đối tâm: phía bên kia Trái Đất",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "47-ban-do-dang-thoi",
+      "title": "G47 · Bản đồ đẳng thời: đo khoảng cách bằng phút",
+      "group": "Phần III · Địa lí dân cư",
+      "answers": 3
+    },
+    {
+      "id": "49-dao-sandy",
+      "title": "G49 · Đảo Sandy: hòn đảo chỉ có trên bản đồ",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "50-chuoi-dao-hawaii",
+      "title": "G50 · Chuỗi đảo Hawaii: chiếc đồng hồ của mảng kiến tạo",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "51-ban-do-tau-dien-ngam",
+      "title": "G51 · Bản đồ tàu điện ngầm: sai khoảng cách mà vẫn đúng",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "52-do-cao-everest",
+      "title": "G52 · Đo Everest từ xa: 29.000 hay 29.002 foot?",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "54-bien-aral",
+      "title": "G54 · Biển Aral: nước đi, muối ở lại",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "55-dao-null",
+      "title": "G55 · Đảo Null: nơi tọa độ bị mất trôi về",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "56-diem-nemo",
+      "title": "G56 · Điểm Nemo: nơi xa đất liền nhất",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "57-bon-mau-to-ban-do",
+      "title": "G57 · Bốn màu để tô mọi bản đồ",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "59-vit-nhua-va-hai-luu",
+      "title": "G59 · Đàn vịt nhựa vẽ bản đồ hải lưu",
+      "group": "Phần II · Địa lí tự nhiên",
+      "answers": 3
+    },
+    {
+      "id": "60-bay-cay-cau",
+      "title": "G60 · Bảy cây cầu ở Königsberg",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
+      "id": "61-kinh-do-va-dong-ho",
+      "title": "G61 · Tìm kinh độ bằng đồng hồ",
+      "group": "Phần I · Đọc bản đồ",
+      "answers": 3
+    },
+    {
       "id": "09-lab-ke-hoach-khao-sat",
       "title": "G09 · Bài tổng hợp: lập kế hoạch một chuyến khảo sát",
       "group": "Phần IV · Thực hành",
@@ -135,6 +321,48 @@
     {
       "id": "23-lab-diem-so-tan",
       "title": "G23 · Bài tổng hợp: chọn điểm sơ tán trước bão",
+      "group": "Phần IV · Thực hành",
+      "answers": 3
+    },
+    {
+      "id": "28-lab-dat-tram-y-te",
+      "title": "G28 · Bài tổng hợp: chọn nơi đặt trạm y tế",
+      "group": "Phần IV · Thực hành",
+      "answers": 3
+    },
+    {
+      "id": "33-lab-khu-dan-cu-moi",
+      "title": "G33 · Bài tổng hợp: góp ý cho một khu dân cư mới",
+      "group": "Phần IV · Thực hành",
+      "answers": 3
+    },
+    {
+      "id": "38-lab-phong-chay-rung",
+      "title": "G38 · Bài tổng hợp: góp ý kế hoạch phòng cháy rừng",
+      "group": "Phần IV · Thực hành",
+      "answers": 3
+    },
+    {
+      "id": "43-lab-ho-chua-nho",
+      "title": "G43 · Bài tổng hợp: hồ chứa nhỏ trước mùa mưa",
+      "group": "Phần IV · Thực hành",
+      "answers": 3
+    },
+    {
+      "id": "48-lab-chuyen-di-nui",
+      "title": "G48 · Bài tổng hợp: chuyến đi bộ lên núi",
+      "group": "Phần IV · Thực hành",
+      "answers": 3
+    },
+    {
+      "id": "53-lab-quan-dao-hai-au",
+      "title": "G53 · Bài tổng hợp: kiểm bản đồ quần đảo Hải Âu",
+      "group": "Phần IV · Thực hành",
+      "answers": 3
+    },
+    {
+      "id": "58-lab-ho-so-ho-thanh",
+      "title": "G58 · Bài tổng hợp: hồ sơ hồ Thanh",
       "group": "Phần IV · Thực hành",
       "answers": 3
     }

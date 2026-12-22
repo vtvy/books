@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G36 · Đường cong Lorenz và hệ số Gini: ruộng chia thế nào · Địa lí qua bản đồ và số liệu · Thư viện sách tiếng Việt">
+  <title>G36 · Đường cong Lorenz và hệ số Gini: ruộng chia thế nào · Địa lí qua bản đồ và số liệu</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Địa lí qua bản đồ và số liệu</a></nav><a class="lang-switch" href="../en-geography-through-maps/36-duong-cong-lorenz.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-xep-hang-roi-cong-don">Xếp hàng rồi cộng dồn</a></li><li class="h2"><a href="#muc-tu-duong-cong-den-mot-con-so">Từ đường cong đến một con số</a></li><li class="h3"><a href="#g36-e1">Bài G36-E1 · Xã B</a></li><li class="h3"><a href="#g36-e2">Bài G36-E2 · Cùng một con số, hai xã khác nhau</a></li><li class="h3"><a href="#g36-e3">Bài G36-E3 · Gini giảm là tốt?</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần III · Địa lí dân cư</p><h1>G36 · Đường cong Lorenz và hệ số Gini: ruộng chia thế nào</h1></header>
+        <p>Hai xã có diện tích ruộng trung bình mỗi hộ bằng nhau. Ở xã này, hộ nào cũng gần như hộ nào; ở xã kia, vài hộ giữ một nửa số ruộng. Số trung bình không phân biệt được hai xã. Đường cong Lorenz và hệ số Gini thì có, đến một mức nào đó. Bài này vẽ đường cong, tính hệ số và chỉ ra điều mà cả hai vẫn giấu. Số liệu về xã là giả định. <a href="https://en.wikipedia.org/wiki/Gini_coefficient">Hệ số Gini, Wikipedia tiếng Anh</a> · <a href="https://data.worldbank.org/indicator/SI.POV.GINI?locations=VN">Chỉ số Gini của Việt Nam, Ngân hàng Thế giới (tiếng Anh)</a></p>
+<h2 id="muc-xep-hang-roi-cong-don">Xếp hàng rồi cộng dồn</h2>
+<p>Xếp các hộ từ ít ruộng đến nhiều ruộng, chia thành năm nhóm đông bằng nhau, rồi cộng dồn phần ruộng. Ở xã A:</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Nhóm hộ</th>
+<th>Phần ruộng</th>
+<th>Cộng dồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20% ít nhất</td>
+<td>5%</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>20% kế tiếp</td>
+<td>10%</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>20% giữa</td>
+<td>15%</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>20% kế tiếp</td>
+<td>20%</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>20% nhiều nhất</td>
+<td>50%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vẽ phần trăm số hộ trên trục ngang, phần ruộng cộng dồn trên trục đứng. Đó là đường cong Lorenz. Nếu mọi hộ bằng nhau, đường ấy là đường chéo. Càng võng xuống, ruộng càng tập trung.</p>
+<h2 id="muc-tu-duong-cong-den-mot-con-so">Từ đường cong đến một con số</h2>
+<p>Hệ số Gini bằng phần diện tích nằm giữa đường chéo và đường cong, chia cho toàn bộ diện tích dưới đường chéo. Nó đi từ 0 (bằng nhau hoàn toàn) đến 1 (một hộ giữ tất cả). Với năm nhóm bằng nhau:</p>
+<p>Gini = 1 − (tổng của [mức cộng dồn đầu nhóm + mức cộng dồn cuối nhóm]) / 5</p>
+<p>Xã A: (0 + 0,05) + (0,05 + 0,15) + (0,15 + 0,30) + (0,30 + 0,50) + (0,50 + 1) = 3,00. Gini = 1 − 3,00 / 5 = 0,40.</p>
+<p>Ngân hàng Thế giới công bố hệ số cho cả nước dưới dạng số từ 0 đến 100. Năm 2022, Việt Nam là 36,1, Brazil 51,9, Thụy Điển 31,6. Những số này đo mức sống của người dân, không đo ruộng đất. Có nước khảo sát thu nhập, có nước khảo sát chi tiêu, nên khi so phải xem ghi chú.</p>
+<h3 id="muc-bai-g36-e1-xa-b"><span id="g36-e1" class="heading-code" aria-hidden="true"></span>Bài G36-E1 · Xã B</h3>
+<p>Phần ruộng của năm nhóm ở xã B lần lượt là 10, 15, 20, 25 và 30%. Tính các mức cộng dồn và hệ số Gini. So với xã A.</p>
+<details>
+<summary>Lời giải G36-E1</summary>
+<p>Cộng dồn: 10, 25, 45, 70, 100%. Tổng: 0,10 + 0,35 + 0,70 + 1,15 + 1,70 = 4,00. Gini = 1 − 4,00 / 5 = 0,20. Ruộng ở xã B chia đều hơn nhiều so với xã A. Con số này tính từ năm nhóm nên thấp hơn hệ số tính từ từng hộ một chút: nó coi mọi hộ trong một nhóm là như nhau.</p>
+</details>
+<h3 id="muc-bai-g36-e2-cung-mot-con-so-hai-xa-khac-nhau"><span id="g36-e2" class="heading-code" aria-hidden="true"></span>Bài G36-E2 · Cùng một con số, hai xã khác nhau</h3>
+<p>Xã P: 5, 10, 15, 30, 40%. Xã Q: 8, 8, 8, 38, 38%. Tính hai hệ số. Nên giúp nhóm nào ở mỗi xã?</p>
+<details>
+<summary>Lời giải G36-E2</summary>
+<p>Xã P: cộng dồn 5, 15, 30, 60, 100. Tổng 0,05 + 0,20 + 0,45 + 0,90 + 1,60 = 3,20, Gini = 0,36. Xã Q: cộng dồn 8, 16, 24, 62, 100. Tổng 0,08 + 0,24 + 0,40 + 0,86 + 1,62 = 3,20, Gini = 0,36.</p>
+<p>Hai hệ số bằng nhau, nhưng hai đường cong khác hình. Ở P, nhóm nghèo nhất chỉ có 5%, nên cần chú ý riêng nhóm ấy. Ở Q, 60% số hộ cùng ở mức thấp như nhau, nên một chương trình chỉ nhắm vào 20% nghèo nhất sẽ bỏ sót 40% số hộ có hoàn cảnh giống hệt. Hệ số cho biết <em>mức</em> chênh lệch, đường cong cho biết chênh lệch <em>nằm ở đâu</em>.</p>
+</details>
+<h3 id="muc-bai-g36-e3-gini-giam-la-tot"><span id="g36-e3" class="heading-code" aria-hidden="true"></span>Bài G36-E3 · Gini giảm là tốt?</h3>
+<p>Sau một trận lũ lớn, hệ số Gini về ruộng canh tác được của xã A giảm từ 0,40 xuống 0,30. Báo cáo viết: “Đời sống người dân đã công bằng hơn.” Nêu một cách khiến Gini giảm mà không ai khá lên. Cần thêm số liệu gì?</p>
+<details>
+<summary>Lời giải G36-E3</summary>
+<p>Lũ có thể đã làm hỏng ruộng ven sông của những hộ nhiều ruộng nhất. Họ mất nhiều, hộ ít ruộng không được thêm gì, và Gini vẫn giảm. Mọi người có thể đều nghèo đi mà bằng nhau hơn.</p>
+<p>Hệ số chỉ nói về cách chia, không nói về cái bánh to hay nhỏ. Cần thêm diện tích canh tác trung bình trước và sau lũ, thu nhập của nhóm nghèo nhất, và số hộ mất hết ruộng. Ruộng cũng không phải là toàn bộ đời sống: có hộ sống bằng nghề khác. Viết đúng: “Diện tích canh tác được chia đều hơn, chủ yếu vì các hộ nhiều ruộng bị mất đất.”</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="35-duong-chan-troi.html">Đọc trước · G35 · Đường chân trời: đứng ở đây thấy được bao xa</a><a href="37-mat-do-song-suoi.html">Đọc tiếp · G37 · Mật độ sông suối: đếm dòng chảy trên bản đồ</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Địa lí qua bản đồ và số liệu</footer>
+</body>
+</html>

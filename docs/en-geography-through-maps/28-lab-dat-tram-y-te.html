@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G28 · Capstone exercise: siting a clinic · Geography Through Maps and Numbers · Self-study library, English edition">
+  <title>G28 · Capstone exercise: siting a clinic · Geography Through Maps and Numbers</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Geography Through Maps and Numbers</a></nav><a class="lang-switch" href="../dia-li-qua-ban-do/28-lab-dat-tram-y-te.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-the-district-file">The district file</a></li><li class="h2"><a href="#muc-which-criterion">Which criterion?</a></li><li class="h3"><a href="#g28-e1">Exercise G28-E1 · When to sail</a></li><li class="h3"><a href="#g28-e2">Exercise G28-E2 · Which commune?</a></li><li class="h3"><a href="#g28-e3">Exercise G28-E3 · Which plot?</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · Practice</p><h1>G28 · Capstone exercise: siting a clinic</h1></header>
+        <p>This capstone chooses a site for a new clinic in a coastal district. The district and the data are invented. It reuses tides from G24, the air quality index from G25, time in place of distance from G26 and road networks from G27. There is no perfect answer: each criterion may choose a different place, and you have to say which you put first. <a href="https://transportgeography.org/contents/methods/graph-theory-measures-indices/">Network measures, The Geography of Transport Systems</a></p>
+<h2 id="muc-the-district-file">The district file</h2>
+<p>The district has five mainland communes, numbered 1 to 5, joined by five roads: 1–2 is 10 km, 2–3 is 8 km, 3–4 is 12 km, 4–1 is 15 km and 3–5 is 6 km. In the rainy season road 2–3 often floods.</p>
+<p>Shortest distances between communes when all roads are open, in km:</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>From / to</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>10</td>
+<td>18</td>
+<td>15</td>
+<td>24</td>
+</tr>
+<tr>
+<td>2</td>
+<td>10</td>
+<td>0</td>
+<td>8</td>
+<td>20</td>
+<td>14</td>
+</tr>
+<tr>
+<td>3</td>
+<td>18</td>
+<td>8</td>
+<td>0</td>
+<td>12</td>
+<td>6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>15</td>
+<td>20</td>
+<td>12</td>
+<td>0</td>
+<td>18</td>
+</tr>
+<tr>
+<td>5</td>
+<td>24</td>
+<td>14</td>
+<td>6</td>
+<td>18</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Offshore there is a small island. The medical boat can dock there only when the tide is 1.5 m or higher. On the day of the survey, low water was 0.5 m at 7:00, high water 2.9 m at 13:00 and the next low water 0.5 m at 19:00.</p>
+<p>Commune 3 has two plots of land. Plot P, beside the highway, measured 60 µg/m³ of PM2.5. Plot Q, 800 m from the road, measured 20 µg/m³. Each was measured on one day only.</p>
+<h2 id="muc-which-criterion">Which criterion?</h2>
+<p>“Close to people” can mean two things. The first makes the total distance from all communes as small as possible, which is good for the majority. The second makes the longest distance as small as possible, so that no commune is left too far away. The two do not always choose the same place. The table also treats each commune as a single point with the same population, so in a real study you would have to weight by population.</p>
+<h3 id="muc-exercise-g28-e1-when-to-sail"><span id="g28-e1" class="heading-code" aria-hidden="true"></span>Exercise G28-E1 · When to sail</h3>
+<p>Use the rule of twelfths to find when the boat can dock at the island. If each visit needs 5 hours on the island, can the boat leave on the same tide?</p>
+<details>
+<summary>Solution G28-E1</summary>
+<p>The range is 2.4 m, so one twelfth is 0.2 m. Levels: 0.5 at 7:00; 0.7 at 8:00; 1.1 at 9:00; 1.7 at 10:00; 2.3 at 11:00; 2.7 at 12:00; 2.9 m at 13:00. The level 1.5 m falls between 9:00 and 10:00: (1.5 − 1.1) / 0.6 ≈ 0.67 of an hour, so about 9:40. The fall is symmetrical, so the boat can still leave until about 16:20. The window is 6 hours 40 minutes, enough for a 5-hour visit if the boat arrives early.</p>
+<p>Leave a safety margin, for example by planning only from 10:00 to 16:00, because the rule is approximate. A real trip must use the official tide table. Reread G24.</p>
+</details>
+<h3 id="muc-exercise-g28-e2-which-commune"><span id="g28-e2" class="heading-code" aria-hidden="true"></span>Exercise G28-E2 · Which commune?</h3>
+<p>For each commune, calculate the total distance from the others and the longest distance. Choose the site. Then suppose road 2–3 is flooded: which is better, commune 3 or commune 4?</p>
+<details>
+<summary>Solution G28-E2</summary>
+<p>Total and longest distance, in km: commune 1, 67 and 24; commune 2, 52 and 20; commune 3, 44 and 18; commune 4, 65 and 20; commune 5, 62 and 24. Commune 3 is best on both criteria.</p>
+<p>Without road 2–3, the way from commune 3 to commune 1 is 3–4–1, 27 km, and to commune 2 it is 37 km. Commune 3's total is 27 + 37 + 12 + 6 = 82, and its longest distance 37. From commune 4 it is 15 to commune 1, 25 to commune 2, 12 to commune 3 and 18 to commune 5, a total of 70 and a longest distance of 25. So in the flood season commune 4 is better on both criteria.</p>
+<p>You could put the clinic in commune 3 and raise road 2–3, or put it in commune 3 and open a rainy-season post in commune 1 or 2. The decision depends on how many days a year the road floods and on the cost. Reread G27.</p>
+</details>
+<h3 id="muc-exercise-g28-e3-which-plot"><span id="g28-e3" class="heading-code" aria-hidden="true"></span>Exercise G28-E3 · Which plot?</h3>
+<p>Use the EPA table in G25 to calculate the AQI of the two plots. A classmate writes: “The AQI at P is more than twice that at Q, so there is more than twice the dust. Choose Q.” Check this and say what is still missing before a decision.</p>
+<details>
+<summary>Solution G28-E3</summary>
+<p>P: 151 + 49 × (60 − 55.5) / 69.9 ≈ 154, unhealthy. Q: 51 + 49 × (20 − 9.1) / 26.3 ≈ 71, moderate. The AQI is about 2.2 times higher, but the concentration is 60 / 20 = 3 times higher. The AQI scale is uneven, so the number of times must be worked out from the concentration.</p>
+<p>Choosing Q may be right, but the reasons are not yet enough. Each plot was measured on one day, when wind and traffic may have been unusual. Q is 800 m from the road: how much longer would an ambulance take, and does the access road flood? Suggestion: measure on more days in both seasons, and compare the time needed to reach each plot. Reread G25 and G26.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="23-lab-diem-so-tan.html">Previous · G23 · Capstone: choosing an evacuation point before a storm</a><a href="33-lab-khu-dan-cu-moi.html">Next · G33 · Capstone exercise: reviewing a new housing plan</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Geography Through Maps and Numbers</footer>
+</body>
+</html>

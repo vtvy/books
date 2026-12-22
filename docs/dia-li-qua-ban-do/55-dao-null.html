@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G55 · Đảo Null: nơi tọa độ bị mất trôi về · Địa lí qua bản đồ và số liệu · Thư viện sách tiếng Việt">
+  <title>G55 · Đảo Null: nơi tọa độ bị mất trôi về · Địa lí qua bản đồ và số liệu</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Địa lí qua bản đồ và số liệu</a></nav><a class="lang-switch" href="../en-geography-through-maps/55-dao-null.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-mot-tro-dua-co-ich">Một trò đùa có ích</a></li><li class="h2"><a href="#muc-loi-de-lai-dau-vet">Lỗi để lại dấu vết</a></li><li class="h3"><a href="#g55-e1">Bài G55-E1 · Vì sao đổi chỗ lại dễ thấy?</a></li><li class="h3"><a href="#g55-e2">Bài G55-E2 · Một số 0 kéo cả trung bình</a></li><li class="h3"><a href="#g55-e3">Bài G55-E3 · Có nên xóa mọi điểm 0; 0?</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần I · Đọc bản đồ</p><h1>G55 · Đảo Null: nơi tọa độ bị mất trôi về</h1></header>
+        <p>Có một “hòn đảo” xuất hiện trong rất nhiều bộ dữ liệu bản đồ: ảnh chụp ở Hà Nội, quán ăn ở Paris, đường chạy bộ ở Brazil đều nằm trên đó. Nó ở vĩ độ 0, kinh độ 0, giữa vịnh Guinea, nơi biển sâu gần 5 km. Không có đảo nào cả. Đảo Null là nơi những tọa độ bị mất trôi dạt về. Bài này dùng nó để học cách tìm lỗi trong dữ liệu bản đồ. Danh sách trong bài tập là giả định. <a href="https://en.wikipedia.org/wiki/Null_Island">Đảo Null, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-mot-tro-dua-co-ich">Một trò đùa có ích</h2>
+<p>“Null” trong tin học nghĩa là <em>không có dữ liệu</em>. Nhưng nhiều phần mềm đổi ô trống thành số 0. Thế là “không biết ở đâu” biến thành “ở 0°, 0°”, một nơi có thật. Khoảng năm 2010, bộ dữ liệu Natural Earth thêm vào điểm ấy một hòn đảo rộng một mét vuông để giúp người làm bản đồ nhận ra lỗi.</p>
+<p>Ở đó từng có một thứ thật: một phao thời tiết tên là Soul, cao 3,8 m, được dời đi năm 2021.</p>
+<h2 id="muc-loi-de-lai-dau-vet">Lỗi để lại dấu vết</h2>
+<p>Mỗi kiểu lỗi đẩy điểm đến một chỗ riêng. Hà Nội ở khoảng 21,0° bắc, 105,8° đông.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Lỗi</th>
+<th>Tọa độ ghi</th>
+<th>Điểm rơi vào đâu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ô trống thành số 0</td>
+<td>0; 0</td>
+<td>đảo Null</td>
+</tr>
+<tr>
+<td>Quên kinh độ</td>
+<td>21,0; 0</td>
+<td>sa mạc Sahara</td>
+</tr>
+<tr>
+<td>Sai dấu kinh độ</td>
+<td>21,0; −105,8</td>
+<td>gần bờ biển phía tây Mexico</td>
+</tr>
+<tr>
+<td>Đổi chỗ hai số</td>
+<td>105,8; 21,0</td>
+<td>không ở đâu cả</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-bai-g55-e1-vi-sao-doi-cho-lai-de-thay"><span id="g55-e1" class="heading-code" aria-hidden="true"></span>Bài G55-E1 · Vì sao đổi chỗ lại dễ thấy?</h3>
+<p>Vì sao tọa độ (105,8; 21,0) chắc chắn sai? Nếu đổi chỗ tọa độ của Paris, (48,9; 2,4), máy có báo lỗi không? Rút ra quy tắc.</p>
+<details>
+<summary>Lời giải G55-E1</summary>
+<p>Vĩ độ chỉ từ −90 đến 90, nên 105,8 là không thể. Với Paris, đổi thành (2,4; 48,9): cả hai số đều hợp lệ, và điểm rơi xuống Ấn Độ Dương ngoài khơi Somalia. Máy không báo gì.</p>
+<p>Quy tắc: kiểm “số có hợp lệ không” chỉ bắt được một phần lỗi. Phải kiểm thêm “số có hợp lí không”: quán ăn có nằm trên đất liền, trong đúng nước không? Ở Việt Nam, vĩ độ khoảng 8–24 và kinh độ khoảng 102–110 trên đất liền, nên hai số khó lẫn nhau.</p>
+</details>
+<h3 id="muc-bai-g55-e2-mot-so-0-keo-ca-trung-binh"><span id="g55-e2" class="heading-code" aria-hidden="true"></span>Bài G55-E2 · Một số 0 kéo cả trung bình</h3>
+<p>Vĩ độ của năm trường: 21,02; 21,04; 20,98; 21,00; 0. Tính vĩ độ trung bình khi giữ và khi bỏ số 0. Điểm trung bình sai nằm cách điểm đúng bao nhiêu km, biết một độ vĩ khoảng 111 km?</p>
+<details>
+<summary>Lời giải G55-E2</summary>
+<p>Giữ: 84,04 / 5 = 16,81. Bỏ: 84,04 / 4 = 21,01. Lệch 4,20 độ ≈ 466 km: “trung tâm các trường Hà Nội” rơi xuống tận vùng Huế – Đà Nẵng, nếu kinh độ vẫn đúng.</p>
+<p>Dùng trung vị thì đỡ hơn: xếp 0; 20,98; 21,00; 21,02; 21,04, số giữa là 21,00. Nhưng trung vị chỉ che lỗi, không sửa nó. Vẽ điểm lên bản đồ trước khi tính: mắt thấy điểm lạc ngay.</p>
+</details>
+<h3 id="muc-bai-g55-e3-co-nen-xoa-moi-diem-0-0"><span id="g55-e3" class="heading-code" aria-hidden="true"></span>Bài G55-E3 · Có nên xóa mọi điểm 0; 0?</h3>
+<p>Một bạn viết lệnh xóa mọi dòng có số 0. Dữ liệu gồm trạm đo biển, trường học và quán ăn trên khắp thế giới. Lệnh ấy xóa nhầm những gì? Viết quy tắc tốt hơn. Ngoài ra, vì sao có người cố ý ghi 0; 0?</p>
+<details>
+<summary>Lời giải G55-E3</summary>
+<p>Xóa nhầm: những nơi thật nằm đúng trên xích đạo hoặc trên kinh tuyến gốc, và cả phao Soul trước năm 2021.</p>
+<p>Quy tắc: nếu <em>cả hai</em> bằng 0, đánh dấu “cần kiểm”, đừng xóa; nếu một số bằng 0, kiểm xem có hợp với địa chỉ không. Giữ bản gốc và ghi lại mọi thay đổi. Tốt nhất là sửa ở nguồn: cho phép ô trống, và dùng ô trống khi không biết. “Không biết” là một câu trả lời đúng; số 0 thì không.</p>
+<p>Có người dùng ứng dụng chạy bộ ghi 0; 0 để giấu nơi mình ở. Vậy một “lỗi” có thể là lựa chọn bảo vệ riêng tư: đừng cố đoán ra địa chỉ thật của họ.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="54-bien-aral.html">Đọc trước · G54 · Biển Aral: nước đi, muối ở lại</a><a href="56-diem-nemo.html">Đọc tiếp · G56 · Điểm Nemo: nơi xa đất liền nhất</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Địa lí qua bản đồ và số liệu</footer>
+</body>
+</html>

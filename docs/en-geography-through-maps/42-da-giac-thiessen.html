@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G42 · Thiessen polygons: dividing a map among three rain gauges · Geography Through Maps and Numbers · Self-study library, English edition">
+  <title>G42 · Thiessen polygons: dividing a map among three rain gauges · Geography Through Maps and Numbers</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Geography Through Maps and Numbers</a></nav><a class="lang-switch" href="../dia-li-qua-ban-do/42-da-giac-thiessen.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-drawing-the-boundaries">Drawing the boundaries</a></li><li class="h2"><a href="#muc-a-weighted-average">A weighted average</a></li><li class="h3"><a href="#g42-e1">Exercise G42-E1 · How much water?</a></li><li class="h3"><a href="#g42-e2">Exercise G42-E2 · A one-dimensional valley</a></li><li class="h3"><a href="#g42-e3">Exercise G42-E3 · Gauge B breaks down</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part II · Physical geography</p><h1>G42 · Thiessen polygons: dividing a map among three rain gauges</h1></header>
+        <p>Rain falls on a basin of 100 km², but there are only three gauges. Averaging the three numbers is easy, but the gauges do not represent three areas of equal size. In 1911 the American meteorologist Alfred Thiessen used a way of dividing the map: every point takes the reading of the gauge nearest to it. This chapter draws those polygons and looks at where they fail. The basin and its data are invented. <a href="https://en.wikipedia.org/wiki/Voronoi_diagram">Voronoi diagram, English Wikipedia</a></p>
+<h2 id="muc-drawing-the-boundaries">Drawing the boundaries</h2>
+<p>Join two neighbouring gauges with a straight line. Draw its perpendicular bisector: every point on it is equally far from both gauges. The bisectors meet and divide the map into polygons, each with one gauge. Measure the area of each polygon that lies inside the basin, for example with the dot grid of G40.</p>
+<h2 id="muc-a-weighted-average">A weighted average</h2>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Gauge</th>
+<th>Rain (mm)</th>
+<th>Area of polygon (km²)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A, on the mountain</td>
+<td>120</td>
+<td>10</td>
+</tr>
+<tr>
+<td>B, at its foot</td>
+<td>60</td>
+<td>30</td>
+</tr>
+<tr>
+<td>C, on the plain</td>
+<td>30</td>
+<td>60</td>
+</tr>
+</tbody>
+</table></div>
+<p>Average rain = (120 × 10 + 60 × 30 + 30 × 60) / 100 = 4,800 / 100 = 48 mm.</p>
+<p>The simple average is (120 + 60 + 30) / 3 = 70 mm. It is much higher because it gives gauge A, which represents only 10 km², the same weight as gauge C.</p>
+<h3 id="muc-exercise-g42-e1-how-much-water"><span id="g42-e1" class="heading-code" aria-hidden="true"></span>Exercise G42-E1 · How much water?</h3>
+<p>1 mm of rain on 1 km² is 1,000 m³. Calculate the water that fell on the basin by each average. How large is the difference? If the figure is used to run a reservoir, which direction of error is more dangerous?</p>
+<details>
+<summary>Solution G42-E1</summary>
+<p>48 × 100 × 1,000 = 4.8 million m³. 70 × 100 × 1,000 = 7.0 million m³. The difference is 2.2 million m³, or about 46% more.</p>
+<p>An overestimate may lead to an unnecessary release of water, causing flooding downstream and a shortage later. An underestimate may leave no room in the reservoir for a flood. Both do harm, so report a margin of error with the figure. Not all the rain reaches the reservoir: some sinks in and some evaporates, as in G08.</p>
+</details>
+<h3 id="muc-exercise-g42-e2-a-one-dimensional-valley"><span id="g42-e2" class="heading-code" aria-hidden="true"></span>Exercise G42-E2 · A one-dimensional valley</h3>
+<p>A narrow valley is 12 km long and of even width. Gauge A is at km 0 (120 mm), B at km 4 (60 mm) and C at km 10 (30 mm). Find the boundaries of the zones and the average rain.</p>
+<details>
+<summary>Solution G42-E2</summary>
+<p>Between A and B: km 2. Between B and C: km 7. A covers 2 km, B 5 km and C 5 km. Average = (120 × 2 + 60 × 5 + 30 × 5) / 12 = 690 / 12 = 57.5 mm. Because the width is even, length can stand in for area.</p>
+</details>
+<h3 id="muc-exercise-g42-e3-gauge-b-breaks-down"><span id="g42-e3" class="heading-code" aria-hidden="true"></span>Exercise G42-E3 · Gauge B breaks down</h3>
+<p>In the valley of E2 gauge B loses its data. Recalculate with A and C only. How much does the result change? Why is the method weak in mountains, and what can be done?</p>
+<details>
+<summary>Solution G42-E3</summary>
+<p>The A–C boundary is at km 5. Average = (120 × 5 + 30 × 7) / 12 = 810 / 12 = 67.5 mm, 10 mm or about 17% higher, although the rain was the same. When comparing years, check whether the network of gauges has changed; if so, an “increase” may come only from the gauges.</p>
+<p>In mountains rain varies with height and with the direction of the slope, while the method knows only distance. Rain also jumps suddenly at the edge of a polygon, which does not happen on the ground. You can add gauges at different heights, use rain radar, or calculate from the relation between rain and height. When nothing else is available, Thiessen polygons are still better than a simple average if the gauges are unevenly spread.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="41-do-uon-khuc.html">Previous · G41 · Sinuosity: how winding is a river?</a><a href="44-quy-tac-naismith.html">Next · G44 · Naismith’s rule: reading walking time from a map</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Geography Through Maps and Numbers</footer>
+</body>
+</html>
