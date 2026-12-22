@@ -2,7 +2,7 @@ This capstone exercise builds a sourced timeline from chapters H02–H15. Each r
 
 ## The table to build
 
-Build a table with five columns: year or date, event, kind of history, source, and a note on certainty. Include at least eight dates from the earlier chapters. For example: 111 BCE, 40, 1428, 1651, 1854, 1945, 1959 with the first CO₂ reading of the annual mean series, and 1999 with the population census. For each lunar calendar date, record both the original form, such as “twelfth month of the year Đinh Mùi”, and the corresponding solar year.
+Build a table with five columns: year or date, event, kind of history, source, and a note on certainty. Include at least eight dates from the earlier chapters. For example: 111 BCE, 40, 1428, 1651, 1854, 1959 with the first CO₂ reading of the annual mean series, 1997 with the Internet connection, and 1999 with the population census. For each lunar calendar date, record both the original form, such as “twelfth month of the year Đinh Mùi”, and the corresponding solar year.
 
 ## Checking the table
 
@@ -21,12 +21,12 @@ Sort the following dates and calculate the span from the first to the last: 40, 
 
 ### Exercise H16-E2 · Certainty notes
 
-Write certainty notes for two rows: “around 240 BCE, Eratosthenes measures the Earth” and “9 November 1946, the National Assembly adopts the Constitution”.
+Write certainty notes for two rows: “around 240 BCE, Eratosthenes measures the Earth” and “19 November 1997, Vietnam connects to the global Internet”.
 
 <details>
 <summary>Solution H16-E2</summary>
 
-Eratosthenes row: the date is approximate, the method is known through later authors, and the result in kilometres depends on the length of the stadion. 1946 Constitution row: the adoption date is backed by an official document, so certainty is high. Also record the effective date if it differs from the adoption date.
+Eratosthenes row: the date is approximate, the method is known through later authors, and the result in kilometres depends on the length of the stadion. Internet row: the day is stated clearly and repeated consistently in the press, so certainty is high. Add that this is the date of the official connection; whether there were trials or email links before it is a separate question.
 
 </details>
 

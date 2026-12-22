@@ -19,12 +19,6 @@
       "answers": 3
     },
     {
-      "id": "04-lich-su-hien-phap",
-      "title": "H04 · Dòng thời gian các bản hiến pháp",
-      "group": "Phần II · Việt Nam qua văn bản và số liệu",
-      "answers": 3
-    },
-    {
       "id": "05-lich-su-chu-viet",
       "title": "H05 · Chữ Hán, chữ Nôm, chữ Quốc ngữ và niên đại tài liệu",
       "group": "Phần II · Việt Nam qua văn bản và số liệu",
@@ -91,20 +85,8 @@
       "answers": 3
     },
     {
-      "id": "17-tuyen-ngon-doc-lap",
-      "title": "H17 · Tuyên ngôn Độc lập 1945: trích dẫn và một mốc năm",
-      "group": "Phần IV · Thêm nhiều loại lịch sử",
-      "answers": 3
-    },
-    {
       "id": "18-xoa-so-dau-mua",
       "title": "H18 · Xóa sổ đậu mùa: phương pháp, sự kiện và quyết định",
-      "group": "Phần IV · Thêm nhiều loại lịch sử",
-      "answers": 3
-    },
-    {
-      "id": "19-hoi-nhap-kinh-te",
-      "title": "H19 · Đổi mới, ASEAN và WTO: một mốc và cả một quá trình",
       "group": "Phần IV · Thêm nhiều loại lịch sử",
       "answers": 3
     },
@@ -129,24 +111,6 @@
     {
       "id": "23-duong-sat-bac-nam",
       "title": "H23 · Đường sắt Bắc–Nam: hai mốc cho một sự kiện",
-      "group": "Phần IV · Thêm nhiều loại lịch sử",
-      "answers": 3
-    },
-    {
-      "id": "25-nan-doi-at-dau",
-      "title": "H25 · Nạn đói Ất Dậu 1945: năm con số cho một mất mát",
-      "group": "Phần IV · Thêm nhiều loại lịch sử",
-      "answers": 3
-    },
-    {
-      "id": "26-dien-bien-phu",
-      "title": "H26 · Điện Biên Phủ: đếm ngày và đọc thương vong",
-      "group": "Phần IV · Thêm nhiều loại lịch sử",
-      "answers": 3
-    },
-    {
-      "id": "27-lam-phat-1986",
-      "title": "H27 · Lạm phát 1986: chỉ số giá và mức tăng giá",
       "group": "Phần IV · Thêm nhiều loại lịch sử",
       "answers": 3
     },

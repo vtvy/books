@@ -20,7 +20,7 @@ Gắn ngày hoàn thành buổi hướng dẫn với xác nhận thực hiện, 
 
 ## K17.03 · Tách thay đổi lịch và thay đổi hợp đồng
 
-Một buổi dời một tháng có thể chuyển kỳ ghi nhận trong mô hình mà tổng giá không đổi. Nếu hai bên sửa phạm vi, giá hoặc hoàn tiền, phải đánh giá cách xử lý theo chế độ và mốc có hiệu lực. Giữ bản cũ, bản sửa, chứng cứ đã thực hiện và số dư chưa thực hiện; xem [L15](../doc-phap-luat-viet-nam/15-phu-luc-va-thay-doi-pham-vi.html) để kiểm dấu vết. Bảng câu hỏi nên ghi phần quan sát được riêng với phần còn cần ước tính.
+Một buổi dời một tháng có thể chuyển kỳ ghi nhận trong mô hình mà tổng giá không đổi. Nếu hai bên sửa phạm vi, giá hoặc hoàn tiền, phải đánh giá cách xử lý theo chế độ và mốc có hiệu lực. Giữ bản cũ, bản sửa, chứng cứ đã thực hiện và số dư chưa thực hiện. Bảng câu hỏi nên ghi phần quan sát được riêng với phần còn cần ước tính.
 
 ### Bài K17-E1 · Dời buổi hướng dẫn
 

@@ -10,7 +10,7 @@ A Reading Map landing page could include the headline “English readings in 10 
 - **Wednesday.** Share an excerpt in a group that has accepted such content; the target is viewing the catalogue.
 - **Friday.** Send the newsletter to people who opted in; the target is returning to choose a piece. Keep the unsubscribe option.
 
-A link tagged with channel parameters uses labels such as `utm_source=ban_tin`, `utm_medium=email` and `utm_campaign=doc_10_phut`. Use the same naming rules across the team. Keep personally identifying information out of URLs. For data processed by other platforms, read the [chapter on personal data](../en-reading-vietnamese-law/04-nguoi-tieu-dung.html) to map what is collected and how it is used.
+A link tagged with channel parameters uses labels such as `utm_source=ban_tin`, `utm_medium=email` and `utm_campaign=doc_10_phut`. Use the same naming rules across the team. Keep personally identifying information out of URLs. For data processed by other platforms, keep a table of what is collected, what it is for and who receives it.
 
 ### Exercise
 

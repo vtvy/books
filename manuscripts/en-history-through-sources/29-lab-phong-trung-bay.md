@@ -1,4 +1,4 @@
-This capstone helps a commune cultural centre check three display boards before its exhibition opens. The commune, the documents and every figure are invented for practice. It reuses the ranges of H25, the day counts of H26, the price index of H27 and the group-by-group comparison of H28. Finish all three exercises before opening the solutions. [Simpson's paradox, English Wikipedia](https://en.wikipedia.org/wiki/Simpson%27s_paradox)
+This capstone helps a commune cultural centre check three display boards before its exhibition opens. The commune, the documents and every figure are invented for practice. It practises reading ranges, counting days and reading a price index, and reuses the group-by-group comparison of H28. Finish all three exercises before opening the solutions. [Simpson's paradox, English Wikipedia](https://en.wikipedia.org/wiki/Simpson%27s_paradox)
 
 ## Three boards
 
@@ -27,7 +27,7 @@ Check the number of days on board 1. Then explain why three sources give three d
 
 5 September and 2 October are 27 days apart. The board says “to the end of 2 October”, which counts both ends, so it should be 28 days. The register stops on 20 September, before the epidemic was over, so 48 is not the total. The stele has 112 names but includes people who died of other causes over several years, so 112 is not the number killed by the epidemic. The spoken “more than a hundred” tells us how the loss is remembered, and may itself be influenced by the stele.
 
-Rewrite: “The epidemic lasted 28 days, from 5 September to the end of 2 October 1947. The commune register lists 48 deaths up to 20 September; the total is not known. People remember that every house was in mourning.” Reread H25 and H26.
+Rewrite: “The epidemic lasted 28 days, from 5 September to the end of 2 October 1947. The commune register lists 48 deaths up to 20 September; the total is not known. People remember that every house was in mourning.”
 
 </details>
 
@@ -40,7 +40,7 @@ Calculate the price rise in each year and over both years. Where is board 2 wron
 
 An index of 250 with the previous year at 100 means 2.5 times the price, a rise of 150%. An index of 180 means 1.8 times, a further rise of 80%. After two years the price is 2.5 × 1.8 = 4.5 times as high, a rise of 350%.
 
-Board 2 compares 180 with 250 as if they had the same base. Each index has its own base, the price in the year before. In the second year the price rose more slowly; it did not fall. Rewrite: “The price of rice rose 150% in the first year and another 80% in the second, to 4.5 times its starting level.” Reread H27.
+Board 2 compares 180 with 250 as if they had the same base. Each index has its own base, the price in the year before. In the second year the price rose more slowly; it did not fall. Rewrite: “The price of rice rose 150% in the first year and another 80% in the second, to 4.5 times its starting level.”
 
 </details>
 

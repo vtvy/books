@@ -1,4 +1,4 @@
-Bài tổng hợp này đặt bạn vào vai người biên tập một tờ báo tường lịch sử của lớp. Ba bài gửi tới đều có số liệu tra được, nhưng mỗi bài có ít nhất một chỗ sai về niên đại, về cách đọc số hoặc về lập luận. Bài dùng lại niên đại ở H02, dân số ở H03, con số lan truyền ở H13, các loại mốc ở H18, H19 và H23. Làm trọn cả ba bài trước khi mở lời giải, rồi ghi chương cần đọc lại cho từng chỗ sai. [Thông cáo báo chí kết quả Tổng điều tra 2019](https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2019/12/thong-cao-bao-chi-ket-qua-tong-dieu-tra-dan-so-va-nha-o-nam-2019/) · [WTO, thông tin gia nhập của Việt Nam](https://www.wto.org/english/thewto_e/acc_e/a1_vietnam_e.htm)
+Bài tổng hợp này đặt bạn vào vai người biên tập một tờ báo tường lịch sử của lớp. Ba bài gửi tới đều có số liệu tra được, nhưng mỗi bài có ít nhất một chỗ sai về niên đại, về cách đọc số hoặc về lập luận. Bài dùng lại niên đại ở H02, dân số ở H03, con số lan truyền ở H13, các loại mốc ở H18 và H23. Làm trọn cả ba bài trước khi mở lời giải, rồi ghi chương cần đọc lại cho từng chỗ sai. [Thông cáo báo chí kết quả Tổng điều tra 2019](https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2019/12/thong-cao-bao-chi-ket-qua-tong-dieu-tra-dan-so-va-nha-o-nam-2019/)
 
 ## Ba bài gửi tới
 
@@ -6,7 +6,7 @@ Bài A viết về *Bình Ngô đại cáo*: “Bài cáo được công bố v�
 
 Bài B viết về dân số: “Dân số Việt Nam là 76.323.173 người năm 1999, 85.846.997 người năm 2009 và 96.208.984 người năm 2019. Tốc độ tăng giảm từ 1,18% xuống 1,14% mỗi năm, nên thập niên sau tăng ít người hơn thập niên trước. Ba tờ báo cùng đăng hai tỷ lệ này, vậy là có ba nguồn độc lập xác nhận.”
 
-Bài C viết về giao thông và hội nhập: “Đường sắt Bắc–Nam được nối lại ngày 31/12/1976. Nhờ có đường sắt, đất nước bước vào Đổi mới năm 1986, rồi gia nhập WTO năm 2006.”
+Bài C viết về giao thông và liên lạc: “Đường sắt Bắc–Nam được nối lại ngày 31/12/1976. Nhờ có đường sắt, Việt Nam kết nối Internet năm 1997.”
 
 ## Cách biên tập
 
@@ -49,10 +49,10 @@ Viết lại bài C trong ba hoặc bốn câu. Ghi rõ loại mốc của mỗi
 <details>
 <summary>Lời giải H24-E3</summary>
 
-Một cách viết: “Theo Tạp chí Công Thương, mối ray cuối cùng của đường sắt Bắc–Nam được nối ngày 4/12/1976, và ngày 31/12/1976 hai đoàn tàu Thống Nhất đầu tiên khởi hành. Công cuộc Đổi mới bắt đầu năm 1986. Đại hội đồng WTO thông qua việc gia nhập của Việt Nam ngày 7/11/2006, và Việt Nam trở thành thành viên ngày 11/1/2007. Các mốc này cho biết thứ tự, chưa cho biết đường sắt có tác động đến hai sự kiện sau hay không.”
+Một cách viết: “Theo Tạp chí Công Thương, mối ray cuối cùng của đường sắt Bắc–Nam được nối ngày 4/12/1976, và ngày 31/12/1976 hai đoàn tàu Thống Nhất đầu tiên khởi hành. Ngày 19/11/1997, Việt Nam chính thức kết nối Internet toàn cầu. Các mốc này cho biết thứ tự, chưa cho biết đường sắt có tác động đến việc kết nối Internet hay không.”
 
-Ngày 31/12/1976 là ngày chạy tàu, không phải ngày nối ray. Năm 2006 là năm thông qua, còn tư cách thành viên có hiệu lực năm 2007. Chữ “nhờ” khẳng định quan hệ nhân quả mà bài C không có bằng chứng. Muốn giữ chữ ấy, cần văn kiện hoặc nghiên cứu chỉ ra tác động cụ thể. Đọc lại H19 và H23.
+Ngày 31/12/1976 là ngày chạy tàu, không phải ngày nối ray. Chữ “nhờ” khẳng định quan hệ nhân quả mà bài C không có bằng chứng. Muốn giữ chữ ấy, cần tài liệu hoặc nghiên cứu chỉ ra tác động cụ thể. Đọc lại H13 và H23.
 
-Tự chấm theo bốn điểm: đủ hai mốc đường sắt, đủ hai mốc WTO, có nêu nguồn, và không suy nguyên nhân từ thứ tự thời gian.
+Tự chấm theo bốn điểm: đủ hai mốc đường sắt, ghi đủ ngày kết nối Internet, có nêu nguồn, và không suy nguyên nhân từ thứ tự thời gian.
 
 </details>

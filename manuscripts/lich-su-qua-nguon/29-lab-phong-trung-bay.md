@@ -1,4 +1,4 @@
-Bài tổng hợp này giúp một nhà văn hóa xã kiểm ba tấm bảng trước ngày mở phòng trưng bày. Xã, tài liệu và mọi con số trong bài đều là giả định, soạn ra để luyện tập. Bài dùng lại khoảng ước tính ở H25, cách đếm ngày ở H26, chỉ số giá ở H27 và cách so từng nhóm ở H28. Làm trọn cả ba bài trước khi mở lời giải. [Nghịch lý Simpson, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/Simpson%27s_paradox)
+Bài tổng hợp này giúp một nhà văn hóa xã kiểm ba tấm bảng trước ngày mở phòng trưng bày. Xã, tài liệu và mọi con số trong bài đều là giả định, soạn ra để luyện tập. Bài luyện đọc khoảng ước tính, đếm ngày, đọc chỉ số giá và dùng lại cách so từng nhóm ở H28. Làm trọn cả ba bài trước khi mở lời giải. [Nghịch lý Simpson, Wikipedia tiếng Anh](https://en.wikipedia.org/wiki/Simpson%27s_paradox)
 
 ## Ba tấm bảng
 
@@ -27,7 +27,7 @@ Kiểm số ngày của bảng 1. Sau đó giải thích vì sao ba nguồn cho 
 
 Từ 5/9 đến 2/10 cách nhau 27 ngày. Bảng ghi “đến hết 2/10”, tức tính cả hai đầu, nên phải là 28 ngày. Sổ xã dừng ở ngày 20/9, trước khi dịch hết, nên 48 chưa phải tổng. Bia có 112 tên nhưng gộp cả người mất vì lý do khác và trong nhiều năm, nên 112 không phải số chết vì dịch. Lời kể “hơn trăm” cho biết ký ức về mức độ mất mát, có thể chịu ảnh hưởng của chính tấm bia.
 
-Viết lại: “Dịch kéo dài 28 ngày, từ 5/9 đến hết 2/10/1947. Sổ của xã ghi 48 người chết tính đến ngày 20/9; tổng số chưa rõ. Người dân nhớ rằng nhà nào cũng có tang.” Đọc lại H25 và H26.
+Viết lại: “Dịch kéo dài 28 ngày, từ 5/9 đến hết 2/10/1947. Sổ của xã ghi 48 người chết tính đến ngày 20/9; tổng số chưa rõ. Người dân nhớ rằng nhà nào cũng có tang.”
 
 </details>
 
@@ -40,7 +40,7 @@ Tính mức tăng giá của từng năm và của cả hai năm. Bảng 2 sai �
 
 Chỉ số 250 với năm trước bằng 100 nghĩa là giá gấp 2,5 lần, tức tăng 150%. Chỉ số 180 nghĩa là gấp 1,8 lần, tức tăng tiếp 80%. Sau hai năm, giá gấp 2,5 × 1,8 = 4,5 lần, tức tăng 350%.
 
-Bảng 2 so 180 với 250 như thể chúng có cùng gốc. Mỗi chỉ số có gốc riêng là giá năm liền trước. Năm thứ hai giá tăng chậm hơn, không giảm. Viết lại: “Giá gạo tăng 150% trong năm thứ nhất và thêm 80% trong năm thứ hai, tổng cộng gấp 4,5 lần.” Đọc lại H27.
+Bảng 2 so 180 với 250 như thể chúng có cùng gốc. Mỗi chỉ số có gốc riêng là giá năm liền trước. Năm thứ hai giá tăng chậm hơn, không giảm. Viết lại: “Giá gạo tăng 150% trong năm thứ nhất và thêm 80% trong năm thứ hai, tổng cộng gấp 4,5 lần.”
 
 </details>
 

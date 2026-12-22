@@ -30,11 +30,6 @@
     "description": "Tính giá trị theo thời gian, đọc dòng tiền và kiểm thử quyết định bằng kịch bản."
   },
   {
-    "slug": "doc-phap-luat-viet-nam",
-    "title": "Thực hành đọc pháp luật Việt Nam",
-    "description": "Tra văn bản, kiểm hiệu lực, đọc hợp đồng, tìm hiểu hộ kinh doanh, người tiêu dùng và dữ liệu cá nhân."
-  },
-  {
     "slug": "marketing-thuc-hanh",
     "title": "Marketing thực hành",
     "description": "Tìm hiểu người dùng, định vị, viết nội dung và đo thử nghiệm bằng kênh phù hợp."
@@ -47,7 +42,7 @@
   {
     "slug": "lich-su-qua-nguon",
     "title": "Lịch sử qua nguồn và số liệu",
-    "description": "Đọc nguồn, đổi niên đại và tính lại số liệu qua lịch sử chính trị, dân số, chữ viết, khoa học, y tế, môi trường và kinh tế."
+    "description": "Đọc nguồn, đổi niên đại và tính lại số liệu qua lịch sử dân số, chữ viết, khoa học, y tế, môi trường và kinh tế."
   },
   {
     "slug": "khoa-hoc-qua-thi-nghiem",
@@ -89,13 +84,6 @@
     "description": "Work with the time value of money, read cash flows and test decisions with scenarios.",
     "lang": "en",
     "translation_of": "tai-chinh-ung-dung"
-  },
-  {
-    "slug": "en-reading-vietnamese-law",
-    "title": "Reading Vietnamese Law in Practice",
-    "description": "Find legal texts, check when they apply, read contracts and work through consumer, data and civil-law cases. A study translation.",
-    "lang": "en",
-    "translation_of": "doc-phap-luat-viet-nam"
   },
   {
     "slug": "en-practical-marketing",

@@ -2,7 +2,7 @@ Bài tổng hợp này dựng một dòng thời gian có nguồn từ các chư
 
 ## Bảng cần dựng
 
-Dựng bảng với năm cột: năm hoặc ngày, sự kiện, loại lịch sử, nguồn, và ghi chú về độ chắc chắn. Đưa vào ít nhất tám mốc từ các chương trước. Ví dụ: năm 111 trước công nguyên, năm 40, năm 1428, năm 1651, năm 1854, năm 1945, năm 1959 với số đo CO₂ đầu tiên của chuỗi trung bình năm, năm 1999 với tổng điều tra dân số. Với mỗi mốc âm lịch, ghi cả cách ghi gốc như “tháng Chạp năm Đinh Mùi” và năm dương lịch tương ứng.
+Dựng bảng với năm cột: năm hoặc ngày, sự kiện, loại lịch sử, nguồn, và ghi chú về độ chắc chắn. Đưa vào ít nhất tám mốc từ các chương trước. Ví dụ: năm 111 trước công nguyên, năm 40, năm 1428, năm 1651, năm 1854, năm 1959 với số đo CO₂ đầu tiên của chuỗi trung bình năm, năm 1997 với ngày nối Internet, năm 1999 với tổng điều tra dân số. Với mỗi mốc âm lịch, ghi cả cách ghi gốc như “tháng Chạp năm Đinh Mùi” và năm dương lịch tương ứng.
 
 ## Kiểm bảng
 
@@ -21,12 +21,12 @@ Sắp các mốc sau và tính khoảng từ mốc đầu đến mốc cuối: n
 
 ### Bài H16-E2 · Ghi chú độ chắc chắn
 
-Viết ghi chú độ chắc chắn cho hai dòng: “khoảng 240 trước công nguyên, Eratosthenes đo Trái Đất” và “9/11/1946, Quốc hội thông qua Hiến pháp”.
+Viết ghi chú độ chắc chắn cho hai dòng: “khoảng 240 trước công nguyên, Eratosthenes đo Trái Đất” và “19/11/1997, Việt Nam kết nối Internet toàn cầu”.
 
 <details>
 <summary>Lời giải H16-E2</summary>
 
-Dòng Eratosthenes: niên đại gần đúng, phương pháp được biết qua tác giả đời sau, kết quả bằng kilômét phụ thuộc độ dài stadion. Dòng Hiến pháp 1946: ngày thông qua có văn bản chính thức, mức chắc chắn cao. Ghi thêm ngày có hiệu lực nếu khác ngày thông qua.
+Dòng Eratosthenes: niên đại gần đúng, phương pháp được biết qua tác giả đời sau, kết quả bằng kilômét phụ thuộc độ dài stadion. Dòng Internet: ngày được ghi rõ và báo chí nhắc lại thống nhất, mức chắc chắn cao. Ghi thêm rằng đây là ngày kết nối chính thức; trước đó có thử nghiệm hay dùng thư điện tử không là một câu hỏi khác.
 
 </details>
 

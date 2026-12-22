@@ -1,4 +1,4 @@
-**Đầu ra.** Lập bảng ai được thực hiện hành động nào trên hồ sơ của thư viện Mộc, rồi dùng dữ liệu giả để kiểm từng quyết định ở máy chủ. Bài nối với hồ sơ [W11](11-dat-cho-dung-cho.md) và bảng lưu giữ dữ liệu ở [L13](../doc-phap-luat-viet-nam/13-luu-giu-va-xoa-du-lieu.html).
+**Đầu ra.** Lập bảng ai được thực hiện hành động nào trên hồ sơ của thư viện Mộc, rồi dùng dữ liệu giả để kiểm từng quyết định ở máy chủ. Bài nối với hồ sơ [W11](11-dat-cho-dung-cho.md).
 
 ## W14.01 · Tách danh tính, hành động và phạm vi
 

@@ -19,12 +19,6 @@
       "answers": 3
     },
     {
-      "id": "04-lich-su-hien-phap",
-      "title": "H04 · A timeline of the constitutions",
-      "group": "Part II · Vietnam through texts and numbers",
-      "answers": 3
-    },
-    {
       "id": "05-lich-su-chu-viet",
       "title": "H05 · Chinese characters, chữ Nôm, chữ Quốc ngữ and dating documents",
       "group": "Part II · Vietnam through texts and numbers",
@@ -91,20 +85,8 @@
       "answers": 3
     },
     {
-      "id": "17-tuyen-ngon-doc-lap",
-      "title": "H17 · The 1945 Declaration of Independence: quotations and a date",
-      "group": "Part IV · More kinds of history",
-      "answers": 3
-    },
-    {
       "id": "18-xoa-so-dau-mua",
       "title": "H18 · Eradicating smallpox: method, event and decision",
-      "group": "Part IV · More kinds of history",
-      "answers": 3
-    },
-    {
-      "id": "19-hoi-nhap-kinh-te",
-      "title": "H19 · Đổi Mới, ASEAN and the WTO: one date and a whole process",
       "group": "Part IV · More kinds of history",
       "answers": 3
     },
@@ -129,24 +111,6 @@
     {
       "id": "23-duong-sat-bac-nam",
       "title": "H23 · The North–South railway: two dates for one event",
-      "group": "Part IV · More kinds of history",
-      "answers": 3
-    },
-    {
-      "id": "25-nan-doi-at-dau",
-      "title": "H25 · The Ất Dậu famine of 1945: five figures for one loss",
-      "group": "Part IV · More kinds of history",
-      "answers": 3
-    },
-    {
-      "id": "26-dien-bien-phu",
-      "title": "H26 · Điện Biên Phủ: counting days and reading casualties",
-      "group": "Part IV · More kinds of history",
-      "answers": 3
-    },
-    {
-      "id": "27-lam-phat-1986",
-      "title": "H27 · Inflation in 1986: a price index and a price rise",
       "group": "Part IV · More kinds of history",
       "answers": 3
     },

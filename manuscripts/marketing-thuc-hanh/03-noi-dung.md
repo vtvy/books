@@ -10,7 +10,7 @@ Trang lối vào của Bản đồ Đọc có thể gồm tiêu đề “Bài đ
 - **Thứ Tư.** Chia sẻ một đoạn minh họa trong nhóm đã chấp nhận nội dung, đích là xem mục lục.
 - **Thứ Sáu.** Gửi bản tin cho người đã chọn nhận, đích là quay lại chọn bài. Giữ lựa chọn ngừng nhận.
 
-Một đường dẫn gắn tham số kênh dùng nhãn như `utm_source=ban_tin`, `utm_medium=email` và `utm_campaign=doc_10_phut`. Dùng cùng quy tắc đặt tên cho cả nhóm. Giữ thông tin nhận diện cá nhân ngoài URL. Với dữ liệu do nền tảng khác xử lý, đọc [chương dữ liệu cá nhân](../doc-phap-luat-viet-nam/04-nguoi-tieu-dung.html) để lập bản đồ việc thu và dùng.
+Một đường dẫn gắn tham số kênh dùng nhãn như `utm_source=ban_tin`, `utm_medium=email` và `utm_campaign=doc_10_phut`. Dùng cùng quy tắc đặt tên cho cả nhóm. Giữ thông tin nhận diện cá nhân ngoài URL. Với dữ liệu do nền tảng khác xử lý, lập một bảng ghi dữ liệu nào được thu, để làm gì và ai nhận.
 
 ### Bài tập
 

@@ -6,7 +6,7 @@ Hồ sơ dành riêng cho người đặt B17 đã được nhân viên kiểm:
 
 > Minh’s booking B17 is confirmed for Thursday at 3 p.m. The original room is unavailable. The session will take place in Room 204 at the same time. Minh received two confirmation emails for the same booking. Only one booking is recorded. The payment team is still checking whether a duplicate charge appears. Send an update by noon on Friday. If Minh cannot attend, ask them to reply with a suitable time.
 
-Phân loại theo mục đích. **Đã xác nhận:** ngày, giờ, phòng mới và một lượt đặt. **Đang kiểm:** thanh toán. **Việc người nhận có thể làm:** đến phòng mới, hoặc trả lời nếu không đi được. Trong email cho một người, dùng dữ liệu đúng người và tránh chuyển tiếp bảng, nhật ký hoặc thông tin người khác. Phần xác minh hồ sơ xem [L11](../doc-phap-luat-viet-nam/11-ho-so-su-co-dat-cho.html).
+Phân loại theo mục đích. **Đã xác nhận:** ngày, giờ, phòng mới và một lượt đặt. **Đang kiểm:** thanh toán. **Việc người nhận có thể làm:** đến phòng mới, hoặc trả lời nếu không đi được. Trong email cho một người, dùng dữ liệu đúng người và tránh chuyển tiếp bảng, nhật ký hoặc thông tin người khác.
 
 ## E13.02 · Dùng cụm từ cho mức chắc chắn
 

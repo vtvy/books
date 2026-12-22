@@ -20,7 +20,7 @@ Link the completion date of the coaching session to a confirmation of performanc
 
 ## K17.03 · Separating schedule changes from contract modifications
 
-A session moved by one month may shift the recognition period in the model while the total price stays the same. If the parties change the scope, the price or refunds, assess the treatment under the regime and the effective date. Keep the old version, the amended version, the evidence of performance and the unperformed balance; see [L15](../en-reading-vietnamese-law/15-phu-luc-va-thay-doi-pham-vi.html) to check the trail. The question sheet should record what can be observed separately from what still needs estimating.
+A session moved by one month may shift the recognition period in the model while the total price stays the same. If the parties change the scope, the price or refunds, assess the treatment under the regime and the effective date. Keep the old version, the amended version, the evidence of performance and the unperformed balance. The question sheet should record what can be observed separately from what still needs estimating.
 
 ### Exercise K17-E1 · Moving the coaching session
 

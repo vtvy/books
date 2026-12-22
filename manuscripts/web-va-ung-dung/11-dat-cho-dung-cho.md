@@ -20,7 +20,7 @@ P1 của An đến trước, tạo chỗ B17 và commit, nhưng phản hồi b�
 
 ## W11.03 · Kiểm ở cấp dữ liệu trước khi đọc dashboard
 
-Một chương trình kiểm kết quả đọc bản ghi đặt chỗ, tổng chỗ khả dụng và sổ thao tác sau khi hai kết nối làm việc xong. Log cần tình trạng thành công hay từ chối cùng mã thao tác. Dùng ID giả khi thử. Bảng marketing có thể thấy dòng nhận lặp do đường truyền, nên không suy ngược số đặt chỗ từ số dòng nhật ký. Xem [M11](../marketing-thuc-hanh/11-doc-lai-thu-nghiem-dat-cho.html) về đơn vị đo, [K11](../ke-toan-thuc-hanh/11-dat-cho-va-nhan-truoc.html) về tiền, và [L11](../doc-phap-luat-viet-nam/11-ho-so-su-co-dat-cho.html) về giới hạn lưu chứng cứ.
+Một chương trình kiểm kết quả đọc bản ghi đặt chỗ, tổng chỗ khả dụng và sổ thao tác sau khi hai kết nối làm việc xong. Log cần tình trạng thành công hay từ chối cùng mã thao tác. Dùng ID giả khi thử. Bảng marketing có thể thấy dòng nhận lặp do đường truyền, nên không suy ngược số đặt chỗ từ số dòng nhật ký. Xem [M11](../marketing-thuc-hanh/11-doc-lai-thu-nghiem-dat-cho.html) về đơn vị đo và [K11](../ke-toan-thuc-hanh/11-dat-cho-va-nhan-truoc.html) về tiền.
 
 ### Chạy mô phỏng với hai kết nối
 
