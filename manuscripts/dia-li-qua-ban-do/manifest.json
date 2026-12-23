@@ -365,6 +365,12 @@
       "title": "G58 · Bài tổng hợp: hồ sơ hồ Thanh",
       "group": "Phần IV · Thực hành",
       "answers": 3
+    },
+    {
+      "id": "62-lab-tim-phao",
+      "title": "G62 · Bài tổng hợp: tìm chiếc phao trôi",
+      "group": "Phần IV · Thực hành",
+      "answers": 3
     }
   ]
 }

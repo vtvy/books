@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G62 · Capstone: looking for a drifting buoy · Geography Through Maps and Numbers · Self-study library, English edition">
+  <title>G62 · Capstone: looking for a drifting buoy · Geography Through Maps and Numbers</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Geography Through Maps and Numbers</a></nav><a class="lang-switch" href="../dia-li-qua-ban-do/62-lab-tim-phao.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-the-station-s-file">The station&#x27;s file</a></li><li class="h3"><a href="#g62-e1">Exercise G62-E1 · Where is the boat?</a></li><li class="h3"><a href="#g62-e2">Exercise G62-E2 · Patrolling six routes</a></li><li class="h3"><a href="#g62-e3">Exercise G62-E3 · Which beach has more cards?</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · Practice</p><h1>G62 · Capstone: looking for a drifting buoy</h1></header>
+        <p>A wave-measuring buoy has broken its mooring and drifted away. The research station on island A has an old boat, a clock that keeps Greenwich time and a list of things that islanders have picked up. This capstone reuses ocean currents and beach finds from G59, the seven bridges from G60 and the longitude clock from G61. The islands and all the figures are invented. <a href="https://en.wikipedia.org/wiki/Longitude">Longitude, English Wikipedia</a> · <a href="https://en.wikipedia.org/wiki/Eulerian_path">Eulerian path, English Wikipedia</a></p>
+<h2 id="muc-the-station-s-file">The station's file</h2>
+<p><em>The boat's position.</em> The positioning device is broken. At local noon the Greenwich clock on board shows 7:00. The measured latitude is 20° South. The clock may be wrong by up to 1 minute.</p>
+<p><em>Routes between the four islands (km):</em></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th style="text-align:right">AB</th>
+<th style="text-align:right">BC</th>
+<th style="text-align:right">CD</th>
+<th style="text-align:right">DA</th>
+<th style="text-align:right">AC</th>
+<th style="text-align:right">BD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">9</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Drift cards.</em> To learn about the current, the station released 1,200 wooden cards at a point 90 km from North Beach. The first washed up on North Beach after 10 days. Results so far:</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Beach</th>
+<th style="text-align:right">Cards found</th>
+<th style="text-align:right">Search effort (people × hours)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>South</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-exercise-g62-e1-where-is-the-boat"><span id="g62-e1" class="heading-code" aria-hidden="true"></span>Exercise G62-E1 · Where is the boat?</h3>
+<p>Calculate the longitude of the boat, ignoring the equation of time. How many kilometres does a clock error of 1 minute make at this latitude? Take 1° ≈ 111 km at the equator. Is ignoring the equation of time a small matter?</p>
+<details>
+<summary>Solution G62-E1</summary>
+<p>Local noon comes 5 hours before noon at Greenwich, so the boat is to the east: 5 × 15 = 75° East.</p>
+<p>An error of 1 minute is 0.25°. At 20° South a degree of longitude is 111 × cos 20° ≈ 104.3 km, so the error is about 26 km either way. The area to search is up to 52 km wide from west to east.</p>
+<p>Ignoring the equation of time is not a small matter. Depending on the date, the real Sun can be up to about 16 minutes ahead of or behind the mean Sun. That is 4° of longitude, more than 400 km here. An exercise may leave it out; a sailor may not, and must look it up for the date. Reread G61.</p>
+</details>
+<h3 id="muc-exercise-g62-e2-patrolling-six-routes"><span id="g62-e2" class="heading-code" aria-hidden="true"></span>Exercise G62-E2 · Patrolling six routes</h3>
+<p>The boat wants to travel along every route at least once to look for the buoy. Can it use each route exactly once? If it starts and ends at A, what is the shortest distance? If one route may be left out, starting at A and ending at C, which should it be?</p>
+<details>
+<summary>Solution G62-E2</summary>
+<p>Every island has three routes. All four are odd, and at most two may be. It cannot be done.</p>
+<p>The six routes add up to 39 km. To return to A, every island must be even, so some routes have to be repeated, joining the four islands in two pairs:</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Pairs</th>
+<th style="text-align:right">Extra distance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AB and CD</td>
+<td style="text-align:right">6 + 7 = 13 km</td>
+</tr>
+<tr>
+<td>AC and BD</td>
+<td style="text-align:right">8 + 9 = 17 km</td>
+</tr>
+<tr>
+<td>DA and BC</td>
+<td style="text-align:right">4 + 5 = 9 km</td>
+</tr>
+</tbody>
+</table></div>
+<p>Choose DA and BC: 39 + 9 = 48 km. One tour is A–B–C–B–D–C–A–D–A. No detour here is shorter than the direct route, so nothing more needs checking.</p>
+<p>To go from A to C, only A and C may be odd, so leave out BD, which joins the other two. That leaves 30 km, for example A–B–C–D–A–C. Luckily BD is also the longest route; but if the buoy is likely to be there, this is a poor choice. Counting tells you whether a tour is possible, not where to look. Reread G60.</p>
+</details>
+<h3 id="muc-exercise-g62-e3-which-beach-has-more-cards"><span id="g62-e3" class="heading-code" aria-hidden="true"></span>Exercise G62-E3 · Which beach has more cards?</h3>
+<p>Calculate the average speed of the first card in m/s. Calculate the share of cards found. The head of the station writes: “The current brings more things to North Beach, so look for the buoy there.” Do the figures support this? Write a proposal in three sentences.</p>
+<details>
+<summary>Solution G62-E3</summary>
+<p>90 km / 10 days = 9 km a day ≈ 0.10 m/s. This is the lowest reasonable figure for that card: it may have taken a winding path, and may have lain on the beach before anyone saw it.</p>
+<p>42 / 1,200 = 3.5% have been found. Nobody knows where the other 96% and more are.</p>
+<p>North Beach: 30 / 20 = 1.5 cards per person-hour. South Beach: 12 / 4 = 3 cards per person-hour. North Beach has more cards because more people searched there. For the same effort, South Beach gave twice as many. But four person-hours is little, and the easiest cards are usually picked up first, so the opposite conclusion is not certain either.</p>
+<p>Proposal: “This week, give each beach the same number of people and hours, and record the searches that find nothing. Let the boat patrol the routes in the meantime. Remember that a buoy stands high and catches more wind than a wooden card, so it may drift in another direction.” Reread G59.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="58-lab-ho-so-ho-thanh.html">Previous · G58 · Capstone: the Lake Thanh file</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Geography Through Maps and Numbers</footer>
+</body>
+</html>

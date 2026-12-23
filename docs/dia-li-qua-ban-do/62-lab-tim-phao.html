@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G62 · Bài tổng hợp: tìm chiếc phao trôi · Địa lí qua bản đồ và số liệu · Thư viện sách tiếng Việt">
+  <title>G62 · Bài tổng hợp: tìm chiếc phao trôi · Địa lí qua bản đồ và số liệu</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Địa lí qua bản đồ và số liệu</a></nav><a class="lang-switch" href="../en-geography-through-maps/62-lab-tim-phao.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-ho-so-cua-tram">Hồ sơ của trạm</a></li><li class="h3"><a href="#g62-e1">Bài G62-E1 · Tàu đang ở đâu?</a></li><li class="h3"><a href="#g62-e2">Bài G62-E2 · Tuần tra sáu tuyến</a></li><li class="h3"><a href="#g62-e3">Bài G62-E3 · Bãi nào nhiều thẻ hơn?</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần IV · Thực hành</p><h1>G62 · Bài tổng hợp: tìm chiếc phao trôi</h1></header>
+        <p>Một chiếc phao đo sóng đứt dây neo và trôi mất. Trạm nghiên cứu trên đảo A có một chiếc tàu cũ, một đồng hồ giữ giờ Greenwich và danh sách những thứ dân các đảo nhặt được. Bài tổng hợp này dùng lại hải lưu và dữ liệu nhặt được ở G59, bài toán bảy cây cầu ở G60 và đồng hồ kinh độ ở G61. Quần đảo và mọi con số đều là giả định. <a href="https://en.wikipedia.org/wiki/Longitude">Kinh độ, Wikipedia tiếng Anh</a> · <a href="https://en.wikipedia.org/wiki/Eulerian_path">Đường đi Euler, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-ho-so-cua-tram">Hồ sơ của trạm</h2>
+<p><em>Vị trí tàu.</em> Thiết bị định vị hỏng. Lúc trưa địa phương, đồng hồ giờ Greenwich trên tàu chỉ 7 giờ 00. Vĩ độ đo được là 20° Nam. Đồng hồ có thể sai tới 1 phút.</p>
+<p><em>Các tuyến giữa bốn đảo (km):</em></p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th style="text-align:right">AB</th>
+<th style="text-align:right">BC</th>
+<th style="text-align:right">CD</th>
+<th style="text-align:right">DA</th>
+<th style="text-align:right">AC</th>
+<th style="text-align:right">BD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">9</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Thẻ trôi.</em> Để biết dòng chảy, trạm đã thả 1.200 tấm thẻ gỗ tại một điểm cách bãi Bắc 90 km. Tấm đầu tiên dạt vào bãi Bắc sau 10 ngày. Kết quả đến nay:</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Bãi</th>
+<th style="text-align:right">Số thẻ tìm thấy</th>
+<th style="text-align:right">Công tìm (người × giờ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bắc</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>Nam</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-bai-g62-e1-tau-dang-o-dau"><span id="g62-e1" class="heading-code" aria-hidden="true"></span>Bài G62-E1 · Tàu đang ở đâu?</h3>
+<p>Tính kinh độ của tàu, bỏ qua phương trình thời gian. Sai 1 phút đồng hồ thành bao nhiêu km ở vĩ độ này? Lấy 1° ≈ 111 km ở xích đạo. Bỏ qua phương trình thời gian có phải chuyện nhỏ không?</p>
+<details>
+<summary>Lời giải G62-E1</summary>
+<p>Trưa địa phương đến sớm hơn trưa Greenwich 5 giờ, nên tàu ở phía đông: 5 × 15 = 75° Đông.</p>
+<p>Sai 1 phút là 0,25°. Ở 20° Nam, một độ kinh dài 111 × cos 20° ≈ 104,3 km, nên sai khoảng 26 km về mỗi phía. Vùng phải tìm theo chiều đông–tây rộng tới 52 km.</p>
+<p>Bỏ qua phương trình thời gian không phải chuyện nhỏ. Tùy ngày trong năm, Mặt Trời thật có thể sớm hay muộn hơn Mặt Trời trung bình đến khoảng 16 phút, tức 4° kinh độ, hơn 400 km ở đây. Bài tập được phép bỏ qua, người đi biển thì không: phải tra bảng theo ngày. Đọc lại G61.</p>
+</details>
+<h3 id="muc-bai-g62-e2-tuan-tra-sau-tuyen"><span id="g62-e2" class="heading-code" aria-hidden="true"></span>Bài G62-E2 · Tuần tra sáu tuyến</h3>
+<p>Tàu muốn đi dọc mỗi tuyến ít nhất một lần để tìm phao. Có thể đi mỗi tuyến đúng một lần không? Nếu xuất phát và kết thúc ở A thì quãng đường ngắn nhất là bao nhiêu? Nếu được bỏ một tuyến, xuất phát ở A và kết thúc ở C, nên bỏ tuyến nào?</p>
+<details>
+<summary>Lời giải G62-E2</summary>
+<p>Mỗi đảo có ba tuyến. Cả bốn đảo đều lẻ, mà nhiều nhất chỉ hai đảo được lẻ. Không đi được.</p>
+<p>Sáu tuyến dài tổng cộng 39 km. Muốn về A, mọi đảo phải chẵn, nên phải đi lại một số tuyến nối bốn đảo thành hai cặp:</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th>Ghép cặp</th>
+<th style="text-align:right">Đi lại thêm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AB và CD</td>
+<td style="text-align:right">6 + 7 = 13 km</td>
+</tr>
+<tr>
+<td>AC và BD</td>
+<td style="text-align:right">8 + 9 = 17 km</td>
+</tr>
+<tr>
+<td>DA và BC</td>
+<td style="text-align:right">4 + 5 = 9 km</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chọn DA và BC: 39 + 9 = 48 km. Một lộ trình: A–B–C–B–D–C–A–D–A. Ở đây không có đường vòng nào ngắn hơn tuyến thẳng, nên không cần xét thêm.</p>
+<p>Để đi từ A đến C, chỉ A và C được lẻ, vậy phải bỏ BD, nối hai đảo còn lại. Còn 30 km, ví dụ A–B–C–D–A–C. May là BD cũng là tuyến dài nhất; nếu phao có khả năng nằm đúng ở đó thì đây lại là lựa chọn tồi. Phép đếm cho biết đi được hay không, chưa cho biết nên tìm ở đâu. Đọc lại G60.</p>
+</details>
+<h3 id="muc-bai-g62-e3-bai-nao-nhieu-the-hon"><span id="g62-e3" class="heading-code" aria-hidden="true"></span>Bài G62-E3 · Bãi nào nhiều thẻ hơn?</h3>
+<p>Tính tốc độ trung bình của tấm thẻ đầu tiên theo m/s. Tính tỉ lệ thẻ đã tìm được. Trưởng trạm viết: “Dòng chảy đưa đồ về bãi Bắc nhiều hơn, nên tìm phao ở đó.” Số liệu có ủng hộ không? Viết một đề nghị trong ba câu.</p>
+<details>
+<summary>Lời giải G62-E3</summary>
+<p>90 km / 10 ngày = 9 km mỗi ngày ≈ 0,10 m/s. Đây là mức thấp nhất hợp lý cho tấm thẻ ấy: nó có thể đi vòng, và có thể đã nằm trên bãi trước khi có người thấy.</p>
+<p>Đã tìm được 42 / 1.200 = 3,5%. Hơn 96% còn lại chưa ai biết ở đâu.</p>
+<p>Bãi Bắc: 30 / 20 = 1,5 thẻ mỗi giờ công. Bãi Nam: 12 / 4 = 3 thẻ mỗi giờ công. Bãi Bắc có nhiều thẻ hơn vì có nhiều người tìm hơn. Xét theo công tìm, bãi Nam được gấp đôi. Nhưng bốn giờ công là ít, và thẻ dễ thấy thường được nhặt trước, nên kết luận ngược lại cũng chưa chắc.</p>
+<p>Đề nghị: “Trong tuần này, cho mỗi bãi cùng số người và cùng số giờ, ghi cả những lần không thấy gì. Tàu đi tuần các tuyến trong lúc chờ. Nhớ rằng phao nhô cao và hứng gió nhiều hơn thẻ gỗ, nên nó có thể trôi theo hướng khác.” Đọc lại G59.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="58-lab-ho-so-ho-thanh.html">Đọc trước · G58 · Bài tổng hợp: hồ sơ hồ Thanh</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Địa lí qua bản đồ và số liệu</footer>
+</body>
+</html>
