@@ -2,7 +2,7 @@ Một thị trấn ven biển muốn mở lễ hội vào ngày Mặt Trời l�
 
 ## Tờ rơi nháp
 
-“*Khi nào:* ngày 17 tháng 5, Mặt Trời lặn đúng cuối phố Chính! *Ở đâu:* điểm hẹn có mã 6HJP+C6. *Ngắm từ:* đồi Gió, cao 300 m. Tiếc là đồi Đá ở phương bắc cao 900 m nên xa tâm Trái Đất hơn đồi ta.”
+“*Khi nào:* ngày 18 tháng 5, Mặt Trời lặn đúng cuối phố Chính! *Ở đâu:* điểm hẹn có mã 6HJP+C6. *Ngắm từ:* đồi Gió, cao 300 m. Tiếc là đồi Đá ở phương bắc cao 900 m nên xa tâm Trái Đất hơn đồi ta.”
 
 ## Hồ sơ
 
@@ -12,7 +12,7 @@ Một thị trấn ven biển muốn mở lễ hội vào ngày Mặt Trời l�
 | δ | Ngày lên | Ngày xuống |
 | ---: | --- | --- |
 | 9,8° | 16 tháng 4 | 26 tháng 8 |
-| 19,5° | 17 tháng 5 | 26 tháng 7 |
+| 19,5° | 18 tháng 5 | 25 tháng 7 |
 
 - Bản ghi của người khảo sát: mã đầy đủ của điểm hẹn là 794F6HJM+C6.
 - Mặt biển ở vĩ độ 12° cách tâm Trái Đất khoảng 6.377,2 km. Đồi Đá ở vĩ độ 17° Bắc, nơi mặt biển cách tâm khoảng 6.376,3 km.
@@ -28,7 +28,7 @@ Kim chỉ sang trái của bắc thật 10°, nên mọi góc đọc theo kim đ
 
 cos 280° ≈ 0,174. sin δ ≈ 0,978 × 0,174 ≈ 0,170, nên δ ≈ 9,8°. Ngày: khoảng 16 tháng 4 và 26 tháng 8.
 
-Ban tổ chức quên chỉnh độ lệch từ: với 290°, sin δ ≈ 0,335, δ ≈ 19,5°, ra ngày 17 tháng 5. Muộn hơn một tháng. Khách sẽ thấy Mặt Trời lặn chệch hẳn về phía bắc, sau một dãy nhà.
+Ban tổ chức quên chỉnh độ lệch từ: với 290°, sin δ ≈ 0,335, δ ≈ 19,5°, ra ngày 18 tháng 5. Muộn hơn một tháng. Khách sẽ thấy Mặt Trời lặn chệch hẳn về phía bắc, sau một dãy nhà.
 
 Trước khi in, hãy ra phố vài buổi chiều quanh ngày 16 tháng 4 mà xem. Một buổi quan sát kiểm được cả la bàn, công thức lẫn dãy nhà cuối phố. Nhớ đừng nhìn thẳng vào Mặt Trời. Đọc lại G63.
 

@@ -2,7 +2,7 @@ A seaside town wants to hold a festival on the day when the Sun sets exactly at 
 
 ## The draft leaflet
 
-“*When:* on 17 May the Sun sets exactly at the end of Main Street! *Where:* meet at code 6HJP+C6. *Watch from:* Wind Hill, 300 m high. Sadly, Stone Hill in the north is 900 m high and so farther from the centre of the Earth than ours.”
+“*When:* on 18 May the Sun sets exactly at the end of Main Street! *Where:* meet at code 6HJP+C6. *Watch from:* Wind Hill, 300 m high. Sadly, Stone Hill in the north is 900 m high and so farther from the centre of the Earth than ours.”
 
 ## The file
 
@@ -12,7 +12,7 @@ A seaside town wants to hold a festival on the day when the Sun sets exactly at 
 | δ | Going up | Coming down |
 | ---: | --- | --- |
 | 9.8° | 16 April | 26 August |
-| 19.5° | 17 May | 26 July |
+| 19.5° | 18 May | 25 July |
 
 - The surveyor's note: the full code of the meeting point is 794F6HJM+C6.
 - Sea level at latitude 12° is about 6,377.2 km from the centre of the Earth. Stone Hill is at latitude 17° North, where sea level is about 6,376.3 km from the centre.
@@ -28,7 +28,7 @@ The needle points 10° to the left of true north, so every angle read from it is
 
 cos 280° ≈ 0.174. sin δ ≈ 0.978 × 0.174 ≈ 0.170, so δ ≈ 9.8°. The days: about 16 April and 26 August.
 
-The organisers forgot to correct for magnetic declination: with 290°, sin δ ≈ 0.335 and δ ≈ 19.5°, which gives 17 May. That is a month late. Visitors would see the Sun go down well to the north, behind a row of houses.
+The organisers forgot to correct for magnetic declination: with 290°, sin δ ≈ 0.335 and δ ≈ 19.5°, which gives 18 May. That is a month late. Visitors would see the Sun go down well to the north, behind a row of houses.
 
 Before printing, go out on a few evenings around 16 April and look. One observation tests the compass, the formula and the houses at the end of the street all at once. Remember not to look straight at the Sun. Reread G63.
 
