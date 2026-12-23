@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G64 · Plus Codes: an address for places without one · Geography Through Maps and Numbers · Self-study library, English edition">
+  <title>G64 · Plus Codes: an address for places without one · Geography Through Maps and Numbers</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">Geography Through Maps and Numbers</a></nav><a class="lang-switch" href="../dia-li-qua-ban-do/64-plus-codes.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-divide-by-twenty-and-again">Divide by twenty, and again</a></li><li class="h3"><a href="#g64-e1">Exercise G64-E1 · How wide is your cell?</a></li><li class="h3"><a href="#g64-e2">Exercise G64-E2 · One wrong character</a></li><li class="h3"><a href="#g64-e3">Exercise G64-E3 · Neighbours with different codes</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part I · Reading maps</p><h1>G64 · Plus Codes: an address for places without one</h1></header>
+        <p>“My house is behind the banyan tree, across the culvert, ask for Mrs Sáu.” Neighbours understand; an ambulance does not. Many lanes in the world have no name. Plus Codes, published in 2014, turn coordinates into a short string of letters and digits that every place has. This chapter opens the string to see what is inside, and looks for the spots where it can lead us astray. <a href="https://en.wikipedia.org/wiki/Open_Location_Code">Open Location Code, English Wikipedia</a></p>
+<h2 id="muc-divide-by-twenty-and-again">Divide by twenty, and again</h2>
+<p>Cover the Earth with cells of 20° × 20°. Divide each into 20 × 20 smaller cells, and go on in the same way. Each division needs two characters: one for latitude, one for longitude. With 20 rows and 20 columns, 20 characters are needed:</p>
+<p>2 3 4 5 6 7 8 9 C F G H J M P Q R V W X</p>
+<p>There are no vowels, so that a code does not happen to spell a word. Characters that are easily confused are left out too, such as 0 and O, or 1 and I.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th style="text-align:right">Characters</th>
+<th style="text-align:right">Side of cell</th>
+<th style="text-align:right">Near the equator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">20°</td>
+<td style="text-align:right">2,200 km</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1°</td>
+<td style="text-align:right">110 km</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0.05°</td>
+<td style="text-align:right">5.6 km</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0.0025°</td>
+<td style="text-align:right">280 m</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0.000125°</td>
+<td style="text-align:right">14 m</td>
+</tr>
+</tbody>
+</table></div>
+<p>The + always follows the eighth character. A point in central Hanoi, 21.0288° N, 105.8523° E, has the code <strong>7PH72VH2+GW</strong>. Once we know that we are in Hanoi, the first four characters can go: <strong>2VH2+GW Hanoi</strong>.</p>
+<h3 id="muc-exercise-g64-e1-how-wide-is-your-cell"><span id="g64-e1" class="heading-code" aria-hidden="true"></span>Exercise G64-E1 · How wide is your cell?</h3>
+<p>Calculate the size of a ten-character cell in Hanoi in both directions. Take 1° of latitude ≈ 111.3 km and cos 21° ≈ 0.934. Is it enough to find a house? What about a room on the fifth floor?</p>
+<details>
+<summary>Solution G64-E1</summary>
+<p>North–south: 0.000125 × 111,300 ≈ 13.9 m. East–west: 13.9 × 0.934 ≈ 13.0 m.</p>
+<p>It is enough to reach the right gate of most houses, but two narrow town houses 4 m wide may share a cell. An eleventh character brings the cell down to about 3 m.</p>
+<p>The code says nothing about height. A room on the fifth floor and one in the basement have the same code. So “floor 5, room 502” still has to be written. The code adds to directions; it does not quite replace them.</p>
+</details>
+<h3 id="muc-exercise-g64-e2-one-wrong-character"><span id="g64-e2" class="heading-code" aria-hidden="true"></span>Exercise G64-E2 · One wrong character</h3>
+<p>In the code 7PH72VH2+GW, change the second H to J, giving 7PH72VJ2+GW; or change the first H to J, giving 7PJ72VH2+GW. How far does the point move each time, and in which direction? Which error is more dangerous, and which is easier to notice?</p>
+<details>
+<summary>Solution G64-E2</summary>
+<p>Characters in odd places (1st, 3rd, 5th, 7th, 9th) give latitude. J comes just after H in the list, so the point moves one step north.</p>
+<p>The second H is the seventh character: one step is 0.0025°, about 280 m. The first H is the third character: one step is 1°, about 111 km.</p>
+<p>An error of 111 km sounds worse but is easy to see: the map jumps to another province. With an error of 280 m the courier still finds a house there, and knocks. Small errors often slip through the net for longer. To guard against them, read the code back to the other person and add a landmark that can be seen, such as “green gate beside the bookshop”.</p>
+</details>
+<h3 id="muc-exercise-g64-e3-neighbours-with-different-codes"><span id="g64-e3" class="heading-code" aria-hidden="true"></span>Exercise G64-E3 · Neighbours with different codes</h3>
+<p>Two points, A (20.9999° N, 105.8501° E) and B (21.0001° N, 105.8501° E), have the codes 7PG7XVX2+X2 and 7PH72V22+22. How far apart are they? Use this to mend the sentence: “Similar codes are close together, different codes are far apart.” Then name one thing to think about before posting the code of your home online.</p>
+<details>
+<summary>Solution G64-E3</summary>
+<p>The latitudes differ by 0.0002°, about 22 m. Yet the codes differ from the third character on, because the 21° line runs between the two points. It is like 23:59 and 00:01: two minutes apart, and a different day.</p>
+<p>Mended: “Two codes that share many first characters are certainly close. With two different codes we cannot tell: turn them into coordinates and then calculate the distance.” So do not look for neighbours by comparing letters.</p>
+<p>On privacy: a full code points to a single cell of about 14 m, almost a house number. Do not post it in public together with your name and photograph. If it is enough to show the area, use a shorter code: six characters, written 7PH72V00+, give only a cell more than 5 km wide.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="63-manhattanhenge.html">Previous · G63 · Manhattanhenge: when the Sun sets at the end of the street</a><a href="09-lab-ke-hoach-khao-sat.html">Next · G09 · Capstone: planning a field trip</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Geography Through Maps and Numbers</footer>
+</body>
+</html>

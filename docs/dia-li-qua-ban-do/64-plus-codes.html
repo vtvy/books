@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="G64 · Plus Codes: địa chỉ cho nơi không có địa chỉ · Địa lí qua bản đồ và số liệu · Thư viện sách tiếng Việt">
+  <title>G64 · Plus Codes: địa chỉ cho nơi không có địa chỉ · Địa lí qua bản đồ và số liệu</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="site-header"><nav aria-label="Vị trí trong thư viện"><a href="../index.html">Thư viện</a><span aria-hidden="true">/</span><a href="index.html">Địa lí qua bản đồ và số liệu</a></nav><a class="lang-switch" href="../en-geography-through-maps/64-plus-codes.html" lang="en" aria-label="Read this page in English">English</a></header>
+  <div class="reader"><aside><details open><summary>Trong trang này</summary><nav aria-label="Trong trang này"><ul><li class="h2"><a href="#muc-chia-doi-muoi-roi-lai-chia">Chia đôi mươi, rồi lại chia</a></li><li class="h3"><a href="#g64-e1">Bài G64-E1 · Ô của bạn rộng bao nhiêu?</a></li><li class="h3"><a href="#g64-e2">Bài G64-E2 · Gõ sai một chữ</a></li><li class="h3"><a href="#g64-e3">Bài G64-E3 · Hàng xóm khác mã</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Phần I · Đọc bản đồ</p><h1>G64 · Plus Codes: địa chỉ cho nơi không có địa chỉ</h1></header>
+        <p>“Nhà em ở sau cây đa, qua cái cống, hỏi bà Sáu.” Người trong xóm hiểu, xe cấp cứu thì không. Nhiều con hẻm trên thế giới không có tên. Plus Codes, công bố năm 2014, đổi tọa độ thành một dãy chữ và số ngắn mà nơi nào cũng có. Bài này mở dãy ấy ra xem bên trong có gì, và tìm chỗ nó dễ làm ta đi lạc. <a href="https://en.wikipedia.org/wiki/Open_Location_Code">Open Location Code, Wikipedia tiếng Anh</a></p>
+<h2 id="muc-chia-doi-muoi-roi-lai-chia">Chia đôi mươi, rồi lại chia</h2>
+<p>Phủ lên Trái Đất những ô 20° × 20°. Mỗi ô chia thành 20 × 20 ô nhỏ, rồi lại chia như thế. Mỗi lần chia cần hai kí tự: một cho vĩ độ, một cho kinh độ. Vì có 20 hàng và 20 cột nên cần 20 kí tự:</p>
+<p>2 3 4 5 6 7 8 9 C F G H J M P Q R V W X</p>
+<p>Không có nguyên âm, để mã không tình cờ thành một từ. Các chữ dễ nhầm cũng bị bỏ, như 0 với O, 1 với I.</p>
+<div class="scrollable" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table class="book-table">
+<thead>
+<tr>
+<th style="text-align:right">Số kí tự</th>
+<th style="text-align:right">Cạnh ô</th>
+<th style="text-align:right">Gần xích đạo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">20°</td>
+<td style="text-align:right">2.200 km</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1°</td>
+<td style="text-align:right">110 km</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0,05°</td>
+<td style="text-align:right">5,6 km</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0,0025°</td>
+<td style="text-align:right">280 m</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0,000125°</td>
+<td style="text-align:right">14 m</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dấu + luôn đứng sau kí tự thứ tám. Một điểm ở trung tâm Hà Nội, 21,0288° Bắc, 105,8523° Đông, có mã <strong>7PH72VH2+GW</strong>. Khi đã biết là Hà Nội, có thể bỏ bốn kí tự đầu: <strong>2VH2+GW Hà Nội</strong>.</p>
+<h3 id="muc-bai-g64-e1-o-cua-ban-rong-bao-nhieu"><span id="g64-e1" class="heading-code" aria-hidden="true"></span>Bài G64-E1 · Ô của bạn rộng bao nhiêu?</h3>
+<p>Tính kích thước ô mười kí tự ở Hà Nội theo hai chiều. Lấy 1° vĩ độ ≈ 111,3 km và cos 21° ≈ 0,934. Có đủ để tìm một ngôi nhà không? Một phòng ở tầng năm thì sao?</p>
+<details>
+<summary>Lời giải G64-E1</summary>
+<p>Chiều bắc–nam: 0,000125 × 111.300 ≈ 13,9 m. Chiều đông–tây: 13,9 × 0,934 ≈ 13,0 m.</p>
+<p>Đủ để đến đúng cổng của phần lớn ngôi nhà, nhưng hai nhà ống mặt tiền 4 m có thể chung một ô. Thêm kí tự thứ mười một thì ô còn khoảng 3 m.</p>
+<p>Mã không nói gì về độ cao. Phòng tầng năm và tầng hầm có cùng mã. Vì vậy vẫn cần viết thêm “tầng 5, phòng 502”. Mã là phần bổ sung cho lời chỉ đường, không thay hẳn nó.</p>
+</details>
+<h3 id="muc-bai-g64-e2-go-sai-mot-chu"><span id="g64-e2" class="heading-code" aria-hidden="true"></span>Bài G64-E2 · Gõ sai một chữ</h3>
+<p>Từ mã 7PH72VH2+GW, đổi H thứ hai thành J để được 7PH72VJ2+GW; hoặc đổi H thứ nhất thành J để được 7PJ72VH2+GW. Mỗi lần điểm dời bao xa, về hướng nào? Lỗi nào nguy hiểm hơn, và lỗi nào dễ phát hiện hơn?</p>
+<details>
+<summary>Lời giải G64-E2</summary>
+<p>Các kí tự đứng lẻ (thứ 1, 3, 5, 7, 9) chỉ vĩ độ. J đứng ngay sau H trong bảng, nên điểm dời một nấc lên phía bắc.</p>
+<p>H thứ hai là kí tự thứ bảy: một nấc là 0,0025°, khoảng 280 m. H thứ nhất là kí tự thứ ba: một nấc là 1°, khoảng 111 km.</p>
+<p>Sai 111 km nghe ghê hơn nhưng dễ thấy: bản đồ nhảy sang tỉnh khác. Sai 280 m thì người giao hàng vẫn thấy một ngôi nhà ở đó, và gõ cửa. Lỗi nhỏ thường lọt lưới lâu hơn. Cách phòng: đọc lại mã cho người nhận, và gửi kèm một mốc nhìn thấy được, như “cổng xanh cạnh tiệm sách”.</p>
+</details>
+<h3 id="muc-bai-g64-e3-hang-xom-khac-ma"><span id="g64-e3" class="heading-code" aria-hidden="true"></span>Bài G64-E3 · Hàng xóm khác mã</h3>
+<p>Hai điểm A (20,9999° Bắc; 105,8501° Đông) và B (21,0001° Bắc; 105,8501° Đông) có mã 7PG7XVX2+X2 và 7PH72V22+22. Chúng cách nhau bao xa? Từ đó, sửa câu: “Mã giống nhau thì gần nhau, mã khác nhau thì xa nhau.” Rồi nêu một điều nên nghĩ trước khi đăng mã nhà mình lên mạng.</p>
+<details>
+<summary>Lời giải G64-E3</summary>
+<p>Lệch 0,0002° vĩ độ, khoảng 22 m. Thế mà mã khác từ kí tự thứ ba, vì đường 21° chạy giữa hai điểm. Giống như lúc 23 giờ 59 và 0 giờ 1 phút: chỉ cách nhau hai phút mà khác ngày.</p>
+<p>Sửa: “Hai mã chung nhiều kí tự đầu thì chắc chắn gần nhau. Hai mã khác nhau thì chưa biết: phải đổi ra tọa độ rồi mới tính khoảng cách.” Vì vậy đừng xếp hàng xóm bằng cách so chữ.</p>
+<p>Về riêng tư: mã đầy đủ chỉ đúng một ô khoảng 14 m, gần như là số nhà. Đừng đăng công khai cùng tên và ảnh của mình. Nếu chỉ cần cho biết khu vực, hãy dùng mã ngắn hơn: sáu kí tự, viết là 7PH72V00+, chỉ cho biết một ô rộng hơn 5 km.</p>
+</details>
+<nav class="chapter-nav" aria-label="Điều hướng chương"><a href="index.html#muc-luc">Về mục lục</a><a href="63-manhattanhenge.html">Đọc trước · G63 · Manhattanhenge: khi Mặt Trời lặn đúng cuối phố</a><a href="09-lab-ke-hoach-khao-sat.html">Đọc tiếp · G09 · Bài tổng hợp: lập kế hoạch một chuyến khảo sát</a></nav></article></main>
+  </div>
+  <footer class="site-footer">Địa lí qua bản đồ và số liệu</footer>
+</body>
+</html>
