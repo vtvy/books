@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="H69 · Counting what you cannot see: the serial number problem · History Through Sources and Numbers · Self-study library, English edition">
+  <title>H69 · Counting what you cannot see: the serial number problem · History Through Sources and Numbers</title>
+  <link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Skip to main content</a>
+  <header class="site-header"><nav aria-label="Location in the library"><a href="../index.html">Library</a><span aria-hidden="true">/</span><a href="index.html">History Through Sources and Numbers</a></nav><a class="lang-switch" href="../lich-su-qua-nguon/69-dem-bang-so-may.html" lang="vi" aria-label="Đọc trang này bằng tiếng Việt">Tiếng Việt</a></header>
+  <div class="reader"><aside><details open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="h2"><a href="#muc-the-idea-in-one-minute">The idea in one minute</a></li><li class="h2"><a href="#muc-against-the-records">Against the records</a></li><li class="h3"><a href="#h69-e1">Exercise H69-E1 · Reading the table fairly</a></li><li class="h3"><a href="#h69-e2">Exercise H69-E2 · Tickets at the fair</a></li><li class="h3"><a href="#h69-e3">Exercise H69-E3 · Numbers that did not mean to speak</a></li></ul></nav></details></aside>
+    <main id="noi-dung" tabindex="-1"><article class="chapter"><header class="chapter-header">
+        <p class="eyebrow">Part IV · More kinds of history</p><h1>H69 · Counting what you cannot see: the serial number problem</h1></header>
+        <p>During the Second World War the Allies wanted to know how many tanks Germany made each month. Ordinary intelligence said about 1,400. One group of analysts asked nobody. They read the numbers stamped on the gearboxes of captured tanks and calculated 246. After the war the German records showed 245. This chapter looks at what a number on a spare part can tell, and when it misleads. <a href="https://en.wikipedia.org/wiki/German_tank_problem">German tank problem, English Wikipedia</a></p>
+<h2 id="muc-the-idea-in-one-minute">The idea in one minute</h2>
+<p>Things are numbered 1, 2, 3… up to N. You come across a few at random. Call the largest number you see <em>m</em>, and the number of things you see <em>k</em>. N is certainly not smaller than m, and is usually a little larger. By how much? By about the average gap between the numbers seen:</p>
+<p>N ≈ m + m / k − 1</p>
+<p>For example, having seen 19, 40, 42 and 60: 60 + 60 / 4 − 1 = 74.</p>
+<h2 id="muc-against-the-records">Against the records</h2>
+<div class="scrollable" tabindex="0" role="region" aria-label="Data table"><table class="book-table">
+<thead>
+<tr>
+<th>Month</th>
+<th style="text-align:right">Estimate from serial numbers</th>
+<th style="text-align:right">Ordinary intelligence</th>
+<th style="text-align:right">German records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>June 1940</td>
+<td style="text-align:right">169</td>
+<td style="text-align:right">1,000</td>
+<td style="text-align:right">122</td>
+</tr>
+<tr>
+<td>June 1941</td>
+<td style="text-align:right">244</td>
+<td style="text-align:right">1,550</td>
+<td style="text-align:right">271</td>
+</tr>
+<tr>
+<td>August 1942</td>
+<td style="text-align:right">327</td>
+<td style="text-align:right">1,550</td>
+<td style="text-align:right">342</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-exercise-h69-e1-reading-the-table-fairly"><span id="h69-e1" class="heading-code" aria-hidden="true"></span>Exercise H69-E1 · Reading the table fairly</h3>
+<p>Calculate the error of the serial number method for each month, in tanks and as a percentage. Do the averages, 246 against 245, make us rate the method too highly? Which method is still better?</p>
+<details>
+<summary>Solution H69-E1</summary>
+<p>June 1940: 169 − 122 = +47, or 39% too high. June 1941: −27, 10% too low. August 1942: −15, 4% too low.</p>
+<p>An average of 246 against 245 looks like magic, because some months are over and others under, and they cancel. For single months the error is much larger. To tell only the 246 and the 245 is to tell the prettiest part.</p>
+<p>Even so, ordinary intelligence was 4 to 8 times as high as the records. An error of 39% is far better than an error of eight times. A fair sentence: “not perfect, but very much better.”</p>
+</details>
+<h3 id="muc-exercise-h69-e2-tickets-at-the-fair"><span id="h69-e2" class="heading-code" aria-hidden="true"></span>Exercise H69-E2 · Tickets at the fair</h3>
+<p>A school fair sells tickets numbered from 1. You ask five people, and their numbers are 12, 35, 41, 66 and 87. Estimate how many tickets have been sold. Then you learn that this year’s roll began at 1,001, and the real numbers are 1,012, 1,035, 1,041, 1,066 and 1,087. What does the formula give if you use it as it stands? How do you mend it?</p>
+<details>
+<summary>Solution H69-E2</summary>
+<p>m = 87, k = 5: 87 + 87 / 5 − 1 ≈ 103 tickets.</p>
+<p>Used directly on the real numbers: 1,087 + 1,087 / 5 − 1 ≈ 1,303. Quite wrong, because the formula assumes that the series begins at 1. Subtract 1,000 first, and it gives 103 again.</p>
+<p>How can we tell where a series begins if nobody says? Look at the numbers: five tickets and none below 1,000 is very suspicious. The source tells us that the analysts chose gearboxes because their numbers ran in two unbroken sequences, easier to use than those on the chassis.</p>
+<p>There is one more assumption: the five people must be met at random. If you ask the five at the front of the queue, they bought early and have small numbers, and you will guess too low.</p>
+</details>
+<h3 id="muc-exercise-h69-e3-numbers-that-did-not-mean-to-speak"><span id="h69-e3" class="heading-code" aria-hidden="true"></span>Exercise H69-E3 · Numbers that did not mean to speak</h3>
+<p>Serial numbers are stamped to keep track of parts, not to tell anyone about production. Why does that make them a good historical source? Give two other examples of accidental evidence. What could a factory do if it knew that somebody was reading the numbers?</p>
+<details>
+<summary>Solution H69-E3</summary>
+<p>Whoever stamped the number had no reason to boast or to hide. Testimony has a listener, and so may be bent. An accidental trace is more honest, though harder to read.</p>
+<p>Examples: the wear on stone steps shows which way people walked; a heap of shells shows what they ate, which few think of writing down; a market bill shows the price of rice, though the writer only wanted to be paid.</p>
+<p>A factory could number at random, or skip numbers. Then the trace is no longer accidental and must be read as one reads testimony.</p>
+<p>It is the same today: if an online shop numbers its orders one by one, two purchases a week apart show how much it sells. That is why many use random order codes.</p>
+</details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="index.html#muc-luc">Back to contents</a><a href="68-tien-cottingley.html">Previous · H68 · The Cottingley fairies: real photographs, paper fairies</a><a href="16-lab-dong-thoi-gian.html">Next · H16 · Capstone exercise: building a sourced timeline</a></nav></article></main>
+  </div>
+  <footer class="site-footer">History Through Sources and Numbers</footer>
+</body>
+</html>
